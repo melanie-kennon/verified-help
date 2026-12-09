@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Thank you — Verified Help{% endblock %}
+{% block content %}
+<h1>Thank you</h1>
+<p>Your report about <strong>{{ resource.name }}</strong> was saved. We will check it and fix the listing if it needs fixing.</p>
+<p><a href="{{ url_for('resource_detail', resource_id=resource.id) }}">Back to the listing</a></p>
+{% endblock %}

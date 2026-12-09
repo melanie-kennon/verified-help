@@ -1,0 +1,78 @@
+# Verified Help — Sources
+
+All entries in `seed_resources.json` were checked on 2026-12-09 against the sources below. Every phone number, address, website, and hours note in the seed file comes from one of these sources. No entry was invented.
+
+## National lifelines
+
+- 988 Suicide & Crisis Lifeline — FCC: https://www.fcc.gov/988-suicide-and-crisis-lifeline
+- 988 Lifeline (chat and details): https://988lifeline.org/
+- SAMHSA National Helpline: https://www.samhsa.gov/find-help/national-helpline
+- SAMHSA FindTreatment.gov: https://findtreatment.gov/
+- National Domestic Violence Hotline: https://www.thehotline.org/
+- 211 (national): https://www.211.org/
+- Crisis Text Line FAQ: https://www.crisistextline.org/about-us/faq/
+
+## North Carolina statewide
+
+- NC 211 / United Way of North Carolina — About: https://nc211.org/about/
+- NC 211: https://nc211.org/
+- NC DHHS — Food and Nutrition Services (food stamps / SNAP): https://www.ncdhhs.gov/divisions/child-and-family-well-being/food-and-nutrition-services-food-stamps
+- NC ePASS (apply for benefits): https://epass.nc.gov/
+- NCWorks (career centers): https://ncworks.gov/vosnet/ContactUs.aspx?Tab=4
+- NCWorks: https://www.ncworks.gov/
+- Vaya Partners — Crisis Services Continuum (mobile crisis teams by county, Daymark and RHA numbers): https://providers.vayapartners.org/behavioral-health/crisis-services-continuum/
+- Vaya Health: https://www.vayahealth.com/
+- RHA Health Services — Crisis Services (NC): https://rhahealthservices.org/services/crisis-services-nc/
+- Legal Aid of North Carolina — Offices: https://legalaidnc.org/offices/
+- Legal Aid of North Carolina: https://legalaidnc.org/
+
+## Rockingham County / Eden / Reidsville
+
+- Second Harvest Food Bank of Northwest NC: https://www.secondharvestnwnc.org/
+- Fresh Food Network — Rockingham HOPE Food Pantry (Eden): https://freshfoodnetwork.org/resources/rockingham-hope-food-pantry-eden-nc
+- Osborne Baptist Church: https://osbornebaptist.com
+- The Salvation Army USA — Reidsville / Rockingham County: https://www.salvationarmyusa.org/nc/reidsville/barnes-st-corps/hunger/
+- The Salvation Army USA: https://www.salvationarmyusa.org/
+- FindHelp — Salvation Army Rockingham County, Eden financial assistance: https://findhelp.org/salvation-army---rockingham-county-corps--eden-nc--financial-assistance/4629551308668928?postal=27288
+- FindHelp — Cooperative Christian Ministries Food Pantry, Eden: https://findhelp.org/cooperative-christian-ministries--eden-nc--ccm-food-pantry/5123737090850816?postal=27288
+- Cooperative Christian Ministries (Eden): http://ccmeden.org/
+- Rockingham County NC — Social Services: http://www.RockinghamCountyNC.gov/21091/social-services
+- NC DHHS — Rockingham County Department of Health and Human Services: https://www.ncdhhs.gov/divisions/social-services/rockingham-county-department-health-and-human-services
+- Help, Incorporated — Resource Library (crisis line): https://helpincorporated.org/resource-library/
+- Help, Incorporated: https://helpincorporated.org/
+- WomensLaw.org — Local Programs, Rockingham (Help, Inc.): https://www.womenslaw.org/node/45373/R
+- Daymark Recovery Services: https://www.daymarkrecovery.org/
+- SAMHSA FindTreatment.gov listing for Daymark Recovery Services, Reidsville, via US Patient Guide: https://uspatientguide.com/treatment-centers/daymark-recovery-services-reidsville-nc/
+- ADTS of Rockingham County — Contact: https://adtsrc.org/who-we-are/contact.html
+- ADTS of Rockingham County: https://adtsrc.org/
+- Cone Health — Care Connect Resource Guide, Rockingham County 2025 (PDF): https://www.conehealth.com/app/files/public/28e23683-ae30-462c-8935-7df0245bee31/Care Connect Resource Guide May 2025.pdf
+- OurJourney — Rockingham County Resource Guide, Dec 2025 (PDF): https://5d765451-b0f2-456f-a42c-c519b3fe19a2.filesusr.com/ugd/d19b9a_648a455d012043278d2ab4b0e879af15.pdf
+- Piedmont Triad Regional Council — NCWorks Career Centers: https://www.ptrc.org/services/workforce-development/career-seeker-services/ncworks-career-centers-local-area-locations
+- Rockingham Community College — Student Resource Directory (PDF): https://rockinghamcc.edu/wp-content/uploads/2020/07/Resource_Guide.pdf
+
+## Guilford County / Greensboro
+
+- Greensboro Urban Ministry — Do You Need Help?: https://www.greensborourbanministry.org/do-you-need-help
+- Greensboro Urban Ministry: https://www.greensborourbanministry.org/
+- NC DHHS — Guilford County Department of Social Services: https://www.ncdhhs.gov/divisions/social-services/guilford-county-department-social-services
+- WomensLaw.org — Local Programs, Greensboro (Family Service of the Piedmont): https://www.womenslaw.org/find-help/nc/advocates-and-shelters/local-programs/G
+- Family Service of the Piedmont: https://fspcares.org/
+- City of Greensboro — Family Victims' Unit & Family Justice Center: https://www.greensboro-nc.gov/departments/police/about-gpd/investigative-bureau/criminal-investigations-division/domestic-violence
+
+## Alamance County / Burlington
+
+- Alamance County Community College — Community Resources: https://www.alamancecc.edu/services-and-support/food-support/community-resources/index.php
+- N.C. Cooperative Extension — Alamance County Food Resource Guide: https://alamance.ces.ncsu.edu/local-food/alamance-county-food-resources-guide/
+- Allied Churches of Alamance County: https://www.alliedchurches.org/
+
+## Caswell, Stokes, and Person Counties
+
+- NC DHHS — Caswell County Department of Social Services: https://www.ncdhhs.gov/divisions/social-services/caswell-county-department-social-services
+- NC DHHS — Stokes County Department of Social Services: https://www.ncdhhs.gov/divisions/social-services/stokes-county-department-social-services
+- NC DHHS — Person County Department of Social Services: https://www.ncdhhs.gov/divisions/social-services/person-county-department-social-services
+
+## Method note
+
+- A phone number or address was only included when it appeared in an official site (the organization itself, a county or state government site, or NC 211 / SAMHSA) or in two independent directory listings that agreed.
+- Where two sources disagreed (for example, on a street address), the most official source was used and the disagreement is listed in `GAPS.md`.
+- Hours were only included when a source stated them. Many entries have `hours: null` because no reliable hours were found — that is a gap, not a guess.

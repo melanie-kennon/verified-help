@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Search results — Verified Help{% endblock %}
+{% block content %}
+<h1>Search results</h1>
+<p>
+  {% if q %}For "{{ q }}"{% endif %}
+  {% if state %} in {{ state_name(state) }}{% endif %}
+  {% if city %} near {{ city }}{% endif %}
+  {% if zip_code %} (ZIP {{ zip_code }}){% endif %}
+  {% if category %} — {{ category_name(category) }}{% endif %}
+  {% if not q and not state and not city and not zip_code and not category %}All listings{% endif %}
+</p>
+{% if results %}
+  <p>{{ results|length }} {{ 'result' if results|length == 1 else 'results' }}.</p>
+  {% for r in results %}
+    {% include "_resource_card.html" %}
+  {% endfor %}
+{% else %}
+  <p>No listings matched. Try a wider search, or call <a href="tel:211">211</a> — they can help you find local services.</p>
+{% endif %}
+<p><a href="{{ url_for('index') }}">Back to search</a></p>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}Admin — Verified Help{% endblock %}
+{% block content %}
+<h1>Admin</h1>
+<p>Database: <strong>{{ "Turso (live database)" if using_turso else "Local SQLite file" }}</strong></p>
+<p>
+  {% for status, n in counts.items() %}
+  {{ n }} {{ status }}{% if not loop.last %}, {% endif %}
+  {% endfor %}
+</p>
+<form action="{{ url_for('admin_run_check') }}" method="post" class="mb-4">
+  <button class="btn btn-primary" type="submit">Run daily check now</button>
+</form>
+
+<h2>Reports from visitors</h2>
+{% if reports %}
+<table class="table">
+  <thead><tr><th>Listing</th><th>Reason</th><th>Note</th><th>When</th><th></th></tr></thead>
+  <tbody>
+    {% for r in reports %}
+    <tr>
+      <td>{{ r.resource_name or ("#" ~ r.resource_id) }}</td>
+      <td>{{ r.reason }}</td>
+      <td>{{ r.note or "" }}</td>
+      <td>{{ r.created_at }}</td>
+      <td>
+        {% if r.handled %}
+        Handled
+        {% else %}
+        <form action="{{ url_for('admin_report_handled', report_id=r.id) }}" method="post">
+          <button class="btn btn-sm btn-outline-secondary" type="submit">Mark handled</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No reports yet.</p>
+{% endif %}
+
+<h2>Daily check history</h2>
+{% if checks %}
+<table class="table">
+  <thead><tr><th>When</th><th>Checked</th><th>Flagged</th><th>Notes</th></tr></thead>
+  <tbody>
+    {% for c in checks %}
+    <tr><td>{{ c.checked_at }}</td><td>{{ c.total }}</td><td>{{ c.flagged }}</td><td>{{ c.notes or "" }}</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No checks run yet.</p>
+{% endif %}
+
+<h2>All listings</h2>
+<table class="table">
+  <thead><tr><th>Name</th><th>Kind</th><th>Place</th><th>Status</th><th>Last checked</th></tr></thead>
+  <tbody>
+    {% for r in resources %}
+    <tr>
+      <td><a href="{{ url_for('resource_detail', resource_id=r.id) }}">{{ r.name }}</a></td>
+      <td>{{ category_name(r.category) }}</td>
+      <td>{{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}{% if r.is_national %} (Nationwide){% endif %}</td>
+      <td>{{ r.status }}</td>
+      <td>{{ r.last_checked or "" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+<p><a href="{{ url_for('admin_logout') }}">Log out</a></p>
+{% endblock %}

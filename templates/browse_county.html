@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ county }}, {{ state_name(state) }} — Verified Help{% endblock %}
+{% block content %}
+<h1>{{ county }}, {{ state_name(state) }}</h1>
+<p><a href="{{ url_for('browse_state', state=state) }}">{{ state_name(state) }}</a></p>
+{% if cities %}
+<h2>Cities and towns</h2>
+<ul>
+  {% for c in cities %}
+  <li><a href="{{ url_for('browse_city', state=state, county=county, city=c.city) }}">{{ c.city }}</a> ({{ c.n }} {{ 'listing' if c.n == 1 else 'listings' }})</li>
+  {% endfor %}
+</ul>
+{% endif %}
+<h2>Help in {{ county }}</h2>
+{% if resources %}
+  {% for r in resources %}
+    {% include "_resource_card.html" %}
+  {% endfor %}
+{% else %}
+<p>No local listings in {{ county }} yet. The national help lines work anywhere in the US.</p>
+{% endif %}
+{% endblock %}

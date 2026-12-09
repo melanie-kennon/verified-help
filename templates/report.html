@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Report a problem — Verified Help{% endblock %}
+{% block content %}
+<h1>Report a problem</h1>
+<p>Listing: <strong>{{ resource.name }}</strong></p>
+<p>Tell us what is wrong and we will look at it. You do not have to give your name.</p>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label" for="reason">What is wrong?</label>
+    <select class="form-select" id="reason" name="reason" required>
+      <option value="">Pick one</option>
+      <option value="wrong_phone">The phone number is wrong</option>
+      <option value="wrong_address">The address is wrong</option>
+      <option value="closed">This place is closed</option>
+      <option value="wrong_info">Something else is wrong</option>
+      <option value="other">Other</option>
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="note">Anything else that would help? (optional)</label>
+    <textarea class="form-control" id="note" name="note" rows="3"></textarea>
+  </div>
+  <button class="btn btn-primary" type="submit">Send report</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('resource_detail', resource_id=resource.id) }}">Cancel</a>
+</form>
+{% endblock %}

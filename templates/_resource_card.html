@@ -1,0 +1,30 @@
+<div class="card mb-3">
+  <div class="card-body">
+    <h5 class="card-title">
+      <a href="{{ url_for('resource_detail', resource_id=r.id) }}">{{ r.name }}</a>
+      <span class="badge verified-badge ms-1">Verified</span>
+      {% if r.is_national %}<span class="badge bg-secondary ms-1">Nationwide</span>{% endif %}
+    </h5>
+    <p class="mb-1"><strong>{{ category_name(r.category) }}</strong>
+      &middot; {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}</p>
+    {% if r.description %}<p class="mb-1">{{ r.description }}</p>{% endif %}
+    <p class="mb-1">
+      {% if r.phone %}
+        {% if tel_link(r.phone) %}
+          Phone: <a href="tel:{{ tel_link(r.phone) }}">{{ r.phone }}</a>
+        {% else %}
+          {{ r.phone }}
+        {% endif %}
+      {% endif %}
+      {% if r.website %}
+        &middot; <a href="{{ r.website }}" target="_blank" rel="noopener">Website</a>
+      {% endif %}
+    </p>
+    {% if can_show_address(r) %}
+      <p class="mb-1">{{ r.address }}{% if r.zip %}, {{ r.zip }}{% endif %}</p>
+    {% elif r.category == 'domestic_violence' %}
+      <p class="mb-1 text-muted">No street address is shown for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.</p>
+    {% endif %}
+    {% if r.hours %}<p class="mb-0 text-muted">Hours: {{ r.hours }}</p>{% endif %}
+  </div>
+</div>

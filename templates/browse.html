@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Browse by state — Verified Help{% endblock %}
+{% block content %}
+<h1>Browse by state</h1>
+<p>Pick a state, then a county, then a city.</p>
+{% if states_with %}
+<ul>
+  {% for s in states_with %}
+  <li><a href="{{ url_for('browse_state', state=s.state) }}">{{ state_name(s.state) }}</a> ({{ s.n }} {{ 'listing' if s.n == 1 else 'listings' }})</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>No local listings yet — more places are being added every day. The national help lines on the home page work anywhere in the US.</p>
+{% endif %}
+{% endblock %}

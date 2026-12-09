@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}{{ resource.name }} — Verified Help{% endblock %}
+{% block content %}
+<h1>{{ resource.name }} <span class="badge verified-badge">Verified</span></h1>
+<p><strong>{{ category_name(resource.category) }}</strong> &middot; {{ place }}</p>
+{% if resource.description %}<p>{{ resource.description }}</p>{% endif %}
+<ul>
+  {% if resource.phone %}
+  <li>Phone:
+    {% if tel_link(resource.phone) %}
+      <a href="tel:{{ tel_link(resource.phone) }}">{{ resource.phone }}</a>
+    {% else %}
+      {{ resource.phone }}
+    {% endif %}
+  </li>
+  {% endif %}
+  {% if resource.website %}
+  <li>Website: <a href="{{ resource.website }}" target="_blank" rel="noopener">{{ resource.website }}</a></li>
+  {% endif %}
+  {% if can_show_address(resource) %}
+  <li>Address: {{ resource.address }}{% if resource.city %}, {{ resource.city }}{% endif %}{% if resource.state %}, {{ resource.state }}{% endif %}{% if resource.zip %} {{ resource.zip }}{% endif %}</li>
+  {% elif resource.category == 'domestic_violence' %}
+  <li>No street address is shown for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.</li>
+  {% endif %}
+  {% if resource.hours %}<li>Hours: {{ resource.hours }}</li>{% endif %}
+  {% if resource.verified_on %}<li>Verified on: {{ resource.verified_on }}</li>{% endif %}
+  {% if resource.last_checked %}<li>Last checked: {{ resource.last_checked }}</li>{% endif %}
+  {% if resource.source %}<li>Source: {{ resource.source }}</li>{% endif %}
+</ul>
+<p><a class="btn btn-outline-secondary" href="{{ url_for('report_resource', resource_id=resource.id) }}">Report a problem with this listing</a></p>
+<p><a href="{{ url_for('index') }}">Back to search</a></p>
+{% endblock %}

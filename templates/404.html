@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Page not found — Verified Help{% endblock %}
+{% block content %}
+<h1>That page is not here</h1>
+<p>The page you asked for does not exist. Try the <a href="{{ url_for('index') }}">home page</a> instead.</p>
+<p>If you need help right now, call or text <a href="tel:988">988</a>, or dial <a href="tel:211">211</a> to find local services.</p>
+{% endblock %}

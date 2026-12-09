@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: verified-help
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --timeout 120 app:app
+    envVars:
+      # The Turso database URL. Fill this in when the Turso database
+      # is created — no database has been created yet, so there is
+      # no URL to put here. sync: false means Render never
+      # overwrites the dashboard value from this file.
+      - key: TURSO_DATABASE_URL
+        sync: false
+      # The Turso token is secret and is NOT in this file. Set it in
+      # the Render dashboard (Environment). sync: false means Render
+      # never overwrites the dashboard value from this file.
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      # The owner admin password is secret and is NOT in this file.
+      # Set it in the Render dashboard (Environment).
+      - key: ADMIN_PASSWORD
+        sync: false
+      # The session secret key is secret and is NOT in this file.
+      # Set it in the Render dashboard (Environment).
+      - key: SECRET_KEY
+        sync: false
