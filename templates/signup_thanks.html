@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}Request sent — Verified Help{% endblock %}
+{% block content %}
+<h1>Request sent</h1>
+<p>Thank you, {{ name }}. Your request is in. The owner reviews every request by hand, and your account will be approved before you can log in and use the directory. Please check back later.</p>
+<p><a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Back to the home page</a></p>
+{% endblock %}

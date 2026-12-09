@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Log in — Verified Help{% endblock %}
+{% block content %}
+<h1>Log in</h1>
+<p>For approved professionals only. If you have not requested access yet, <a href="{{ url_for('pro_signup') }}">request access first</a>.</p>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label" for="work_email">Work email</label>
+    <input class="form-control" type="email" id="work_email" name="work_email" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="password">Password</label>
+    <input class="form-control" type="password" id="password" name="password" required>
+  </div>
+  <button class="btn btn-primary" type="submit">Log in</button>
+</form>
+{% endblock %}

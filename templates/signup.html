@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Request access — Verified Help{% endblock %}
+{% block content %}
+<h1>Request access</h1>
+<p>Verified Help is only for social work professionals, addiction counselors, and other professionals who find help for a person they are trying to help. Tell us who you are, and the owner will review your request by hand. No account can see the directory until it is approved.</p>
+<form method="post">
+  <div class="mb-3">
+    <label class="form-label" for="name">Your name</label>
+    <input class="form-control" type="text" id="name" name="name" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="organization">Organization</label>
+    <input class="form-control" type="text" id="organization" name="organization" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="work_email">Work email</label>
+    <input class="form-control" type="email" id="work_email" name="work_email" required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="role">Your role</label>
+    <input class="form-control" type="text" id="role" name="role" placeholder="Social worker, addiction counselor..." required>
+  </div>
+  <div class="mb-3">
+    <label class="form-label" for="password">Choose a password</label>
+    <input class="form-control" type="password" id="password" name="password" required>
+  </div>
+  <button class="btn btn-primary" type="submit">Send my request</button>
+</form>
+<p class="mt-3"><a href="{{ url_for('pro_login') }}">Already requested access? Log in</a></p>
+{% endblock %}

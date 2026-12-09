@@ -63,20 +63,100 @@ def add_resource(**fields):
         return cur.lastrowid
 
 
-# --- home page and starter seed -------------------------------------------
+# --- logged-out visitors see only the landing page -------------------------
+# No resources, no counts, no search results — the directory is for
+# approved professionals only.
 
 r = client.get("/")
 check("home loads", r.status_code == 200)
+check("home is the landing page", b"Request access" in r.data)
+check("home says who the directory is for",
+      b"social work professionals" in r.data)
+check("landing page shows no resource names",
+      b"988 Suicide" not in r.data
+      and b"National Domestic Violence Hotline" not in r.data
+      and b"SAMHSA" not in r.data)
+check("landing page has crisis banner", b"In danger right now? Call" in r.data)
+check("landing page has 911 in banner", b"911" in r.data)
+check("landing page says Built by Melanie Kennon",
+      b"Built by Melanie Kennon" in r.data)
+
+r = client.get("/search")
+check("search redirects logged-out visitors to log in",
+      r.status_code == 302 and "/login" in r.headers["Location"])
+r = client.get("/browse")
+check("browse redirects logged-out visitors to log in",
+      r.status_code == 302 and "/login" in r.headers["Location"])
+r = client.get("/resource/1")
+check("resource page redirects logged-out visitors to log in",
+      r.status_code == 302 and "/login" in r.headers["Location"])
+r = client.get("/resource/1/report")
+check("report page redirects logged-out visitors to log in",
+      r.status_code == 302 and "/login" in r.headers["Location"])
+
+r = client.get("/sitemap.xml")
+check("sitemap loads", r.status_code == 200)
+check("sitemap never lists a resource page",
+      b"/resource/" not in r.data)
+check("sitemap never lists a browse page",
+      b"/browse" not in r.data)
+
+# --- professional sign-up: unapproved accounts see nothing -----------------
+
+r = client.post("/signup", data={
+    "name": "Test Social Worker", "organization": "Test County DSS",
+    "work_email": "worker@testcounty.gov", "role": "Social worker",
+    "password": "pro-test-password"}, follow_redirects=True)
+check("sign-up says the request was sent", b"Request sent" in r.data)
+
+r = client.post("/login", data={
+    "work_email": "worker@testcounty.gov",
+    "password": "pro-test-password"}, follow_redirects=True)
+check("unapproved account cannot log in yet",
+      b"still waiting for approval" in r.data)
+r = client.get("/")
+check("unapproved account still sees only the landing page",
+      b"Request access" in r.data and b"988 Suicide" not in r.data)
+
+r = client.post("/signup", data={
+    "name": "Test Social Worker", "organization": "Test County DSS",
+    "work_email": "worker@testcounty.gov", "role": "Social worker",
+    "password": "pro-test-password"}, follow_redirects=True)
+check("duplicate sign-up email is refused",
+      b"already has a request" in r.data)
+
+r = client.post("/login", data={
+    "work_email": "worker@testcounty.gov",
+    "password": "wrong-password"}, follow_redirects=True)
+check("wrong professional password is rejected",
+      b"Wrong email or password." in r.data)
+
+# The owner approves the account; now it can log in and see the directory.
+with appmod.app.app_context():
+    db = appmod.get_db()
+    db.execute("UPDATE professionals SET approved = 1"
+               " WHERE work_email = 'worker@testcounty.gov'")
+    db.commit()
+
+
+def login_as_pro():
+    r = client.post("/login", data={
+        "work_email": "worker@testcounty.gov",
+        "password": "pro-test-password"}, follow_redirects=True)
+    assert b"Find help near you" in r.data, "pro login"
+    return r
+
+
+login_as_pro()
+r = client.get("/")
+check("approved professional sees the directory home",
+      b"Find help near you" in r.data)
 check("home shows 988 lifeline", b"988 Suicide" in r.data)
 check("home shows SAMHSA", b"SAMHSA" in r.data)
 check("home shows DV hotline", b"National Domestic Violence Hotline"
       in r.data)
 check("home shows 211", b"211" in r.data)
 check("home shows Crisis Text Line", b"Crisis Text Line" in r.data)
-check("home has crisis banner", b"In danger right now? Call" in r.data)
-check("home has 911 in banner", b"911" in r.data)
-check("home says Built by Melanie Kennon",
-      b"Built by Melanie Kennon" in r.data)
 
 with appmod.app.app_context():
     db = appmod.get_db()
@@ -184,8 +264,8 @@ check("hidden-address page never shows the street address",
 
 r = client.get("/sitemap.xml")
 check("sitemap loads", r.status_code == 200)
-check("sitemap has the DV resource page",
-      ("/resource/%d" % dv_id).encode() in r.data)
+check("sitemap never lists a resource page",
+      b"/resource/" not in r.data)
 check("sitemap never contains a street address",
       b"123 Secret St" not in r.data and b"456 Hidden Ln" not in r.data)
 
@@ -284,6 +364,71 @@ with appmod.app.app_context():
         ).fetchone()[0]
     check("flagged resources are marked in the database",
           flagged == 36)
+
+# The admin section logged the professional out (session.clear on
+# admin logout), so log back in before the intake page checks.
+login_as_pro()
+
+# --- intake fields and the DV intake-contact rule -----------------------
+
+# Every DV entry in the seed must give a real way to reach it for
+# intake (hotline, text line, website) — and never show an address.
+with appmod.app.app_context():
+    db = appmod.get_db()
+    dv_rows = db.execute(
+        "SELECT * FROM resources WHERE category = 'domestic_violence'"
+        ).fetchall()
+    check("seed has DV entries", len(dv_rows) >= 4)
+    check("every DV entry has an intake contact path",
+          all(appmod.has_intake_contact(r) for r in dv_rows))
+    check("no DV entry can ever show an address",
+          all(not appmod.can_show_address(r) for r in dv_rows))
+    row = db.execute(
+        "SELECT * FROM resources WHERE name = '988 Suicide & Crisis Lifeline'"
+        ).fetchone()
+    check("988 intake fields stored from the seed",
+          row["eligibility"] and "crisis" in row["eligibility"]
+          and row["cost"] == "Free")
+
+# A resource with intake details shows them; a blank one says
+# "Call to ask" instead of guessing.
+with appmod.app.app_context():
+    db = appmod.get_db()
+    cur = db.execute(
+        "INSERT INTO resources (name, category, description, phone,"
+        " website, address, city, county, state, zip, hours,"
+        " verified_on, last_checked, status, source, is_national,"
+        " hide_address, eligibility, what_to_bring, intake_how,"
+        " intake_hours, cost, waitlist, languages, accessibility)"
+        " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
+        " ?, ?, ?, ?, ?, ?, ?, ?)",
+        ["Intake Pantry", "food", "Test pantry.", "336-555-0111",
+         "", "200 Oak St", "Eden", "Rockingham", "NC", "27288",
+         "Mon-Fri 9-5", "2026-12-09", "2026-12-09", "verified",
+         "test", 0, 0, "Rockingham County residents", "Photo ID",
+         "Call first, then walk in", "Mon-Fri 9-5", "Free", "",
+         "English and Spanish", "Wheelchair ramp at the front door"])
+    db.commit()
+    intake_id = cur.lastrowid
+
+r = client.get("/resource/%d" % intake_id)
+check("intake page loads", r.status_code == 200)
+check("intake page shows eligibility",
+      b"Rockingham County residents" in r.data)
+check("intake page shows what to bring", b"Photo ID" in r.data)
+check("intake page shows how intake works",
+      b"Call first, then walk in" in r.data)
+check("intake page shows cost", b"Free" in r.data)
+check("intake page shows languages", b"English and Spanish" in r.data)
+check("intake page shows accessibility",
+      b"Wheelchair ramp" in r.data)
+check("blank intake field says call to ask, never a guess",
+      b"Call to ask" in r.data)
+
+r = client.get("/resource/%d" % intake_id)
+check("intake page shows the how-to-get-help section",
+      b"How to get help" in r.data)
+check("intake page shows intake cost", b"Cost: Free" in r.data)
 
 # --- how it works page ---------------------------------------------------------
 

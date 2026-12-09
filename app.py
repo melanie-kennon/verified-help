@@ -1,16 +1,29 @@
 """Verified Help — one directory of social services, State ->
 County -> City, every state, verified daily.
 
-Built by Melanie Kennon, Eden NC. For people who need help most:
-food, clothing, shelters, domestic violence support, mental
-health, addiction services, utility help, childcare, legal aid,
-transport, jobs help, and more.
+Built by Melanie Kennon, Eden NC. For professionals only:
+social workers, addiction counselors, and other professionals
+who find help FOR a person they are trying to help. It is not
+for individuals to pull up themselves.
+
+Professionals sign up with their name, organization, work email
+and role, and the owner (Melanie) approves each account before
+it can see anything. The public side is only a landing page —
+no resources are shown to anyone who is not a logged-in,
+approved professional.
 
 Safety rule, non-negotiable: domestic violence entries NEVER
 show a street address anywhere — not in lists, not on the detail
 page, not in the sitemap, not in any export. Hotline +
-organization name + general area only. The rule is enforced in
-one place, can_show_address(), and every template goes through it.
+organization name + general area only, plus a real way to reach
+them for intake. The rule is enforced in one place,
+can_show_address(), and every template goes through it.
+
+Every resource also carries intake details — who can use it,
+what to bring, how intake works, hours, cost, waitlist,
+languages, accessibility — only where the organization itself
+publishes them. Where it does not say, the page says
+"Call to ask". Nothing is guessed.
 
 Admin: the owner (Melanie) only. The password comes from the
 ADMIN_PASSWORD setting on the host, never from this file. The
@@ -29,6 +42,7 @@ from flask import (
     Flask, flash, g, redirect, render_template, request,
     Response, session, url_for,
 )
+from werkzeug.security import check_password_hash, generate_password_hash
 
 import config
 import db as dbmod
@@ -75,6 +89,20 @@ def can_show_address(resource):
     if resource["hide_address"]:
         return False
     return bool((resource["address"] or "").strip())
+
+
+def has_intake_contact(resource):
+    """True when a resource gives at least one real way to reach
+    it for intake: a phone/hotline number or a website.
+
+    Every domestic violence entry must have one — a person in
+    danger needs a way to call, text, or reach the intake page,
+    even though no address is ever shown.
+    """
+    if resource is None:
+        return False
+    return bool((resource["phone"] or "").strip()
+                or (resource["website"] or "").strip())
 
 
 def tel_link(phone):
@@ -150,7 +178,15 @@ def init_db():
             status TEXT DEFAULT 'verified',
             source TEXT,
             is_national INTEGER DEFAULT 0,
-            hide_address INTEGER DEFAULT 0
+            hide_address INTEGER DEFAULT 0,
+            eligibility TEXT,
+            what_to_bring TEXT,
+            intake_how TEXT,
+            intake_hours TEXT,
+            cost TEXT,
+            waitlist TEXT,
+            languages TEXT,
+            accessibility TEXT
         );
         CREATE TABLE IF NOT EXISTS reports (
             id INTEGER PRIMARY KEY,
@@ -167,7 +203,29 @@ def init_db():
             flagged INTEGER,
             notes TEXT
         );
+        CREATE TABLE IF NOT EXISTS professionals (
+            id INTEGER PRIMARY KEY,
+            name TEXT NOT NULL,
+            organization TEXT NOT NULL,
+            work_email TEXT NOT NULL UNIQUE,
+            role TEXT NOT NULL,
+            password_hash TEXT NOT NULL,
+            approved INTEGER DEFAULT 0,
+            created_at TEXT
+        );
     """)
+    db.commit()
+    # Migration for databases created before the intake fields
+    # existed: add any missing intake column. Fresh databases get
+    # them from the CREATE TABLE above.
+    existing = {row[1] for row in db.execute(
+        "PRAGMA table_info(resources)").fetchall()}
+    for column in ("eligibility", "what_to_bring", "intake_how",
+                   "intake_hours", "cost", "waitlist", "languages",
+                   "accessibility"):
+        if column not in existing:
+            db.execute("ALTER TABLE resources ADD COLUMN %s TEXT"
+                       % column)
     db.commit()
     count = db.execute("SELECT COUNT(*) FROM resources").fetchone()[0]
     if count == 0:
@@ -185,7 +243,10 @@ def inject_helpers():
         "categories": CATEGORIES,
         "states": STATES,
         "can_show_address": can_show_address,
+        "has_intake_contact": has_intake_contact,
         "tel_link": tel_link,
+        "is_pro": bool(session.get("professional_id")),
+        "pro_name": session.get("professional_name") or "",
         "category_name": lambda code: CATEGORIES.get(code, "Other"),
         "state_name": lambda code: STATES.get(code, code),
         "using_turso": dbmod.using_turso(),
@@ -207,28 +268,73 @@ def place_label(resource):
 
 
 # ---------------------------------------------------------------------------
+# Professional accounts — the directory is for professionals only
+# ---------------------------------------------------------------------------
+
+def current_professional():
+    """The logged-in professional row, or None.
+
+    A row only counts when the owner has approved it. An
+    unapproved account can log in to see its waiting status, but
+    it can never see a resource.
+    """
+    pro_id = session.get("professional_id")
+    if not pro_id:
+        return None
+    db = get_db()
+    return db.execute(
+        "SELECT * FROM professionals WHERE id = ?", (pro_id,)).fetchone()
+
+
+def approved_professional_required(view):
+    """Only a logged-in, owner-approved professional may see
+    resources. Everyone else is sent to log in."""
+    @wraps(view)
+    def wrapped(*args, **kwargs):
+        pro = current_professional()
+        if pro is None:
+            flash("Please log in to use the directory.")
+            return redirect(url_for("pro_login"))
+        if not pro["approved"]:
+            session.pop("professional_id", None)
+            session.pop("professional_name", None)
+            flash("Your request is still waiting for approval.")
+            return redirect(url_for("pro_login"))
+        return view(*args, **kwargs)
+    return wrapped
+
+
+# ---------------------------------------------------------------------------
 # Public pages
 # ---------------------------------------------------------------------------
 
 @app.route("/")
 def index():
-    db = get_db()
-    national = db.execute(
-        "SELECT * FROM resources WHERE is_national = 1 AND "
-        + public_where() + " ORDER BY name").fetchall()
-    states_with = db.execute(
-        "SELECT state, COUNT(*) AS n FROM resources"
-        " WHERE is_national = 0 AND " + public_where()
-        + " AND state != '' GROUP BY state ORDER BY state").fetchall()
-    total = db.execute(
-        "SELECT COUNT(*) FROM resources WHERE " + public_where()
-        ).fetchone()[0]
-    return render_template(
-        "index.html", national=national, states_with=states_with,
-        total=total)
+    pro = current_professional()
+    if pro is not None and pro["approved"]:
+        db = get_db()
+        national = db.execute(
+            "SELECT * FROM resources WHERE is_national = 1 AND "
+            + public_where() + " ORDER BY name").fetchall()
+        states_with = db.execute(
+            "SELECT state, COUNT(*) AS n FROM resources"
+            " WHERE is_national = 0 AND " + public_where()
+            + " AND state != '' GROUP BY state ORDER BY state").fetchall()
+        total = db.execute(
+            "SELECT COUNT(*) FROM resources WHERE " + public_where()
+            ).fetchone()[0]
+        return render_template(
+            "index.html", national=national, states_with=states_with,
+            total=total)
+    # Everyone else — including professionals still waiting for
+    # approval — sees only the landing page. No resources, no
+    # counts, no search results.
+    waiting = pro is not None
+    return render_template("landing.html", waiting=waiting)
 
 
 @app.route("/search")
+@approved_professional_required
 def search():
     db = get_db()
     q = (request.args.get("q") or "").strip()
@@ -271,6 +377,7 @@ def search():
 
 
 @app.route("/browse")
+@approved_professional_required
 def browse():
     db = get_db()
     states_with = db.execute(
@@ -281,6 +388,7 @@ def browse():
 
 
 @app.route("/browse/<state>")
+@approved_professional_required
 def browse_state(state):
     state = state.upper()
     if state not in STATES:
@@ -301,6 +409,7 @@ def browse_state(state):
 
 
 @app.route("/browse/<state>/<county>")
+@approved_professional_required
 def browse_county(state, county):
     state = state.upper()
     if state not in STATES:
@@ -324,6 +433,7 @@ def browse_county(state, county):
 
 
 @app.route("/browse/<state>/<county>/<city>")
+@approved_professional_required
 def browse_city(state, county, city):
     state = state.upper()
     if state not in STATES:
@@ -341,6 +451,7 @@ def browse_city(state, county, city):
 
 
 @app.route("/resource/<int:resource_id>")
+@approved_professional_required
 def resource_detail(resource_id):
     db = get_db()
     resource = db.execute(
@@ -352,6 +463,7 @@ def resource_detail(resource_id):
 
 
 @app.route("/resource/<int:resource_id>/report", methods=["GET", "POST"])
+@approved_professional_required
 def report_resource(resource_id):
     db = get_db()
     resource = db.execute(
@@ -376,6 +488,72 @@ def report_resource(resource_id):
 @app.route("/how-it-works")
 def how_it_works():
     return render_template("how_it_works.html")
+
+
+# ---------------------------------------------------------------------------
+# Professional sign-up and log-in
+# ---------------------------------------------------------------------------
+
+@app.route("/signup", methods=["GET", "POST"])
+def pro_signup():
+    if request.method == "POST":
+        name = (request.form.get("name") or "").strip()
+        organization = (request.form.get("organization") or "").strip()
+        work_email = (request.form.get("work_email") or "").strip().lower()
+        role = (request.form.get("role") or "").strip()
+        password = request.form.get("password") or ""
+        if not name or not organization or not work_email or not role \
+                or not password:
+            flash("Please fill in every field.")
+            return render_template("signup.html")
+        if "@" not in work_email:
+            flash("Please enter a real work email address.")
+            return render_template("signup.html")
+        db = get_db()
+        existing = db.execute(
+            "SELECT id FROM professionals WHERE work_email = ?",
+            (work_email,)).fetchone()
+        if existing is not None:
+            flash("That email already has a request. Try logging in.")
+            return render_template("signup.html")
+        db.execute(
+            "INSERT INTO professionals (name, organization, work_email,"
+            " role, password_hash, approved, created_at)"
+            " VALUES (?, ?, ?, ?, ?, 0, datetime('now'))",
+            (name, organization, work_email, role,
+             generate_password_hash(password)))
+        db.commit()
+        return render_template("signup_thanks.html", name=name)
+    return render_template("signup.html")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def pro_login():
+    if request.method == "POST":
+        work_email = (request.form.get("work_email") or "").strip().lower()
+        password = request.form.get("password") or ""
+        db = get_db()
+        pro = db.execute(
+            "SELECT * FROM professionals WHERE work_email = ?",
+            (work_email,)).fetchone()
+        if pro is None or not check_password_hash(
+                pro["password_hash"], password):
+            flash("Wrong email or password.")
+            return render_template("login.html")
+        if not pro["approved"]:
+            flash("Your request is still waiting for approval. "
+                  "The owner reviews every request by hand.")
+            return render_template("login.html")
+        session["professional_id"] = pro["id"]
+        session["professional_name"] = pro["name"]
+        return redirect(url_for("index"))
+    return render_template("login.html")
+
+
+@app.route("/logout")
+def pro_logout():
+    session.clear()
+    return redirect(url_for("index"))
 
 
 # ---------------------------------------------------------------------------
@@ -431,10 +609,36 @@ def admin():
     counts = db.execute(
         "SELECT status, COUNT(*) AS n FROM resources GROUP BY status"
         ).fetchall()
+    pending = db.execute(
+        "SELECT * FROM professionals WHERE approved = 0"
+        " ORDER BY created_at").fetchall()
+    approved_pros = db.execute(
+        "SELECT * FROM professionals WHERE approved = 1"
+        " ORDER BY name").fetchall()
     return render_template(
         "admin.html", resources=resources, reports=reports,
         checks=checks, counts={row["status"]: row["n"] for row in counts},
+        pending=pending, approved_pros=approved_pros,
         using_turso=dbmod.using_turso())
+
+
+@app.route("/admin/professional/<int:pro_id>/approve", methods=["POST"])
+@admin_required
+def admin_pro_approve(pro_id):
+    db = get_db()
+    db.execute("UPDATE professionals SET approved = 1 WHERE id = ?",
+               (pro_id,))
+    db.commit()
+    return redirect(url_for("admin"))
+
+
+@app.route("/admin/professional/<int:pro_id>/reject", methods=["POST"])
+@admin_required
+def admin_pro_reject(pro_id):
+    db = get_db()
+    db.execute("DELETE FROM professionals WHERE id = ?", (pro_id,))
+    db.commit()
+    return redirect(url_for("admin"))
 
 
 @app.route("/admin/report/<int:report_id>/handled", methods=["POST"])
@@ -479,21 +683,15 @@ def robots_txt():
 
 @app.route("/sitemap.xml")
 def sitemap():
-    db = get_db()
+    # Only public pages. Resource and browse pages are never
+    # listed — the directory is for approved professionals only,
+    # and search engines must not be able to reach a listing.
     urls = [
         url_for("index", _external=True),
-        url_for("browse", _external=True),
         url_for("how_it_works", _external=True),
+        url_for("pro_signup", _external=True),
+        url_for("pro_login", _external=True),
     ]
-    # Resource pages only — addresses are never in the sitemap,
-    # only the page address. Domestic violence pages are included
-    # because their detail page shows no street address.
-    rows = db.execute(
-        "SELECT id FROM resources WHERE " + public_where()
-        + " ORDER BY id").fetchall()
-    for row in rows:
-        urls.append(url_for("resource_detail", resource_id=row["id"],
-                            _external=True))
     today = datetime.date.today().isoformat()
     body = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']

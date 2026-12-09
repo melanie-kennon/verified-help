@@ -44,6 +44,30 @@ def check(name, ok):
 
 check("app knows it is on Turso", dbmod.using_turso() is True)
 
+# Logged-out visitors see only the landing page, even on Turso.
+r = client.get("/")
+check("landing page loads on Turso", r.status_code == 200)
+check("landing page shows no resources on Turso",
+      b"988 Suicide" not in r.data)
+
+# Sign up a professional, approve it, log in — then the directory
+# is visible, same as on SQLite.
+r = client.post("/signup", data={
+    "name": "Turso Worker", "organization": "Test County DSS",
+    "work_email": "turso@testcounty.gov", "role": "Social worker",
+    "password": "pro-test-password"}, follow_redirects=True)
+check("sign-up works on Turso", b"Request sent" in r.data)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    db.execute("UPDATE professionals SET approved = 1"
+               " WHERE work_email = 'turso@testcounty.gov'")
+    db.commit()
+r = client.post("/login", data={
+    "work_email": "turso@testcounty.gov",
+    "password": "pro-test-password"}, follow_redirects=True)
+check("approved professional logs in on Turso",
+      b"Find help near you" in r.data)
+
 r = client.get("/")
 check("home loads on Turso", r.status_code == 200)
 check("home shows 988 on Turso", b"988 Suicide" in r.data)
@@ -60,8 +84,8 @@ check("search finds SAMHSA on Turso", b"SAMHSA" in r.data)
 
 r = client.get("/sitemap.xml")
 check("sitemap loads on Turso", r.status_code == 200)
-check("sitemap lists resource pages on Turso",
-      b"/resource/1" in r.data)
+check("sitemap never lists resource pages on Turso",
+      b"/resource/" not in r.data)
 
 # Admin login with the owner password, on Turso.
 r = client.post("/admin/login",

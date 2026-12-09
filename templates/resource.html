@@ -27,6 +27,21 @@
   {% if resource.last_checked %}<li>Last checked: {{ resource.last_checked }}</li>{% endif %}
   {% if resource.source %}<li>Source: {{ resource.source }}</li>{% endif %}
 </ul>
+<h2>How to get help</h2>
+<p>Everything below comes from what the organization itself publishes. Where it does not say, the page says "Call to ask" — nothing here is guessed.</p>
+<ul>
+  <li>Who can use it: {{ resource.eligibility if resource.eligibility else "Call to ask" }}</li>
+  <li>What to bring: {{ resource.what_to_bring if resource.what_to_bring else "Call to ask" }}</li>
+  <li>How intake works: {{ resource.intake_how if resource.intake_how else "Call to ask" }}</li>
+  <li>Intake hours: {{ resource.intake_hours if resource.intake_hours else "Call to ask" }}</li>
+  <li>Cost: {{ resource.cost if resource.cost else "Call to ask" }}</li>
+  <li>Waitlist: {{ resource.waitlist if resource.waitlist else "Call to ask" }}</li>
+  <li>Languages: {{ resource.languages if resource.languages else "Call to ask" }}</li>
+  <li>Accessibility: {{ resource.accessibility if resource.accessibility else "Call to ask" }}</li>
+</ul>
+{% if resource.category == 'domestic_violence' %}
+<p><strong>To get help, use the phone number or website above.</strong> No street address is ever shown for domestic violence services, to keep people safe.</p>
+{% endif %}
 <p><a class="btn btn-outline-secondary" href="{{ url_for('report_resource', resource_id=resource.id) }}">Report a problem with this listing</a></p>
 <p><a href="{{ url_for('index') }}">Back to search</a></p>
 {% endblock %}

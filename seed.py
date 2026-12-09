@@ -28,6 +28,8 @@ RESOURCE_FIELDS = [
     "name", "category", "description", "phone", "website", "address",
     "city", "county", "state", "zip", "hours", "verified_on",
     "last_checked", "status", "source", "is_national", "hide_address",
+    "eligibility", "what_to_bring", "intake_how", "intake_hours",
+    "cost", "waitlist", "languages", "accessibility",
 ]
 
 

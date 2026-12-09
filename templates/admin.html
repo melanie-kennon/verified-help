@@ -12,7 +12,46 @@
   <button class="btn btn-primary" type="submit">Run daily check now</button>
 </form>
 
-<h2>Reports from visitors</h2>
+<h2>Access requests waiting for approval</h2>
+{% if pending %}
+<table class="table">
+  <thead><tr><th>Name</th><th>Organization</th><th>Work email</th><th>Role</th><th>When</th><th></th></tr></thead>
+  <tbody>
+    {% for p in pending %}
+    <tr>
+      <td>{{ p.name }}</td>
+      <td>{{ p.organization }}</td>
+      <td>{{ p.work_email }}</td>
+      <td>{{ p.role }}</td>
+      <td>{{ p.created_at }}</td>
+      <td>
+        <form action="{{ url_for('admin_pro_approve', pro_id=p.id) }}" method="post" class="d-inline">
+          <button class="btn btn-sm btn-primary" type="submit">Approve</button>
+        </form>
+        <form action="{{ url_for('admin_pro_reject', pro_id=p.id) }}" method="post" class="d-inline">
+          <button class="btn btn-sm btn-outline-danger" type="submit">Reject</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No requests waiting.</p>
+{% endif %}
+
+<h2>Approved professionals</h2>
+{% if approved_pros %}
+<ul>
+  {% for p in approved_pros %}
+  <li>{{ p.name }} — {{ p.organization }} ({{ p.work_email }}, {{ p.role }})</li>
+  {% endfor %}
+</ul>
+{% else %}
+<p>None yet.</p>
+{% endif %}
+
+<h2>Reports from professionals</h2>
 {% if reports %}
 <table class="table">
   <thead><tr><th>Listing</th><th>Reason</th><th>Note</th><th>When</th><th></th></tr></thead>

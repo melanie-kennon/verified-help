@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Verified Help</h1>
+<p><strong>One place for every social service — for the professionals who find help for other people.</strong></p>
+<p>Verified Help is a directory of food banks, shelters, domestic violence support, mental health and addiction services, clothing, utility help, childcare, legal aid, transport, jobs help, and more — for every county and city, in every state. Every listing is checked before it goes in, and checked again every day. Each listing also shows what it takes to actually get help: who can use it, what to bring, how intake works, what it costs, and more.</p>
+<p>This directory is <strong>only for social work professionals, addiction counselors, and other professionals</strong> in these areas — people finding help <em>for</em> a person they are trying to help. It is not for individuals to pull up themselves.</p>
+{% if waiting %}
+<div class="alert alert-info">Your request is still waiting for approval. The owner reviews every request by hand. Please check back later.</div>
+{% endif %}
+<h2>Request access</h2>
+<p>If you are a professional in social work, addiction counseling, or a related field, request access with your name, organization, work email, and role. The owner reviews every request and approves it by hand — no account can see the directory until it is approved.</p>
+<p>
+  <a class="btn btn-primary" href="{{ url_for('pro_signup') }}">Request access</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">Log in</a>
+</p>
+<h2>How verification works</h2>
+<p><a href="{{ url_for('how_it_works') }}">Read how every listing is verified</a>.</p>
+<p class="text-muted">If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.</p>
+{% endblock %}
