@@ -4751,3 +4751,34 @@ Thin rural geography outside Walterboro; no verified dental, pharmacy, diapers, 
 
 ## Validation
 JSON parses; 46 rows; exact 30 Cherokee keys + help_types every row; valid categories/audiences/help_types; other_help alone only; phones match ###-###-#### and appear in intake_process; every source has a real checked URL; DV row hide_address=1 with blank address/city/ZIP; no duplicate (name,phone,county) within file or vs seed ignoring state; dates 2026-12-10, status verified, is_national 0. Errors: [].
+
+
+## Newberry (SC) deep pass (Dec 10, 2026, wave 23) — 0 → 50 entries; what is still missing or flagged
+
+# Newberry County, SC — Wave 23 deep pass (2026-12-10)
+
+New rows: **50** (existing 0 in any state; total 50). Output seed_new/newberry-sc-deep.json only.
+
+## Geography checked
+Newberry, Prosperity, Whitmire, Pomaria, Little Mountain, Peak, Silverstreet, Chappells, Helena and other unincorporated communities. Verified local providers concentrated in Newberry; Pomaria food bank; Whitmire senior center + Newberry Health Whitmire Clinic; Little Mountain senior center; Chapin We Care explicitly serves Little Mountain/Prosperity/Peak/Pomaria. No verified assistance provider found in Silverstreet, Chappells or Helena; Prosperity/Whitmire mobile pantry sites listed by Newberry Health without clear operator/phone, so no separate rows.
+
+## 58-type checklist
+Found 40: food_pantry_groceries, hot_meals, food_benefits, clothing, emergency_shelter, transitional_housing, permanent_affordable_housing, rental_assistance, mortgage_assistance, power_bill_help, gas_heating_cooling_help, emergency_financial_help, public_benefits, veterans_services, seniors_aging_services, disability_services, medical_care, pregnancy_maternal, home_health, hospice, mental_health, crisis_suicide_help, addiction_treatment, domestic_violence, sexual_assault, legal_aid, childcare, education_ged, job_training, employment, transportation, furniture_household_goods, home_repair_weatherization, id_documents, tax_help, reentry, youth_services, family_support_case_management, support_groups, information_referral.
+No verified provider (18): eviction_prevention, water_sewer_bill_help, phone_internet_help, dental_care, vision_care, pharmacy_prescription_help, detox, recovery_housing_support, human_trafficking, diapers_baby_supplies, hygiene_showers_laundry, car_repair, immigrant_refugee_services, disaster_relief, holiday_school_supplies, pet_help, burial_funeral_help, other_help (not needed).
+All 16 categories represented.
+
+## Veterans / rental / power
+- Veterans: Newberry County Veterans Affairs 803-321-2161 (SC DVA).
+- Rental: only HOPWA-specific USC provider for Newberry (short-term rent/mortgage/utility, SC DPH PDF) plus housing authority/affordable complexes; no verified general rental assistance, old SC Stay Plus not treated current.
+- Power: GLEAMNS LIHEAP/CSBG 803-597-5300, Chapin We Care utility assistance for eastern towns. Newberry Electric Cooperative serves county but no verified direct bill-help program; Dominion EnergyShare Newberry service not established — excluded.
+
+## Exclusions / closures / conflicts
+Greenwood Pathway House (Greenwood/Abbeville only); Columbia shelters without explicit Newberry service except Transitions; old Piedmont Tech 540 Wilson Rd permanently closed (used 1922 Wilson); Salvation Army/St Vincent/Habitat local affiliate not verified; AA 1601 Martin St wrong ZIP/no phone; Carolina Health/Cooperative Health exact sites only secondary; Red Cross Central SC explicit county coverage not established (Helene event only); animal control not pet-owner help; private dentists not low-income dental. Conflicts noted/omitted where unresolved: Living Hope phone/hours variants (used Newberry Health), Pomaria hours, Chapin hours omitted, Pathways resolved to official hotline 803-771-7273, senior center old addresses/phones omitted using current Newberry Health phones, SC Works hours omitted, Able SC suite per GetCareSC.
+
+Existing-row conflicts: none — 0 existing Newberry rows.
+
+## Gaps
+No in-county general homeless shelter; shelter is Columbia Transitions (adults, no children). Dental/vision/pharmacy, detox/recovery housing, trafficking, diapers, hygiene, water/phone, car repair, immigrant, disaster, holiday, pet, burial, eviction prevention unverified.
+
+## Validation
+JSON parses; 50 rows, exactly 31 keys (30 schema + help_types); categories/audiences/help_types valid vs config; formatted phones present and in intake_process; source URLs present; DV/sexual-assault rows hide_address=1 blank address/city/ZIP; no duplicate (name,phone,county) within file or vs seed; dates 2026-12-10, verified, is_national 0; home-health audience seniors,adults,disabled; referral line information_referral only; no other_help.

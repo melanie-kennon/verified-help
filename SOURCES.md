@@ -3149,3 +3149,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Safe Haven Homeless Shelter - Walterboro.
 - **transport:** Palmetto Breeze Transit - Lowcountry Regional Transportation Authority.
 - **utility_help:** Lowcountry Community Action Agency - Colleton Office, Dominion Energy South Carolina EnergyShare.
+
+## Dec 10, 2026 Newberry (SC) deep pass (seed_new/newberry-sc-deep.json, 50 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Westview Behavioral Health Services.
+- **childcare:** GLEAMNS Head Start and Early Head Start.
+- **clothing:** Goodwill Newberry.
+- **domestic_violence:** Sistercare, Pathways to Healing.
+- **education:** Newberry Adult and Continuing Education, Piedmont Technical College - Newberry, Newberry County Library - Hal Kohn Memorial Library.
+- **financial_help:** Newberry County Department of Social Services, SC Thrive.
+- **food:** Living Hope Foundation - Daily Bread Food Pantry, Pomaria Community Food Bank, Glenn Street Baptist Church Food Ministry, Manna House - Newberry, Chapin We Care Center, O'Neal Street United Methodist Church - Feed Thy Neighbor, Harvest Hope Food Bank - Midlands.
+- **home_health:** Amedisys Home Health Care - Newberry, Amedisys Hospice Care - West Columbia.
+- **jobs:** SC Vocational Rehabilitation - Newberry, SC Works Newberry Center.
+- **legal_aid:** South Carolina Legal Services.
+- **medical:** SC Department of Public Health - Newberry Clinic and WIC, Free Medical Clinic of Newberry County, Lifebridge Pregnancy Center - Newberry, Newberry Health - Patient Financial Services, Newberry Health Whitmire Clinic.
+- **mental_health:** Beckman Center - Newberry Mental Health Clinic, SC Mobile Crisis.
+- **other:** Newberry County Council on Aging, Baker Senior Center - Whitmire, Little Mountain Senior Center, Newberry County Veterans Affairs, Newberry County Disabilities and Special Needs Board, Able South Carolina - Columbia, Central Midlands Area Agency on Aging, Boys Farm, Inc., Midlands Fatherhood Coalition, SC 211 - United Way of the Midlands, SC Probation, Parole and Pardon Services - Newberry County, Newberry County Family YMCA.
+- **shelter:** Transitions Homeless Center, Newberry Housing Authority, Nance Forest Apartments, Heritage Square, Palmetto Pointe, Tremont Apartments, University of South Carolina HOPWA - Newberry.
+- **transport:** Modivcare Medicaid Transportation.
+- **utility_help:** GLEAMNS Community Action - Newberry.
