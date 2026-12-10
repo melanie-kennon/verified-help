@@ -671,3 +671,9 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **DV:** no new DV row — OASIS (already listed) remains the published DV intake for Watauga; Hospitality House of Northwest NC (already listed, 828-264-1237) remains the regional shelter, and its Bread of Life community kitchen was added as a food row in this pass.
 - **Coordinator dedupe:** the Northwestern Regional Housing Authority was filed twice (shelter and other, same 828-264-6683) — kept once, as the shelter row. Two new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
 - **Shelter note:** beyond Hospitality House, Watauga's housing rows are the regional housing authority and Habitat for Humanity — no second emergency shelter was verified.
+
+## Wilkes County deep pass (Dec 10, 2026) — 9 → 57 entries; what is still missing or flagged
+
+- **DV:** two rows added — DANA (Domestic Abuse is Not Acceptable), Wilkesboro office (336-990-9360), and Safe Spot Child Advocacy Center of Wilkes (336-838-9169) — organization name and contact only, no addresses, following the DV rule.
+- **Coordinator normalization:** three new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
+- **Multi-program rows:** Blue Ridge Opportunity Commission (BROC) was filed as three distinct programs (emergency food, Head Start, emergency assistance/weatherization) and the Salvation Army as two (food service unit, financial help) under distinct names — kept as distinct program rows.
