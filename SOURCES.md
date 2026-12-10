@@ -2052,3 +2052,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Project Horizon - Lisa's House Emergency Shelter, Rockbridge Area Relief Association (RARA) - Housing Support, Rockbridge Area Rental Assistance Office - Housing Choice Voucher Program (Section 8), Valley Housing Crisis Hotline (Valley Homeless Connection), Rockbridge Recovery - HOPE House Sober Living, Hillcrest Manor, Treemont Apartments, Vista Apartments (Knopp Enterprises).
 - **transport:** Rockbridge Area Transportation System (RATS), Maury River Express (RADAR Transit), Valley Program for Aging Services (VPAS) - Senior Transportation.
 - **utility_help:** Rockbridge-Buena Vista-Lexington Area Department of Social Services - Energy Assistance Program (LIHEAP), Rockbridge Area Relief Association (RARA) - HelpLine Utilities Assistance.
+
+
+## Dec 10, 2026 Bland (VA) deep pass (seed_new/bland-va-deep.json, 45 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Mount Rogers Community Services - Substance Use Counseling (Wythe/Bland), ReVIDA Recovery - Wytheville.
+- **childcare:** Bland County Department of Social Services - Child Care Subsidy, Bland County Public Schools - Pre-K Program, Bland Head Start Center (Clinch Valley Community Action).
+- **clothing:** Bland Ministry Center - Clothes Closet.
+- **domestic_violence:** Family Resource Center, Inc..
+- **education:** Wytheville Community College, Mount Rogers Regional Adult Education, Bland County Public Library, Bland County Public Schools, Virginia Cooperative Extension - Bland County Office.
+- **financial_help:** Bland County Department of Social Services, Mountain Community Action Program - Client Assistance, Bland County Commissioner of the Revenue - Age and Disabled Tax Relief.
+- **food:** WIC - Bland County Health Department, Bland Ministry Center - Food Pantry, Feeding Southwest Virginia, HOPE Packs - Open Door Community, District Three Senior Services - Home Delivered Meals.
+- **home_health:** Wythe Circle Home Care, Wythe Hospice of Southwest Virginia.
+- **jobs:** Virginia Career Works - Wytheville Center, People Incorporated - Workforce Programs (Wythe and Bland), Virginia DARS - Wytheville Rehabilitative Services Office.
+- **legal_aid:** Southwest Virginia Legal Aid Society - Marion Office.
+- **medical:** Bland County Health Department, Bland County Medical Clinic, Orchard Creek Clinic - Bland County Medical Clinic, Bland Ministry Center and Dental Clinic - Dental Clinic, Brock Hughes Medical Center, Wythe County Community Hospital, Bland County Nursing & Rehab Center.
+- **mental_health:** Mount Rogers Community Services - Wythe/Bland Counseling Center, Mount Rogers Community Services - 24-Hour Crisis Hotline.
+- **other:** Bland Ministry Center - Home Repair and Construction, Mountain Community Action Program - Essential Home and Accessibility Repair, District Three Senior Services - Area Agency on Aging, Appalachian Independence Center - Wytheville Office, Virginia Department of Veterans Services - Wytheville Office.
+- **shelter:** Open Door Community - Planning District 3 Crisis Assistance.
+- **transport:** Mountain Lynx Transit - Bland County.
+- **utility_help:** Bland County Department of Social Services - Energy Assistance, Bland Ministry Center - Benevolence Program, Mountain Community Action Program - Weatherization and Utility Help.

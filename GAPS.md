@@ -2958,3 +2958,38 @@ No shared edits, commit, or Turso.
 - Gap: no verified general (non-DV, non-recovery) homeless shelter physically in Buena Vista; Valley Housing Crisis Hotline + RARA motel voucher/regional shelter transport carry it. Financial help thin (DSS; RARA utilities/housing separate).
 - Validation: JSON valid; schema/key order matches lancaster-va-deep.json; all rows have source URL, phone, intake_how/process; is_national=0; no internal duplicates; no name+phone+county collisions vs seed_resources.json or other seed_new files (same orgs under Rockbridge county are intentional cross-county rows per seed.py key).
 - No 429s. Paced sequential searches. No shared edits, commit, or Turso.
+
+
+## Bland (VA) deep pass (Dec 10, 2026) — 0 → 45 entries; what is still missing or flagged
+
+# Bland County, VA — wave 19 deep pass (2026-12-10)
+
+Count: 45. Categories: medical 7, food 5, other 5, education 5, financial_help 3, utility_help 3, childcare 3, jobs 3, mental_health 2, addiction 2, home_health 2, clothing 1, domestic_violence 1, shelter 1, transport 1, legal_aid 1. All 15 categories covered.
+
+## Gaps
+- No verified year-round general homeless shelter, public housing authority, or in-county affordable/senior apartment complex found; shelter row is DHCD Planning District 3 crisis assistance (Open Door, Wytheville) explicitly covering Bland. Wythe Refuge & Mercy House not rowed (no explicit Bland eligibility found).
+- No hospital in-county; Wythe County Community Hospital rowed as nearest / primary service area includes Bland.
+- Clothing is single-source local layer: Bland Ministry Center Clothes Closet only; no verified in-county thrift store or other closet. Wytheville thrift stores not rowed (no explicit Bland service).
+- Only one verified in-county food pantry (Bland Ministry Center); church pantry searches for Rocky Gap/Ceres/Hollybrook found no other current, phone-published pantry.
+- Childcare desert: Head Start, BCPS Pre-K and DSS subsidy only. Bastian Union Church appears in unclaimed daycare directories with conflicting capacity/ages and no program confirmation on its own site — excluded as unverifiable.
+- No verified in-county addiction/MAT, legal aid, job center, home health or hospice office; regional rows used only where source explicitly serves Bland, except ReVIDA / Career Works / Veterans / hospital, described as nearest Wytheville service.
+
+## Conflicts / flags
+- Bland County Medical Clinic: WCC lists 276-688-4711 (that is the dental office per Bland Ministry Center) and a staff line 276-688-0445; CDC/clinic main 276-688-4331 used.
+- Bland Ministry Center: older VADOC directory gives 105 Main St and 688-4711 / a typo 668-4701; current 211 + own site: 65 Seddon St, 688-4701, dental 688-4711.
+- Mount Rogers crisis: VirginiaNavigator shows 866-589-0265; official Mount Rogers site shows (304) 589-0265 — official used.
+- Virginia Career Works Wytheville: WCC 276-228-4051 (older) vs CareerOneStop/211 276-484-9411 — latter used.
+- People Inc.: WCC prints "100 East Main Street" for Carroll Hall; campus address elsewhere on same page is 1000 East Main Street — 1000 used.
+- Bland Head Start: VDOE VQB5 prints ZIP 24630 (North Tazewell) for 76 Seddon Street, Bland; Bland ZIP 24315 used.
+- Bland County Nursing & Rehab: Virginia Business reported Kissito facilities including Bland Nursing & Rehab assumed by Larry H. Miller Senior Health / sold; row uses facility name only, source is still-live Kissito facility page — operator should be re-checked.
+- Tax relief income/net-worth limits conflict across county PDF versions and secondary pages; limits omitted, call to ask.
+- Wythe Hospice address: older SeniorCare 1155 N 4th St vs LHC 705 E Main St Suite B — LHC used, SeniorCare kept for explicit Bland service area.
+- Interim HealthCare Wytheville (276 W Main) shown permanently closed in place listing, though CMS-derived Dublin agency with same phone serves 1 Bland ZIP — excluded rather than guess; Wythe Circle + Wythe Hospice cover home_health.
+- Appalachian Independence Wytheville address older 680 W Main vs current own site 180 W Main Suite 8 — current used.
+- DSS street address 612 Main St Suite 208 from 211; VDSS lists PO Box 55, Courthouse Suite 208 — same office.
+
+## Closed / excluded
+- Interim HealthCare Wytheville office (above). Bastian Union childcare unverifiable. National hotlines not re-rowed. Agape Food Pantry / Open Door Cafe / Goodwill Wytheville not rowed (no explicit Bland eligibility).
+
+## 429s
+- None. One failed fetch: old bland.org social-services URL (network error); VDSS/211 used instead.
