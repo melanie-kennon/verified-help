@@ -1311,3 +1311,22 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Manassas Park Department of Social Services, St. Vincent de Paul Society - All Saints Conference, Virginia Cooperative Extension - Prince William Housing and Financial Education.
 - **home_health:** Visiting Angels - Manassas (Manassas Park home care), Comfort Kare.
 - **other:** Prince William Area Agency on Aging - Information and Assistance, Prince William Senior Center - Manassas, Independence Empowerment Center, Virginia Department of Veterans Services - Manassas, Prince William County Mobile Drop-In Center (West), Manassas Park Community Center.
+
+## Dec 10, 2026 Appomattox (VA) deep pass (seed_new/appomattox-va-deep.json, 55 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Appomattox Department of Social Services - SNAP, Feeding Appomattox, Missionary Chestnut Grove Baptist Church Food Bank, St. Anne's Episcopal Church Food Pantry, Appomattox Assembly of God Blessing Box, Appomattox County Health Department - WIC, Appomattox County Public Schools - Free Breakfast and Lunch, Central Virginia Alliance for Community Living - Home-Delivered Meals.
+- **shelter:** Central Virginia Alliance for Community Living - Emergency Home Accessibility and Repair, Coordinated Homeless Intake and Access (CHIA), Miriam's House Family Shelter, Salvation Army Center of Hope Emergency Shelter, Dogwood Apartments, Walter Gum Manor, Southside Outreach Group, Lynchburg Community Action Group - Indoor Plumbing Rehabilitation.
+- **domestic_violence:** YWCA Central Virginia - Domestic Violence Prevention Program.
+- **mental_health:** Horizon Wellness Center at Appomattox, Horizon Behavioral Health - Emergency After Hours, Oak Tree Wellness Center.
+- **addiction:** Horizon Behavioral Health - Appomattox Recovery Initiative, Horizon Behavioral Health - TREE Program.
+- **medical:** Appomattox County Health Department, Blue Ridge Medical Center - Appomattox, Free Clinic of Central Virginia, Centra Lynchburg General Hospital Emergency Department, Appomattox Lions Club - Eyeglass/Sight Program.
+- **utility_help:** Appomattox Department of Social Services - Energy Assistance, Central Virginia Alliance for Community Living - Weatherization, Central Virginia Alliance for Community Living - Senior Cool Care.
+- **childcare:** Appomattox County Social Services - Child Care Subsidy, STEPS Head Start & Childcare - Appomattox, Appomattox County Public Schools - Bright Beginnings (VPI), Aslan Castle Early Learning Center.
+- **education:** J. Robert Jamerson Memorial Library, Central Virginia Community College - Appomattox Center, ACE of Central Virginia - Appomattox County GED, Appomattox County Public Schools, Virginia Cooperative Extension - Appomattox County.
+- **legal_aid:** Virginia Legal Aid Society - Lynchburg.
+- **transport:** Central Virginia Alliance for Community Living - Dial-A-Ride, Central Virginia Alliance for Community Living - New Freedom Transportation, HumanKind Ways to Work.
+- **jobs:** Virginia Career Works - Lynchburg Center, Virginia Career Works at J. Robert Jamerson Memorial Library, Virginia DARS Division of Rehabilitative Services - Lynchburg, Lynchburg Community Action Group - Employment Training.
+- **financial_help:** Appomattox Department of Social Services, Lynchburg Community Action Group - Emergency Assistance.
+- **home_health:** Centra Home Health, Centra Hospice.
+- **other:** Appomattox Department of Social Services - Adult Protective Services, Central Virginia Alliance for Community Living, Lynchburg Area Center for Independent Living, Virginia Department of Veterans Services - Lynchburg Office.
