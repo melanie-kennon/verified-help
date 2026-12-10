@@ -3106,3 +3106,54 @@ Very small county (Monterey/McDowell); landed at 41 where verified orgs run out.
 
 ## 429s
 None.
+
+
+## King and Queen (VA) deep pass (Dec 10, 2026) — 0 → 41 entries; what is still missing or flagged
+
+# King and Queen County, Virginia — deep pass notes (2026-12-10)
+
+## Count / categories
+41 rows in `king-and-queen-va-deep.json`. Very small rural county; landed where verified orgs ran out, no national hotlines, no padding.
+addiction 1, childcare 3, clothing 1, domestic_violence 2, education 4, financial_help 2, food 4, home_health 3, jobs 3, legal_aid 2, medical 3, mental_health 2, other 6, shelter 1, transport 2, utility_help 2. All 16 categories covered.
+Regional rows only where a current source explicitly names King and Queen (or Lower King and Queen, stated in the row for Gloucester Mathews Care Clinic).
+
+## 429
+None. No provider line was stopped for rate limiting.
+
+## Gaps
+- No verified year-round general homeless shelter in King and Queen County. Shelter row is Bay Aging Housing Crisis (804-286-9563), described explicitly as coordinated phone help, not a physical in-county shelter.
+- No in-county hospital, FQHC, licensed childcare center with a current public phone, or MPNN clinic verified. Medical is health department + CornerStone free clinic (Aylett) + Gloucester Mathews Care Clinic (Lower King and Queen only).
+- Clothing is one verified row (CornerStone Lily Field). No current in-county church closet/benevolence program verified.
+- Food in-county is thin: WIC and the June 2026 Little Free Pantry at the library; CornerStone and Thrive school-break meal bags are regional. Thrive/Feed More/DSS King & Queen Community Food Distribution (March 12, 2026) was a dated event, not seeded as ongoing.
+- Addiction is the MPNN COPE crisis line; no in-county treatment site verified.
+
+## Closed (excluded)
+- Thrive Virginia King & Queen Family C.A.R.E. Center, Shacklefords — county Board minutes March 17, 2025 say Thrive announced closing it; place listing permanently closed. Thrive regional programs remain valid and are seeded.
+- Job Assistance Center, Inc. (JAC), Shacklefords — permanently closed despite a stale Virginia DOC directory listing.
+
+## Conflicts
+- Bridges of Change DV shelter: EXCLUDED for safety. Virginia DOC and New Kent County publish (804) 335-4019; Virginia Sexual & Domestic Violence Action Alliance publishes hotline (804) 355-4019 / office (804) 557-4019; no official site result resolved it. Do not seed until the hotline is confirmed live. No location recorded.
+- DSS address: official Virginia DSS "242 Allen Circle" used; 211/county variants "242 Allens Circle" / "242 Allen's Circle"; older "241 Allen Circle".
+- Health Department: official VDH "167 Courthouse Landing Road" used; 211 says "167 Courthouse Landing Terrace".
+- Library phone: official county (804) 785-4425 used; Library of Virginia 804-796-1623; older Pamunkey-era (804) 769-1623.
+- Bay Transit Express hours: official Bay Transit Paper Trail 8-5 used; VirginiaNavigator says 8-4.
+- Victim/Witness: July 24, 2026 DCJS (804) 785-5495 used; older shared listing (804) 769-4159.
+- RCC Glenns: campus (804) 758-6730 used; main listing (804) 758-6700.
+- DARS: official Greater Richmond 804-588-3333 used; DOC local/counselor (804) 885-0402.
+- CornerStone addresses: clinic/food 8270 Richmond Tappahannock Highway; Lily Field clothing 11235 West River Road (DOC center listing + 2023 newspaper). Hours not published in sources checked — left blank, call to ask.
+- MPNN phones vary by program (main 758-5314, crisis 693-2673, COPE toll-free 1-800-542-2673, early intervention 758-5250); kept separate, not merged.
+- Riverside Regional Home Health city (Newport News) confirmed on official Riverside site; SeniorNavigator snippet omitted city.
+
+## Unverifiable / skipped
+- Mount Zion Baptist Church food pantry — 2023 Extension situation analysis only; no current local address/phone/pantry found.
+- Purpose Medical Outreach at Poroporone Church — planned in Oct 2023 DSS minutes, not verified current.
+- Sentara Therapy Center King and Queen / Hub 33 — careers/lease mentions only, no official public location page.
+- CVHS King William (Aylett) — service area shown as King William only.
+- Salvation Army Hayes, Hands Across Mathews/Middlesex, Bread for Life, GUEST Gloucester — no explicit King and Queen service area.
+- InterCounty Childcare Connection and Virginia Cooperative Extension King and Queen office — only stale pages found; skipped rather than seed old phones.
+- AmeriCare Plus personal care — service area included King and Queen but local address formatting/city unclear; skipped, home_health already covered.
+- St. Stephen's United Methodist Church childcare (VQB5 profile) — no phone/address on profile; skipped.
+- Thrive Healthy Families — county-specific availability not separately verified.
+
+## Validation
+Exact keys and order vs galax-va-deep.json; allowed categories only; county="King and Queen", VA, dates 2026-12-10; every row phone/source URL/description/intake; service_zips blank throughout (none published); DV rows address='' city='' zip='' hide_address=1, published hotlines only; no internal duplicates; 0 pre-existing King and Queen rows and 0 (name, phone, county) collisions against seed_resources.json + seed_new/*.json. No shared edits, no commit, no Turso.

@@ -2136,3 +2136,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Valley Homeless Connection - Valley Community Services Board, Valley Mission.
 - **transport:** Valley Program for Aging Services (VPAS) - Senior Transportation Monterey.
 - **utility_help:** Highland County Department of Social Services - Energy Assistance Program, Community Housing Partners - Weatherization Assistance Program.
+
+
+## Dec 10, 2026 King and Queen (VA) deep pass (seed_new/king-and-queen-va-deep.json, 41 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Middle Peninsula Northern Neck Community Services Board - COPE Hotline for Substance Abuse Crisis.
+- **childcare:** King and Queen Department of Social Services - Child Care Assistance, Middle Peninsula Northern Neck Community Services Board - Early Intervention, King and Queen County Public Schools - Virginia Preschool Initiative.
+- **clothing:** CornerStone Community Development Center - Lily Field Clothing Shed.
+- **domestic_violence:** Project Hope at Thrive Virginia, Avalon Center.
+- **education:** King and Queen Library, Rappahannock Community College - Glenns Campus, Middle Peninsula Regional Adult & Career Education, Bridging Communities Regional Career & Technical Center.
+- **financial_help:** King and Queen Department of Social Services, Thrive Virginia.
+- **food:** King & Queen County Health Department - WIC, Thrive Virginia - King William County Feeding Program, Little Free Pantry at King and Queen County Public Library, CornerStone Community Development Center - Food Program.
+- **home_health:** King and Queen County Social Services - In Home Assistance, Sentara Home Care Services - Williamsburg, Riverside Regional Home Health.
+- **jobs:** King and Queen County Social Services - Employment Services, Virginia DARS - DRS Greater Richmond Office, Bay Consortium - Northern Neck American Job Center.
+- **legal_aid:** Legal Aid Works - Tappahannock, King and Queen County Victim/Witness Program.
+- **medical:** King & Queen County Health Department, CornerStone Free Health Clinic, Gloucester Mathews Care Clinic.
+- **mental_health:** Middle Peninsula Northern Neck Behavioral Health, Middle Peninsula Northern Neck Community Services Board - Crisis Intervention Hotline.
+- **other:** King and Queen Department of Social Services - Adult Protective Services, Bay Aging, Bay Aging - Essential Home and Accessibility Repair Program, Rural Housing Partnership, Insight Enterprises Peninsula Center for Independent Living - Middle Peninsula Satellite, Regional Animal Shelter.
+- **shelter:** Bay Aging - Housing Crisis.
+- **transport:** Bay Transit - Demand Response, Bay Transit Express - Paper Trail.
+- **utility_help:** King and Queen Department of Social Services - Energy Assistance, Thrive Virginia - Economic Empowerment.
