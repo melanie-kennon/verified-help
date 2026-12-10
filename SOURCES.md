@@ -126,3 +126,10 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **YVEDDI (yveddi.com):** domestic violence program and 24/7 crisis line 336-356-2014, public transportation (336-679-2071, 48-hour scheduling), CSBG county numbers, Senior Services page (Mount Airy senior center 336-415-4225, nutrition / Meals on Wheels 336-415-4241, Pilot Mountain 336-368-2012 ext. 1052).
 - **Medical:** High Country Community Health (highcountrycommunityhealth.org) — Surry Medical Ministries 336-789-5058 and the Elkin site 336-835-7337 with local hours (used over HRSA's central number).
 - **County / regional:** Surry County Veterans Services page (surry.com) — 336-783-8820; Vaya Partners (vayapartners.org — Partners Health Management and Vaya merged Oct 1, 2026, now the LME/MCO for Surry and Stokes); Child Care Resource Center (serves Surry and Stokes).
+
+## Dec 10, 2026 Stokes County deep pass (seed_new/stokes-deep.json, 42 rows)
+
+- **County backbone:** NCWorks Community Resource Assistance Guide — Stokes County, June 17, 2026 (ncworks.gov) — East Stokes Outreach Ministry, King Outreach Ministry, the four YVEDDI Head Start sites, Stokes Partnership for Children, Forsyth Tech Stokes Center and its Connect Pantry, Daymark Stokes, Insight, Monarch, Youth Haven, Trellis, Legal Aid of NC, Habitat for Humanity, Financial Pathways, Cancer Services, NC MedAssist, Telamon, NextGen.
+- **YVEDDI (yveddi.com):** Stokes DV office 336-593-7011 / 24-7 crisis line 336-593-9323, CSBG Stokes 336-593-2371, transportation 336-679-2071.
+- **County / city:** Stokes County (co.stokes.nc.us) — Senior Services 336-593-8156 (700 N Main St, Danbury), Health Department 336-593-2400 / WIC 336-593-2402; King Senior Center 336-983-0751 and Walnut Cove Senior Center 336-591-5442 from city/county senior-center calendars; RMHC Piedmont Triad resource library for The Rock Church pantry and Goodwill King.
+- **Medical:** CMS Hospital General Information — LifeBrite Community Hospital of Stokes, 336-593-2831, Danbury.
