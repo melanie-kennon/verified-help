@@ -1367,6 +1367,14 @@ def _site_url():
             ).rstrip("/")
 
 
+@app.route("/googled9f5c351498206b7.html")
+def google_site_verification():
+    # Google Search Console ownership file. Must stay in place.
+    return Response(
+        "google-site-verification: googled9f5c351498206b7.html",
+        mimetype="text/html")
+
+
 @app.route("/robots.txt")
 def robots_txt():
     return Response(
