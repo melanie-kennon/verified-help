@@ -66,17 +66,33 @@ STATES = {
 # ---------------------------------------------------------------------------
 # Paid access — Verified Aid is a paid product
 # ---------------------------------------------------------------------------
-# Organizations subscribe through Melanie, and only a professional
-# account she has approved AND marked paid can see the directory.
-# There is no free access.
+# Only a professional account Melanie has approved AND marked paid
+# can see the directory. There is no free access.
 #
-# Melanie has set the price: $29/month per organization. Major
-# government agencies pay more, at custom pricing arranged with
-# her directly — the subscribe page says so. She creates the
-# Stripe payment link herself; its URL goes in STRIPE_PAYMENT_LINK.
-# Until the link is set, the subscribe page shows the price but
-# no payment button — it tells organizations that subscription
-# setup is in progress and to contact Melanie to subscribe.
-# Nothing is faked.
-SUBSCRIPTION_PRICE_LABEL = "$29/month per organization"
-STRIPE_PAYMENT_LINK = "https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01"
+# Melanie's pricing, set Dec 10, 2026:
+# - Individual: $15.00/month for one approved professional.
+# - Organization: $12.00 per person/month when 2 or more people
+#   will use Verified Aid. The total is based on the number of
+#   people using it (for example, 10 people = $120/month).
+# Major government agencies contact Melanie for custom pricing.
+#
+# Two separate Stripe Payment Links are needed:
+# - STRIPE_INDIVIDUAL_PAYMENT_LINK: $15.00/month, quantity 1.
+# - STRIPE_ORGANIZATION_PAYMENT_LINK: $12.00 per person/month,
+#   with adjustable quantity and a minimum quantity of 2.
+# Leave a link empty until its real Stripe link exists. The pages
+# then show the price and honestly say online subscription setup
+# is being updated; they never show a fake or old checkout button.
+#
+# Optional QR codes: after a real link exists, put its QR image in
+# static/ and set the matching filename below (for example,
+# "qr-subscribe-individual.png"). A QR is shown only when both its
+# payment link and QR filename are set. Never reuse a QR made for
+# a different price or payment link.
+INDIVIDUAL_PRICE_LABEL = "$15.00/month for one person"
+ORGANIZATION_PRICE_LABEL = (
+    "$12.00 per person/month for organizations with 2 or more people")
+STRIPE_INDIVIDUAL_PAYMENT_LINK = ""
+STRIPE_ORGANIZATION_PAYMENT_LINK = ""
+STRIPE_INDIVIDUAL_QR_IMAGE = ""
+STRIPE_ORGANIZATION_QR_IMAGE = ""

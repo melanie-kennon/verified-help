@@ -2,14 +2,14 @@
 {% block title %}Request access — Verified Aid{% endblock %}
 {% block content %}
 <h1>Request access</h1>
-<p>Verified Aid is only for social work professionals, addiction counselors, and other professionals who find help for a person they are trying to help. Tell us who you are, and the owner will review your request by hand. No account can see the directory until it is approved — and access is paid: your account works under your organization's subscription, so the subscription has to be active too. <a href="{{ url_for('subscribe') }}">How organizations subscribe</a>.</p>
+<p>Verified Aid is only for social work professionals, addiction counselors, and other professionals who find help for a person they are trying to help. Tell us who you are, and the owner will review your request by hand. No account can see the directory until it is approved — and access is paid, so Melanie must also mark your account paid. Individual access is $15.00/month for one person; organizations with 2 or more people pay $12.00 per person/month. <a href="{{ url_for('subscribe') }}">See pricing</a>.</p>
 <form method="post">
   <div class="mb-3">
     <label class="form-label" for="name">Your name</label>
     <input class="form-control" type="text" id="name" name="name" required>
   </div>
   <div class="mb-3">
-    <label class="form-label" for="organization">Organization</label>
+    <label class="form-label" for="organization">Organization or practice</label>
     <input class="form-control" type="text" id="organization" name="organization" required>
   </div>
   <div class="mb-3">
