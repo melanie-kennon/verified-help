@@ -3447,3 +3447,23 @@ Each entry's own `source` field in `seed_new/hampton-sc-deep.json` names its exa
 - **shelter:** Safe Haven Shelter - Walterboro (regional), Low Country Coalition Coordinated Entry (serves Hampton County), South Carolina Regional Housing Authority No. 3 - Barnwell (serves Hampton County), Beaufort, Jasper, Hampton Comprehensive Health Services HOPWA - Ridgeland.
 - **transport:** Palmetto Breeze / Lowcountry Regional Transportation Authority (serves Hampton County).
 - **utility_help:** Lowcountry Community Action Agency - Hampton, Lowcountry Community Action Agency Weatherization - Walterboro (serves Hampton County).
+
+## Lee County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/lee-sc-deep.json` names its exact checked URL.
+
+- **addiction:** The Lee Center Family Counseling and Addiction Services.
+- **childcare:** Lee County First Steps, Bishopville Head Start / Early Head Start Center.
+- **domestic_violence:** YWCA of the Upper Lowlands Domestic Violence Hotline - Lee County, The Family Resource Center Crisis Line - Lee County.
+- **education:** Lee County Public Library, Clemson Extension Lee County, Darlington-Lee Adult Education Center - Bishopville, Central Carolina Technical College Lee County Campus.
+- **financial_help:** Lee County Department of Social Services, SC Thrive Benefits Help - Lee County, Social Security Administration - Sumter Office (serves Bishopville).
+- **food:** CareSouth-Carolina Food Pantry - Bishopville, Saint Marks Missionary Baptist Food Pantry - Bishopville, Mount Pleasant AME Food Pantry - Lynchburg, Mount Calvary Missionary Baptist Food Pantry - Bishopville, Lee County Council on Aging, Inc, Life Empowerment Community Outreach - Bishopville, Harvest Hope Food Bank - Pee Dee (serves Lee County).
+- **home_health:** Amedisys Home Health Care - Sumter (serves Lee County), Amedisys Hospice Care - Florence (serves Lee County).
+- **jobs:** SC Works Bishopville Center.
+- **legal_aid:** South Carolina Legal Services - Lee County.
+- **medical:** Lee County Health Department, SC DPH Oral Health Services - Lee County Health Department, CareSouth Carolina Bishopville Center, CareSouth Carolina Bishopville Pediatric Dental Office, Prisma Health Family Medicine - Bishopville, Sumter VA Clinic (nearest VA clinic for Lee County).
+- **mental_health:** Santee-Wateree Mental Health Center - Lee County Clinic, SC Department of Mental Health Mobile Crisis - Lee County.
+- **other:** Lee County Veterans Affairs, Lee County Disabilities and Special Needs Board, Lee County Emergency Management, Lee County Probation, Parole and Pardon Services, SC Department of Juvenile Justice - Lee County, Midlands Fatherhood Coalition - Sumter (serves Lee County), Able South Carolina - Columbia (serves Lee County), Santee-Lynches Area Agency on Aging (serves Lee County), United Way of Sumter, Clarendon and Lee Counties, Alston Wilkes Society - Sumter Resource Center (serves Lee County), Lee County Animal Shelter.
+- **shelter:** Eastern Carolina Housing Organization (ECHO) - Lee County, SC Housing Housing Choice Voucher Program - Lee County, Lee County Shared Hope Inc, Pepper Tree Apartments - Bishopville, Cloverleaf Apartments - Bishopville, Woodside of Bishopville Apartments.
+- **transport:** Lee County Transit - Santee Wateree Regional Transportation Authority.
+- **utility_help:** Wateree Community Actions (serves Lee County).

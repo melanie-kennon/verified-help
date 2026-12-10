@@ -5369,3 +5369,106 @@ Explicit: veterans_services FOUND (Hampton County Veterans Affairs 803-914-2085;
 
 ## Validation
 Script validated all 55 rows: exact 31 keys in Williamsburg order; category/audience/help-type codes all in config.py; other_help never combined (unused); every phone matches NNN-NNN-NNNN and appears in intake_process; every source is "Name - http(s)://..."; county Hampton, state SC, status verified, is_national 0, all dates 2026-12-10; no duplicate (name, phone, county) within file or against seed_resources.json (existing Hampton SC = 0); DV row hide_address=1 with blank address/city/ZIP. Result: 55 rows; errors [].
+
+# Lee County, SC — Wave 24 notes
+
+**Count: 50 new rows** (0 existing SC/Lee rows in seed_resources.json, checked 2026-12-10). File: seed_new/lee-sc-deep.json. No commit; seed/README/GAPS/SOURCES untouched.
+
+## Towns
+- Bishopville: 31 rows (county seat, nearly all services).
+- Lynchburg: 1 (Mount Pleasant AME food pantry).
+- **No-service towns (no current verified phone-bearing service found): Elliott, St Charles, Lucknow, Wisacky.** St. Mark's is on Manville-Wisacky Road but addressed Bishopville. Old (2022-era) Elliott/Wisacky/Lynchburg church-pantry leads (Warren Chapel UMC Lynchburg, St. Paul UMC Wisacky, St. Paul UMC-Elliott, New Haven UMC) had no current phones/hours — not seeded.
+- Regional/phone rows: Sumter 7, Columbia 3, Florence 2, phone-only/hidden 6. Reeseville AME (Alcolu) and Lab's Helping Hands (Sumter, serves Sumter) excluded — Lee service not supported. Shiloh Community Center, 475 Pudding Swamp Rd, Lynchburg 29080 is a Sumter Senior Services site whose GetCareSC counties-served is Sumter only — excluded, flagged as a lead.
+
+## GAPS
+- No verified hospital in Lee County (CareSouth FQHC + Prisma family medicine only); no specific hospital closure claimed.
+- No guaranteed year-round general shelter — Shared Hope is inclement-weather/temporary, call first. No transitional or recovery housing verified.
+- No local housing authority; SC Housing HCV waiting list CLOSED to all categories, 3-5 year wait.
+- No verified Salvation Army, Goodwill, thrift store/clothing closet (clothing = Life Empowerment only), Red Cross local office, standalone pregnancy center, WIC-specific row (DPH site services limited/unconfirmed; weak 803-484-6912 lead not used), SC Vocational Rehabilitation office serving Lee (conflicting listings), SCDMV Bishopville phone/address (official page gives hours only).
+- 58-type gaps: transitional_housing, mortgage_assistance, water_sewer_bill_help (ECHO/Wateree utility help not water-specific), vision_care, detox, recovery_housing_support, human_trafficking, diapers_baby_supplies, furniture_household_goods, car_repair, immigrant_refugee_services, holiday_school_supplies, burial_funeral_help. other_help unused. Phone/internet = library computers/WiFi only; hygiene = Alston Wilkes kits only (no showers/laundry).
+- Black River Electric Cooperative skipped: no verified bill-assistance program.
+
+## Closures / stale listings
+- Lee County First Steps old 211 N Main marked permanently closed; current 722 West Church St used.
+- Animal shelter old 101 Animal Shelter Rd / 803-428-2077 stale; 222 Airport Road / 803-483-7387 used.
+- Veterans Affairs old 129 W Cedar Ln superseded by official 116 N. Nettles St. Head Start old 1001 N. Main superseded.
+
+## Conflicts / flags (call-first language in rows)
+- CareSouth pantry: 803-588-7955 (current) vs 803-484-5317 / 803-588-7979; days Mon-Wed vs Tue-Thu.
+- Saint Marks Friday vs 2nd/4th Friday. Mount Calvary 803-483-2220 vs FoodShare 803-486-1658. Life Empowerment 803-483-0497 vs 803-484-7087.
+- Santee-Wateree MHC: BHDD 817 Brown St used vs older 134 E. Church St. CareSouth clinic hours conflict.
+- Wateree Bishopville office listings conflict (13 S Main / 1001 N Main; 803-484-5306 / 803-484-5401) — Columbia main 803-807-9811 used.
+- ECHO office city/address not verified on own page (Myrtle Beach vs Sumter secondary) — phone row, blank city.
+- Adult ed 803-484-4040 (Apr 2026 DEW) vs 803-484-4200. SC Works Thursday schedule vs older Wednesday.
+- Family Resource Center: one snippet gave wrong hotline 803-649-0480; 800-585-4455 corroborated. Both DV/sexual-assault rows hidden (hide_address=1, blank city/address/ZIP).
+- Apartments omitted for phone conflicts/no reliable phone: Lynches River, Lee County Senior Apartments, Lee County Special Housing, Cloverleaf Phase II, Ivy Terrace.
+- SSA Sumter assignment for Bishopville rests on a secondary source (office/phone corroborated by City of Sumter); Lynchburg may map to Florence — row says confirm by ZIP. Ordinary retail pharmacies (CVS, Bishopville Drug, McLeod) not seeded as help; CareSouth on-site pharmacy + SC Thrive/Welvista cover prescription help.
+
+## Key finds
+- **Veterans:** Lee County Veterans Affairs 803-484-5129; Sumter VA Clinic 803-938-9901; ECHO SSVF 843-213-1798.
+- **Rental assistance:** Wateree emergency rental; ECHO prevention/rapid rehousing/PSH; SC Housing HCV (closed); 3 affordable apartment complexes.
+- **Power bill help:** Wateree LIHEAP 803-807-9811; ECHO utility assistance for eligible homeless/at-risk households.
+- Small local layer: 4 church pantries, Council on Aging meals, Life Empowerment, Shared Hope shelter, First Steps HIPPY, Head Start/Early Head Start, DPH/MUSC dental hygienist, Lee Center addiction, county transit.
+
+## 58-type checklist
+- food_pantry_groceries: YES - CareSouth-Carolina Food Pantry - Bishopville; Saint Marks Missionary Baptist Food Pantry - Bishopville; Mount Pleasant AME Food Pantry - Lynchburg; Mount Calvary Missionary Baptist Food Pantry - Bishopville; Lee County Council on Aging, Inc; Life Empowerment Community Outreach - Bishopville; Harvest Hope Food Bank - Pee Dee (serves Lee County)
+- hot_meals: YES - Lee County Council on Aging, Inc
+- food_benefits: YES - Lee County Department of Social Services; SC Thrive Benefits Help - Lee County
+- clothing: YES - Life Empowerment Community Outreach - Bishopville
+- emergency_shelter: YES - Lee County Shared Hope Inc; YWCA of the Upper Lowlands Domestic Violence Hotline - Lee County
+- transitional_housing: GAP - no verified provider found
+- permanent_affordable_housing: YES - Eastern Carolina Housing Organization (ECHO) - Lee County; SC Housing Housing Choice Voucher Program - Lee County; Pepper Tree Apartments - Bishopville; Cloverleaf Apartments - Bishopville; Woodside of Bishopville Apartments
+- rental_assistance: YES - Wateree Community Actions (serves Lee County); Eastern Carolina Housing Organization (ECHO) - Lee County; SC Housing Housing Choice Voucher Program - Lee County
+- mortgage_assistance: GAP - no verified provider found
+- eviction_prevention: YES - Eastern Carolina Housing Organization (ECHO) - Lee County; South Carolina Legal Services - Lee County
+- power_bill_help: YES - Wateree Community Actions (serves Lee County); Eastern Carolina Housing Organization (ECHO) - Lee County
+- gas_heating_cooling_help: YES - Wateree Community Actions (serves Lee County)
+- water_sewer_bill_help: GAP - no verified provider found
+- phone_internet_help: YES - Lee County Public Library
+- emergency_financial_help: YES - Wateree Community Actions (serves Lee County); Alston Wilkes Society - Sumter Resource Center (serves Lee County)
+- public_benefits: YES - Lee County Department of Social Services; Lee County Veterans Affairs; SC Thrive Benefits Help - Lee County; Social Security Administration - Sumter Office (serves Bishopville)
+- veterans_services: YES - Lee County Veterans Affairs; Sumter VA Clinic (nearest VA clinic for Lee County); Eastern Carolina Housing Organization (ECHO) - Lee County
+- seniors_aging_services: YES - Saint Marks Missionary Baptist Food Pantry - Bishopville; Mount Calvary Missionary Baptist Food Pantry - Bishopville; Lee County Council on Aging, Inc; Life Empowerment Community Outreach - Bishopville; Santee-Lynches Area Agency on Aging (serves Lee County)
+- disability_services: YES - Lee County Disabilities and Special Needs Board; Able South Carolina - Columbia (serves Lee County)
+- medical_care: YES - Lee County Health Department; CareSouth Carolina Bishopville Center; Prisma Health Family Medicine - Bishopville; Sumter VA Clinic (nearest VA clinic for Lee County)
+- dental_care: YES - SC DPH Oral Health Services - Lee County Health Department; CareSouth Carolina Bishopville Pediatric Dental Office
+- vision_care: GAP - no verified provider found
+- pharmacy_prescription_help: YES - CareSouth Carolina Bishopville Center; SC Thrive Benefits Help - Lee County
+- pregnancy_maternal: YES - CareSouth Carolina Bishopville Center
+- home_health: YES - Amedisys Home Health Care - Sumter (serves Lee County)
+- hospice: YES - Amedisys Hospice Care - Florence (serves Lee County)
+- mental_health: YES - CareSouth Carolina Bishopville Center; Santee-Wateree Mental Health Center - Lee County Clinic; SC Department of Mental Health Mobile Crisis - Lee County; The Lee Center Family Counseling and Addiction Services; Sumter VA Clinic (nearest VA clinic for Lee County)
+- crisis_suicide_help: YES - SC Department of Mental Health Mobile Crisis - Lee County; YWCA of the Upper Lowlands Domestic Violence Hotline - Lee County; The Family Resource Center Crisis Line - Lee County
+- addiction_treatment: YES - The Lee Center Family Counseling and Addiction Services
+- detox: GAP - no verified provider found
+- recovery_housing_support: GAP - no verified provider found
+- domestic_violence: YES - YWCA of the Upper Lowlands Domestic Violence Hotline - Lee County
+- sexual_assault: YES - The Family Resource Center Crisis Line - Lee County
+- human_trafficking: GAP - no verified provider found
+- legal_aid: YES - South Carolina Legal Services - Lee County
+- childcare: YES - Lee County First Steps; Bishopville Head Start / Early Head Start Center
+- diapers_baby_supplies: GAP - no verified provider found
+- education_ged: YES - Darlington-Lee Adult Education Center - Bishopville; Central Carolina Technical College Lee County Campus
+- job_training: YES - SC Works Bishopville Center; Darlington-Lee Adult Education Center - Bishopville; Central Carolina Technical College Lee County Campus
+- employment: YES - Midlands Fatherhood Coalition - Sumter (serves Lee County); SC Works Bishopville Center; Alston Wilkes Society - Sumter Resource Center (serves Lee County)
+- transportation: YES - Lee County Transit - Santee Wateree Regional Transportation Authority
+- furniture_household_goods: GAP - no verified provider found
+- hygiene_showers_laundry: YES - Alston Wilkes Society - Sumter Resource Center (serves Lee County)
+- home_repair_weatherization: YES - Wateree Community Actions (serves Lee County)
+- car_repair: GAP - no verified provider found
+- id_documents: YES - Alston Wilkes Society - Sumter Resource Center (serves Lee County)
+- tax_help: YES - SC Thrive Benefits Help - Lee County
+- reentry: YES - Lee County Probation, Parole and Pardon Services; Alston Wilkes Society - Sumter Resource Center (serves Lee County)
+- immigrant_refugee_services: GAP - no verified provider found
+- youth_services: YES - SC Department of Juvenile Justice - Lee County; Clemson Extension Lee County; The Family Resource Center Crisis Line - Lee County; Lee County First Steps; Bishopville Head Start / Early Head Start Center
+- family_support_case_management: YES - Lee County Department of Social Services; Eastern Carolina Housing Organization (ECHO) - Lee County; Lee County Shared Hope Inc; The Family Resource Center Crisis Line - Lee County; Lee County First Steps; Midlands Fatherhood Coalition - Sumter (serves Lee County)
+- disaster_relief: YES - Lee County Emergency Management
+- holiday_school_supplies: GAP - no verified provider found
+- pet_help: YES - Lee County Animal Shelter
+- burial_funeral_help: GAP - no verified provider found
+- support_groups: YES - Able South Carolina - Columbia (serves Lee County)
+- information_referral: YES - Life Empowerment Community Outreach - Bishopville; Harvest Hope Food Bank - Pee Dee (serves Lee County); Lee County Emergency Management; Lee County Public Library; Clemson Extension Lee County; Able South Carolina - Columbia (serves Lee County); Santee-Lynches Area Agency on Aging (serves Lee County); United Way of Sumter, Clarendon and Lee Counties
+- other_help: GAP - no verified provider found
+
+## Validation
+Script checked 2026-12-10: 50 rows, 0 errors — exactly the pattern's 31 keys; category/audience/help-type codes all in config.py; phones NNN-NNN-NNNN and present in intake_process; dates 2026-12-10, verified, is_national 0, SC/Lee; DV rows hidden with blank city/address/ZIP; no (name,phone,county) duplicates within file or against existing SC seed; every source "Name - URL"; other_help never combined.
