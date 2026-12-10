@@ -709,3 +709,9 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **No general (non-women-only) homeless shelter in-county was verifiable**; the shelter rows are Grace N Mercy (women), the housing authority and the CADA voucher program.
 - **DV:** Roanoke-Chowan SAFE (already listed) remains the only local DV provider; state/national referral rows were added, and the National DV Hotline was not re-rowed (national entry covers it).
 - **Legal aid:** nothing verifiable beyond the already-listed Legal Aid of NC Ahoskie and Greenville offices. The health department's former Winton site (801 N King St) is permanently closed — the current Ahoskie site was rowed.
+
+## Orange County deep pass (Dec 10, 2026) — 10 → 59 entries; what is still missing or flagged
+
+- **CommunityWorx (the former PTA Thrift Shop), 125 W Main St, Carrboro, closed Dec. 31, 2025** — excluded; its replacement at the same address, Extraordinary Thrift Store (opened Feb. 27, 2026), is rowed instead.
+- **Orange County has no DV emergency shelter** (Compass Center's own site confirms this); the new DV row is the Orange County Rape Crisis Center 24/7 helpline, address blank. The National DV Hotline was not re-rowed (national entry covers it). Shelter beyond the already-listed IFC programs is thin (Housing Helpline and SOHRAD rows).
+- **Unverified after a 429 cutoff (follow-up candidates):** EmPOWERment Inc. MOM Utility Fund, Orange County Head Start sites, Club Nova; Visiting Angels / Home Instead home care, NAMI Orange County, Planned Parenthood Chapel Hill, Dispute Settlement Center. Legal aid: nothing verifiable beyond the already-listed Legal Aid of NC Carrboro office.
