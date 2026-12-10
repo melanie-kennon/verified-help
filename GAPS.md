@@ -372,7 +372,7 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **Weak items included with caveats (worth a re-check):** First Baptist Creedmoor's food ministry, Upon This Rock Ministry's pantry and Life Line Outreach's food pantry rest on directory listings (BenefitsExplorer / 7 Cups); Mother Love Inc rests on a place/Facebook listing; Lifeline Outreach's thrift store on the United Way partners page only. No org-owned site was opened for these before the rate limit.
 
 
-## Halifax County deep pass (Dec 10, 2026) — 9 → 57 entries; what is still missing or flagged
+## Halifax County deep pass (Dec 10, 2026) — 7 → 55 entries; what is still missing or flagged
 
 - **DV: no new provider verified** beyond Hannah's Place (already in the seed).
 - **Confirmed closures / exclusions:** Angel's Closet (Roanoke Rapids) — a place listing says Permanently Closed and its former 47 US-158 address is now the John 3:16 Community Resource Center; nonprofit filings still show active and a Feb 2026 city-council donation exists, but no current storefront, phone or hours could be verified, so no row. ECU Health North Hospital's **inpatient** behavioral health unit closed effective Feb 25, 2023 — deliberately not listed; the hospital's mental-health row covers ED evaluation and referral only and says so. **Salvation Army Roanoke Rapids could not be verified** — no local corps, pantry or thrift store found on the Salvation Army's own site or in local sources; dropped.
