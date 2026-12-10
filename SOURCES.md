@@ -3111,3 +3111,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **mental_health:** Greater Reach Community Services Board - Program of Assertive Community Treatment (PACT).
 - **other:** Community Coalition of Sussex Virginia - Millard and Florence Stith Community Center, The Wakefield Foundation - Sussex County Seniors and AA Meeting, Sussex County Animal Shelter.
 - **shelter:** Push Faith House, Waverly Village Apartment Homes.
+
+## Dec 10, 2026 Chesterfield (SC) deep pass (seed_new/chesterfield-sc-deep.json, 54 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** ALPHA Behavioral Health Center - Chesterfield, Good Samaritan Colony - Ruby, Ace Recovery for Men.
+- **childcare:** CMEOC Head Start and Early Head Start, Chesterfield County First Steps Compass Point.
+- **clothing:** Habitat ReStore - Cheraw.
+- **domestic_violence:** Pee Dee Coalition Against Domestic and Sexual Assault - Chesterfield County.
+- **education:** Chesterfield County Adult Education, SC, Northeastern Technical College - Cheraw Campus, Northeastern Technical College - Pageland Campus, Chesterfield County Library - Main, SC, Matheson Memorial Library - Cheraw, Fannie D. Lowry Library - Jefferson, McBee Depot Library, Pageland Community Library, Clemson Cooperative Extension - Chesterfield County, SC.
+- **financial_help:** Lynches River Electric Operation Round Up, SC Thrive Benefits Help Line, USDA Rural Development - Chester Area Office.
+- **food:** Lois G. McArn Community Ministry Food Bank - Cheraw, Black Creek Missionary Baptist Church Food Pantry, Pageland Seventh-day Adventist Food Pantry, Chesterfield Food Bank - Ruby, SC, FoodShare Chesterfield Hub, Chesterfield County Council on Aging.
+- **home_health:** McLeod Hospice - Cheraw, Gentiva Hospice - Chesterfield, SC, CenterWell Home Health - Chesterfield, SC, Elite Home Care and Day Center - Cheraw.
+- **jobs:** SC Vocational Rehabilitation Department.
+- **legal_aid:** South Carolina Legal Services - Chesterfield County, Fourth Circuit Public Defender - Chesterfield County, SC.
+- **medical:** Chesterfield County Health Department, SC, CareSouth Carolina - Cheraw Center, CareSouth Carolina - Chesterfield Center, Sandhills Medical - Jefferson Clinic, Sandhills Medical - McBee Clinic, McLeod Health Cheraw, Healthy Connections Medicaid - South Carolina.
+- **mental_health:** Tri-County Community Mental Health Center - Chesterfield Clinic.
+- **other:** Durant Children's Center - Hartsville, Man 2 Man Fatherhood Initiative, Chesterfield County Veterans Affairs, SC, CHESCO Services, Pee Dee Vantage Point Area Agency on Aging, SC 211 - Chesterfield County, Chesterfield County Animal Shelter, SC.
+- **shelter:** Housing Authority of Cheraw, Eastern Carolina Housing Organization (ECHO) - Chesterfield County, Salvation Army Florence Emergency Shelter.
+- **transport:** Pee Dee Regional Transportation Authority - Chesterfield County, ModivCare Medicaid Transportation - Region 3.
+- **utility_help:** Chesterfield-Marlboro Economic Opportunity Council - Cheraw, Chesterfield-Marlboro Economic Opportunity Council - Pageland Satellite.

@@ -4660,3 +4660,45 @@ District 19 CSB renamed Greater Reach Community Services Board in 2025 (DBHDS ht
 No year-round general shelter in-county, no in-county hospital/dental, transport senior-only, diapers/furniture/vision/detox/reentry/burial none verified, childcare centers thin (CCSV center 2027).
 
 Validation: JSON parses; 30 example keys + help_types; categories/audiences/help_types valid; phones in intake; source URLs checked; no DV rows; no (name,phone,county) dup vs seed/within; service_zips blank.
+
+
+## Chesterfield (SC) deep pass (Dec 10, 2026, wave 23) — 2 → 56 entries; what is still missing or flagged
+
+# Chesterfield County, SC — Wave 23 deep pass (2026-12-10)
+
+## Count
+- **54 new rows** in `seed_new/chesterfield-sc-deep.json` + 2 existing SC rows (Chesterfield County DSS, McLeod Home Health) = **56 total**.
+- All 16 primary categories present in the new file alone: education 9, other 7, medical 7, food 6, home_health 4, financial_help 3, shelter 3, addiction 3, utility_help 2, childcare 2, legal_aid 2, transport 2, clothing 1, domestic_violence 1, mental_health 1, jobs 1.
+- Duplicate key ignores state: SC names disambiguated where Chesterfield VA rows exist (e.g. "Chesterfield Food Bank - Ruby, SC", "Chesterfield County Health Department, SC", "Chesterfield County Library - Main, SC"); no (name, phone, county) collisions with full seed.
+
+## Geography checked
+Chesterfield, Cheraw, Pageland, Jefferson, McBee, Mount Croghan, Ruby, Patrick, Cash, Angelus, Brock Mill, Catarrh, Center Point, Dudley, Hornsboro, Middendorf, Oro, Plainview, Shiloh, Teal's Mill, Wexford. Rows physically in Chesterfield, Cheraw, Pageland, Jefferson, McBee, Mount Croghan and Ruby; Patrick/Cash covered explicitly by PDRTA demand response. No verifiable walk-in provider with a published phone was found in Patrick, Cash or the smaller communities. Regional rows (Florence shelter, Hartsville Durant/Vantage Point, Bennettsville Man 2 Man, Chester USDA, West Columbia VR, phone-intake ECHO/SCLS/211) state location plainly and explicitly serve Chesterfield County / SC.
+
+## 58 help types
+Found in new rows (39): food_pantry_groceries, hot_meals, food_benefits, emergency_shelter, transitional_housing, permanent_affordable_housing, rental_assistance, eviction_prevention, power_bill_help, gas_heating_cooling_help, emergency_financial_help, public_benefits, veterans_services, seniors_aging_services, disability_services, medical_care, pregnancy_maternal, home_health, hospice, mental_health, crisis_suicide_help, addiction_treatment, recovery_housing_support, domestic_violence, sexual_assault, legal_aid, childcare, education_ged, job_training, employment, transportation, furniture_household_goods, home_repair_weatherization, id_documents, youth_services, family_support_case_management, pet_help, information_referral, other_help. Existing DSS row additionally describes SNAP/TANF/childcare/protective services (untagged in seed).
+
+No rowable verified local/regional provider found (19), each searched: mortgage_assistance (USDA repair loans rowed as home repair only), clothing (free closet; only ReStore thrift, tagged furniture only), water_sewer_bill_help (LIHEAP explicitly excludes it), phone_internet_help (federal Lifeline exists via participating carriers per SC ORS, no single local intake rowed), support_groups, dental_care (CareSouth mobile school dental lead had no current intake phone), vision_care, pharmacy_prescription_help, detox, human_trafficking (national hotline/Project FIGHT statewide only, no county intake verified), diapers_baby_supplies, hygiene_showers_laundry, car_repair, tax_help/VITA, reentry (probation office only, not rowed as help), immigrant_refugee_services, disaster_relief (Red Cross Eastern Chapter serves county from Florence/Myrtle Beach but no published disaster intake phone found — only staff/volunteer contact), holiday_school_supplies, burial_funeral_help.
+
+## Veterans / rental / power
+- Veterans: Chesterfield County Veterans Affairs 843-623-2482 (benefits, DD214, claims, VA enrollment) + ECHO SSVF rapid rehousing/homelessness prevention explicitly in Chesterfield. No VA clinic or DAV/VFW service-officer help verified in-county.
+- Rental: no verified in-county emergency rent-arrears fund. CMEOC CSBG emergency/rent claims appear only in secondary aggregators, not official CMEOC/OEO pages — not tagged. Housing Authority of Cheraw = public housing/HCV (long-term); ECHO SSVF/CES = veteran/homeless rental help. Salvation Army Florence financial assistance exists but Chesterfield eligibility for cash aid unverified, so only its emergency shelter was rowed.
+- Power: CMEOC LIHEAP Cheraw 843-320-9760 + Pageland satellite 843-672-6723 (heating/cooling, weatherization). Lynches River Operation Round Up is member basic-needs grants — official page does not say electric bills, tagged emergency_financial_help only.
+
+## Exclusions / closures / conflicts
+- **Sandhills Medical Ruby and Pageland clinics CLOSED effective July 8, 2026** (official consolidation notice, https://sandhillsmedical.org/sandhills-medical-consolidates-select-locations-to-strengthen-community-care/) — excluded despite CDC/directory listings; Jefferson and McBee kept.
+- Harvest Hope Pee Dee (Florence) explicitly has no emergency pantry at that location — partners rowed instead.
+- United Way of Chesterfield County: possibly temporarily closed, no current corroboration — excluded (SC 211 rowed).
+- Church leads Fisher Hill, Maranatha Missions, St. Paul UMC soup kitchen, Macedonia Jefferson, Mt. Beulah McBee: names only in a secondary list, no current phone/hours corroboration — excluded, flagged for live re-check. A likely AI-generated "Care South Cheraw Mission" page (eathealthy365) rejected outright.
+- Pageland SDA pantry vs Door of Hope SDA listings conflict on address/phone; one row only, Harvest Hope-derived details.
+- Chesterfield Food Bank: RichmondCC Ruby service address used; nonprofit registry shows a Chesterfield street address — conflict noted.
+- ALPHA Chesterfield street address conflicts (1218 East Blvd vs 120 Commons Dr) — street/ZIP left blank. Tri-County 207 Perry Wiley Way vs 207 Commerce Ave — BHDD locations page used. Public Defender all-locations address used over staff-bio variant. CareSouth Cheraw current 812 State Rd, not older Doctors Drive. First Steps phone conflicts — SC First Steps directory used. Adult Ed 843-623-2200 (own site) over aggregator numbers; SC Works Chesterfield satellite at Palmetto Learning Center has no published phone — not rowed separately.
+- DV: Pee Dee Coalition hotline only, hide_address=1, blank address/city/ZIP, no location detail.
+
+## Existing-row conflict (not edited)
+Chesterfield County DSS: audience `children` is too narrow for SNAP/TANF/protective services, and "TANF/Work First, energy assistance (LIEAP/CIP)" is NC terminology — SC DSS runs SNAP/Family Independence; LIHEAP is CMEOC, Medicaid is SCDHHS Healthy Connections. Proposed correction for coordinator: audience everyone/families, description SNAP, Family Independence (TANF), child care, child/adult protective services. Sources: https://dss.sc.gov/contact-dss/pee-dee-region/chesterfield/ , https://oeo.sc.gov/managedsites/prd/oeo/help.html , https://www.scdhhs.gov/members/getting-started
+
+## Gaps
+No general homeless shelter inside the county (nearest verified: Salvation Army Florence; DV shelter via Pee Dee Coalition). No in-county dental/vision/detox, free clothing, diapers, water/phone bill help, tax, reentry, immigrant, car repair, burial, holiday, or verified disaster intake. Jobs layer thin (VR state line + NETC/adult ed; SC Works satellite phoneless). Patrick/Cash/small communities have transport only.
+
+## Validation
+JSON parses; 54 rows, exactly Cherokee 30 keys + help_types; county/state/dates/verified/is_national correct; categories/audiences/help types valid against config.py; other_help alone; referral lines information_referral only; formatted phones present in intake_process; every source has a checked URL; DV hidden; home-health audiences seniors,adults,disabled; no duplicate keys within file or against full seed ignoring state; no semantic duplicates of the 2 existing SC rows. Errors: [].
