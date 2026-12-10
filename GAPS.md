@@ -651,3 +651,10 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **DV:** no new DV row — SAFE in Lenoir-Greene (already listed) remains the published DV intake serving Greene County.
 - **Clothing stays thin:** the only clothing row verified is the Greene Pregnancy Center's Baby Boutique (baby items). No general clothing closet or thrift store with published Greene County details was verified in this pass.
 - **Coordinator dedupe:** three programs were filed twice under the same name and phone — the Public Housing Agency (kept once, as the shelter row), the health department's WIC program (kept as both a food row and a renamed WIC Clinic Services medical row), and Greene Lamp's CSBG Self-Sufficiency Program (kept as both a jobs row and a renamed CSBG Emergency Assistance financial-help row). Four new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
+
+## Jones County deep pass (Dec 10, 2026) — 9 → 52 entries; what is still missing or flagged
+
+- **No in-county shelter:** Jones County has no verified shelter of its own. Religious Community Services in New Bern (252-633-2767) carries the shelter row because it serves Jones County residents; its food pantry, clothing boutique, utility and rental-assistance programs are rowed the same way, one row per county served.
+- **DV:** a Jones County advocate row was added for Coastal Center for Hope & Healing (252-674-6561) — advocate name and contact only, no address, following the DV rule.
+- **Home health stays thin:** only one new agency verified with a Jones County presence (3HC Pollocksville); other agencies serve Jones from Craven/Lenoir offices already listed under those counties.
+- **Coordinator normalization:** one new home-care row arrived tagged with the patient-resources audience and was normalized to the standard agency audience at merge.
