@@ -1,6 +1,6 @@
 # Verified Help — Sources
 
-All entries in `seed_resources.json` were checked on 2026-12-09 against the sources below. Every phone number, address, website, and hours note in the seed file comes from one of these sources. No entry was invented.
+All entries in `seed_resources.json` were checked on 2026-12-09 against the sources below. Every phone number, address, website, and hours note in the seed file comes from one of these sources. No entry was invented. After the Dec 9, 2026 expansion pass the seed holds **1,055 resources** with **521 distinct source strings** — every entry's own `source` field names its exact source (organization site, county/state government page, 211 listing, or directory), so the full per-entry list lives in `seed_resources.json` itself. The families below are the sources the expansion pass used.
 
 ## National lifelines
 
@@ -76,3 +76,22 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - A phone number or address was only included when it appeared in an official site (the organization itself, a county or state government site, or NC 211 / SAMHSA) or in two independent directory listings that agreed.
 - Where two sources disagreed (for example, on a street address), the most official source was used and the disagreement is listed in `GAPS.md`.
 - Hours were only included when a source stated them. Many entries have `hours: null` because no reliable hours were found — that is a gap, not a guess.
+
+## Dec 9, 2026 expansion pass — NC, all 100 counties
+
+- **NC DHHS statewide DSS directory** (https://www.ncdhhs.gov/documents/directory-2/download) plus each county's own DSS page — the source for every NC county DSS office. Hours were verified for only 7 of the 25 Central-region counties (Wake, Durham, Granville, Vance, Warren, Franklin, Orange); the rest are `null` until confirmed.
+- **Regional food banks:** Food Bank of Central & Eastern NC (https://foodbankcenc.org/), Food Bank of the Albemarle (https://afoodbank.org/), Inter-Faith Food Shuttle (https://foodshuttle.org/), Second Harvest Food Bank of Northwest NC (https://www.secondharvestnwnc.org/), MANNA FoodBank (https://mannafoodbank.org/), Second Harvest Food Bank of Metrolina, Feeding the Carolinas / Feeding America member listings.
+- **Mental health / crisis (LME/MCOs):** Alliance Health (https://alliancehealthplan.org/), Trillium Health Resources (https://www.trilliumhealthresources.org/), Vaya Health (https://www.vayahealth.com/), Partners Health Management, REAL Crisis Intervention (https://realcrisis.org/), PORT Health (https://porthealth.org/), Daymark Recovery Services (https://daymarkrecovery.org/).
+- **Domestic violence:** NC Coalition Against Domestic Violence directory, WomensLaw.org local programs, and each program's own site (InterAct of Wake, The DCRC, Compass Center, Second Bloom of Chatham, HAVEN in Lee County, SAFE of Harnett County, Harbor Shelter, My Sister's House, Wesley Shelter, SAFE in Lenoir-Greene, C4FVP, Ruth's House, Albemarle Hopeline, Hannah's Place, NC Safe Space, Infinite Possibilities, Roanoke-Chowan SAFE). All DV entries are hotline + organization name + general area only — no addresses.
+- **Legal aid:** Legal Aid of North Carolina offices (https://legalaidnc.org/offices/).
+- **Jobs:** NCWorks (https://ncworks.gov/) career centers.
+- **Small organizations (per the brief — church pantries, tiny nonprofits, community closets):** Dorcas Ministries, North Raleigh Ministries, Catholic Parish Outreach, CORA Food Pantry, West Chatham Food Pantry, Orange County Interfaith Ministries, ACTS, LifeLine Outreach, Oasis Food Pantry, Gang Free clothing closet, Salvation Army corps, Shepherd's Table, Hope Station, Johnston-Lee-Harnett Community Action, Cooperative Christian Ministries, Greensboro Urban Ministry, Allied Churches of Alamance County, and the county resource guides (OurJourney PDFs, Cone Health Care Connect guide, Chatham/Beaufort/Vance County Resource Guides, FindHelp listings).
+
+## Dec 9, 2026 expansion pass — Virginia, South Carolina, Tennessee, Georgia
+
+- **211s:** 211 Virginia, SC 211, Tennessee 211 (United Way), United Way of Greater Atlanta 211.
+- **State agencies:** Virginia Department of Social Services / CommonHelp, South Carolina Department of Social Services, Tennessee Department of Human Services and Department of Mental Health and Substance Abuse Services, Georgia Division of Family & Children Services (DFCS).
+- **Food banks:** Feeding America member food banks in each state (FeedMore, Blue Ridge Area Food Bank, Fredericksburg Regional Food Bank, Foodbank of Southeastern Virginia, Harvest Hope Food Bank, Second Harvest Food Bank of Middle Tennessee, Mid-South Food Bank, Atlanta Community Food Bank, Golden Harvest Food Bank, Middle Georgia Community Food Bank, America's Second Harvest of Coastal Georgia, Chattanooga Area Food Bank, Food Bank of Northeast Georgia).
+- **Domestic violence:** Virginia Statewide Sexual and Domestic Violence Hotline, South Carolina Coalition Against Domestic Violence and Sexual Assault (SCCADVASA), Tennessee Coalition to End Domestic & Sexual Violence, Georgia Coalition Against Domestic Violence — plus each local program's own site and hotline. Family Justice Centers are listed with phone + website only, never a street address.
+- **Addiction / mental health:** SAMHSA FindTreatment.gov, SC Mobile Crisis (BHDD Office of Mental Health), Tennessee REDLINE, Georgia Crisis & Access Line (GCAL), NAMI Tennessee HelpLine.
+- **Legal / jobs / other:** Virginia Legal Aid Society LawLine, SC Works, Tennessee Jobs4TN / American Job Centers, Help4TN (Tennessee Alliance for Legal Services), Tennessee Housing Development Agency homelessness resources, FeedTN, KidCentral TN, TN Child Care Resource and Referral.

@@ -9,16 +9,36 @@ BRAND_NAME = "Verified Help"
 CATEGORIES = {
     "food": "Food",
     "clothing": "Clothing",
-    "shelter": "Shelter",
+    "shelter": "Shelter / Housing",
     "domestic_violence": "Domestic Violence Support",
     "mental_health": "Mental Health",
     "addiction": "Addiction Services",
+    "medical": "Medical Care",
     "utility_help": "Utility Help",
     "childcare": "Childcare",
+    "education": "Education",
     "legal_aid": "Legal Aid",
     "transport": "Transport",
-    "jobs": "Jobs Help",
+    "jobs": "Employment / Jobs",
+    "financial_help": "Financial Help",
     "other": "Other",
+}
+
+# Who a resource serves. Stored in the database as a
+# comma-separated list of these codes, in the `audience` field.
+# "everyone" means the resource serves anyone — it matches every
+# audience filter. Only tag a group the organization really
+# serves; when nothing specific is stated, use "everyone".
+AUDIENCES = {
+    "everyone": "Everyone",
+    "children": "Children & Youth",
+    "adults": "Adults",
+    "seniors": "Seniors / Elderly",
+    "women_children": "Women & Children",
+    "families": "Families",
+    "veterans": "Veterans",
+    "disabled": "People with Disabilities",
+    "immigrants": "Immigrants",
 }
 
 # US state names, for the browse-by-state pages.

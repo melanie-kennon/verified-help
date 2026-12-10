@@ -8,10 +8,21 @@ never touches the live Turso database or the real internet (the
 website check is stubbed).
 """
 
+import json
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+# Seed counts are computed from the seed file so this suite stays
+# green as the seed grows instead of hard-coding a number.
+SEED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "seed_resources.json")
+with open(SEED_PATH) as _seed_file:
+    SEED_ENTRIES = json.load(_seed_file)
+SEED_COUNT = len(SEED_ENTRIES)
+SEED_DV = sum(1 for r in SEED_ENTRIES
+              if r.get("category") == "domestic_violence")
 
 TURSO_FILE = "/tmp/test_turso_path_help.db"
 if os.path.exists(TURSO_FILE):
@@ -103,17 +114,18 @@ check("admin page says Turso (live database)",
 import libsql  # noqa: E402
 
 raw = libsql.connect(TURSO_FILE)
-check("raw libsql sees all 40 seeded resources",
-      raw.execute("SELECT COUNT(*) FROM resources").fetchone()[0] == 40)
+check("raw libsql sees all seeded resources",
+      raw.execute("SELECT COUNT(*) FROM resources").fetchone()[0]
+      == SEED_COUNT)
 check("raw libsql sees the DV hotline",
       raw.execute(
           "SELECT COUNT(*) FROM resources WHERE category = ?",
-          ("domestic_violence",)).fetchone()[0] == 4)
+          ("domestic_violence",)).fetchone()[0] == SEED_DV)
 raw.close()
 
 # Daily checker runs against the same Turso file.
 result = check_resources.run_check(fetch=lambda url: True)
-check("daily check runs on Turso", result["checked"] == 40)
+check("daily check runs on Turso", result["checked"] == SEED_COUNT)
 check("daily check flags nothing", result["flagged"] == 0)
 raw = libsql.connect(TURSO_FILE)
 check("raw libsql sees the check run",

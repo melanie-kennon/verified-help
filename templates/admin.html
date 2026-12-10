@@ -95,7 +95,7 @@
 
 <h2>All listings</h2>
 <table class="table">
-  <thead><tr><th>Name</th><th>Kind</th><th>Place</th><th>Status</th><th>Last checked</th></tr></thead>
+  <thead><tr><th>Name</th><th>Kind</th><th>Place</th><th>Status</th><th>Last checked</th><th></th></tr></thead>
   <tbody>
     {% for r in resources %}
     <tr>
@@ -104,9 +104,102 @@
       <td>{{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}{% if r.is_national %} (Nationwide){% endif %}</td>
       <td>{{ r.status }}</td>
       <td>{{ r.last_checked or "" }}</td>
+      <td>
+        {% if r.status != 'removed' %}
+        <form action="{{ url_for('admin_resource_remove', resource_id=r.id) }}" method="post" class="d-inline">
+          <input type="hidden" name="reason" value="Removed by owner">
+          <button class="btn btn-sm btn-outline-danger" type="submit">Remove</button>
+        </form>
+        {% else %}
+        <form action="{{ url_for('admin_resource_restore', resource_id=r.id) }}" method="post" class="d-inline">
+          <button class="btn btn-sm btn-outline-secondary" type="submit">Restore</button>
+        </form>
+        {% endif %}
+      </td>
     </tr>
     {% endfor %}
   </tbody>
 </table>
+
+<h2>Removed listings</h2>
+<p>Listings that came off the public list — a website that did not answer on two daily checks, or a place a professional reported closed. The rows are kept, so a place that reopens can come back.</p>
+{% if removed %}
+<table class="table">
+  <thead><tr><th>Name</th><th>Place</th><th></th></tr></thead>
+  <tbody>
+    {% for r in removed %}
+    <tr>
+      <td>{{ r.name }}</td>
+      <td>{{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}</td>
+      <td>
+        <form action="{{ url_for('admin_resource_restore', resource_id=r.id) }}" method="post">
+          <button class="btn btn-sm btn-outline-secondary" type="submit">Restore</button>
+        </form>
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>Nothing removed.</p>
+{% endif %}
+{% if removed_log %}
+<h3>Removed log</h3>
+<table class="table">
+  <thead><tr><th>Listing</th><th>Reason</th><th>Removed</th><th>Restored</th></tr></thead>
+  <tbody>
+    {% for entry in removed_log %}
+    <tr>
+      <td>{{ entry.name }}</td>
+      <td>{{ entry.reason }}</td>
+      <td>{{ entry.removed_at }}</td>
+      <td>{{ entry.restored_at or "" }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endif %}
+
+<h2>New candidates</h2>
+<p>Possible new listings found during research — new 211 entries, new food bank partners, small outfits found in community guides. Check each one, add it to the directory if it is real, then mark it reviewed.</p>
+<form action="{{ url_for('admin_candidate_add') }}" method="post" class="card p-3 mb-3">
+  <div class="row g-2">
+    <div class="col-md-4"><input class="form-control" type="text" name="name" placeholder="Name" required></div>
+    <div class="col-md-2"><input class="form-control" type="text" name="category" placeholder="Category" value="other"></div>
+    <div class="col-md-2"><input class="form-control" type="text" name="city" placeholder="City"></div>
+    <div class="col-md-2"><input class="form-control" type="text" name="county" placeholder="County"></div>
+    <div class="col-md-2"><input class="form-control" type="text" name="state" placeholder="State"></div>
+  </div>
+  <div class="row g-2 mt-2">
+    <div class="col-md-6"><input class="form-control" type="text" name="source_url" placeholder="Source URL"></div>
+    <div class="col-md-4"><input class="form-control" type="text" name="notes" placeholder="Notes"></div>
+    <div class="col-md-2"><button class="btn btn-primary" type="submit">Add candidate</button></div>
+  </div>
+</form>
+{% if candidates %}
+<table class="table">
+  <thead><tr><th>Name</th><th>Kind</th><th>Place</th><th>Source</th><th>Notes</th><th></th></tr></thead>
+  <tbody>
+    {% for c in candidates %}
+    <tr>
+      <td>{{ c.name }}</td>
+      <td>{{ c.category }}</td>
+      <td>{{ c.city }}{% if c.city and c.county %}, {% endif %}{{ c.county }}{% if c.county and c.state %}, {% endif %}{{ c.state }}</td>
+      <td>{% if c.source_url %}<a href="{{ c.source_url }}" target="_blank" rel="noopener">{{ c.source_url }}</a>{% endif %}</td>
+      <td>{{ c.notes or "" }}</td>
+      <td>
+        {% if c.reviewed %}Reviewed{% else %}
+        <form action="{{ url_for('admin_candidate_reviewed', candidate_id=c.id) }}" method="post">
+          <button class="btn btn-sm btn-outline-secondary" type="submit">Mark reviewed</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>No candidates waiting.</p>
+{% endif %}
 <p><a href="{{ url_for('admin_logout') }}">Log out</a></p>
 {% endblock %}

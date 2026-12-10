@@ -8,7 +8,8 @@
   {% if city %} near {{ city }}{% endif %}
   {% if zip_code %} (ZIP {{ zip_code }}){% endif %}
   {% if category %} — {{ category_name(category) }}{% endif %}
-  {% if not q and not state and not city and not zip_code and not category %}All listings{% endif %}
+  {% if audience %} for {{ audiences[audience] }}{% endif %}
+  {% if not q and not state and not city and not zip_code and not category and not audience %}All listings{% endif %}
 </p>
 {% if results %}
   <p>{{ results|length }} {{ 'result' if results|length == 1 else 'results' }}.</p>

@@ -64,6 +64,7 @@ DEMO_ADMIN_PASSWORD = "admin123"
 
 CATEGORIES = config.CATEGORIES
 STATES = config.STATES
+AUDIENCES = config.AUDIENCES
 
 
 def demo_logins_enabled():
@@ -186,7 +187,9 @@ def init_db():
             cost TEXT,
             waitlist TEXT,
             languages TEXT,
-            accessibility TEXT
+            accessibility TEXT,
+            consecutive_failures INTEGER DEFAULT 0,
+            audience TEXT
         );
         CREATE TABLE IF NOT EXISTS reports (
             id INTEGER PRIMARY KEY,
@@ -202,6 +205,26 @@ def init_db():
             total INTEGER,
             flagged INTEGER,
             notes TEXT
+        );
+        CREATE TABLE IF NOT EXISTS removed_log (
+            id INTEGER PRIMARY KEY,
+            resource_id INTEGER,
+            name TEXT,
+            reason TEXT,
+            removed_at TEXT,
+            restored_at TEXT
+        );
+        CREATE TABLE IF NOT EXISTS new_candidates (
+            id INTEGER PRIMARY KEY,
+            name TEXT,
+            category TEXT,
+            city TEXT,
+            county TEXT,
+            state TEXT,
+            source_url TEXT,
+            notes TEXT,
+            created_at TEXT,
+            reviewed INTEGER DEFAULT 0
         );
         CREATE TABLE IF NOT EXISTS professionals (
             id INTEGER PRIMARY KEY,
@@ -222,10 +245,14 @@ def init_db():
         "PRAGMA table_info(resources)").fetchall()}
     for column in ("eligibility", "what_to_bring", "intake_how",
                    "intake_hours", "cost", "waitlist", "languages",
-                   "accessibility"):
+                   "accessibility", "consecutive_failures", "audience"):
         if column not in existing:
-            db.execute("ALTER TABLE resources ADD COLUMN %s TEXT"
-                       % column)
+            if column == "consecutive_failures":
+                db.execute("ALTER TABLE resources ADD COLUMN %s"
+                           " INTEGER DEFAULT 0" % column)
+            else:
+                db.execute("ALTER TABLE resources ADD COLUMN %s TEXT"
+                           % column)
     db.commit()
     count = db.execute("SELECT COUNT(*) FROM resources").fetchone()[0]
     if count == 0:
@@ -244,6 +271,8 @@ def inject_helpers():
         "states": STATES,
         "can_show_address": can_show_address,
         "has_intake_contact": has_intake_contact,
+        "audience_names": audience_names,
+        "audiences": AUDIENCES,
         "tel_link": tel_link,
         "is_pro": bool(session.get("professional_id")),
         "pro_name": session.get("professional_name") or "",
@@ -254,8 +283,34 @@ def inject_helpers():
 
 
 def public_where():
-    """Only verified resources are shown to the public."""
-    return "status = 'verified'"
+    """Only verified or flagged resources are shown to the public.
+
+    A flagged listing stays visible — it only comes off the
+    public list after a second failed daily check (status
+    'removed'). A one-day blip never hides a good listing.
+    """
+    return "status IN ('verified', 'flagged')"
+
+
+def audience_list(resource):
+    """The audience codes a resource serves, as a list.
+
+    Blank means the resource serves anyone ("everyone"). A
+    resource tagged for a specific group matches that group's
+    filter; a resource tagged "everyone" matches every filter.
+    """
+    if resource is None:
+        return ["everyone"]
+    raw = (resource["audience"] or "").strip()
+    if not raw:
+        return ["everyone"]
+    codes = [c.strip() for c in raw.split(",") if c.strip()]
+    return codes or ["everyone"]
+
+
+def audience_names(resource):
+    """Display names for who a resource serves."""
+    return [AUDIENCES.get(code, code) for code in audience_list(resource)]
 
 
 def place_label(resource):
@@ -343,6 +398,7 @@ def search():
     city = (request.args.get("city") or "").strip()
     zip_code = (request.args.get("zip") or "").strip()
     category = (request.args.get("category") or "").strip()
+    audience = (request.args.get("audience") or "").strip()
     where = [public_where()]
     params = []
     if q:
@@ -371,9 +427,18 @@ def search():
         "SELECT * FROM resources WHERE " + " AND ".join(where)
         + " ORDER BY is_national DESC, state, county, city, name",
         params).fetchall()
+    if audience and audience in AUDIENCES:
+        # A resource matches when it is tagged for this group, or
+        # when it serves everyone.
+        rows = [r for r in rows
+                if audience in audience_list(r)
+                or "everyone" in audience_list(r)]
+    else:
+        audience = ""
     return render_template(
         "search.html", results=rows, q=q, state=state, county=county,
-        city=city, zip_code=zip_code, category=category)
+        city=city, zip_code=zip_code, category=category,
+        audience=audience)
 
 
 @app.route("/browse")
@@ -456,7 +521,7 @@ def resource_detail(resource_id):
     db = get_db()
     resource = db.execute(
         "SELECT * FROM resources WHERE id = ?", (resource_id,)).fetchone()
-    if resource is None or resource["status"] != "verified":
+    if resource is None or resource["status"] not in ("verified", "flagged"):
         return render_template("404.html"), 404
     return render_template(
         "resource.html", resource=resource, place=place_label(resource))
@@ -615,11 +680,97 @@ def admin():
     approved_pros = db.execute(
         "SELECT * FROM professionals WHERE approved = 1"
         " ORDER BY name").fetchall()
+    removed = db.execute(
+        "SELECT * FROM resources WHERE status = 'removed'"
+        " ORDER BY name").fetchall()
+    removed_log = db.execute(
+        "SELECT * FROM removed_log ORDER BY removed_at DESC LIMIT 50"
+        ).fetchall()
+    candidates = db.execute(
+        "SELECT * FROM new_candidates ORDER BY reviewed, created_at DESC"
+        ).fetchall()
     return render_template(
         "admin.html", resources=resources, reports=reports,
         checks=checks, counts={row["status"]: row["n"] for row in counts},
         pending=pending, approved_pros=approved_pros,
+        removed=removed, removed_log=removed_log,
+        candidates=candidates,
         using_turso=dbmod.using_turso())
+
+
+@app.route("/admin/resource/<int:resource_id>/remove", methods=["POST"])
+@admin_required
+def admin_resource_remove(resource_id):
+    """Owner removes a listing by hand — for example when a
+    professional reports the phone disconnected or the place
+    closed. The row stays, and the removal is logged so the
+    listing can come back if the place reopens."""
+    db = get_db()
+    row = db.execute("SELECT * FROM resources WHERE id = ?",
+                     (resource_id,)).fetchone()
+    if row is None:
+        return redirect(url_for("admin"))
+    reason = (request.form.get("reason") or "").strip() \
+        or "Removed by owner"
+    db.execute("UPDATE resources SET status = 'removed',"
+               " consecutive_failures = 0 WHERE id = ?", (resource_id,))
+    existing = db.execute(
+        "SELECT id FROM removed_log WHERE resource_id = ?"
+        " AND restored_at IS NULL", (resource_id,)).fetchone()
+    if existing is None:
+        db.execute(
+            "INSERT INTO removed_log (resource_id, name, reason,"
+            " removed_at) VALUES (?, ?, ?, date('now'))",
+            (resource_id, row["name"], reason))
+    db.commit()
+    return redirect(url_for("admin"))
+
+
+@app.route("/admin/resource/<int:resource_id>/restore", methods=["POST"])
+@admin_required
+def admin_resource_restore(resource_id):
+    """Owner puts a removed listing back on the public list."""
+    db = get_db()
+    db.execute("UPDATE resources SET status = 'verified',"
+               " consecutive_failures = 0 WHERE id = ?",
+               (resource_id,))
+    db.execute(
+        "UPDATE removed_log SET restored_at = date('now')"
+        " WHERE resource_id = ? AND restored_at IS NULL",
+        (resource_id,))
+    db.commit()
+    return redirect(url_for("admin"))
+
+
+@app.route("/admin/candidate/add", methods=["POST"])
+@admin_required
+def admin_candidate_add():
+    db = get_db()
+    name = (request.form.get("name") or "").strip()
+    if not name:
+        return redirect(url_for("admin"))
+    import check_resources
+    check_resources.add_candidate(
+        db,
+        name=name,
+        category=(request.form.get("category") or "other").strip(),
+        city=(request.form.get("city") or "").strip(),
+        county=(request.form.get("county") or "").strip(),
+        state=(request.form.get("state") or "").strip().upper(),
+        source_url=(request.form.get("source_url") or "").strip(),
+        notes=(request.form.get("notes") or "").strip())
+    return redirect(url_for("admin"))
+
+
+@app.route("/admin/candidate/<int:candidate_id>/reviewed",
+           methods=["POST"])
+@admin_required
+def admin_candidate_reviewed(candidate_id):
+    db = get_db()
+    db.execute("UPDATE new_candidates SET reviewed = 1 WHERE id = ?",
+               (candidate_id,))
+    db.commit()
+    return redirect(url_for("admin"))
 
 
 @app.route("/admin/professional/<int:pro_id>/approve", methods=["POST"])
@@ -660,8 +811,8 @@ def admin_run_check():
         flash("Checker not installed yet.")
         return redirect(url_for("admin"))
     result = check_resources.run_check()
-    flash("Daily check done: %(checked)d checked, %(flagged)d flagged."
-          % result)
+    flash("Daily check done: %(checked)d checked, %(flagged)d flagged,"
+          " %(removed)d removed, %(restored)d restored." % result)
     return redirect(url_for("admin"))
 
 

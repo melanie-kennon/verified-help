@@ -4,6 +4,7 @@ python3 test_app.py
 Uses a throwaway database file. Never touches the live site.
 """
 
+import json
 import os
 import sys
 
@@ -17,6 +18,14 @@ import app as appmod  # noqa: E402
 import db as dbmod  # noqa: E402
 import seed as seedmod  # noqa: E402
 import check_resources  # noqa: E402
+
+# The seed file is the source of truth for how many resources the
+# directory holds; counts below are computed from it so the suite
+# stays green as the seed grows instead of hard-coding a number.
+SEED_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                         "seed_resources.json")
+with open(SEED_PATH) as _seed_file:
+    SEED_COUNT = len(json.load(_seed_file))
 
 appmod.DB_PATH = TEST_DB
 appmod.app.config["TESTING"] = True
@@ -161,17 +170,50 @@ check("home shows Crisis Text Line", b"Crisis Text Line" in r.data)
 with appmod.app.app_context():
     db = appmod.get_db()
     count = db.execute("SELECT COUNT(*) FROM resources").fetchone()[0]
-    check("seed has 40 resources", count == 40)
+    check("seed loaded every resource", count == SEED_COUNT)
     national = db.execute(
         "SELECT COUNT(*) FROM resources WHERE is_national = 1"
         ).fetchone()[0]
     check("seed has 6 national lifelines", national == 6)
+    nc_counties = db.execute(
+        "SELECT COUNT(DISTINCT county) FROM resources"
+        " WHERE state = 'NC' AND is_national = 0 AND county != ''"
+        ).fetchone()[0]
+    check("every NC county has a local resource", nc_counties == 100)
+    no_audience = db.execute(
+        "SELECT COUNT(*) FROM resources"
+        " WHERE audience IS NULL OR audience = ''").fetchone()[0]
+    check("every seed entry is tagged with who it serves",
+          no_audience == 0)
+    second_harvest = db.execute(
+        "SELECT COUNT(DISTINCT county) FROM resources"
+        " WHERE name = 'Second Harvest Food Bank of Northwest NC'"
+        ).fetchone()[0]
+    check("a regional food bank keeps one row per county it serves",
+          second_harvest >= 3)
+    vaya = db.execute(
+        "SELECT COUNT(DISTINCT county) FROM resources"
+        " WHERE name = 'Vaya Health - Behavioral Health Crisis Line'"
+        ).fetchone()[0]
+    check("a regional crisis line keeps one row per county it serves",
+          vaya >= 3)
 
 # Seed loader is safe to re-run: nothing new is added.
 with appmod.app.app_context():
     db = appmod.get_db()
     added, skipped = seedmod.load_seed(db)
-    check("re-running seed adds nothing", added == 0 and skipped == 40)
+    check("re-running seed adds nothing",
+          added == 0 and skipped == SEED_COUNT)
+
+# Filtering by who a resource serves, alone and with a category.
+r = client.get("/search?audience=children")
+check("audience filter loads", r.status_code == 200)
+check("audience filter shows a children entry",
+      b"Southeastern Community Action Partnership - Head Start" in r.data)
+r = client.get("/search?audience=seniors&category=food")
+check("audience plus category filter loads", r.status_code == 200)
+check("audience plus category filter shows a senior food entry",
+      b"Golden Harvest Food Bank" in r.data)
 
 # --- test resources: a normal one, a DV one with an address, and a
 # hidden-address one -----------------------------------------------
@@ -350,20 +392,28 @@ with appmod.app.app_context():
     db = appmod.get_db()
     row = db.execute("SELECT * FROM resource_checks").fetchone()
     check("check run is recorded", row is not None)
-    check("check counted the resources", row["total"] == 43)
+    # At this point the database holds the seed plus the three test
+    # resources added above; the check counts all of them.
+    expected_total = db.execute(
+        "SELECT COUNT(*) FROM resources").fetchone()[0]
+    check("check counted the resources", row["total"] == expected_total)
     check("check flagged nothing", row["flagged"] == 0)
+    # A dead-site run flags every resource that has a website.
+    expected_flagged = db.execute(
+        "SELECT COUNT(*) FROM resources"
+        " WHERE website IS NOT NULL AND website != ''").fetchone()[0]
 
 # The checker flags a site that does not answer.
 result = check_resources.run_check(
     db_path=TEST_DB, fetch=lambda url: False)
-check("checker flags dead websites", result["flagged"] == 36)
+check("checker flags dead websites", result["flagged"] == expected_flagged)
 with appmod.app.app_context():
     db = appmod.get_db()
     flagged = db.execute(
         "SELECT COUNT(*) FROM resources WHERE status = 'flagged'"
         ).fetchone()[0]
     check("flagged resources are marked in the database",
-          flagged == 36)
+          flagged == expected_flagged)
 
 # The admin section logged the professional out (session.clear on
 # admin logout), so log back in before the intake page checks.
@@ -429,6 +479,217 @@ r = client.get("/resource/%d" % intake_id)
 check("intake page shows the how-to-get-help section",
       b"How to get help" in r.data)
 check("intake page shows intake cost", b"Cost: Free" in r.data)
+
+# --- audience filter: type of help AND who it is for --------------------
+# The checker tests above flagged the website listings; clear the
+# flags first so the searches below see the whole directory.
+check_resources.run_check(db_path=TEST_DB, fetch=lambda url: True)
+
+r = client.get("/search?audience=seniors")
+check("seniors filter finds the senior transit service",
+      b"Aging, Disability" in r.data)
+check("seniors filter hides the adults-only shelter",
+      b"Weaver House" not in r.data)
+check("seniors filter keeps the everyone lifelines",
+      b"988 Suicide" in r.data)
+
+r = client.get("/search?audience=children")
+check("children filter hides the seniors-only transit service",
+      b"Aging, Disability" not in r.data)
+check("children filter keeps the everyone lifelines",
+      b"988 Suicide" in r.data)
+
+r = client.get("/search?category=transport&audience=seniors")
+check("transport for seniors finds ADTS",
+      b"Aging, Disability" in r.data)
+
+r = client.get("/search?category=food&audience=children")
+check("food for children finds the everyone pantry",
+      b"Greensboro Urban Ministry" in r.data)
+check("food for children hides the families-only pantry",
+      b"Rockingham HOPE" not in r.data)
+
+with appmod.app.app_context():
+    db = appmod.get_db()
+    adts = db.execute(
+        "SELECT id FROM resources WHERE name LIKE 'Aging, Disability%'"
+        ).fetchone()
+r = client.get("/resource/%d" % adts["id"])
+check("resource page shows who it serves",
+      b"Who it serves" in r.data and b"Seniors" in r.data)
+
+# --- daily update: flag, remove after two failed days, restore --------
+
+stale_id = add_resource(
+    name="Stale Pantry", website="https://stale-pantry.example",
+    address="1 Old Rd")
+blip_id = add_resource(
+    name="Blip Pantry", website="https://blip-pantry.example",
+    address="2 New Rd")
+
+
+def stale_only(url):
+    return "stale-pantry.example" not in url
+
+
+def blip_only(url):
+    return "blip-pantry.example" not in url
+
+
+# Day one: stale site dead once — flagged, still on the public list.
+result = check_resources.run_check(db_path=TEST_DB, fetch=stale_only)
+check("first failed day flags but does not remove",
+      result["flagged"] >= 1 and result["removed"] == 0)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT status FROM resources WHERE id = ?",
+                     (stale_id,)).fetchone()
+    check("stale listing is flagged after day one",
+          row["status"] == "flagged")
+r = client.get("/resource/%d" % stale_id)
+check("flagged listing is still visible after day one",
+      r.status_code == 200)
+
+# Day two: still dead — off the public list, kept in the removed log.
+result = check_resources.run_check(db_path=TEST_DB, fetch=stale_only)
+check("second failed day removes the listing", result["removed"] == 1)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT status FROM resources WHERE id = ?",
+                     (stale_id,)).fetchone()
+    check("stale listing is removed after day two",
+          row["status"] == "removed")
+    log = db.execute(
+        "SELECT * FROM removed_log WHERE resource_id = ?",
+        (stale_id,)).fetchone()
+    check("removal is logged with a reason and date",
+          log is not None and log["reason"] and log["removed_at"])
+    check("removed row is kept, not deleted",
+          db.execute("SELECT COUNT(*) FROM resources WHERE id = ?",
+                     (stale_id,)).fetchone()[0] == 1)
+r = client.get("/resource/%d" % stale_id)
+check("removed listing is not visible to professionals",
+      r.status_code == 404)
+r = client.get("/search?q=Stale")
+check("removed listing is not in search results",
+      b"Stale Pantry" not in r.data)
+
+# The place reopens: its site answers again, and it comes back.
+result = check_resources.run_check(db_path=TEST_DB, fetch=lambda url: True)
+check("reopened listing is restored", result["restored"] >= 1)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT status FROM resources WHERE id = ?",
+                     (stale_id,)).fetchone()
+    check("restored listing is verified again",
+          row["status"] == "verified")
+    log = db.execute(
+        "SELECT * FROM removed_log WHERE resource_id = ?",
+        (stale_id,)).fetchone()
+    check("removed log records when it came back",
+          log["restored_at"] is not None)
+r = client.get("/resource/%d" % stale_id)
+check("restored listing is visible again", r.status_code == 200)
+
+# A one-day network blip never hides a good listing.
+result = check_resources.run_check(db_path=TEST_DB, fetch=blip_only)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT status FROM resources WHERE id = ?",
+                     (blip_id,)).fetchone()
+    check("one failed day only flags the blip listing",
+          row["status"] == "flagged")
+result = check_resources.run_check(db_path=TEST_DB, fetch=lambda url: True)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT status FROM resources WHERE id = ?",
+                     (blip_id,)).fetchone()
+    check("blip listing is verified again the next day",
+          row["status"] == "verified")
+    check("blip listing was never removed",
+          db.execute("SELECT COUNT(*) FROM removed_log WHERE"
+                     " resource_id = ?", (blip_id,)).fetchone()[0] == 0)
+
+# The check itself failing (network trouble) changes nothing.
+def _raise(url):
+    raise RuntimeError("no network")
+
+
+with appmod.app.app_context():
+    db = appmod.get_db()
+    before = db.execute("SELECT status, consecutive_failures"
+                        " FROM resources WHERE id = ?",
+                        (blip_id,)).fetchone()
+check_resources.run_check(db_path=TEST_DB, fetch=_raise)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    after = db.execute("SELECT status, consecutive_failures"
+                       " FROM resources WHERE id = ?",
+                       (blip_id,)).fetchone()
+    check("network trouble changes nothing",
+          after["status"] == before["status"]
+          and after["consecutive_failures"]
+          == before["consecutive_failures"])
+
+# --- new candidates and owner remove / restore ---------------------------
+
+with appmod.app.app_context():
+    db = appmod.get_db()
+    check_resources.add_candidate(
+        db, name="Tiny Church Pantry", category="food",
+        city="Eden", county="Rockingham", state="NC",
+        source_url="https://example.org/tiny-pantry",
+        notes="Found in a community guide; check before listing.")
+
+r = client.post("/admin/login",
+                data={"password": "owner-test-password"},
+                follow_redirects=True)
+check("owner logs in for candidate review", b"Admin" in r.data)
+check("admin page shows the new candidate",
+      b"Tiny Church Pantry" in r.data)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    cand = db.execute(
+        "SELECT id FROM new_candidates WHERE name = ?",
+        ("Tiny Church Pantry",)).fetchone()
+r = client.post("/admin/candidate/%d/reviewed" % cand["id"],
+                follow_redirects=True)
+check("candidate can be marked reviewed",
+      b"Tiny Church Pantry" in r.data)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    cand = db.execute(
+        "SELECT reviewed FROM new_candidates WHERE name = ?",
+        ("Tiny Church Pantry",)).fetchone()
+    check("candidate is marked reviewed in the database",
+          cand["reviewed"] == 1)
+
+# Owner removes a listing by hand (disconnected phone, place closed)
+# and can put it back.
+r = client.post("/admin/resource/%d/remove" % blip_id,
+                data={"reason": "Phone disconnected"},
+                follow_redirects=True)
+check("owner can remove a listing", b"Blip Pantry" in r.data)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT status FROM resources WHERE id = ?",
+                     (blip_id,)).fetchone()
+    check("hand-removed listing is removed", row["status"] == "removed")
+    log = db.execute(
+        "SELECT * FROM removed_log WHERE resource_id = ?"
+        " AND reason = 'Phone disconnected'",
+        (blip_id,)).fetchone()
+    check("hand removal is logged with the owner's reason",
+          log is not None)
+r = client.post("/admin/resource/%d/restore" % blip_id,
+                follow_redirects=True)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT status FROM resources WHERE id = ?",
+                     (blip_id,)).fetchone()
+    check("owner can restore a removed listing",
+          row["status"] == "verified")
+client.get("/admin/logout")
 
 # --- how it works page ---------------------------------------------------------
 

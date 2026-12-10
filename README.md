@@ -12,14 +12,44 @@ Domestic violence entries **never** show a street address anywhere on this site:
 
 If you are in danger right now, call **911**. If you feel overwhelmed, call or text **988**.
 
+## Who it is for
+
+Verified Help is for professionals only: social workers, addiction counselors, and other professionals who find help **for** a person they are trying to help. It is not for individuals to pull up themselves.
+
+Professionals sign up with their name, organization, work email, and role. The owner (Melanie) reviews every request by hand and approves it in the admin page — no account can see the directory until it is approved. Everyone else sees only a landing page explaining who the directory is for and how to request access. No resources are ever shown to a logged-out visitor, and the sitemap lists public pages only.
+
 ## How it works
 
-- **Home page** — search by state, county, city, or ZIP code, plus a category filter. National help lines that work anywhere in the US are always shown.
+- **Home page** — for approved professionals: search by state, county, city, or ZIP code, plus two filters: the kind of help (food, shelter, medical care, education, financial help, and more) and who it is for (children, adults, seniors, women and children, families, veterans, people with disabilities, immigrants, or anyone). National help lines that work anywhere in the US are always shown.
 - **Browse** — State → County → City. National lifelines are listed on every page because they work everywhere.
 - **Resource pages** — a Verified badge, the verified-on and last-checked dates, phone as a tap-to-call link, and a website link when there is one. Addresses are hidden for domestic violence entries and for any resource marked `hide_address`.
-- **Report a problem** — every resource has a report button. Reports go to the owner to check and fix.
-- **Admin** (`/admin`) — the owner only. Sees all listings, visitor reports, and daily check history, and can run the daily check now.
-- **Daily check** (`check_resources.py`) — checks every verified listing's website once a day. A site that stops answering gets flagged for review; nothing is ever deleted.
+- **How to get help** — every resource page shows what it takes to actually get help: who can use it, what to bring, how intake works, intake hours, cost, waitlist, languages, and accessibility. Everything shown comes from what the organization itself publishes. Where it does not say, the page says "Call to ask" — nothing is guessed.
+- **Report a problem** — every resource has a report button (approved professionals only). Reports go to the owner to check and fix.
+- **Admin** (`/admin`) — the owner only. Sees all listings, access requests waiting for approval, visitor reports, daily check history, removed listings, and new candidates — and can run the daily check now.
+- **Daily check** (`check_resources.py`) — see "Keeping the list fresh" below.
+
+## Coverage (Dec 9, 2026 expansion)
+
+**1,055 resources** in the seed, all verified from real sources on Dec 9, 2026 — nothing invented. 6 national lifelines, plus local entries in 5 states:
+
+- **North Carolina: 610 entries, all 100 counties covered.** Every county has at least its DSS office. The deepest counties are Buncombe (16), Craven (15), Rockingham (15), Vance (15), and Wake (15). Five counties still have only their DSS office so far — Davidson, Davie, Person, Randolph, Surry — and several more have only DSS plus one food bank; those are the next research pass (see `GAPS.md`).
+- **Virginia: 84 entries, 27 of 133 counties/cities.** **South Carolina: 122 entries, 29 of 46 counties.** **Tennessee: 127 entries, 24 of 95 counties.** **Georgia: 106 entries, 21 of 159 counties.** Those four states are partial — the next passes keep going county by county.
+- **By kind of help:** food 280, shelter 96, domestic violence support 156, mental health 113, legal aid 68, jobs 44, utility help 37, addiction treatment 30, childcare 17, clothing 11, transport 5, other (mostly DSS offices) 198.
+- **By who it serves:** every entry carries an audience tag (children, adults, seniors, women and children, families, veterans, people with disabilities, immigrants, or everyone), derived only from what the organization itself says it serves; county/state social-services agencies are tagged "everyone". Professionals can filter by kind of help **and** who it is for.
+- **Intake details:** 951 of the 1,055 entries carry at least one verified intake field (eligibility, what to bring, how intake works, intake hours, cost, waitlist, languages, accessibility). Where the organization does not publish a detail, the page says "Call to ask" — never a guess.
+- **Domestic violence rule, applied to all 156 DV entries:** no street address, ever. Every DV entry has a real intake contact (hotline, text line, website, or public email). The three Tennessee Family Justice Centers shipped with street addresses in the research files; those addresses were stripped before merge to match the existing Guilford County Family Justice Center, which lists city + phone only.
+- **One row per county:** a regional organization that serves several counties (a food bank, a crisis line) has one row per county it serves, so the county filter finds it everywhere it operates. The seed loader's duplicate key is name + phone + county.
+
+## Keeping the list fresh — the daily process
+
+Places in this field open, close, move, and change numbers all the time, so the list is checked every day and old listings fall away:
+
+- **One failed day:** a listing whose website does not answer is flagged, but it stays on the public list. A one-day network blip never hides a good listing.
+- **Two failed days in a row:** the listing comes off the public list (status `removed`). The row is never deleted — the removal goes into the removed log with the reason and the date, so the listing can come back if the place reopens.
+- **A place that reopens:** removed listings are still checked every day. If the website answers again, the listing comes back as verified and the removed log records when it was restored.
+- **Disconnected phones and confirmed closures:** the checker cannot call a phone number, so those come off through a professional's report ("Report a problem" → reason "closed") and the owner removing the listing by hand from the admin page. It goes into the same removed log with the owner's reason.
+- **New listings:** new places are found during research passes — new 211 entries, new food bank partners, small outfits found in community guides — and logged in the new-candidates table (`check_resources.add_candidate()` or the form on the admin page). The owner reviews each candidate and adds it to the directory if it is real. Small organizations count: church food pantries, tiny nonprofits, mutual-aid groups, community closets, and small local ministries all belong here when they can be verified from a real source.
+- **Last-checked date:** every listing shows its last-checked date, and the daily check runs over the whole list (verified, flagged, and removed) every time.
 
 ## The name
 
@@ -75,7 +105,7 @@ python3 test_turso_path.py
 - `app.py` — the Flask app: pages, search, browse, reports, admin, robots/sitemap.
 - `config.py` — brand name, the 12 categories, the 50 states + DC.
 - `db.py` — database connection: Turso when `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` are set, local SQLite otherwise. Lazy — nothing connects at import time.
-- `seed.py` + `seed_resources.json` — the seed loader and the seed: 6 national lifelines + 34 real North Carolina resources (Rockingham County and Eden first). `SOURCES.md` lists every source; `GAPS.md` lists what could not be verified yet.
+- `seed.py` + `seed_resources.json` — the seed loader and the seed: 6 national lifelines + 1,049 local resources across NC, VA, SC, TN, and GA (see "Coverage" above). `SOURCES.md` lists every source family; `GAPS.md` lists what could not be verified yet. The loader is idempotent on name + phone + county, so a regional org keeps one row per county it serves.
 - `check_resources.py` — the daily checker.
 - `templates/` — the pages. `base.html` carries the crisis banner on every page.
 - `render.yaml` — Render service definition (free plan).

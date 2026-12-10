@@ -19,23 +19,28 @@ Everything below is something that could NOT be verified on 2026-12-09, or a pla
 - **Cooperative Christian Ministries, Eden:** sources disagree on whether the pantry is Thursday only (FindHelp, reviewed Nov 12, 2026) or Wednesday and Thursday (Cone Health guide). The seed file uses Thursday only. Call to confirm.
 - **Rockingham HOPE Food Pantry:** appointment-based; no fixed public hours. That is stated in the entry, but the appointment process itself (how to book, what ID to bring) was not verified in detail.
 
-## Counties with thin coverage
+## Counties with thin coverage (after the Dec 9, 2026 expansion)
 
-- **Caswell County:** only the county DSS office is verified so far. No verified food pantry, clothing closet, shelter, mental health, or addiction entry for Caswell yet. County Outreach Ministry in Yanceyville (225 Third Street) was mentioned in one directory but could not be verified — phone and hours unconfirmed.
-- **Stokes County:** only the county DSS office is verified so far. No verified food pantry, shelter, mental health, or addiction entry for Stokes yet. Stokes County DSS runs the Crisis Intervention Program for heating/cooling emergencies, which is noted in the DSS entry.
-- **Person County:** only the county DSS office is verified so far, plus the RHA mobile crisis team that covers Person County. No verified food pantry, shelter, or clothing entry for Person yet. Person County lists a "Safe Haven" domestic violence program at (336) 599-SAFE in an old (2011) county resource sheet — that number could not be verified as current and was NOT included.
-- **Alamance County:** shelter and food are covered (Allied Churches, Community Services Agency), but no verified Alamance-specific mental health, addiction, domestic violence, legal aid, or jobs entry yet. Alamance DSS itself was not verified in this pass.
-- **Forsyth County:** only the Second Harvest warehouse is listed. No verified Forsyth pantry, shelter, or DSS entry yet, even though Winston-Salem is the nearest big city to Eden.
-- **Guilford County:** food, shelter, DSS, DV, legal aid, and jobs are covered, but no verified Guilford-specific mental health or addiction clinic entry yet (only the statewide/national crisis lines and the Vaya/RHA teams that cover the wider region).
+All 100 NC counties now have at least their DSS office, but depth varies a lot. The thinnest counties are the next research pass — a county with only its DSS office has no verified food pantry, shelter, DV program, or clinic in the directory yet:
 
-## Categories with no verified entry yet
+- **DSS office only (1 entry): Davidson, Davie, Person, Randolph, Surry.** These five Piedmont counties got DSS offices but almost nothing else verified in the expansion pass. Person County's "Safe Haven" DV number (336) 599-SAFE from a 2011 sheet is still unverified — NOT included.
+- **DSS + one food bank only (2 entries): Anson, Cabarrus, Caswell, Lincoln, Montgomery, Richmond, Stokes, and others.** No verified local pantry, shelter, DV program, mental-health, or addiction entry yet. (Caswell's County Outreach Ministry in Yanceyville, 225 Third Street, was mentioned in one directory but could not be verified — phone and hours unconfirmed.)
+- **Thin coastal counties:** Hyde (3 entries) and Tyrrell — no verified local DV program or general shelter in either.
+- **Shelter gaps in NC:** no verified general (non-DV) shelter in Granville beyond Harbor House Ministries, none in Warren, Franklin, Chatham, Lee, Harnett beyond Beacon (Dunn), Wayne, Greene, Lenoir, Martin, Halifax, Northampton, Hertford, Gates, or Bertie. Rockingham County itself still has no verified homeless shelter.
+- **Warren County:** no verified small organization at all — covered only by DSS + food bank + DV + LME/MCO + legal aid. Gates, Bertie, Northampton, Hertford, and Martin have no verified local pantry or shelter (nearest are the regional food bank and DV programs).
 
-- **Childcare:** no verified childcare help entry for any county in scope yet. NC DHHS child care subsidy is mentioned inside the DSS entries, but there is no standalone childcare resource (for example, a Child Care Resource & Referral office) verified.
-- **Clothing:** only one entry — the Salvation Army Family Store in Reidsville (a low-cost shop, not a free clothing closet). No verified free clothing closet in Eden, Greensboro, Burlington, or the smaller counties yet. Help, Inc. and the Salvation Army both mention clothing help for their own clients, but no standalone free clothing program was verified.
-- **Shelter (homeless):** only two entries — Weaver House (Greensboro, adults) and Allied Churches (Burlington, men/women/families). No verified homeless shelter in Rockingham County itself yet. The Salvation Army of Rockingham County mentions emergency shelter "when available," but no bed count, intake hours, or confirmed current availability was found.
-- **Utility help:** only one entry — Salvation Army Eden. The county DSS offices run LIEAP and the Crisis Intervention Program, but the current LIEAP application window, income limits, and funding status were not verified for any county in this pass.
-- **Jobs:** only two NCWorks centers. No verified Rockingham-specific job training, resume, or re-entry program beyond NCWorks yet.
-- **Transport:** only one entry — ADTS (Rockingham County). No verified public transit entry for Guilford (GTA / PART), Alamance (ACTA / Link Transit), Caswell, Stokes, or Person yet.
+## Categories with thin or missing coverage
+
+Every category now has verified entries, but several are thin and uneven by state:
+
+- **Transport: only 5 entries, all in NC.** No verified transport entry in VA, SC, TN, or GA yet. No verified public transit entry for Guilford (GTA / PART), Alamance (ACTA / Link Transit), Caswell, Stokes, or Person yet.
+- **Clothing: only 11 entries total** (7 in NC, 2 in VA, 1 each in SC, TN, GA). Most clothing help is folded into shelter/food entries; standalone free clothing closets (e.g. UCM Rocky Mount, Smithfield Rescue Mission Clothing Barn, Hannah's Closet in Roanoke Rapids, With Love From Jesus / Community of Hope Ministries in Raleigh/Garner) were not verified well enough to list separately.
+- **Addiction treatment: 30 entries total, only 9 in NC** — the NC Piedmont pass found no new mental-health or addiction clinics at all, and NC Coastal found only 1 addiction entry. SAMHSA FindTreatment.gov listings per county are the next pass.
+- **Mental health: 113 entries, but 0 new in the NC Piedmont pass** and only 1 in South Carolina. Most SC mental-health help is still only via the statewide mobile crisis line.
+- **Utility help: 37 entries, but 0 new in NC Piedmont and NC Central**, and only 1 in SC. DSS offices are the fallback for LIEAP/energy help; the current LIEAP application window, income limits, and funding status were not verified for any county.
+- **Childcare: 17 entries** (14 NC, 1 VA, 2 TN, 0 SC, 0 GA). No verified standalone childcare entry in SC or GA yet.
+- **Jobs: 44 entries** (16 NC, 3 VA, 14 SC, 1 TN, 10 GA). Tennessee has only 1 jobs entry.
+- **Legal aid: 68 entries, but only 2 in GA and 3 in SC.**
 
 ## Places mentioned but NOT verified — do not add without checking
 
@@ -47,11 +52,28 @@ Everything below is something that could NOT be verified on 2026-12-09, or a pla
 - **The Lord's Pantry, Eden** — appears in an old (2013) United Way guide; no current phone, address, or hours verified.
 - **LOT 2540, Eden** — appears in an old United Way guide; no current details verified.
 - **Person County Safe Haven** (domestic violence) — (336) 599-SAFE appears only in a 2011 county resource sheet. Do not publish until the number is confirmed as live.
-- **Family Service of the Piedmont — High Point office** — hotline (336) 889-7273 is well documented, but it was left out of this seed because the scope was Rockingham + Guilford first; it is a real program and should be added in the next pass (hotline only, no shelter address).
 
-## Other states
+## Other states — partial coverage (after the Dec 9, 2026 expansion)
 
-- **All 49 states besides North Carolina:** no state-level entries yet. The national lifelines (988, SAMHSA, National DV Hotline, 211, Crisis Text Line, FindTreatment.gov) cover all states, but no state-specific or county-level entries exist outside NC. That is the biggest gap overall and the main work for the next passes: one state at a time, same verification rule.
+- **Virginia: 84 entries, 27 of 133 counties + independent cities.** Not covered: Harrisonburg/Rockingham, Blacksburg/Montgomery, the NC-border counties (Grayson, Carroll, Mecklenburg, Brunswick, Greensville, Southampton), and most others. No verified standalone addiction, utility-help, or transport entry in VA yet.
+- **South Carolina: 122 entries, 29 of 46 counties.** 17 counties have no standalone entry. No verified clothing, childcare, or transport entry in SC yet.
+- **Tennessee: 127 entries, 24 of 95 counties.** 71 counties not covered. Only 1 addiction entry, 1 jobs entry, 1 clothing entry, and no transport entry.
+- **Georgia: 106 entries, 21 of 159 counties.** 138 counties uncovered. No verified addiction, childcare, or transport entry in GA yet.
+- **All other 45 states:** no entries yet at all. The national lifelines cover them, but no state or county entries exist outside NC, VA, SC, TN, and GA. That remains the biggest gap overall and the main work for the next passes: one state at a time, same verification rule.
+
+## Conflicts and items flagged during the expansion pass
+
+- **Trillium Health Resources crisis line (NC, eastern counties):** Trillium's own materials and most directories list the Access to Care / crisis line as **1-877-685-2415** (used in the seed file, with main office 866-998-2597 in the description). One current ECU Health sheet lists **1-888-302-0738** as the crisis line instead. Worth a live check.
+- **Dorcas Ministries (Cary/Wake) hours conflict:** FindHelp (reviewed Dec 4, 2026) says pantry Mon–Fri 9–3, Sat 10–2; another source says Mon–Fri 10–12:30. The seed file uses the FindHelp hours; flag for re-check.
+- **DSS hours:** verified for only 7 of the 25 Central-region NC counties (Wake, Durham, Granville, Vance, Warren, Franklin, Orange). Hours are `null` for the other 18 — the NC DHHS directory they were verified from was last updated 2020-01-09. Confirm hours per county on refresh.
+- **Safe Space (Franklin County) phone:** the seed file uses 919-497-5599 from the organization's own Oct 2026 Facebook post; older listings show 919-497-5444 (superseded).
+- **Vance County DSS address:** the seed file uses the current 500 N Beckford Dr address, not the older 350 Ruin Creek Rd. **Orange County DSS:** uses NCDHHS's 113 Mayo St, Hillsborough.
+- **MANNA FoodBank (Asheville/Buncombe):** headquarters moved after Hurricane Helene — the seed file uses the current Mills River address (99 Broadpointe Dr). Old Asheville addresses still circulate in directories.
+- **Raleigh Rescue Mission and Families Moving Forward (Durham):** website left `null` (inferred URLs were not verified). Both have verified phone and address.
+- **Roanoke-Chowan SAFE (Ahoskie/Hertford):** no verified current website (website `null`, sourced to WomensLaw.org); hotline 252-332-1933 verified via the NC DV directory.
+- **Tennessee Family Justice Centers (Memphis, Knoxville, Chattanooga):** these are public walk-in intake offices, not confidential shelters, and their street addresses are published. The seed file strips the addresses anyway (phone + website only) under Melanie's absolute DV no-address rule, matching the existing Guilford County Family Justice Center precedent. A professional can call the center to get the address.
+- **Citizens Against Domestic Violence (Warren County):** hotline disconnected, shelter closed per 2014 reporting — NOT included. Infinite Possibilities covers Warren now.
+- **Christian Fellowship Home (Rocky Mount halfway house):** phone known but address unverified — NOT included. **Reach Out Crisis Pregnancy Center (Sanford):** address/phone noted but source URL not confirmed — NOT included.
 
 ## Verification process gaps
 

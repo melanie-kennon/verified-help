@@ -3,8 +3,14 @@
 Loads seed_resources.json (a JSON array of resources, same schema
 as the resources table minus id) into the database. Safe to run
 more than once: a resource is only added when no resource with
-the same name and phone is already there, so re-running it after
-the seed file grows just adds the new entries.
+the same name, phone, and county is already there, so re-running
+it after the seed file grows just adds the new entries.
+
+The key is name + phone + county, not name + phone alone: a
+regional organization (a food bank, a crisis line) serves many
+counties and keeps one row per county it serves, so the county
+filter finds it everywhere it operates. A true duplicate — same
+org, same phone, same county — is still skipped.
 
 The bigger state-by-state seed files are merged into
 seed_resources.json later — this loader does not change, only
@@ -29,8 +35,42 @@ RESOURCE_FIELDS = [
     "city", "county", "state", "zip", "hours", "verified_on",
     "last_checked", "status", "source", "is_national", "hide_address",
     "eligibility", "what_to_bring", "intake_how", "intake_hours",
-    "cost", "waitlist", "languages", "accessibility",
+    "cost", "waitlist", "languages", "accessibility", "audience",
 ]
+
+
+def _ensure_schema(db):
+    """Create the resources table (and add any missing columns) so
+    `python3 seed.py` works on a fresh or older local database,
+    the same way the app's init_db does on first use. The app
+    imports this module, so this cannot import the app."""
+    db.execute(
+        "CREATE TABLE IF NOT EXISTS resources ("
+        " id INTEGER PRIMARY KEY,"
+        " name TEXT NOT NULL,"
+        " category TEXT NOT NULL,"
+        " description TEXT, phone TEXT, website TEXT, address TEXT,"
+        " city TEXT, county TEXT, state TEXT, zip TEXT, hours TEXT,"
+        " verified_on TEXT, last_checked TEXT,"
+        " status TEXT DEFAULT 'verified', source TEXT,"
+        " is_national INTEGER DEFAULT 0, hide_address INTEGER DEFAULT 0,"
+        " eligibility TEXT, what_to_bring TEXT, intake_how TEXT,"
+        " intake_hours TEXT, cost TEXT, waitlist TEXT, languages TEXT,"
+        " accessibility TEXT, consecutive_failures INTEGER DEFAULT 0,"
+        " audience TEXT)")
+    existing = {row[1] for row in db.execute(
+        "PRAGMA table_info(resources)").fetchall()}
+    for column in ("eligibility", "what_to_bring", "intake_how",
+                   "intake_hours", "cost", "waitlist", "languages",
+                   "accessibility", "consecutive_failures", "audience"):
+        if column not in existing:
+            if column == "consecutive_failures":
+                db.execute("ALTER TABLE resources ADD COLUMN %s"
+                           " INTEGER DEFAULT 0" % column)
+            else:
+                db.execute("ALTER TABLE resources ADD COLUMN %s TEXT"
+                           % column)
+    db.commit()
 
 
 def load_seed(db=None, seed_path=None):
@@ -45,6 +85,7 @@ def load_seed(db=None, seed_path=None):
     if db is None:
         db = dbmod.connect(DB_PATH)
         own_db = True
+        _ensure_schema(db)
     try:
         with open(seed_path) as f:
             entries = json.load(f)
@@ -53,12 +94,16 @@ def load_seed(db=None, seed_path=None):
         skipped = 0
         for entry in entries:
             # Normalize missing values to "" so the duplicate check
-            # works: a NULL phone would never match (NULL = NULL is
-            # false in SQL) and the same entry would load twice.
+            # works: a NULL phone or county would never match
+            # (NULL = NULL is false in SQL) and the same entry
+            # would load twice. The key is name + phone + county:
+            # a regional org keeps one row per county it serves.
             phone = entry.get("phone") or ""
+            county = entry.get("county") or ""
             existing = db.execute(
-                "SELECT id FROM resources WHERE name = ? AND phone = ?",
-                (entry.get("name", ""), phone),
+                "SELECT id FROM resources"
+                " WHERE name = ? AND phone = ? AND COALESCE(county, '') = ?",
+                (entry.get("name", ""), phone, county),
             ).fetchone()
             if existing is not None:
                 skipped += 1

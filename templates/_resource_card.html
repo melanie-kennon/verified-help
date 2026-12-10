@@ -7,6 +7,7 @@
     </h5>
     <p class="mb-1"><strong>{{ category_name(r.category) }}</strong>
       &middot; {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}</p>
+    <p class="mb-1 text-muted">For: {{ audience_names(r) | join(', ') }}</p>
     {% if r.description %}<p class="mb-1">{{ r.description }}</p>{% endif %}
     <p class="mb-1">
       {% if r.phone %}
