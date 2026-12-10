@@ -233,3 +233,8 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 
 - **Directories:** United Way of Cleveland County directory (Abuse Prevention Council crisis line 704-481-0043 and its Lighthouse/Beacon shelters, Cleveland County Rescue Mission's current 1100 Buffalo St address, Mental Health Association), Second Harvest Food Bank of Metrolina's Cleveland pantry list (seven church pantries/soup kitchens), Cleveland County Health Department resource and primary-care guides (Cleveland Crisis & Recovery Center / Phoenix, Kintegra FQHC sites).
 - **Orgs' own sites / state:** Cleveland County Health Department (current 980-484-5100), U-CAN of Lawndale, Hoppers Chapel, Partners Health Management, Medicare/CMS data (CenterWell Home Health Shelby).
+
+## Dec 10, 2026 Gaston County deep pass (seed_new/gaston-deep.json, 45 rows)
+
+- **County/state sources:** Gaston County DWS resource guide (crisis ministries town by town, Vocational Rehabilitation, home-health listings), Gaston County Public Library resource guide (rev. Nov 2024 — With Friends youth shelter 704-691-7116), Gaston Food Resource Guide (rev. 10/2025) and the City of Gastonia homeless-resources page, Gaston County DSS Adult & Aging Services (intake 704-862-7540).
+- **Orgs' own sites:** Hope United Survivor Network / Shelter of Gaston County (24-hour line 704-852-6000), Salvation Army Gastonia, Catherine's House (Belmont), Crisis Assistance Ministry Gastonia (published document list), Belmont Community Organization, Bessemer City Crisis Center, Cherryville Area Ministries, Mt. Holly Community Relief Organization, Dallas High Shoals Christian Ministry, SOCKS, Phoenix Counseling Center Gastonia, Partners Health Management.
