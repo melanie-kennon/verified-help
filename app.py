@@ -561,12 +561,18 @@ def index():
     if pro is not None and pro["approved"]:
         # Approved, but the organization has not paid: the account
         # sees the subscription page, never a resource.
-        return render_template("subscription_inactive.html", pro=pro)
+        return render_template(
+            "subscription_inactive.html", pro=pro,
+            stripe_link=config.STRIPE_PAYMENT_LINK,
+            price_label=config.SUBSCRIPTION_PRICE_LABEL)
     # Everyone else — including professionals still waiting for
     # approval — sees only the landing page. No resources, no
     # counts, no search results.
     waiting = pro is not None
-    return render_template("landing.html", waiting=waiting)
+    return render_template(
+        "landing.html", waiting=waiting,
+        stripe_link=config.STRIPE_PAYMENT_LINK,
+        price_label=config.SUBSCRIPTION_PRICE_LABEL)
 
 
 @app.route("/subscribe")
@@ -659,7 +665,10 @@ def subscription():
         return redirect(url_for("index"))
     if not pro["approved"]:
         return redirect(url_for("index"))
-    return render_template("subscription_inactive.html", pro=pro)
+    return render_template(
+        "subscription_inactive.html", pro=pro,
+        stripe_link=config.STRIPE_PAYMENT_LINK,
+        price_label=config.SUBSCRIPTION_PRICE_LABEL)
 
 
 @app.route("/search")

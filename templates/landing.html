@@ -11,6 +11,11 @@
   <a class="btn btn-primary" href="{{ url_for('preview') }}">Preview the directory</a>
   <a class="btn btn-outline-primary" href="{{ url_for('subscribe') }}">How organizations subscribe</a>
 </p>
+{% if stripe_link %}
+<p>Two ways to subscribe — click, or scan:</p>
+<p><a class="btn btn-primary" href="{{ stripe_link }}">Subscribe now{% if price_label %} — {{ price_label }}{% endif %}</a></p>
+<p><img src="{{ url_for('static', filename='qr-subscribe.png') }}" alt="QR code — scan to subscribe to Verified Aid" width="180" style="height:auto"></p>
+{% endif %}
 {% if waiting %}
 <div class="alert alert-info">Your request is still waiting for approval. The owner reviews every request by hand. Please check back later.</div>
 {% endif %}

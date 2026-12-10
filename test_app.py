@@ -857,6 +857,9 @@ check("how it works states the DV rule",
 r = client.get("/")
 check("landing page has a For organizations section",
       b"For organizations" in r.data)
+check("landing page offers both ways to subscribe",
+      appmod.config.STRIPE_PAYMENT_LINK.encode() in r.data
+      and b"qr-subscribe.png" in r.data)
 check("landing page says access is a paid professional product",
       b"paid professional product" in r.data)
 r = client.get("/subscribe")
@@ -929,6 +932,9 @@ r = client.post("/login", data={
     "password": "unpaid-test-password"}, follow_redirects=True)
 check("approved unpaid account lands on the subscription page",
       b"subscription is not active" in r.data)
+check("unpaid account is offered both ways to subscribe",
+      appmod.config.STRIPE_PAYMENT_LINK.encode() in r.data
+      and b"qr-subscribe.png" in r.data)
 check("unpaid account sees no resource names",
       b"988 Suicide" not in r.data
       and b"Eden Food Pantry" not in r.data)
