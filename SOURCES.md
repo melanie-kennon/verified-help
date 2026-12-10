@@ -1191,3 +1191,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Buchanan County Department of Social Services, People Incorporated - Grundy Office, Buchanan General Hospital - Financial Assistance Program.
 - **home_health:** Appalachian Agency for Senior Citizens - In-Home Care Services, AllCare for Seniors PACE (AASC), Special Care Hospice and Home Health (Buchanan County Hospice, Inc.).
 - **other:** Cumberland Mountain Community Services Board - Main Office, Appalachian Agency for Senior Citizens (AASC), Clinch Independent Living Services, Virginia Department of Veterans Services - Grundy Service Schedule.
+
+## Dec 10, 2026 Westmoreland (VA) deep pass (seed_new/westmoreland-va-deep.json, 53 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Westmoreland County Health Department, Healthy Harvest Food Bank, Fredericksburg Regional Food Bank, St. James Episcopal Church Food Pantry, Colonial Beach Baptist Church Food Pantry, Colonial Beach United Methodist Church Food Pantry, St. Peter's Episcopal Church Free Community Meal, Bay Aging - Meals on Wheels.
+- **clothing:** Shoppe For Haven's Sake Thrift Shop, St. Peter's Thrift Shop.
+- **shelter:** Bay Aging - Housing Crisis, Coordinated Entry and Rapid Re-housing, Bay Aging - Housing Choice Voucher Program, Bay Aging Apartments - Mill Pond Village, Bay Aging Apartments - The Meadows.
+- **domestic_violence:** The Haven Shelter and Services, Inc..
+- **mental_health:** Middle Peninsula Northern Neck Community Services Board - Essex Counseling Center, Middle Peninsula Northern Neck Community Services Board - COPE Crisis Hotline.
+- **addiction:** Middle Peninsula Northern Neck Community Services Board - Substance Use Services, Warsaw Recovery Center.
+- **medical:** Westmoreland County Health Department (Three Rivers Health District), Guadalupe Free Clinic of Colonial Beach, Central Virginia Health Services - Westmoreland Health Center, Northern Neck-Middlesex Free Health Clinic, VCU Health Tappahannock Hospital.
+- **utility_help:** Westmoreland County Department of Social Services - Energy Assistance Program, Dominion EnergyShare - Westmoreland County Department of Social Services, Bay Aging - Weatherization and Home Repair.
+- **childcare:** Westmoreland County Department of Social Services - Child Care Subsidy, Mile High Kids and Community Development - Cople Head Start, Mile High Kids and Community Development - Colonial Beach Head Start, Westmoreland Family YMCA.
+- **education:** Westmoreland County Public Schools, Colonial Beach Public Schools, Central Rappahannock Regional Library - Montross Branch, Central Rappahannock Regional Library - Cooper Branch, Rappahannock Community College - Warsaw Campus, Rappahannock Community College Adult Education and High School Equivalency (Region 17), Northern Neck Technical Center.
+- **legal_aid:** Legal Aid Works - Tappahannock Office.
+- **transport:** Bay Transit.
+- **jobs:** Virginia Career Works - Warsaw Center (Bay Consortium), Virginia DARS Division of Rehabilitative Services - Fredericksburg Office, Rappahannock Community College - Westmoreland Workforce Training Center.
+- **financial_help:** Westmoreland County Department of Social Services, Bay Aging - Community Action.
+- **home_health:** Bay Aging - Home and Personal Care, Mary Washington Home Health, Hospice of Virginia - Tappahannock.
+- **other:** Middle Peninsula Northern Neck Behavioral Health - Developmental Disability and Early Intervention, Bay Aging - Area Agency on Aging, Bay Aging - Westmoreland Active Lifestyle Center, Virginia Cooperative Extension - Westmoreland County Office, Virginia Department of Veterans Services - Fredericksburg VA Health Care Center Office.

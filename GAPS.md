@@ -1556,3 +1556,55 @@ Conflicts: CSB after-hours 1-800-286-0586 (ASL 2025, Navigator; used) vs 211 cri
 Closed/unverifiable: see gaps; Springwood Baptist pantry is Buchanan TOWN (Botetourt), correctly excluded. Center for Christian Action Pocahontas serving Buchanan per secondary guide only — not rowed.
 429s: none.
 Validation: schema keys = Russell, categories/audiences valid (all 10 audiences present), DV rule, no SAMHSA in mental_health, unique keys, no seed duplicates, dates 2026-12-10.
+
+## Westmoreland (VA) deep pass (Dec 10, 2026) — 0 → 53 entries; what is still missing or flagged
+
+File: `seed_new/westmoreland-va-deep.json` — **53 rows**, county exactly "Westmoreland", VA, verified, dates 2026-12-10.
+
+## Category counts
+food 8, education 7, medical 5, other 5, childcare 4, shelter 4, utility_help 3, home_health 3, jobs 3, financial_help 2, mental_health 2, addiction 2, clothing 2, domestic_violence 1, transport 1, legal_aid 1. All 16 categories and all 10 audiences covered.
+
+## Sources summary
+Official/government/211 first: Westmoreland County (DSS), VDH Three Rivers/WIC, DBHDS, VADOC District 33, 211 Virginia, Dominion EnergyShare agency PDF (Oct 2026), Virginia DOE (VQB5 Head Start, Region 17 adult ed), NCES 2025-2026, DARS, Virginia DVS, CDC NPIN, DHCD/Bay Aging, Virginia Cooperative Extension; organization sites (Bay Aging/Bay Transit, Haven, Healthy Harvest, Guadalupe, NNMFHC, VCU Health, Legal Aid Works, RCC, NNTC, library, Mary Washington, Warsaw Recovery); SeniorNavigator/disAbilityNavigator/VirginiaNavigator; local church/district/foundation and local-news/event sources for pantries/meals/thrift. Every row carries source name + tool-returned URL. Regional rows only where a source verifies Westmoreland service (CSB ten counties, Haven five counties, Bay Aging/Bay Transit, Legal Aid Works, DARS, DVS, Bay Consortium, RCC/NNTC, NNMFHC, food banks, Mary Washington "parts of Westmoreland", Hospice of Virginia Medicare county list).
+
+## Gaps
+- **No verified general year-round homeless shelter physically in Westmoreland County.** Haven = DV shelter; Bay Aging housing crisis/coordinated entry/rapid re-housing (804-286-9563) is the entry point; senior apartments waitlisted.
+- No hospital in-county; nearest verified regional hospital VCU Health Tappahannock.
+- Habitat Richmond/Westmoreland: only stale 2013 evidence (804-493-1500) — not rowed.
+- Healthy Harvest partner map did not expose full pantry list; Oak Grove Baptist, First Baptist, River of Life, St. Mary's pantries named by Colonial Beach Community Foundation but contact/schedule incomplete — not rowed.
+- Weak-contact thrift leads omitted: Youth Mission Thrift, Colonial Beach UMW Opportunity Shop, St Mary's thrift, Goodwill Tappahannock (not officially re-verified).
+- DSS no longer accepting Section 8 applications (Bay Aging vouchers separate).
+- Hospice coverage is Medicare-derived; confirm address by phone.
+
+## Conflicts (resolved as noted in rows/above)
+- WIC 11849 vs official 18849 Kings Highway → 18849.
+- CSB crisis 211 (804) 693-2673 vs COPE 1-800-542-2673 → toll-free, local noted.
+- Haven hotline typo in one RCC PDF → official 1-800-224-2836.
+- Healthy Harvest stale 5116 Richmond Rd → 55 Commerce Pkwy, (804) 250-2277.
+- Guadalupe old 5 South Irving Ave → 700 McKinney Blvd Ste 1100.
+- VCU official (804) 443-3311 vs navigator 443-6297 → official.
+- Shoppe For Haven's Sake old 5726 Richmond Rd/333-1099 and conflicting hours → 4314 Richmond Rd, hours blank/call.
+- Cooper Library phone conflict (472-3820 is Montross) → 804-224-0921, current hours blank.
+- RCC Warsaw 333-6700 vs 333-6730 → 333-6700.
+- RCC adult ed: older SeniorNavigator/VADOC Warsaw 804-333-6829 vs current DOE Region 17 Kilmarnock (804) 435-8975 → DOE.
+- DVS old Spotsylvania Ave → official 10432 Patriot Hwy.
+- Mary Washington Home Health address conflict → address blank; only parts of Westmoreland.
+- Bay Transit address/fare vary → 211 Colonial Beach address, official $12/10-ticket booklet, call for fare.
+- Warsaw Recovery older phones → current (888) 511-9480.
+- Career Works hours CareerOneStop Mon/Wed/Thu vs place listing M-F → CareerOneStop + call to confirm.
+- Hospice of Virginia (804) 281-0451 (Medicare-derived) vs place (804) 443-4090 → noted in row.
+- St James pantry hours 9-10:30 older vs 9-10 Nov/Dec 2026 → current dated wording.
+
+## Closed / unverifiable
+- MPNNCSB Warsaw Counseling Center (414 Main St) closed/moved to Essex/Tappahannock.
+- CDI Head Start and Family Development Center Northern Neck HeadStart listings superseded by Mile High Kids (DOE 2025-2026).
+- Habitat (above); Master Center addiction Tappahannock not re-verified; NNMFHC Montross outreach clinic schedule unverified — none rowed.
+
+## 429s
+None.
+
+## Existing-edit flag
+None. No existing rows with county "Westmoreland" in `seed_resources.json` or `seed_new/*.json` (re-checked in validation); regional rows elsewhere merely mention Westmoreland. No seed_resources/docs/git/Turso changes made.
+
+## Validation
+Script-checked: exact 30-key Russell schema every row; county/state/status/dates; categories/audiences in config.py; DV address "" + hide_address 1 + real hotline; no SAMHSA mental_health; unique name+category; source URL and phone every row; no existing Westmoreland duplicates. OK 53.
