@@ -405,3 +405,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Food / shelter / help:** Mary's Kitchen (church's own page), Salvation Army Kinston (own site), Friends of the Homeless (place listing + org site), ICOR Ministries, Greene Lamp Community Action (Head Start, CSBG), Kinston Housing Authority (own site/HUD).
 - **Health:** Kinston Community Health Center (HRSA), UNC Health Lenoir, Caswell Developmental Center (NC DHHS), Easterseals PORT Health, Interim HealthCare Kinston.
 - **Orgs / state:** Legal Aid of North Carolina office map (Wilson office serves Lenoir), Lenoir Community College, Neuse Regional Library branches, NCWorks and NC DHHS EIPD listings, NC DMVA April 2025 insert, Lenoir County Transit.
+
+## Dec 10, 2026 Warren County deep pass (seed_new/warren-deep.json, 42 rows)
+
+- **Food / help:** Food Bank of Central & Eastern NC partner list (Loaves & Fishes, United Solid Rock Faith Ministries), John 3:16 Center (Littleton), Warren County Senior Center, Salvation Army Henderson (own site).
+- **Health / behavioral health:** Rural Health Group (Norlina), Beckford Warren Medical Center, H.O.P.E. Regional Medical Clinic, Freedom House Recovery Center (own site + Disability Rights NC), Legacy Human Services.
+- **Orgs / state:** Franklin-Vance-Warren Opportunity (own site — Warren County Center, Head Start, Section 8, weatherization), Kerr-Tar COG / KARTS and Kerr-Tar WDB, Vance-Granville Community College (Warren Campus), CareerOneStop (NCWorks Warren), Halifax-Warren Smart Start, Warren County Memorial Library.
