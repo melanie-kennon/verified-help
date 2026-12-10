@@ -205,3 +205,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 
 - **County guide:** Healthy Haywood / Haywood County food guide (updated Nov 10, 2026) — the church pantry layer (Grace Episcopal and its 24/7 Little Pantry, First UMC Waynesville Friendship House, Community Kitchen Canton, Morningstar UMC Blessings Pantry, Maggie Valley UMC, Bethel Baptist Necessity Pantry, Pigeon Center, North Hazelwood Baptist baby ministry, B.E.A.R. Closet) and Haywood Christian Ministry's current pantry hours.
 - **Orgs' own sites:** Haywood Pathways Center (shelter programs and Cold Grace cold-weather shelter; after-hours line also on NC DHHS WNC Cold Weather Resources), Helping Hands of Haywood, Haywood Christian Ministry, Meals on Wheels of Haywood County (published eligibility: 60+, not driving/homebound, assessment), Appalachian Community Services / Balsam Center, Blue Ridge Health and Meridian Behavioral Health (FQHC sites), Mountain Projects.
+
+## Dec 10, 2026 Union County deep pass (seed_new/union-deep.json, 45 rows)
+
+- **County backbone:** Union County 2026 Resource Guide (Crisis Assistance Ministry's current Roosevelt Blvd address and lines, Partners Health Management catchment, BAYADA Monroe office, Legal Aid Monroe) and Union County Transportation's published service pages.
+- **Orgs' own sites:** Community Shelter of Union County (shelter, food and Employment Lab programs), Turning Point (turningpointnc.org — DV crisis line 704-283-7233, sexual assault line 704-283-7770, Cassie's Place, Second Chance boutiques), Common Heart (five rotating church evening pantries with published eligibility), Community Health Services free clinic, Atrium Health Resource Medical, Matthews Free Medical Clinic, HealthQuest, Crisis Assistance Ministry.
+- **Church/small layer:** Mana from Heaven (Wingate), New Testament Baptist pantry, Food for Families mobile pantry, Waxhaw Baptist pantry, Loaves & Fishes at St. Paul's Episcopal.
