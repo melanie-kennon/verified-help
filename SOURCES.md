@@ -3327,3 +3327,22 @@ Each entry's own `source` field in `seed_new/marlboro-sc-deep.json` names its ex
 - **shelter:** Housing Authority of Bennettsville, Marlboro County Housing and Redevelopment Authority - Clio, Eastern Carolina Housing Organization (ECHO) - Marlboro County Access, ECHO Supportive Services for Veteran Families - Marlboro County, SC.
 - **transport:** Pee Dee Regional Transportation Authority - serves Marlboro County, SC.
 - **utility_help:** Chesterfield-Marlboro Economic Opportunity Council - Bennettsville.
+
+## Edgefield County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/edgefield-sc-deep.json` names its exact checked URL.
+
+- **addiction:** Cornerstone Edgefield.
+- **childcare:** GLEAMNS Edgefield Head Start Center, Edgefield County First Steps.
+- **domestic_violence:** Meg's House - serves Edgefield County, SC, Cumbee Center Sexual Assault Services - serves Edgefield County, SC.
+- **education:** Edgefield County Public Library, Mobley (Johnston) Branch Library, Edgefield-McCormick Adult Education - Johnston Learning Center, Piedmont Technical College - Edgefield County Campus.
+- **financial_help:** Edgefield County Department of Social Services, Edgefield County Churches Helping Others (ECCHO).
+- **food:** Golden Harvest Food Bank - serves Edgefield County, SC, Women in Unity Food Pantry, Cheryl's Kitchen Summer Food - serves Edgefield County, SC.
+- **home_health:** Comfort Home Health Care, Amedisys Home Health Care - serves Edgefield County, SC.
+- **legal_aid:** South Carolina Legal Services - Edgefield County intake, Edgefield County Public Defender Office.
+- **medical:** Edgefield County Health Department, Edgefield County Healthcare - Self Regional, Edgefield Medical Center - Self Regional.
+- **mental_health:** Beckman Center - Edgefield Clinic, SC Mobile Crisis - serves Edgefield County, SC, Dickerson Children's Advocacy Center - serves Edgefield County, SC.
+- **other:** Edgefield County Senior Citizens Council, Upper Savannah Area Agency on Aging - serves Edgefield County, SC, Edgefield County Veterans Affairs, Edgefield County Youth Empowerment Center, Midlands Fatherhood Coalition - serves Edgefield County, SC, Burton Center - serves Edgefield County, SC, Walton Options for Independent Living - serves Edgefield County, SC, SC Probation, Parole and Pardon Services - Edgefield County, SC Department of Juvenile Justice - Tri-County Edgefield, American Red Cross Aiken - serves Edgefield County, SC, Edgefield County Emergency Management, Edgefield County Animal Control, Telamon Housing Counseling - South Carolina statewide.
+- **shelter:** South Carolina Regional Housing Authority No. 1 - serves Edgefield County, SC, Salvation Army of Aiken Shelter - serves Edgefield County, SC.
+- **transport:** Peach Blossom Express, SC Medicaid Non-Emergency Transportation - ModivCare Region 1.
+- **utility_help:** GLEAMNS Human Resources Commission - Edgefield.
