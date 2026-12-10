@@ -12,6 +12,17 @@ it can see anything. The public side is only a landing page —
 no resources are shown to anyone who is not a logged-in,
 approved professional.
 
+Access is PAID. Verified Aid is a paid product: organizations
+subscribe through Melanie, and an account can use the directory
+only when it is logged in AND approved by Melanie AND marked
+paid. An approved account whose organization has not paid sees
+a page saying the subscription is not active — never a
+resource. The owner marks accounts paid or unpaid in the admin
+page. No price is written anywhere in the code: the price label
+and the Stripe payment link live in config.py, empty until
+Melanie sets them, and the subscribe page shows neither until
+she does.
+
 Safety rule, non-negotiable: domestic violence entries NEVER
 show a street address anywhere — not in lists, not on the detail
 page, not in the sitemap, not in any export. Hotline +
@@ -234,6 +245,7 @@ def init_db():
             role TEXT NOT NULL,
             password_hash TEXT NOT NULL,
             approved INTEGER DEFAULT 0,
+            paid INTEGER DEFAULT 0,
             created_at TEXT
         );
     """)
@@ -254,6 +266,14 @@ def init_db():
                 db.execute("ALTER TABLE resources ADD COLUMN %s TEXT"
                            % column)
     db.commit()
+    # Migration for databases created before paid access existed:
+    # professional accounts gain a paid flag, defaulting to unpaid.
+    pro_columns = {row[1] for row in db.execute(
+        "PRAGMA table_info(professionals)").fetchall()}
+    if "paid" not in pro_columns:
+        db.execute("ALTER TABLE professionals ADD COLUMN paid"
+                   " INTEGER DEFAULT 0")
+    db.commit()
     count = db.execute("SELECT COUNT(*) FROM resources").fetchone()[0]
     if count == 0:
         added, _skipped = seedmod.load_seed(db)
@@ -266,6 +286,7 @@ def init_db():
 
 @app.context_processor
 def inject_helpers():
+    pro = current_professional()
     return {
         "categories": CATEGORIES,
         "states": STATES,
@@ -274,8 +295,10 @@ def inject_helpers():
         "audience_names": audience_names,
         "audiences": AUDIENCES,
         "tel_link": tel_link,
-        "is_pro": bool(session.get("professional_id")),
-        "pro_name": session.get("professional_name") or "",
+        "is_pro": pro is not None,
+        "pro_can_use": pro_can_use_directory(pro),
+        "pro_name": (pro["name"] if pro is not None
+                     else session.get("professional_name") or ""),
         "category_name": lambda code: CATEGORIES.get(code, "Other"),
         "state_name": lambda code: STATES.get(code, code),
         "using_turso": dbmod.using_turso(),
@@ -341,9 +364,31 @@ def current_professional():
         "SELECT * FROM professionals WHERE id = ?", (pro_id,)).fetchone()
 
 
+def pro_is_paid(pro):
+    """True when the owner has marked this account paid.
+
+    Tolerates a row read before the paid column existed.
+    """
+    if pro is None:
+        return False
+    try:
+        return bool(pro["paid"])
+    except (IndexError, KeyError):
+        return False
+
+
+def pro_can_use_directory(pro):
+    """The full access rule: logged in AND approved by Melanie
+    AND marked paid. Anything less sees no resource, ever."""
+    return pro is not None and bool(pro["approved"]) and pro_is_paid(pro)
+
+
 def approved_professional_required(view):
-    """Only a logged-in, owner-approved professional may see
-    resources. Everyone else is sent to log in."""
+    """Only a logged-in, owner-approved, paid professional may
+    see resources. Everyone else is sent away: logged-out
+    visitors to log in, unapproved accounts back to log in with a
+    waiting note, and approved-but-unpaid accounts to the page
+    that says their organization's subscription is not active."""
     @wraps(view)
     def wrapped(*args, **kwargs):
         pro = current_professional()
@@ -355,6 +400,8 @@ def approved_professional_required(view):
             session.pop("professional_name", None)
             flash("Your request is still waiting for approval.")
             return redirect(url_for("pro_login"))
+        if not pro_is_paid(pro):
+            return redirect(url_for("subscription"))
         return view(*args, **kwargs)
     return wrapped
 
@@ -366,7 +413,7 @@ def approved_professional_required(view):
 @app.route("/")
 def index():
     pro = current_professional()
-    if pro is not None and pro["approved"]:
+    if pro_can_use_directory(pro):
         db = get_db()
         national = db.execute(
             "SELECT * FROM resources WHERE is_national = 1 AND "
@@ -381,11 +428,43 @@ def index():
         return render_template(
             "index.html", national=national, states_with=states_with,
             total=total)
+    if pro is not None and pro["approved"]:
+        # Approved, but the organization has not paid: the account
+        # sees the subscription page, never a resource.
+        return render_template("subscription_inactive.html", pro=pro)
     # Everyone else — including professionals still waiting for
     # approval — sees only the landing page. No resources, no
     # counts, no search results.
     waiting = pro is not None
     return render_template("landing.html", waiting=waiting)
+
+
+@app.route("/subscribe")
+def subscribe():
+    """Public page for organizations: what a subscription gets
+    them and how to start one. The price and the Stripe payment
+    button appear only when Melanie has set them in config.py —
+    until then the page honestly says subscription setup is in
+    progress and to contact her. No price is ever invented."""
+    return render_template(
+        "subscribe.html",
+        price_label=config.SUBSCRIPTION_PRICE_LABEL,
+        stripe_link=config.STRIPE_PAYMENT_LINK)
+
+
+@app.route("/subscription")
+def subscription():
+    """Where an approved-but-unpaid professional lands: their
+    account is approved, but their organization's subscription is
+    not active, so the directory stays closed to them."""
+    pro = current_professional()
+    if pro is None:
+        return redirect(url_for("subscribe"))
+    if pro_can_use_directory(pro):
+        return redirect(url_for("index"))
+    if not pro["approved"]:
+        return redirect(url_for("index"))
+    return render_template("subscription_inactive.html", pro=pro)
 
 
 @app.route("/search")
@@ -792,6 +871,32 @@ def admin_pro_reject(pro_id):
     return redirect(url_for("admin"))
 
 
+@app.route("/admin/professional/<int:pro_id>/paid", methods=["POST"])
+@admin_required
+def admin_pro_paid(pro_id):
+    """Owner marks an approved account paid — the organization's
+    subscription is active, so the account can use the
+    directory."""
+    db = get_db()
+    db.execute("UPDATE professionals SET paid = 1 WHERE id = ?",
+               (pro_id,))
+    db.commit()
+    return redirect(url_for("admin"))
+
+
+@app.route("/admin/professional/<int:pro_id>/unpaid", methods=["POST"])
+@admin_required
+def admin_pro_unpaid(pro_id):
+    """Owner marks an account unpaid — for example when an
+    organization's subscription lapses. The account keeps its
+    approval but can no longer see any resource."""
+    db = get_db()
+    db.execute("UPDATE professionals SET paid = 0 WHERE id = ?",
+               (pro_id,))
+    db.commit()
+    return redirect(url_for("admin"))
+
+
 @app.route("/admin/report/<int:report_id>/handled", methods=["POST"])
 @admin_required
 def admin_report_handled(report_id):
@@ -840,6 +945,7 @@ def sitemap():
     urls = [
         url_for("index", _external=True),
         url_for("how_it_works", _external=True),
+        url_for("subscribe", _external=True),
         url_for("pro_signup", _external=True),
         url_for("pro_login", _external=True),
     ]

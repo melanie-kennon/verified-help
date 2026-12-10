@@ -61,8 +61,8 @@ check("landing page loads on Turso", r.status_code == 200)
 check("landing page shows no resources on Turso",
       b"988 Suicide" not in r.data)
 
-# Sign up a professional, approve it, log in — then the directory
-# is visible, same as on SQLite.
+# Sign up a professional, approve it, mark it paid, log in —
+# then the directory is visible, same as on SQLite.
 r = client.post("/signup", data={
     "name": "Turso Worker", "organization": "Test County DSS",
     "work_email": "turso@testcounty.gov", "role": "Social worker",
@@ -70,7 +70,7 @@ r = client.post("/signup", data={
 check("sign-up works on Turso", b"Request sent" in r.data)
 with appmod.app.app_context():
     db = appmod.get_db()
-    db.execute("UPDATE professionals SET approved = 1"
+    db.execute("UPDATE professionals SET approved = 1, paid = 1"
                " WHERE work_email = 'turso@testcounty.gov'")
     db.commit()
 r = client.post("/login", data={

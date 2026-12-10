@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Subscription not active — Verified Aid{% endblock %}
+{% block content %}
+<h1>Your organization's subscription is not active</h1>
+<p>Good news first: your account <strong>is approved</strong>. But Verified Aid is a paid product, and access runs under your organization's subscription — and that subscription is not active for {{ pro.organization }} yet, so the directory stays closed for now.</p>
+<p>Once your organization subscribes, this same login opens the full directory: every verified listing, the full intake details, and data checked again every day.</p>
+<p>
+  <a class="btn btn-primary" href="{{ url_for('subscribe') }}">How organizations subscribe</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('pro_logout') }}">Log out</a>
+</p>
+<p>If your organization has already subscribed, tell Melanie — she may just need to switch your account on.</p>
+<p class="text-muted">If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.</p>
+{% endblock %}

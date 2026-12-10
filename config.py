@@ -60,3 +60,20 @@ STATES = {
     "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
     "WI": "Wisconsin", "WY": "Wyoming",
 }
+
+# ---------------------------------------------------------------------------
+# Paid access — Verified Aid is a paid product
+# ---------------------------------------------------------------------------
+# Organizations subscribe through Melanie, and only a professional
+# account she has approved AND marked paid can see the directory.
+# There is no free access.
+#
+# No price is invented here. When Melanie sets the price, she
+# writes its label below (for example "$25/month per
+# organization") and creates the Stripe payment link herself; its
+# URL goes in STRIPE_PAYMENT_LINK. Until both are set, the
+# subscribe page shows no price and no payment button — it tells
+# organizations that subscription setup is in progress and to
+# contact Melanie to subscribe. Nothing is faked.
+SUBSCRIPTION_PRICE_LABEL = ""
+STRIPE_PAYMENT_LINK = ""

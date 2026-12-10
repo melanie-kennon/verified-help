@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}For organizations — Verified Aid{% endblock %}
+{% block content %}
+<h1>Verified Aid for organizations</h1>
+<p><strong>One verified directory of social services, for the professionals who find help for other people.</strong></p>
+<p>Verified Aid is a paid product for organizations — hospitals, county and state agencies, treatment centers, nonprofits, and practices whose staff connect people to help. There is no free access, and the directory is never open to the public.</p>
+
+<h2>What your organization gets</h2>
+<ul>
+  <li><strong>Verified listings</strong> for every kind of help — food, clothing, shelters, domestic violence support, mental health, addiction services, medical care, utility help, childcare, legal aid, transport, jobs help, and more — organized by state, county, and city.</li>
+  <li><strong>Full intake details</strong> on each listing: who can use it, what to bring, how intake works, intake hours, cost, waitlist, languages, and accessibility — everything a professional needs to get a person through the door, all in one place. Where an organization does not publish a detail, the listing honestly says "Call to ask".</li>
+  <li><strong>Checked every day.</strong> Listings are re-checked daily. A place that closes or stops answering comes off the list, and new places are added as they are found — so your staff are never sent to a place that is no longer good.</li>
+  <li><strong>Safety built in.</strong> Domestic violence listings never show a street address — only the organization, the general area, and a real way to reach intake.</li>
+</ul>
+
+<h2>How subscribing works</h2>
+<ol>
+  <li>Your organization subscribes through Melanie, the owner.</li>
+  <li>Each staff member requests access with their name, organization, work email, and role.</li>
+  <li>Melanie reviews and approves every account by hand, and activates it under your organization's subscription. An account can use the directory only while the subscription is active.</li>
+</ol>
+
+<h2>Subscribe</h2>
+{% if price_label %}
+<p><strong>Price: {{ price_label }}</strong></p>
+{% endif %}
+{% if stripe_link %}
+<p><a class="btn btn-primary" href="{{ stripe_link }}">Subscribe now</a></p>
+<p>After subscribing, have each staff member request access below — Melanie will approve their accounts and activate them under your subscription.</p>
+{% else %}
+<p>Subscription setup is in progress. To subscribe now, contact Melanie: send an access request below with your organization's name, and she will set your organization up directly.</p>
+{% endif %}
+<p>
+  <a class="btn btn-outline-primary" href="{{ url_for('pro_signup') }}">Request access</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">Log in</a>
+</p>
+<p class="text-muted">If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.</p>
+{% endblock %}

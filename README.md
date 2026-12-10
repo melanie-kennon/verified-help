@@ -18,14 +18,28 @@ Verified Aid is for professionals only: social workers, addiction counselors, an
 
 Professionals sign up with their name, organization, work email, and role. The owner (Melanie) reviews every request by hand and approves it in the admin page — no account can see the directory until it is approved. Everyone else sees only a landing page explaining who the directory is for and how to request access. No resources are ever shown to a logged-out visitor, and the sitemap lists public pages only.
 
+## Paid access — how Melanie makes money from it
+
+Verified Aid is a **paid product**. There is no free access for anyone. Organizations subscribe through Melanie, and the subscription is what pays her for building and maintaining the directory.
+
+The gate has three parts, and all three must hold before an account can see a single resource:
+
+1. **Logged in** as a professional.
+2. **Approved** by Melanie in the admin page.
+3. **Marked paid** by Melanie in the admin page — the account's organization has an active subscription.
+
+An approved account that is not marked paid can log in, but it lands on a page saying its organization's subscription is not active. Search, browse, resource pages, and reports all stay closed to it. If a subscription lapses, Melanie marks the account unpaid and the directory closes again — the account keeps its approval, so it opens back up the moment she marks it paid.
+
+The public landing page has a **For organizations** section, and `/subscribe` explains what an organization gets (verified listings, full intake details, data checked every day) and how subscribing works. The price is **not set yet**: `config.py` holds `SUBSCRIPTION_PRICE_LABEL` and `STRIPE_PAYMENT_LINK`, both empty. Until Melanie sets them, the subscribe page shows no price and no payment button — it honestly says subscription setup is in progress and to contact her to subscribe. Nothing is faked. When she is ready to charge, she picks the price, creates a Stripe payment link, and puts both in `config.py`; the price and the subscribe button then appear on the page.
+
 ## How it works
 
 - **Home page** — for approved professionals: search by state, county, city, or ZIP code, plus two filters: the kind of help (food, shelter, medical care, education, financial help, and more) and who it is for (children, adults, seniors, women and children, families, veterans, people with disabilities, immigrants, or anyone). National help lines that work anywhere in the US are always shown.
 - **Browse** — State → County → City. National lifelines are listed on every page because they work everywhere.
 - **Resource pages** — a Verified badge, the verified-on and last-checked dates, phone as a tap-to-call link, and a website link when there is one. Addresses are hidden for domestic violence entries and for any resource marked `hide_address`.
 - **How to get help** — every resource page shows what it takes to actually get help: who can use it, what to bring, how intake works, intake hours, cost, waitlist, languages, and accessibility. Everything shown comes from what the organization itself publishes. Where it does not say, the page says "Call to ask" — nothing is guessed.
-- **Report a problem** — every resource has a report button (approved professionals only). Reports go to the owner to check and fix.
-- **Admin** (`/admin`) — the owner only. Sees all listings, access requests waiting for approval, visitor reports, daily check history, removed listings, and new candidates — and can run the daily check now.
+- **Report a problem** — every resource has a report button (approved, paid professionals only). Reports go to the owner to check and fix.
+- **Admin** (`/admin`) — the owner only. Sees all listings, access requests waiting for approval, approved accounts with their paid/unpaid subscription status (and buttons to mark them paid or unpaid), visitor reports, daily check history, removed listings, and new candidates — and can run the daily check now.
 - **Daily check** (`check_resources.py`) — see "Keeping the list fresh" below.
 
 ## Coverage (Dec 9, 2026 expansion)
@@ -90,8 +104,7 @@ This repo is deploy-ready but **not deployed**. To go live:
 1. Create the Turso database and set `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` in the Render dashboard.
 2. Set `ADMIN_PASSWORD` and `SECRET_KEY` in the Render dashboard (both `sync: false` in `render.yaml`, so Render never overwrites them).
 3. Deploy the `verified-aid` service from `render.yaml` (free plan).
-
-No Stripe, no payments — this is a free directory.
+4. To start charging: pick the subscription price, create a Stripe payment link, and set `SUBSCRIPTION_PRICE_LABEL` + `STRIPE_PAYMENT_LINK` in `config.py`, then redeploy. Until then the subscribe page says setup is in progress and organizations contact Melanie directly — see "Paid access" above.
 
 ## Tests
 
@@ -103,7 +116,7 @@ python3 test_turso_path.py
 ## Files
 
 - `app.py` — the Flask app: pages, search, browse, reports, admin, robots/sitemap.
-- `config.py` — brand name, the 12 categories, the 50 states + DC.
+- `config.py` — brand name, the 12 categories, the 50 states + DC, and the subscription settings (`SUBSCRIPTION_PRICE_LABEL`, `STRIPE_PAYMENT_LINK` — both empty until Melanie sets a price and creates the Stripe link).
 - `db.py` — database connection: Turso when `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` are set, local SQLite otherwise. Lazy — nothing connects at import time.
 - `seed.py` + `seed_resources.json` — the seed loader and the seed: 6 national lifelines + 1,049 local resources across NC, VA, SC, TN, and GA (see "Coverage" above). `SOURCES.md` lists every source family; `GAPS.md` lists what could not be verified yet. The loader is idempotent on name + phone + county, so a regional org keeps one row per county it serves.
 - `check_resources.py` — the daily checker.

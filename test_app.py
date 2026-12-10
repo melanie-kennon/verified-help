@@ -140,10 +140,13 @@ r = client.post("/login", data={
 check("wrong professional password is rejected",
       b"Wrong email or password." in r.data)
 
-# The owner approves the account; now it can log in and see the directory.
+# The owner approves the account and marks it paid (its
+# organization subscribes); now it can log in and see the
+# directory. Approval alone is not enough — see the paid-access
+# tests at the end of this file.
 with appmod.app.app_context():
     db = appmod.get_db()
-    db.execute("UPDATE professionals SET approved = 1"
+    db.execute("UPDATE professionals SET approved = 1, paid = 1"
                " WHERE work_email = 'worker@testcounty.gov'")
     db.commit()
 
@@ -697,6 +700,165 @@ r = client.get("/how-it-works")
 check("how it works loads", r.status_code == 200)
 check("how it works states the DV rule",
       b"never show a street address" in r.data)
+
+# --- paid access: approved is not enough, the account must be paid -----
+# Verified Aid is a paid product. Organizations subscribe through
+# Melanie; an account sees the directory only when it is logged in
+# AND approved AND marked paid.
+
+# The public pages explain the paid model, honestly: no price and
+# no payment button until Melanie sets them in config.py.
+r = client.get("/")
+check("landing page has a For organizations section",
+      b"For organizations" in r.data)
+check("landing page says access is a paid professional product",
+      b"paid professional product" in r.data)
+r = client.get("/subscribe")
+check("subscribe page loads for the public", r.status_code == 200)
+check("subscribe page says what an organization gets",
+      b"Full intake details" in r.data)
+check("subscribe page is honest while setup is in progress",
+      b"Subscription setup is in progress" in r.data)
+check("subscribe page shows no price before one is set",
+      b"$" not in r.data)
+check("subscribe page shows no Stripe link before one is set",
+      b"buy.stripe.com" not in r.data)
+check("no price or Stripe link is set in config yet",
+      appmod.config.SUBSCRIPTION_PRICE_LABEL == ""
+      and appmod.config.STRIPE_PAYMENT_LINK == "")
+
+# When Melanie sets a price label and a Stripe link, both appear.
+appmod.config.SUBSCRIPTION_PRICE_LABEL = "$25/month per organization"
+appmod.config.STRIPE_PAYMENT_LINK = "https://buy.stripe.com/test-link"
+r = client.get("/subscribe")
+check("subscribe page shows the price Melanie set",
+      b"$25/month per organization" in r.data)
+check("subscribe page shows the Stripe button once the link is set",
+      b"https://buy.stripe.com/test-link" in r.data)
+appmod.config.SUBSCRIPTION_PRICE_LABEL = ""
+appmod.config.STRIPE_PAYMENT_LINK = ""
+r = client.get("/subscribe")
+check("subscribe page hides price and button again when unset",
+      b"buy.stripe.com" not in r.data and b"$" not in r.data)
+
+# A second professional signs up and is approved — but not paid.
+r = client.post("/signup", data={
+    "name": "Unpaid Worker", "organization": "Helping Hands Org",
+    "work_email": "staff@helpinghands.org", "role": "Case manager",
+    "password": "unpaid-test-password"}, follow_redirects=True)
+check("second sign-up is accepted", b"Request sent" in r.data)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    db.execute("UPDATE professionals SET approved = 1"
+               " WHERE work_email = 'staff@helpinghands.org'")
+    db.commit()
+    unpaid_id = db.execute(
+        "SELECT id FROM professionals"
+        " WHERE work_email = 'staff@helpinghands.org'"
+        ).fetchone()["id"]
+    row = db.execute("SELECT paid FROM professionals WHERE id = ?",
+                     (unpaid_id,)).fetchone()
+    check("a new account starts unpaid", row["paid"] == 0)
+
+# The unpaid account can log in (it is approved) but sees only the
+# subscription page — never a resource.
+r = client.post("/login", data={
+    "work_email": "staff@helpinghands.org",
+    "password": "unpaid-test-password"}, follow_redirects=True)
+check("approved unpaid account lands on the subscription page",
+      b"subscription is not active" in r.data)
+check("unpaid account sees no resource names",
+      b"988 Suicide" not in r.data
+      and b"Eden Food Pantry" not in r.data)
+r = client.get("/")
+check("unpaid home is the subscription page, not the directory",
+      b"subscription is not active" in r.data
+      and b"Find help near you" not in r.data)
+r = client.get("/search")
+check("unpaid search redirects to the subscription page",
+      r.status_code == 302
+      and "/subscription" in r.headers["Location"])
+r = client.get("/browse")
+check("unpaid browse redirects to the subscription page",
+      r.status_code == 302
+      and "/subscription" in r.headers["Location"])
+r = client.get("/resource/%d" % normal_id)
+check("unpaid resource page redirects to the subscription page",
+      r.status_code == 302
+      and "/subscription" in r.headers["Location"])
+r = client.get("/resource/%d/report" % normal_id)
+check("unpaid report page redirects to the subscription page",
+      r.status_code == 302
+      and "/subscription" in r.headers["Location"])
+r = client.get("/subscription")
+check("subscription page loads for the unpaid account",
+      r.status_code == 200
+      and b"subscription is not active" in r.data)
+client.get("/logout")
+
+# The owner sees the account as Not paid and marks it paid.
+r = client.post("/admin/login",
+                data={"password": "owner-test-password"},
+                follow_redirects=True)
+check("owner logs in for the paid toggle", b"Admin" in r.data)
+check("admin list shows the approved account as Not paid",
+      b"Helping Hands Org" in r.data and b"Not paid" in r.data)
+r = client.post("/admin/professional/%d/paid" % unpaid_id,
+                follow_redirects=True)
+check("admin list shows Paid after the toggle",
+      b"<strong>Paid</strong>" in r.data)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT paid FROM professionals WHERE id = ?",
+                     (unpaid_id,)).fetchone()
+    check("paid flag is saved in the database", row["paid"] == 1)
+client.get("/admin/logout")
+
+# Now the same login opens the whole directory.
+r = client.post("/login", data={
+    "work_email": "staff@helpinghands.org",
+    "password": "unpaid-test-password"}, follow_redirects=True)
+check("paid account login reaches the directory",
+      b"Find help near you" in r.data)
+r = client.get("/search?category=food")
+check("paid account can search", r.status_code == 200
+      and b"Eden Food Pantry" in r.data)
+r = client.get("/resource/%d" % normal_id)
+check("paid account can open a resource page",
+      r.status_code == 200)
+client.get("/logout")
+
+# If the subscription lapses, the owner marks the account unpaid
+# and the directory closes again — approval alone is not enough.
+r = client.post("/admin/login",
+                data={"password": "owner-test-password"},
+                follow_redirects=True)
+r = client.post("/admin/professional/%d/unpaid" % unpaid_id,
+                follow_redirects=True)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT paid FROM professionals WHERE id = ?",
+                     (unpaid_id,)).fetchone()
+    check("unpaid flag is saved in the database", row["paid"] == 0)
+client.get("/admin/logout")
+r = client.post("/login", data={
+    "work_email": "staff@helpinghands.org",
+    "password": "unpaid-test-password"}, follow_redirects=True)
+check("lapsed account is back on the subscription page",
+      b"subscription is not active" in r.data)
+r = client.get("/search")
+check("lapsed account cannot search",
+      r.status_code == 302
+      and "/subscription" in r.headers["Location"])
+client.get("/logout")
+
+# Logged-out visitors still see nothing but the landing page.
+r = client.get("/search")
+check("logged-out search still redirects to log in",
+      r.status_code == 302 and "/login" in r.headers["Location"])
+r = client.get("/resource/%d" % normal_id)
+check("logged-out resource page still redirects to log in",
+      r.status_code == 302 and "/login" in r.headers["Location"])
 
 os.environ.pop("ADMIN_PASSWORD", None)
 os.remove(TEST_DB)
