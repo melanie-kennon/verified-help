@@ -2514,3 +2514,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Loudoun Homeless Services Center, Good Shepherd of Northern Virginia, Eastern Loudoun Drop-In Center, Loudoun County Hypothermia Prevention Shelter, Loudoun County Department of Housing and Community Development, Loudoun Habitat for Humanity, Loudoun County Information and Referral / Coordinated Entry.
 - **transport:** Loudoun County Transit, Loudoun County Paratransit Bus Service, Virginia Regional Transit - Western Loudoun On-Demand.
 - **utility_help:** Loudoun County Energy Assistance Program, Salvation Army Loudoun Corps, Leesburg Customer Assistance Program.
+
+
+## Dec 10, 2026 Alexandria (VA) deep pass (seed_new/alexandria-va-deep.json, 73 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Alexandria Residential Detox Services, Alexandria Opioid Treatment Program, The Men's Home.
+- **childcare:** The Campagna Center, Child and Family Network Centers, Hopkins House - Helen Day Preschool Academy, Alexandria Child Care Assistance Program, Alexandria Parent Infant Education Program.
+- **clothing:** Prevention of Blindness Look Again Resale Shop, The Twig Thrift Shop, The MaRiH Center.
+- **domestic_violence:** Alexandria Sexual Assault Center.
+- **education:** Alexandria City Public Schools - Adult English Language Learners, Northern Virginia Community College - Alexandria Campus, Charles E. Beatley, Jr. Central Library, Casa Chirilagua, Community Lodgings Fifer Learning Center, Computer CORE.
+- **financial_help:** ALIVE! Family Assistance and Eviction Prevention, Catholic Charities of Arlington - Emergency Assistance, Historic Christ Church - Emergency Assistance, St. Joseph Catholic Church - Emergency Assistance, St. Paul's Lazarus Ministry, St. Vincent de Paul - Alexandria.
+- **food:** ALIVE! West End Community Food Hub, ALIVE! Del Ray Community Food Hub, Old Presbyterian Meeting House - Thursday Breakfast, Old Town Community Church - Wednesday Breakfast, Washington Street United Methodist Church - Breakfast, Meade Memorial Episcopal Church - Brown Bag Lunch, Hunger Free Alexandria, Alexandria WIC Program, Senior Services of Alexandria - Meals on Wheels, St. Martins Senior Center - Congregate Meals.
+- **home_health:** Capital Caring Health - Alexandria Hospice, Alexandria Home-Based Care Program.
+- **jobs:** Alexandria Workforce Development Center, Virginia Employment Commission - Alexandria, Together We Bake, Offender Aid and Restoration (OAR).
+- **legal_aid:** Legal Services of Northern Virginia, Legal Aid Justice Center - Northern Virginia, Alexandria Victim/Witness Assistance, Hogar Immigrant Services - Catholic Charities.
+- **medical:** Alexandria Health Department, Neighborhood Health at Casey Health Center, Inova Cares Clinic for Families - Alexandria, Alexandria Teen Wellness Center, Inova Alexandria Hospital, Alexandria Dental, Vision and Hearing Program.
+- **mental_health:** Alexandria DCHS Same Day Access, Alexandria Child and Family Behavioral Health, CrisisLink Regional Crisis Call Center.
+- **other:** Alexandria Aging and Adult Services, Alexandria Adult Protective Services, Senior Services of Alexandria, Center for Alexandria's Children, Ethiopian Community Development Council, ALIVE! Furniture Program, Tenants and Workers United, Alexandria Child Protective Services.
+- **shelter:** David's Place Drop-In Day Program, Alexandria Winter Shelter, ALIVE! House, Community Lodgings - Transitional and Affordable Housing, Friends of Guest House, Alexandria Redevelopment and Housing Authority (ARHA), City of Alexandria Office of Housing.
+- **transport:** DASH Bus - Alexandria Transit Company, Alexandria DOT Paratransit, Alexandria Senior Taxi.
+- **utility_help:** Salvation Army Alexandria - Utility Assistance, Alexandria DCHS - Energy Assistance and Homeless Prevention.

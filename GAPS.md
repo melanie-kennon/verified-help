@@ -3821,3 +3821,64 @@ audiences valid against config.py; every row has phone, description, intake
 and a source URL; ZIPs five digits where present; DV row hidden with no
 location; no duplicate names or name+phone pairs; no existing-name
 collisions (two intentional DFS program phone shares noted above).
+
+
+## Alexandria (VA) deep pass (Dec 10, 2026) — 9 → 82 entries; what is still missing or flagged
+
+# Alexandria city, VA — wave 20 notes (2026-12-10)
+
+County is exactly `Alexandria`. 73 new rows in `alexandria-va-deep.json`;
+with the 9 existing listings the city total is 82. Existing nine were not
+duplicated by name. Four new program rows legitimately share an existing
+intake phone: David's Place (Carpenter's Shelter day program, 703-548-7500)
+and DCHS Dental/Vision/Hearing, DCHS Energy Assistance, and ALIVE! Furniture
+(referral through DCHS 703-746-5700) — distinct programs, Norton-style.
+
+New-row categories: food 10, other 8, shelter 7, medical 6, education 6,
+financial_help 6, childcare 5, jobs 4, legal_aid 4, clothing 3,
+mental_health 3, addiction 3, transport 3, utility_help 2, home_health 2,
+domestic_violence 1. All 16 categories covered; no national hotlines
+(CrisisLink is the regional center the city itself lists).
+
+Anchor sources: City of Alexandria Community Resources card (rev. 9.9.2025),
+City Resource List 2026, Alexandria Food Resource Directory (Jan 2026),
+May 2026 Housing Resource Guide, official org pages, 211 Virginia.
+
+Safety: Alexandria Sexual Assault Center is the only domestic_violence row —
+blank address/city/ZIP, `hide_address: 1`, 24-hour hotline intake, even
+though a public office address exists. ALIVE! House lists only the
+administrative office and says call for intake.
+
+Conflicts / cautions applied:
+- Workforce Development Center: CORRECTED to 703-746-5990 from the City
+  Resource List 2026 (the Sept 2025 city card and 2025 WDC flyers listed
+  703.746.5940; the newer 2026 list was followed, row notes the conflict).
+- Office of Housing: older lists 421 King St #215; May 2026 guide lists
+  100 N. Pitt St Suite 425 — used the 2026 address.
+- Health Department: card 703.746.4996 vs 2026 list 703-746-4888 — used 4888.
+- Legal Services of Northern Virginia: card lists 110 N. Royal St, 2026 list
+  gives Fairfax office — used 2026, appointment only.
+- Together We Bake phones conflict across directories; used the city's
+  FY2027-2029 grant-list phone (703) 973-8773 and said so in the row.
+- Computer CORE address conflicts (119 Oronoco vs 201 N Union) — address
+  blank, row says call.
+- ALIVE! Child Development Center EXCLUDED: ALIVE! says it closed in 2020.
+- BAYADA Alexandria and Rebuilding Together (now DC office, phone conflict)
+  omitted as not cleanly verified locally. Housing Alexandria omitted —
+  no clean main phone found; Office of Housing/ARHA cover the route.
+- Existing Christ House pantry note for coordinator: city food directory
+  now lists the Catholic Charities Alexandria Food Pantry at 4725A Eisenhower
+  Ave (703.548.4227), not 131 S. West St — existing row may want updating;
+  not touched here. Existing DCHS address 2525 Mount Vernon Ave is also
+  superseded by 4850 Mark Center Dr in current city materials.
+
+Geography: a few serving offices sit just outside the city and are labelled
+so in the row (LSNV Fairfax, LAJC Falls Church, OAR/ECDC/Catholic Charities
+Arlington, Hogar postal-Alexandria on Little River Turnpike). ZIPs only
+where published; blank rather than guessed.
+
+Validation (2026-12-10): JSON parses; 73 rows; key set identical to Norton;
+county/state/status/dates/is_national correct; categories/audiences valid;
+every row has phone, description, intake and source URL; ZIPs five digits
+where present; DV row hidden with no location; no duplicate names; no name
+collisions with existing nine.
