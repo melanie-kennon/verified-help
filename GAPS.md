@@ -4276,3 +4276,22 @@ Gaps: only one verified general emergency shelter (SUM); clothing thinnest (Good
 DV: Pathways to Healing sexual-assault row hide_address=1, no address/city/zip, 24h hotline. Existing YWCA not duplicated.
 Validation: JSON parses, exactly 30 fields/row, allowed categories, phone+source URL+dates+SC/Sumter/verified all rows, service_zips blank (none published), no (name,phone,county) dupes within file or vs seed_resources.json, DV hidden.
 
+
+
+## Orangeburg (SC) deep pass (Dec 10, 2026) — 3 → 56 entries; what is still missing or flagged
+
+# Wave22 Orangeburg County SC — notes 2026-12-10
+New 53, existing 3, total 56. All 16 categories combined. No 429.
+
+Conflicts (call-first wording used):
+- CCMO: DPU/2025 article 2570 St Matthews Rd (temporary after storm) vs old 889/899 Russell. Used DPU.
+- Samaritan House: 803-809-1090 (org, OEO ESG 2024-25, local press) vs OEO 2026 intent 803-707-2786 vs old 803-516-0088. Used 809-1090.
+- St Andrews UMC: church 803-534-6636 vs 2023 guide 803-539-2218.
+- Holly Hill library: county description 803-496-7177 vs place 803-515-1682.
+- FHC Holly Hill phone HRSA-derived 803-759-3069, town confirms service; call to confirm.
+- Salvation Army relocated 813 Nottingham -> 265 Stonewall Jackson; ZIP not published in source, left blank.
+
+Skipped weak/aggregator-only/unconfirmed: Cooperative Ministry of North (conflicting address/phone), Brown Chapel AME Elloree, New Mount Zion (conflicting phones/addresses), Word of Faith/Refuge Temple Holly Hill, United Ministries Eutawville, Victory Deliverance, Greater Faith, Norfield/Vance FHC direct details, Palmetto Goodwill COC (official address but no official phone), Salvation Army Family Store, YMCA Child Watch (membership), Alston Wilkes SSVF county service unclear, Courage Center/Community Options direct service unclear, MACH coordination-only, USDA RD, BabyNet/CLTC/Singleton/SAFE 2023-guide only, OCAB Head Start Elloree/Holly Hill/Santee (no street address).
+
+Gaps: no authoritatively verified pantry/shelter in Branchville, Eutawville, Livingston, Woodford, Cope, Cordova; library bookmobile covers Branchville/Eutawville. Only one general shelter (Samaritan House, tri-county) and one DV provider (existing CASA, not duplicated). Legal aid and transport single providers. Rural food layer thin — church pantries exist in listings but phones conflict/aggregator-only.
+

@@ -2886,3 +2886,22 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Sumter United Ministries Emergency Shelter.
 - **transport:** Santee Wateree Regional Transportation Authority, SWRTA ADA Paratransit Dial-A-Ride.
 - **utility_help:** Wateree Community Actions LIHEAP - Sumter, Wateree Community Actions Weatherization - Sumter.
+
+## Dec 10, 2026 Orangeburg (SC) deep pass (seed_new/orangeburg-sc-deep.json, 53 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** William J. McCord Adolescent Treatment Facility.
+- **childcare:** OCAB Head Start - Bowman Center, OCAB Head Start - Neeses Center, OCAB Head Start - Orangeburg Center, Orangeburg County First Steps.
+- **clothing:** Williams Chapel AME Church - Shepherd's Corner, First Baptist Church Orangeburg Mission Action Center.
+- **education:** Orangeburg/Calhoun Adult Education at OCtech, Orangeburg-Calhoun Technical College, Orangeburg County Library - Main, Orangeburg County Library - Holly Hill Regional Branch, Orangeburg County Library - North Branch, Orangeburg County Library - Bowman Branch, Clemson Extension Orangeburg County Office.
+- **financial_help:** The Salvation Army Orangeburg Service Center, Southeastern Housing and Community Development, New America Corporation, Orangeburg County DSS.
+- **food:** Cooperative Church Ministries of Orangeburg, Holy Trinity Catholic Church Food Pantry, St. Andrews UMC Shepherd Ministry, First Baptist Church Orangeburg Soup Kitchen.
+- **home_health:** Amedisys Home Health Care - Orangeburg, Comfort Keepers Home Care of Orangeburg.
+- **jobs:** SC Works Orangeburg Center, SC Vocational Rehabilitation - Orangeburg, SC Commission for the Blind - Orangeburg.
+- **legal_aid:** South Carolina Legal Services - Orangeburg Office.
+- **medical:** Orangeburg County Health Department, Family Health Centers, Inc. - Orangeburg, Family Health Center at Holly Hill, HopeHealth in Orangeburg, Orangeburg-Calhoun Free Medical Clinic, MUSC Health - Orangeburg, Orangeburg Area Sickle Cell Foundation, Orangeburg VA Clinic.
+- **mental_health:** MUSC Behavioral Health - Pelham Court, Orangeburg Area Mental Health Center, Orangeburg Area Mental Health Center - Holly Hill Clinic.
+- **other:** Orangeburg County Council on Aging, DAZZ Orangeburg, Family Solutions of the Low Country, Orangeburg County Disabilities and Special Needs Board, Lower Savannah Area Agency on Aging - Orangeburg County, Orangeburg County Veterans Affairs.
+- **shelter:** Samaritan House of Orangeburg County, South Carolina Regional Housing Authority No. 3 - Orangeburg County, Edisto Habitat for Humanity.
+- **transport:** Cross County Connection - Orangeburg County Transit.
+- **utility_help:** OCAB Community Action Agency - Orangeburg LIHEAP/CSBG, OCAB Community Action Agency - Bowman Satellite, OCAB Community Action Agency - Neeses Satellite, Orangeburg DPU Project Good Neighbor.
