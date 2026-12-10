@@ -3066,3 +3066,13 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Volunteers of America Chesapeake - Supportive Services for Veteran Families (SSVF).
 - **transport:** MidPenRideShare - Middle Peninsula Rideshare.
 - **utility_help:** Bay Aging - Weatherization Assistance Program, Dominion Energy EnergyShare - King & Queen County Department of Social Services.
+
+## Dec 10, 2026 Craig (VA) second deep pass (seed_new/craig-va-wave23.json, 13 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **domestic_violence:** Salvation Army Turning Point.
+- **financial_help:** Craig County Real Estate Tax Relief for the Elderly and Disabled.
+- **jobs:** Goodwill Industries of the Valleys - Employee Development and Training.
+- **mental_health:** Virginia Veteran and Family Support - West Region.
+- **other:** Family Service of Roanoke Valley - Public Guardian and Conservator Program, Children's Trust Roanoke Valley - CASA and Children's Advocacy Center, Brain Injury Solutions, Deaf and Hard of Hearing Services Center - VDDHH Specialist, Salem Animal Shelter - Craig County Contract Shelter, Virginia CARES - Roanoke Reentry Services.
+- **shelter:** TAP Supportive Services for Veteran Families (SSVF), West Lance Apartments, USDA Rural Development Section 504 Home Repair Loans and Grants.
