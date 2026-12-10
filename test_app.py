@@ -867,21 +867,33 @@ check("subscribe page shows the price Melanie set",
       b"$29/month per organization" in r.data)
 check("subscribe page offers custom pricing to major government agencies",
       b"Major government agency? Contact Melanie for pricing." in r.data)
-check("subscribe page is honest while payment setup is in progress",
-      b"Subscription setup is in progress" in r.data)
-check("subscribe page shows no Stripe link before one is set",
-      b"buy.stripe.com" not in r.data)
-check("price is set in config and the Stripe link is not yet",
+check("subscribe page shows the live Stripe button now the link is set",
+      appmod.config.STRIPE_PAYMENT_LINK.encode() in r.data)
+check("subscribe page no longer says setup is in progress",
+      b"Subscription setup is in progress" not in r.data)
+check("price and Stripe link are both set in config",
       appmod.config.SUBSCRIPTION_PRICE_LABEL
       == "$29/month per organization"
-      and appmod.config.STRIPE_PAYMENT_LINK == "")
+      and appmod.config.STRIPE_PAYMENT_LINK
+      == "https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01")
+
+# If the link were ever cleared, the page goes back to the honest
+# setup-in-progress message with no payment button.
+real_link = appmod.config.STRIPE_PAYMENT_LINK
+appmod.config.STRIPE_PAYMENT_LINK = ""
+r = client.get("/subscribe")
+check("subscribe page is honest while payment setup is in progress",
+      b"Subscription setup is in progress" in r.data)
+check("subscribe page shows no Stripe link while none is set",
+      b"buy.stripe.com" not in r.data)
+appmod.config.STRIPE_PAYMENT_LINK = real_link
 
 # When Melanie sets the Stripe link, the button appears too.
 appmod.config.STRIPE_PAYMENT_LINK = "https://buy.stripe.com/test-link"
 r = client.get("/subscribe")
 check("subscribe page shows the Stripe button once the link is set",
       b"https://buy.stripe.com/test-link" in r.data)
-appmod.config.STRIPE_PAYMENT_LINK = ""
+appmod.config.STRIPE_PAYMENT_LINK = real_link
 appmod.config.SUBSCRIPTION_PRICE_LABEL = ""
 r = client.get("/subscribe")
 check("subscribe page hides price and button again when unset",
