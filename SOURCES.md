@@ -2985,3 +2985,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Food for the Soul, Habitat for Humanity of Kershaw County, New Day Transitional Housing and Homeless Outreach.
 - **transport:** Santee Wateree RTA - Kershaw County Demand Response and Camden Fixed Route, United Way of Kershaw County Dial-A-Ride.
 - **utility_help:** Wateree Community Actions, Inc. - Kershaw County Office.
+
+## Dec 10, 2026 Georgetown (SC) deep pass (seed_new/georgetown-sc-deep.json, 60 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Georgetown County Alcohol and Drug Abuse Commission, Georgetown Treatment Specialists.
+- **childcare:** Andrews Head Start Center, Choppee Head Start Center, Georgetown Head Start Center, Georgetown County First Steps.
+- **clothing:** Palmetto Goodwill - Georgetown, Palmetto Goodwill - Pawleys Island.
+- **domestic_violence:** Family Justice Center of Georgetown and Horry Counties, Rape Crisis Center of Horry and Georgetown Counties, Children's Recovery Center - Georgetown County.
+- **education:** Howard Adult Education Center - Georgetown County Adult Education, Horry-Georgetown Technical College - Georgetown Campus, Georgetown County Library - Main Branch, Georgetown County Library - Andrews Branch, Georgetown County Library - Waccamaw Branch, Georgetown County Library - Carvers Bay Branch.
+- **financial_help:** Georgetown County DSS, Georgetown County United Way.
+- **food:** Friendship Place - Georgetown EATS, Friendship Place - CSFP Georgetown, Baskervill Food Pantry, Mt. Sinai Missionary Baptist Church Food Pantry, Shepherd of the Sea Lutheran Church, Greater Gordon Inlet Food Pantry, Andrews Food Pantry, The Salvation Army - Georgetown Social Services Food Pantry, Georgetown County Bureau of Aging Services.
+- **home_health:** Amedisys Home Health Care - Georgetown.
+- **jobs:** SC Works Georgetown Center, SC Vocational Rehabilitation - Georgetown, A Father's Place - Georgetown.
+- **legal_aid:** Georgetown County Public Defender's Office, South Carolina Legal Services - Conway Office (Georgetown County).
+- **medical:** Georgetown County Health Department, St. James Health and Wellness - Georgetown Site, St. James Health and Wellness - Sampit Site, St. James Health and Wellness - Choppee Site, Andrews Healthcare Annex, Smith Medical Clinic - Pawleys Island, Smith Medical Clinic - Georgetown, Tidelands Georgetown Memorial Hospital, Tidelands Waccamaw Community Hospital, Helping Hands of Georgetown County Dental Clinic.
+- **mental_health:** Waccamaw Center for Mental Health - Georgetown Clinic.
+- **other:** Waccamaw Area Agency on Aging, Georgetown County Board of Disabilities and Special Needs, Georgetown County Veterans Services, Low Country Veterans Group, SOS Care SC - Georgetown County service area.
+- **shelter:** Georgetown Housing Authority, Habitat for Humanity Georgetown County, Eastern Carolina Housing Organization - Georgetown County, Friendship Place - Georgetown LIVES.
+- **transport:** Coast RTA - Georgetown County, Coast RTA Paratransit - Georgetown County.
+- **utility_help:** Waccamaw Economic Opportunity Council - Georgetown LIHEAP, Waccamaw Economic Opportunity Council - Weatherization, Helping Hands of Georgetown County, St. Cyprian Outreach Center.

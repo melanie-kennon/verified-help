@@ -4350,3 +4350,29 @@ Geography note: town of Kershaw is in Lancaster County. K.A.R.E. (Kershaw town) 
 Gaps: utility_help 1 (Wateree LIHEAP), home_health new 1 + existing Pruitt, addiction new 1 (youth residential) + existing ALPHA, Bethune thin (library; KARE serves it), no verified housing authority office in county (SC Housing Section 8 closed).
 No 429.
 
+
+
+## Georgetown (SC) deep pass (Dec 10, 2026) — 0 → 60 entries; what is still missing or flagged
+
+# Wave 22 — Georgetown County, SC
+
+Output: `seed_new/georgetown-sc-deep.json` — 60 rows, all 16 categories, verified 2026-12-10.
+
+Category counts: medical 10, food 9, education 6, other 5, shelter 4, utility_help 4, childcare 4, domestic_violence 3, jobs 3, clothing 2, addiction 2, legal_aid 2, transport 2, financial_help 2, mental_health 1, home_health 1.
+
+Geography: Georgetown, Andrews, Pawleys Island, Sampit and Choppee (Georgetown mailing addresses), Carvers Bay (Hemingway mailing address on Choppee Road, a Georgetown County library branch), and Murrells Inlet. Murrells Inlet is a census-designated place in Georgetown County, but parts of the 29576 ZIP area fall across the Horry line. Boundary-area entries were treated cautiously: Lantana Recovery (826 Inlet Square Dr. — Inlet Square Drive addresses are in Horry County), NHC HomeCare Murrells Inlet (11947 Grandhaven Drive, county/service area not confirmed from sources), and Palmetto Goodwill Murrells Inlet were excluded rather than recorded as Georgetown County locations. SOS Care is kept only as a regional row because SC Housing explicitly lists Georgetown in its service area. Tidelands Waccamaw Community Hospital is in Georgetown County per the state license record (a Medicare file lists Horry). Shepherd of the Sea and Greater Gordon Inlet are listed under Georgetown in the HGTC guide.
+
+Regional rows with out-of-county addresses, each explicitly serving Georgetown County: SC Legal Services Conway office, Coast RTA and paratransit (Conway office; routes/paratransit in Horry and Georgetown), WEOC weatherization (Conway office for the Waccamaw agency), ECHO Coordinated Entry (no address recorded), SOS Care (above).
+
+Gaps / caveats:
+- No verified general overnight homeless shelter inside Georgetown County was found. Friendship Place's own site describes connecting neighbors with local resources and organizations for housing, utilities and transportation, application assistance for other agencies' rental/utility assistance, and transportation help to the nearest homeless shelter — it is not described as a shelter or as providing a specific housing benefit.
+- Mental health (1) and home health (1) are thin because other candidates were boundary-area or weakly sourced; CenterWell was omitted for weak service-area evidence.
+- St. James Health and Wellness descriptions are limited to what the CDC pages support (health services / HIV testing, hours and appointment detail for the Georgetown site only); no specialties or insurance claims. Andrews Healthcare Annex rests on an HRSA-derived listing, noted in its description.
+- Goodwill Georgetown phone uses the official Palmetto Goodwill page (843-790-8648), superseding an older BHDD number. No free-clothing claim.
+- Georgetown County Veterans Services and Bureau of Aging have no street address recorded (county sources gave phone only / address was from an older newsletter).
+- Excluded as unclear/uncertain: Andrews Church of God, Georgetown Outreach Ministries, Keep Our Pets Food Bank, Counseling Center of Georgetown.
+
+Validation: JSON parses; 60 rows (target 50-65); exact 30 keys matching dorchester-sc-deep.json; all 16 allowed categories, none missing/invalid; every row has phone, source with URL, intake, verified status, SC/Georgetown, 2026-12-10 dates, is_national 0; DV rows hide_address=1 with blank address/city/ZIP; home-health audience seniors,adults,disabled; no internal duplicate name+phone+county and no duplicate key against seed_resources.json or other seed_new/*.json ignoring state. Family Justice Center also exists as a Horry County row with the same name/phone — different county, so the key does not collide.
+
+No shared files modified, nothing committed.
+
