@@ -749,13 +749,31 @@ def preview():
         if row["category"] in category_counts:
             category_counts[row["category"]] = row["n"]
     help_type_counts = {code: 0 for code in HELP_TYPES}
+    # Count stored tags in the database instead of pulling every
+    # listing's full text over the network on each preview visit.
+    # That large Turso read could intermittently fail as the
+    # directory grew. Only blank/invalid rows (normally none after
+    # backfill) are fetched in full and derived here.
+    needs_deriving = False
     for row in db.execute(
-            "SELECT name, category, description, audience,"
-            " eligibility, help_types FROM resources WHERE "
-            + public_where()).fetchall():
-        for code in htmod.help_type_list(row):
-            if code in help_type_counts:
-                help_type_counts[code] += 1
+            "SELECT help_types, COUNT(*) AS n FROM resources WHERE "
+            + public_where() + " GROUP BY help_types").fetchall():
+        codes = htmod.valid_help_types(row["help_types"])
+        if not codes:
+            needs_deriving = True
+            continue
+        for code in codes:
+            help_type_counts[code] += row["n"]
+    if needs_deriving:
+        for row in db.execute(
+                "SELECT name, category, description, audience,"
+                " eligibility, help_types FROM resources WHERE "
+                + public_where()).fetchall():
+            if htmod.valid_help_types(row["help_types"]):
+                continue
+            for code in htmod.help_type_list(row):
+                if code in help_type_counts:
+                    help_type_counts[code] += 1
     samples = []
     for name, county in PREVIEW_SAMPLE:
         row = db.execute(
