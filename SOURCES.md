@@ -3169,3 +3169,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Transitions Homeless Center, Newberry Housing Authority, Nance Forest Apartments, Heritage Square, Palmetto Pointe, Tremont Apartments, University of South Carolina HOPWA - Newberry.
 - **transport:** Modivcare Medicaid Transportation.
 - **utility_help:** GLEAMNS Community Action - Newberry.
+
+## Dec 10, 2026 Chester (SC) deep pass (seed_new/chester-sc-deep.json, 50 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** The Turning Point of Chester - Men's Rehabilitation and Housing.
+- **childcare:** Chester County First Steps.
+- **clothing:** Dove's Nest Thrift Store, Christ Central Ministries Thrift Store - Chester, Tender Hearts Ministries Thrift Store - Chester.
+- **domestic_violence:** Safe Passage Inc. - Chester County, Palmetto Citizens Against Sexual Assault - Chester County.
+- **education:** Chester County Library - Main Branch, Great Falls Branch Library, Lewisville Community Library - Richburg, Chester County Adult Education, York Technical College - Chester Center, Clemson Extension - Chester County 4-H.
+- **financial_help:** GRASP - Great Falls Referral and Assistance Service Project, HOPE in Lancaster, Inc. - Fort Lawn, Chester County Department of Social Services, SC Thrive.
+- **food:** The Turning Point of Chester - Community Food Pantry, Bethel United Methodist Church Soup Kitchen - Chester, Calvary Cares - Edgemoor, Mt. Moriah Baptist Church Food Pantry, Purity Presbyterian Food Pantry.
+- **home_health:** Amedisys Home Health Care - Rock Hill.
+- **jobs:** SC Works - Chester Center.
+- **legal_aid:** Sixth Circuit Public Defender - Chester County Office, South Carolina Legal Services - Rock Hill Office.
+- **medical:** Chester County Health Department, MUSC Health Chester Medical Center, Good Samaritan Medical Clinic - Chester, North Central Family Medical Center - Chester, Hospice & Community Care, Welvista Medication Assistance Pharmacy.
+- **mental_health:** Catawba Community Mental Health Center - Chester Clinic, NAMI Piedmont Tri-County.
+- **other:** Fort Lawn Community Center, Pathways Community Center, Chester County Veterans Affairs, Chester/Lancaster DSN Board, Catawba Area Agency on Aging, American Red Cross - Northern South Carolina Office.
+- **shelter:** Center of Hope - Chester, Salvation Army of York, Chester and Lancaster Counties - Center of Hope Shelter, Bethel Men's Shelters, Housing Authority of Chester, i58, Inc., Battered But Not Broken, Catawba Area Coalition for the Homeless (CACH).
+- **transport:** Senior Services Inc. of Chester County - Chester County Connector.
+- **utility_help:** Carolina Community Actions - Chester LIHEAP and CSBG, Carolina Community Actions - Weatherization, Chester County.

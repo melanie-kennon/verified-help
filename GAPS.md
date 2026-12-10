@@ -4782,3 +4782,43 @@ No in-county general homeless shelter; shelter is Columbia Transitions (adults, 
 
 ## Validation
 JSON parses; 50 rows, exactly 31 keys (30 schema + help_types); categories/audiences/help_types valid vs config; formatted phones present and in intake_process; source URLs present; DV/sexual-assault rows hide_address=1 blank address/city/ZIP; no duplicate (name,phone,county) within file or vs seed; dates 2026-12-10, verified, is_national 0; home-health audience seniors,adults,disabled; referral line information_referral only; no other_help.
+
+
+## Chester (SC) deep pass (Dec 10, 2026, wave 23) — 2 → 52 entries; what is still missing or flagged
+
+# Chester County, SC — full first deep pass (2026-12-10)
+
+## Count
+- **50 new rows** in `seed_new/chester-sc-deep.json`; 2 existing (Hazel Pittman Center, BAYADA Rock Hill) = **52 total**.
+- No Chester, VA rows in seed (Chesterfield VA is separate); dup keys checked ignoring state.
+- All 16 categories represented in new rows.
+
+## Geography checked
+Chester, Great Falls, Richburg/Lewisville, Fort Lawn, Edgemoor, Lowrys, Lando/Lando-Manetta, Blackstock, Leeds, Rodman, Wilksburg, Cornwell, Bascomville, Landsford. Verified providers found in Chester, Great Falls (GRASP, library), Fort Lawn (community center; HOPE Lancaster explicitly serves Fort Lawn), Richburg (Lewisville library), Edgemoor (Calvary Cares). No verified direct-assistance provider with published phone found in Lowrys, Lando, Blackstock, Leeds, Rodman, Wilksburg, Cornwell, Bascomville or Landsford. Regional rows (Rock Hill/Lancaster/Columbia) only where source explicitly serves Chester/Fort Lawn/statewide, location stated plainly.
+
+## 58-type checklist
+Found in new+existing (43): food_pantry_groceries, hot_meals, food_benefits, clothing, emergency_shelter, transitional_housing, permanent_affordable_housing, rental_assistance, mortgage_assistance, power_bill_help, gas_heating_cooling_help, water_sewer_bill_help (HOPE, Fort Lawn only), emergency_financial_help, public_benefits, veterans_services, seniors_aging_services, disability_services, medical_care, pharmacy_prescription_help, pregnancy_maternal, home_health, hospice, mental_health, addiction_treatment, recovery_housing_support, domestic_violence, sexual_assault, legal_aid, education_ged, job_training, employment, transportation, furniture_household_goods, home_repair_weatherization, id_documents (SC Thrive), tax_help (SC Thrive), reentry, immigrant_refugee_services (ESL only), youth_services, family_support_case_management, disaster_relief, support_groups, information_referral.
+
+No verified provider (15): eviction_prevention (legal aid housing cases noted, not tagged), phone_internet_help, dental_care, vision_care, crisis_suicide_help (no local row; DV/sexual-assault hotlines rowed), detox (Keystone Rock Hill — no explicit Chester service found), human_trafficking, childcare (CCA Head Start Chester center not official-verified; First Steps rowed as youth/family), diapers_baby_supplies (Fort Lawn clothing closet/diapers only in 2020 directory), hygiene_showers_laundry (Pathways on-site partners, not direct), car_repair, holiday_school_supplies, pet_help (county animal control exists, no official published phone verified), burial_funeral_help, other_help.
+
+## Veterans / rental / power
+- Veterans: Chester County Veterans Affairs, 154 Main St, 803-385-6157 (SC DVA).
+- Rental: Fort Lawn Community Center (Chester County, 2026 benevolence guide); HOPE in Lancaster (Fort Lawn only, official flyer). Salvation Army Fort Lawn rent/utility Fridays in local list — not separate row to avoid semantic duplicate.
+- Power: Carolina Community Actions LIHEAP Chester 803-385-5205 (OEO), GRASP Great Falls, Fort Lawn, HOPE (Fort Lawn). Duke Share the Light / York Electric foundation not verified with direct individual intake phone.
+
+## Exclusions / closures / conflicts
+- Woodard Baptist hot meals: currently suspended (Center of Hope) — excluded.
+- Turning Point pantry: official site Mon/Wed/Fri 10-2 used; Give Local said 11-2 and 803-519-8096, multiple sources 803-379-0888 (used).
+- Mt. Moriah: local 803-377-3495 used, hours blank (Harvest-derived list gave different phone/schedule). Purity: 803-374-7778, hours blank, conflicts with local church phones.
+- Good Samaritan 139 vs 138 Church St — 139 (most common). North Central 121 Saluda supersedes older Cestrain St. SC Works 598 Saluda supersedes older addresses. i58 803-377-9527 (SC Housing) over older local number. Hospice 2275 (GetCare) vs 2775 typo.
+- Excluded unverified/weak: Evangel Temple Great Falls pantry, ROTB Diplomat Center, Chester SC Pantry Box, CURES, Lions Club vision (not stated), People's Dentistry, Affinity/Women's Enrichment (no explicit Chester service), Habitat (no affiliate), Alston Wilkes, Keystone detox, SC Voc Rehab/Commission for the Blind (county assignment unconfirmed), Chester Active Day, GRASP Thrift, Literacy Council/OIC (PA results; no current SC phone), Lancaster Fatherhood (stale), SC 211 (no formatted intake phone rowed).
+- General year-round emergency shelter physically in Chester County: none verified — Center of Hope is transitional women, Turning Point men's recovery; emergency shelter is regional Rock Hill (Salvation Army, Bethel) plus DV.
+
+## Existing-row conflicts
+None found. Hazel Pittman corroborated. BAYADA not contradicted.
+
+## Gaps
+See 15 types above; thinnest: dental/vision, diapers, childcare center, detox, in-county general shelter, small communities listed.
+
+## Validation
+JSON parses; 50 rows; exactly 31 keys (30 schema + help_types); categories/audiences/help_types valid vs config.py; phones ###-###-####; source URLs present and checked 2026-12-10; DV rows hide_address=1 with blank address/city/ZIP; no duplicate (name,phone,county) vs seed (14,477 rows) or within file ignoring state; dates 2026-12-10, status verified, is_national 0; home-health audience seniors,adults,disabled; Pathways referral hub information_referral only; no other_help.
