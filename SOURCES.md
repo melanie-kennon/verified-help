@@ -411,3 +411,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Food / help:** Food Bank of Central & Eastern NC partner list (Loaves & Fishes, United Solid Rock Faith Ministries), John 3:16 Center (Littleton), Warren County Senior Center, Salvation Army Henderson (own site).
 - **Health / behavioral health:** Rural Health Group (Norlina), Beckford Warren Medical Center, H.O.P.E. Regional Medical Clinic, Freedom House Recovery Center (own site + Disability Rights NC), Legacy Human Services.
 - **Orgs / state:** Franklin-Vance-Warren Opportunity (own site — Warren County Center, Head Start, Section 8, weatherization), Kerr-Tar COG / KARTS and Kerr-Tar WDB, Vance-Granville Community College (Warren Campus), CareerOneStop (NCWorks Warren), Halifax-Warren Smart Start, Warren County Memorial Library.
+
+## Dec 10, 2026 Lee County deep pass (seed_new/lee-deep.json, 47 rows)
+
+- **Food / shelter / help:** Outreach Mission Inc. (own site — SECU Community Shelter, access line), Bread Basket of Sanford, Christians United Outreach Center (Food Bank CENC partner sources), Salvation Army Sanford (own site), Family Promise, Sanford Housing Authority (own FAQ/HUD), Habitat Sanford.
+- **Health / behavioral health:** Daymark Recovery (Lee center + substance-use), Monarch (own site), Piedmont Health Services (HRSA), Helping Hand Clinic (own site), Central Carolina Hospital, SAMHSA OTP directory (Sanford Treatment Center).
+- **Orgs / state:** Central Carolina Community College, COLTS (County of Lee Transit), NCWorks / NC DHHS EIPD listings, Johnston-Lee-Harnett Community Action, Partnership for Children & Families of Lee County, CCSA child-care search, Lee County Libraries.
