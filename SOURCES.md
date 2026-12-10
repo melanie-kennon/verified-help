@@ -3346,3 +3346,24 @@ Each entry's own `source` field in `seed_new/edgefield-sc-deep.json` names its e
 - **shelter:** South Carolina Regional Housing Authority No. 1 - serves Edgefield County, SC, Salvation Army of Aiken Shelter - serves Edgefield County, SC.
 - **transport:** Peach Blossom Express, SC Medicaid Non-Emergency Transportation - ModivCare Region 1.
 - **utility_help:** GLEAMNS Human Resources Commission - Edgefield.
+
+## Abbeville County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/abbeville-sc-deep.json` names its exact checked URL.
+
+- **addiction:** Cornerstone - Abbeville, Faith Home Inc. - Women's Facility, Abbeville.
+- **childcare:** GLEAMNS Abbeville Head Start, Abbeville County First Steps.
+- **clothing:** Faith Home Resale Store - Abbeville.
+- **domestic_violence:** Laurens County Safe Home - serves Abbeville County, SC, Beyond Abuse - serves Abbeville County, SC.
+- **education:** Abbeville County Adult Education, Piedmont Technical College - Abbeville County Campus, Erskine College.
+- **financial_help:** Abbeville County Department of Social Services, United Christian Ministries of Abbeville County - Emergency Assistance, The Salvation Army of Greenwood - serves Abbeville County, SC, United Way of the Lakelands VITA - serves Abbeville County, SC.
+- **food:** UCMAC Abbeville Food Pantry, Calhoun Falls Community Food Pantry (UCMAC), Lowndesville Food Pantry, Mt. Lebanon AME Church Food Pantry, Long Cane Food Pantry, Piedmont Agency on Aging - serves Abbeville County, SC, Senior Solutions / Meals on Wheels Upstate SC - serves Abbeville County, SC.
+- **home_health:** Amedisys Home Health Care - Greenville, serves Abbeville, Amedisys Hospice Care - Greenville, serves Abbeville.
+- **jobs:** SC Vocational Rehabilitation - Greenwood, Upper Savannah, SC Works Greenwood - serves Abbeville County, SC.
+- **legal_aid:** South Carolina Legal Services - statewide intake, serves Abbeville County, SC, Eighth Circuit Public Defender - Abbeville County Office.
+- **medical:** Abbeville County Health Department, Abbeville Area Medical Center, Abbeville Area Healthcare Center, Calhoun Falls Family Practice - Carolina Health Centers, Carolina Health Centers at Abbeville MHC, Due West Family Medicine, Lions Vision Services - serves Abbeville County, SC, CrossRoads Women's Center - serves Abbeville County, SC, Guided Beginnings / AccessHealth Lakelands - serves Abbeville County, SC, Anderson VA Clinic - nearest VA clinic for Abbeville County, SC.
+- **mental_health:** Beckman Center - Abbeville Mental Health Clinic, SC Statewide Crisis Response - serves Abbeville County, SC.
+- **other:** SC 211 - serves Abbeville County, SC, Upper Savannah Area Agency on Aging / ADRC - serves Abbeville County, SC, Burton Center for Disabilities and Special Needs - serves Abbeville County, SC, Able South Carolina - Upstate, serves Abbeville County, SC, SC Commission for the Blind - Greenwood office, Abbeville County Library - Main Branch, Abbeville County Library - Calhoun Falls Branch, Abbeville County Library - Agnew Branch, Donalds, Abbeville County Veterans Affairs, SC Department of Probation, Parole and Pardon Services - Abbeville, SC Department of Juvenile Justice - Abbeville, Alston Wilkes Society - Greenwood and Abbeville Counties, Abbeville County Animal Shelter, Abbeville County Humane Society, American Red Cross - Anderson, covering Abbeville County, SC.
+- **shelter:** Housing Authority of Abbeville, South Carolina Regional Housing Authority No. 1 - serves Abbeville County, SC, United Housing Connections / Upstate Continuum of Care - serves Abbeville County, SC.
+- **transport:** SC Medicaid Non-Emergency Transportation - ModivCare Region 1.
+- **utility_help:** GLEAMNS Human Resources Commission - Abbeville.

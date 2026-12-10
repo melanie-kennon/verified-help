@@ -5009,3 +5009,12 @@ Validation: exact keys, config codes, phones in intake, DV hide_address/blank ad
 
 
 Validation: exact keys, config codes, phones in intake, DV hide_address/blank address+ZIP, no duplicates vs seed, source URLs.
+
+## Abbeville County, SC — wave 24 deep pass (2026-12-10)
+
+0 -> 59 entries (+59 new, verified only, no existing rows edited). Cities: {'Abbeville': 24, 'Calhoun Falls': 3, 'Due West': 2, '(phone/blank)': 7, 'Lowndesville': 1, 'Donalds': 2, 'Laurens': 1, 'Greenwood': 12, 'Anderson': 3, 'Greenville': 3, 'Columbia': 1}. Categories: {'financial_help': 4, 'medical': 10, 'mental_health': 2, 'addiction': 2, 'utility_help': 1, 'food': 7, 'shelter': 3, 'domestic_violence': 2, 'other': 15, 'jobs': 2, 'education': 3, 'childcare': 2, 'legal_aid': 2, 'clothing': 1, 'home_health': 2, 'transport': 1}.
+
+58 help types checked explicitly incl. veterans_services (2 rows), rental_assistance (2), power_bill_help (3). Found (47): food_pantry_groceries, hot_meals, food_benefits, clothing, emergency_shelter, permanent_affordable_housing, rental_assistance, mortgage_assistance, power_bill_help, gas_heating_cooling_help, water_sewer_bill_help, phone_internet_help, emergency_financial_help, public_benefits, veterans_services, seniors_aging_services, disability_services, medical_care, vision_care, pregnancy_maternal, home_health, hospice, mental_health, crisis_suicide_help, addiction_treatment, recovery_housing_support, domestic_violence, sexual_assault, legal_aid, childcare, diapers_baby_supplies, education_ged, job_training, employment, transportation, furniture_household_goods, hygiene_showers_laundry, home_repair_weatherization, id_documents, tax_help, reentry, youth_services, family_support_case_management, disaster_relief, holiday_school_supplies, pet_help, information_referral. Exhausted gaps in new rows (11): transitional_housing, eviction_prevention, dental_care, pharmacy_prescription_help, detox, human_trafficking, car_repair, immigrant_refugee_services, burial_funeral_help, support_groups, other_help.
+
+
+Validation: exact keys, config codes, phones in intake, DV hide_address/blank address+ZIP, no duplicates vs seed, source URLs.
