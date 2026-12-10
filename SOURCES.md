@@ -393,3 +393,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **County backbone:** Sampson County Health Department Community Resource Directory 2024.
 - **Health:** CommWell Health (own site + CDC NPIN), Goshen Medical Center, Sampson Regional Medical Center, Easterseals UCP.
 - **Orgs / state:** Telamon (Head Start), Fayetteville Area Habitat for Humanity (Sampson office), Legal Aid of North Carolina (Fayetteville office — Sampson in its published counties), Salvation Army Smithfield, NC DHHS directories, Second Harvest Food Bank of Southeast NC partner list.
+
+## Dec 10, 2026 Mecklenburg County deep pass (seed_new/mecklenburg-deep.json, 46 rows)
+
+- **Food / shelter / help:** Nourish Up (own site), Roof Above (own site — shelter, day services, coordinated entry), Salvation Army Center of Hope, Crisis Assistance Ministry (own site — Free Store and financial-assistance line), Ada Jenkins Center, Matthews HELP Center.
+- **Health / behavioral health:** Alliance Health (own site — member services vs crisis line), Atrium Health Behavioral Health and Addiction Services, Anuvia and McLeod Centers (SAMHSA-derived listings), Care Ring and Charlotte Community Health Clinic (NCDHHS safety-net list), Camino Health Center, C.W. Williams, NC MedAssist.
+- **Orgs / state:** Legal Aid of North Carolina Charlotte office, Charlotte Center for Legal Advocacy, Child Care Resources Inc., Smart Start of Mecklenburg County, Central Piedmont Community College, CATS, Habitat Charlotte Region, INLIVIAN, Medicare Care Compare / agency location pages (BAYADA, Interim, CenterWell, All Ways Caring).
