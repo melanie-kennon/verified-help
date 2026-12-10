@@ -2220,3 +2220,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** project:HOMES - Essential Home and Accessibility Repair, St. Joseph's Villa - Housing Resource Center in Petersburg, Trinity Woods, Emporia Greensville Habitat.
 - **transport:** Greensville Emporia Transit (GET).
 - **utility_help:** Greensville/Emporia Department of Social Services - Energy Assistance, Greensville/Emporia Department of Social Services - EnergyShare, project:HOMES - Weatherization.
+
+
+## Dec 10, 2026 Norton (VA) deep pass (seed_new/norton-va-deep.json, 48 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Frontier Health - Norton Substance Use Treatment, Spero Health - Norton, Groups Recover Together - Norton.
+- **childcare:** Norton City DSS - Child Care Assistance, Healthy Families Southwest Virginia, Norton Elementary - Pre-K, Kids Central - Esserville Head Start and Early Head Start, EduCare Preschool - Norton Christian Church.
+- **clothing:** Red Barn Thrift Store - Norton, Goodwill Thrift Store and Donation Center - Wise, Salvation Army Family Store - Wise.
+- **domestic_violence:** Family Crisis Support Services.
+- **education:** Mountain Empire Community College, Regional Adult and Career Education - Region 1, Lonesome Pine Regional Library, Norton City Public Schools.
+- **financial_help:** Norton City Department of Social Services, Appalachian Community Action and Development Agency (AppCAA), Commonwealth Catholic Charities - Housing and Financial Counseling, Norton.
+- **food:** Norton City DSS - SNAP, WIC - Wise County and City of Norton, MEOC - Home-Delivered Meals, MEOC - Senior Community Site, Norton.
+- **home_health:** Ballad Health Home Health - Norton, Mountain Empire PACE.
+- **jobs:** Virginia Career Works - Wise Center (SWVA Works Norton), Virginia DARS - Norton Rehabilitative Services Office.
+- **legal_aid:** Southwest Virginia Legal Aid Society - Castlewood Office.
+- **medical:** Wise County and City of Norton Health Department, Norton Community Hospital - Ballad Health, The Health Wagon, Norton VA Clinic, Pharmacy Connect of Southwest Virginia, Mountain Laurel Cancer Support and Resource Center.
+- **mental_health:** Frontier Health - Wise County Behavioral Health Services, Norton, Frontier Health - Hawthorne Place Crisis Walk-In Center, Commonwealth Catholic Charities - Counseling, Norton.
+- **other:** Mountain Empire Older Citizens - Area Agency on Aging, Southwest Virginia Children's Advocacy Center, Virginia Department of Veterans Services - Big Stone Gap Office, Junction Center for Independent Living.
+- **shelter:** Family Crisis Support Services - Planning District 1 Crisis Assistance, Norton Redevelopment and Housing Authority, Junction Center - Rental Assistance Vouchers, Commonwealth Catholic Charities - Norton.
+- **transport:** Mountain Empire Transit.
+- **utility_help:** Norton City DSS - Energy Assistance, AppCAA - Weatherization Assistance Program.

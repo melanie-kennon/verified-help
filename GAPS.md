@@ -3319,3 +3319,29 @@ None encountered.
 
 ## Unverifiable / call-to-ask
 Many hours/eligibility/documents left blank or "call to ask" where not published; Habitat/thrift rows rest on place listings; Improvement Association street address omitted (PO Box only in navigator source; other sources conflict on street).
+
+
+## Norton (VA) deep pass (Dec 10, 2026) — 0 → 48 entries; what is still missing or flagged
+
+# Norton independent city, VA — wave 19 notes (2026-12-10)
+
+48 rows in `norton-va-deep.json`, county="Norton", VA. No prior Norton-county rows in `seed_resources.json` or `seed_new/`; Wise rows used as leads only and re-verified against current sources. No 429s.
+
+## Coverage
+All 15 categories present: medical 6, childcare 5, food 4, shelter 4, other 4, education 4, financial_help 3, mental_health 3, addiction 3, clothing 3, utility_help 2, home_health 2, jobs 2, domestic_violence 1, transport 1, legal_aid 1.
+
+## Key decisions / flags
+- Domestic violence: Family Crisis Support Services only, using facts supported by its own site and the Virginia Sexual and Domestic Violence Action Alliance (serves Norton; 24/7 hotline 1-800-572-2278; immediate assistance / safe place / advocates). Address, city and zip blank, hide_address=1. No transitional housing, children's program, court/hospital accompaniment, protective-order or transportation claims were carried over, and no street address for the organization appears anywhere in the file. Separate shelter row is only the DHCD Planning District 1 crisis-assistance contact (Lee, Scott, Wise, Norton), also with no location.
+- Food Bank of Wise County Norton branch EXCLUDED: current sources conflict on its address, phone and hours, and the directory listing itself carries no contact details. No specific address, phone or hours for it are stated in the seed or these notes. Live re-check needed before adding; until then food coverage is DSS SNAP, WIC, and MEOC home-delivered and senior-site meals.
+- Hope House of Scott County excluded: current Action Alliance listing serves Scott and Lee only (older sources claimed Norton).
+- Norton DSS: street address differs between current directories, so only PO Box 378 is used and the row says call to confirm.
+- Red Barn Thrift: published street number and hours differ between sources; no street address or hours in the row, call to confirm.
+- Advocate Center, Zion Family Ministries, Freedom of Worship / His Daily Bread meals, Lonesome Pine Mutual Aid, Celebrate Recovery Norton: only older or conflicting directory evidence, or no explicit Norton service / unconfirmed next distribution — left out, flagged for live re-check. This is the main church-pantry / mutual-aid gap.
+- Regional rows are explicitly Norton-serving (MEOC, AppCAA, Health Wagon, MECC, Adult Ed Region 1, DARS, Legal Aid, Veterans Services, Junction, health department/WIC, Career Works Norton listing) except clearly-nearest public/thrift services in Wise (Lonesome Pine Regional Library office, Goodwill Wise, Salvation Army Wise store), each stated as such.
+- No national hotlines, no service_zips (none published), no invented hours/costs; blanks and call-to-ask where unverified.
+
+## Gaps
+- No verified general walk-in food pantry or hot-meal site in Norton with consistent current contact details.
+- No verified general homeless shelter bed in-city beyond the DHCD crisis-assistance contact and CCC homeless services (call to ask).
+- Clothing vouchers (Red Barn) rest on VirginiaNavigator; confirm live.
+- Spero Health and Groups Recover Together rows are location-level only; program/insurance details not stated.
