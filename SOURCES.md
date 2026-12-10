@@ -2073,3 +2073,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Open Door Community - Planning District 3 Crisis Assistance.
 - **transport:** Mountain Lynx Transit - Bland County.
 - **utility_help:** Bland County Department of Social Services - Energy Assistance, Bland Ministry Center - Benevolence Program, Mountain Community Action Program - Weatherization and Utility Help.
+
+
+## Dec 10, 2026 Bath (VA) deep pass (seed_new/bath-va-deep.json, 45 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Rockbridge Area Community Services - Substance Use ACCESS.
+- **childcare:** Bath County DSS - Child Care Services, RAISE - Infant & Toddler Connection of the Rockbridge Area, Valley Elementary School - Pre-K, Millboro Elementary School - Pre-K, T.O.T.S. - Totally Outstanding Toddler School.
+- **clothing:** Lady Sarah's Thrift Store & More.
+- **domestic_violence:** Safehome Systems.
+- **education:** Bath County Public Library, Mountain Gateway Community College, Shenandoah Initiative for Adult Education, Bath County Public Schools, Virginia Cooperative Extension - Bath County.
+- **financial_help:** Bath County Department of Social Services, Windy Cove Presbyterian Church - Samaritan Fund.
+- **food:** WIC - Bath County Health Department, VPAS Meals on Wheels - Bath County, VPAS Cafe / Bath County Senior Center, Ashwood Food Pantry, Windy Cove Presbyterian Church - Food Pantry, Blue Ridge Area Food Bank - Western Region, Bath County Public Schools - At-Risk Afterschool Meals.
+- **home_health:** The Springs Nursing & Rehab Center, ConnectionsPlus Healthcare + Hospice.
+- **jobs:** Virginia Employment Commission - Covington Center for Bath County, Virginia DARS - Fishersville Office.
+- **legal_aid:** Blue Ridge Legal Services - Lexington.
+- **medical:** Bath County Health Department, Bath Community Hospital, Bath Community Physicians Group - Millboro Clinic, Rockbridge Area Health Center, Free Health Checks - Windy Cove Presbyterian Church.
+- **mental_health:** Rockbridge Area Community Services - Bath County Office, Rockbridge Area Community Services - 24-Hour Crisis Services.
+- **other:** Rockbridge Area Community Services - Developmental Disability Services, Valley Program for Aging Services (VPAS), Valley Associates for Independent Living (VAIL), Bath County Parks & Recreation, Virginia Veteran and Family Support - West Region.
+- **shelter:** Valley Homeless Connection, Mountain Crest Apartments.
+- **transport:** VPAS Senior Transportation - Bath County.
+- **utility_help:** Bath County DSS - Energy Assistance, Total Action for Progress - Weatherization for Bath County, Salvation Army Covington - Dominion EnergyShare for Bath County.

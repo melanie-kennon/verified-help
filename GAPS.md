@@ -2993,3 +2993,58 @@ Count: 45. Categories: medical 7, food 5, other 5, education 5, financial_help 3
 
 ## 429s
 - None. One failed fetch: old bland.org social-services URL (network error); VDSS/211 used instead.
+
+
+## Bath (VA) deep pass (Dec 10, 2026) — 0 → 45 entries; what is still missing or flagged
+
+# Bath County, VA — Wave 19 research notes (2026-12-10)
+
+## Count / categories
+- 45 listings in `bath-va-deep.json`
+- food 7, childcare 5, medical 5, other 5, education 5, utility_help 3, financial_help 2, mental_health 2, jobs 2, shelter 2, home_health 2, addiction 1, domestic_violence 1, transport 1, legal_aid 1, clothing 1
+- All 16 requested categories covered. Very small county; landed at 45 without national-hotline re-rows or duplicate-program padding. Distinct DSS / RACS / VPAS / school programs kept only where intake or service genuinely differs (Galax pattern).
+
+## Validation
+- JSON parses; every row has the exact Galax key set and key order
+- county="Bath", state="VA", last_checked/last_verified/verified_on="2026-12-10" on all rows
+- Every row has a real phone, source with URL, description, and intake
+- No internal (name, phone, county) duplicates; no collisions against seed_resources.json or other seed_new/*.json (no pre-existing Bath rows were found)
+- DV safety: Safehome Systems address='', city='', zip='', hide_address=1, published 24-hour hotline only; shelter location not revealed
+
+## Gaps (genuine, not padded over)
+- No verified general homeless shelter physically in Bath County — Valley Homeless Connection is regional coordinated intake only, and the row says so
+- No verified Bath Head Start / Early Head Start center found; licensed childcare is extremely limited (DSS child care, two public-school Pre-Ks, T.O.T.S. church preschool, RAISE early intervention)
+- No federally funded health-center site physically in Bath found — Rockbridge Area Health Center (Lexington) explicitly serves Bath
+- Clothing thin: one local thrift store; no verified free clothing closet in-county
+- Addiction largely single-entry through Rockbridge Area Community Services ACCESS; no other current explicit-Bath treatment provider verified
+- Home health: no Bath-based home-health office verified; ConnectionsPlus hospice explicitly serves Bath, The Springs is in-county nursing/rehab
+- Public transit very limited: only VPAS limited senior transportation kept as a row
+- No Bath County, VA CASA program verified (Kentucky Bath County CASA excluded)
+- Legal aid is regional (Blue Ridge Legal Services, Lexington intake explicitly covers Bath)
+
+## Conflicts / flagged rows
+- VPAS Cafe / Bath County Senior Center: 211 Virginia listed 12291 Sam Snead Highway, Warm Springs, (540) 468-2178; Disability Navigator listed 212 Warm Springs Drive, 540-839-5604; a place listing showed yet another street address. Row uses the 211/place phone (540) 468-2178, omits street address, and tells users to call to confirm location and days
+- Rockbridge Area Transportation System (RATS): 2026 Virginia DRPT coordinated mobility plan lists RATS as a Bath County provider, but 211 and other sources describe service only for Rockbridge and Alleghany Counties. OMITTED rather than stating Bath service as fact; worth a live phone re-check
+- Bath Community Physicians Group - Millboro Clinic: 2019 Allegheny Mountain Radio article plus a current-looking active place listing; current hours not confirmed from the hospital's own page. Row omits hours and says call to confirm
+- Free Health Checks at Windy Cove: recurring scheduled VDH event series (incl. Dec 15, 2026), not a permanent clinic; row says scheduled events, call for next date
+- Lady Sarah's Thrift Store & More: active place listing only (no official site); hours omitted, call to confirm
+- Mountain Crest: Virginia Navigator said income at/below 60% AMI, another directory said 50%; row omits exact percentage
+- TAP: Roanoke ZIP conflicted across sources (24011 vs 24001); weatherization row omits street/ZIP. TAP Covington office services beyond weatherization were not explicitly Bath-verified, so no Covington financial/clothing row
+- Salvation Army Covington: 115 South Lexington "Street" vs "Ave" across sources; EnergyShare row omits street address. Only Dominion EnergyShare is explicitly Bath-verified; Covington food/clothing not claimed for Bath
+- Valley Homeless Connection: Virginia DHCD crisis directory phone 540-213-7347 used; a municipal page showed a different number (540-886-4673)
+- VDVS: used the official West Region contact explicitly including Bath (named staff phone, may go stale) rather than the Staunton benefits office, whose Bath assignment came only from a secondary source
+- Windy Cove Samaritan Fund: church site confirms the fund assists families but publishes no eligibility/covered expenses; row says call to ask
+- Blue Ridge Area Food Bank: Verona is a distribution center; row directs users to call/use food finder, not walk in
+
+## Closed / excluded / unverifiable
+- No organization was firmly established as closed in this pass; none knowingly included if closed
+- Project Horizon: explicit Bath service not established (Buena Vista/Lexington/Rockbridge); Safehome is the Bath DV provider
+- Hospice of the Highlands (Hot Springs): weak place result only, current operation unconfirmed — excluded
+- Amedisys Home Health Care Staunton: service area did not list Bath — excluded
+- ASAP / AA / NA regional snippets: truncated or non-Bath-specific phones — excluded
+- Kentucky Bath County CASA and other out-of-state Bath County results — excluded
+- Goodwill / Salvation Army thrift in Covington-Clifton Forge: Bath eligibility not explicit — not rowed
+- Career Support Systems: no explicit Bath service verified — excluded
+
+## Rate limits
+- No 429s encountered in this pass.
