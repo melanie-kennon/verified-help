@@ -1061,6 +1061,24 @@ finally:
             os.remove(_lock_db + _suffix)
     os.rmdir(_lock_dir)
 
+# --- Forsyth County deep pass ---------------------------------------------
+login_as_pro()
+r = client.get("/search?county=Forsyth&state=NC")
+body = r.get_data(as_text=True)
+check(r.status_code == 200 and "The Dwelling" in body,
+      "Forsyth search finds The Dwelling winter shelter")
+check("City with Dwellings" in body and "Crisis Control Ministry" in body
+      and "Sunnyside Ministry" in body,
+      "Forsyth search finds the small local layer, not just big names")
+r = client.get("/search?category=shelter&county=Forsyth&state=NC")
+body = r.get_data(as_text=True)
+check("Coordinated Intake Center" in body and "Center of Hope" in body,
+      "Forsyth shelter search finds coordinated intake and the family shelter")
+r = client.get("/search?category=dv&county=Forsyth&state=NC")
+body = r.get_data(as_text=True)
+check("336-723-8125" in body,
+      "Forsyth DV search finds the Family Services crisis line")
+
 os.environ.pop("ADMIN_PASSWORD", None)
 os.remove(TEST_DB)
 check("test database cleaned up", not os.path.exists(TEST_DB))
