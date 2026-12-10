@@ -677,3 +677,10 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **DV:** two rows added — DANA (Domestic Abuse is Not Acceptable), Wilkesboro office (336-990-9360), and Safe Spot Child Advocacy Center of Wilkes (336-838-9169) — organization name and contact only, no addresses, following the DV rule.
 - **Coordinator normalization:** three new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
 - **Multi-program rows:** Blue Ridge Opportunity Commission (BROC) was filed as three distinct programs (emergency food, Head Start, emergency assistance/weatherization) and the Salvation Army as two (food service unit, financial help) under distinct names — kept as distinct program rows.
+
+## Avery County deep pass (Dec 10, 2026) — 10 → 53 entries; what is still missing or flagged
+
+- **No in-county emergency shelter:** Avery's housing rows are Habitat for Humanity, WAMY housing/weatherization, Freedom Life Avery and the Avery County Long Term Recovery Group (still working Helene cases). Hospitality House in Boone (already listed under Watauga) remains the regional emergency shelter serving Avery.
+- **DV:** no new DV row — OASIS (already listed) remains the published DV intake serving Avery County.
+- **Food stays on the thin side:** three food rows verified (WAMY's Little Free Food Pantry, Hunger and Health Coalition serving Avery, Volunteer Avery County). No additional church pantry with published Avery details was verified in this pass.
+- **Coordinator dedupe:** three programs were filed twice under the same name and phone — Habitat for Humanity (kept once, as the shelter row), WAMY Housing and Weatherization (kept as both a shelter row and a renamed Weatherization and Energy Assistance utility row), and Volunteer Avery County (kept as both a food row and a renamed Emergency Assistance utility row). Four new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
