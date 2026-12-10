@@ -4552,3 +4552,45 @@ Very small rural county; almost everything is regional in Roanoke/Salem. Still n
 
 ## Validation
 JSON parses; 13 rows; exact 30 example keys + help_types on every row; categories/audiences/help_types all valid against config.py; phones formatted XXX-XXX-XXXX and present in intake_process; every source is "Name - URL" with a URL checked 2026-12-10; dates 2026-12-10, status verified, is_national 0, state VA, county Craig; DV row hide_address=1 with blank address/city/ZIP; no (name, phone, county) duplicates versus seed_resources.json (42 existing Craig VA rows confirmed) or within the file. Unknowns left blank; service_zips blank throughout.
+
+
+## Tazewell (VA) second deep pass (Dec 10, 2026, wave 23) — 43 → 63 entries; what is still missing or flagged
+
+# Tazewell County, VA — Wave 23 second deeper pass
+
+Date checked: 2026-12-10. **New rows: 20** in `seed_new/tazewell-va-wave23.json`, against 43 existing county="Tazewell" rows (42 VA + Abel Pregnancy in Bluefield, WV), all inspected. No DV row added.
+
+New: Cumberland Plateau Regional Housing Authority; Camp Joy, Cedar Bluff and Richlands Head Start centers; Southwest Regional Adult Education; Tazewell VA Clinic; Pocahontas library branch; Bluefield Union Mission (WV); New Day Recovery Tazewell; Interim HealthCare Cedar Bluff; CVCA Emergency Services/EFSP; Camp Joy Summer Day Camp; Celebrate Recovery; Bluestone Health Clinic Bluefield VA; county animal shelter; 29th District CASA; Project13Three; CVCA VITA; VOA SSVF; county Emergency Management.
+
+## Geography checked
+Tazewell, North Tazewell, Richlands, Bluefield VA, Cedar Bluff, Pocahontas, Pounding Mill, Claypool Hill, Raven, Jewell Ridge, Bishop, Springville/Camp Joy, Boissevain, Falls Mills, Tip Top, Bandy and Baptist Valley, plus explicitly-serving regional providers in Lebanon, Grundy and Bluefield WV. No verifiable ongoing public-intake pantry/closet/nonprofit was found specifically in Raven, Jewell Ridge, Bishop, Pounding Mill or Claypool Hill beyond existing rows (DARS Pounding Mill, SaVida Claypool Hill/Cedar Bluff). Ordinary churches, apartments, schools and businesses without published assistance intake were not padded in.
+
+## Veterans / rental / power
+- Veterans: existing VDVS Tazewell and Career Works; **new** Tazewell VA Clinic, 388 Ben Bolt Ave, 276-988-8863 (VA page confirms address/hours/services; VA/DVS sources confirm phone — older 288 Ben Bolt and 276-988-8860 rejected), and VOA SSVF whose official county list explicitly includes Tazewell (703-341-5077, not a local office). VFW Tazewell Post 7136 and a Bluefield VFW place listing had conflicting/weak phones and no verified assistance intake; no verified local American Legion/DAV assistance row.
+- Rental/housing: existing People Inc. central intake/rapid rehousing and CVCA short-term rental/eviction-foreclosure prevention; **new** Cumberland Plateau Regional Housing Authority public housing (Lebanon, 276-889-4910; no voucher claim — sources conflict/say no HCV inventory) and SSVF prevention/case management. SSVF was deliberately not tagged rental_assistance because its official page does not state rent payment. No verified mortgage-payment program.
+- Power/water: existing DSS Energy Assistance and Center for Christian Action (Pocahontas); **new** CVCA Emergency Services/EFSP explicitly for past-due electric, gas, water and other qualifying utilities, plus Dollar Energy AEP application center, funding periodic; Union Mission emergency utility assistance (utility types unspecified, so not power/water-tagged).
+
+## 58-type checklist (existing + new)
+Found (49): food_pantry_groceries, hot_meals (AASC congregate), food_benefits, clothing, emergency_shelter (regional Union Mission; DV shelter existing), transitional_housing, permanent_affordable_housing, rental_assistance, eviction_prevention, power_bill_help, gas_heating_cooling_help, water_sewer_bill_help, emergency_financial_help, public_benefits, veterans_services, seniors_aging_services, disability_services, medical_care, dental_care (existing Tazewell Community Health Center), vision_care (Clinch Independent Living eyeglasses help), pharmacy_prescription_help, pregnancy_maternal, home_health, hospice, mental_health, crisis_suicide_help, addiction_treatment, detox (Laurels, Lebanon), recovery_housing_support, domestic_violence, sexual_assault, legal_aid, childcare, education_ged, job_training, employment, transportation, furniture_household_goods, hygiene_showers_laundry (New Day Community of Hope), home_repair_weatherization, tax_help, reentry, youth_services, family_support_case_management, disaster_relief (county coordination, not a cash-relief fund), holiday_school_supplies, pet_help, support_groups, other_help.
+
+No verified provider rowed (9): mortgage_assistance, phone_internet_help, human_trafficking (statewide directory only, no Tazewell-specific intake established), diapers_baby_supplies (no explicit diaper bank; Abel material help is in existing row but not explicit enough), car_repair, id_documents, immigrant_refugee_services, burial_funeral_help (generic General Relief descriptions say local programs *may* include burial — not confirmed for Tazewell), information_referral (211 Virginia itself not added as a county row; Feeding SWVA Hunger Line county wording/phone context not decisive).
+
+## Exclusions, conflicts, closures/weak leads
+- Salvation Army Bluefield WV: "nearby Virginia counties" only, Tazewell not explicit. United Way SWVA: no county intake. Sacred Heart Bluefield WV pantry/clothing: Tazewell eligibility not established. Calvary's Hill Bluefield VA and CMCSB Cedar Bluff pantries: food-banks.org only, no/weak intake. One-day Nov 2026 outreach events not rowed.
+- Reddy Tri-County Health Clinic, Richlands, 276-963-8505: repeatedly listed and 2024 990 exists, but no current official/211/free-clinic-association confirmation and hours conflict (once weekly vs Mon-Fri) — excluded, good live re-check lead.
+- Medical Services of America Richlands: home-health/hospice phones 276-963-9899 / 276-964-4202 from secondary/NPI sources, no decisive current official/CMS intake. Helping Hands Home Health, Healing Waters, Associated In Home: directory-only.
+- Habitat for Humanity Tazewell: Habitat.org 276-331-8999, PO Box 602, but 990 phone 276-596-0266 and no current program/application details — excluded.
+- Virginia DMV Tazewell (1151 Tazewell Ave, 804-497-7100): official page lists testing/fingerprinting only, not ID services, so not tagged/rowed on inference.
+- Bluestone: local numbers 276-322-7913/7221 conflict; used official central 304-431-5499 and medical_care only, since dental/behavioral may be organization-wide.
+- Animal shelter: VDACS agency address 197 Main St vs secondary shelter 736 Camp Joy Rd and fee $50 vs $65 — address/hours/fee left blank, state-confirmed phone used.
+- Celebrate Recovery: 118 vs 315 E Main St — address blank. Union Mission daily-lunch claim from 211 taxonomy not used. Oxford Squares/Hunter's Ridge: subsidy not verified. Lions of Virginia statewide eyeglasses referral skipped (existing Clinch IL covers eyeglasses). CVCA heating-equipment and AASC subprograms skipped as semantic duplicates of existing weatherization/AASC rows. Separate SVCHS dental row skipped (existing row includes dental).
+- No closure was decisively documented in this pass; weak/stale leads above were excluded rather than declared closed.
+
+## Existing-row conflicts (not edited)
+Prior GAPS flags stand: CMCSB HQ 196 vs 113 Cumberland Rd; crisis 800-286-0586 vs 1-800-466-6719; CMCSB Tazewell 276-988-7961 vs 7962; Good Samaritan and A Child Shall Lead Them address/hours; SWCC address variants; Abel hours; Clinch IL vs Appalachian Independence Center assignment and possible 276-988-0503 satellite. Decisive update proposed for GAPS (not a row edit): "no general shelter" should now read no *in-county* general shelter — Bluefield Union Mission, WV explicitly serves Tazewell and 211 lists transient/emergency shelter (https://www.mybluefield.org/business-directory ; https://search.211virginia.org/search?query=BH-1800.8500-150&query_label=Community%20Shelters&query_type=taxonomy). VA clinic address is decisively 388, not 288, Ben Bolt Ave.
+
+## Gaps
+No in-county general homeless shelter; no verified diaper bank, mortgage, phone/internet, car repair, ID/birth-certificate help, immigrant/refugee, trafficking-specific, burial, or recovery housing in county; clothing/furniture thin and partly program-restricted; Raven/Jewell Ridge/Bishop/Pounding Mill have no verified basic-needs intake; childcare beyond Head Start/DSS subsidy thin; disaster row is coordination only.
+
+## Validation
+JSON parses; 20 rows; exactly 30 schema keys + help_types each; valid categories/audiences/help_types; formatted phones present and in intake_process; source URLs present and checked 2026-12-10; dates/status/is_national correct; home-health audience seniors,adults,disabled; no DV rows; no (name, phone, county) duplicates vs seed or within file ignoring state. Errors: [].

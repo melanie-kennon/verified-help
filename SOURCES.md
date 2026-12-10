@@ -3076,3 +3076,16 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **mental_health:** Virginia Veteran and Family Support - West Region.
 - **other:** Family Service of Roanoke Valley - Public Guardian and Conservator Program, Children's Trust Roanoke Valley - CASA and Children's Advocacy Center, Brain Injury Solutions, Deaf and Hard of Hearing Services Center - VDDHH Specialist, Salem Animal Shelter - Craig County Contract Shelter, Virginia CARES - Roanoke Reentry Services.
 - **shelter:** TAP Supportive Services for Veteran Families (SSVF), West Lance Apartments, USDA Rural Development Section 504 Home Repair Loans and Grants.
+
+## Dec 10, 2026 Tazewell (VA) second deep pass (seed_new/tazewell-va-wave23.json, 20 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** New Day Recovery - Tazewell, Celebrate Recovery - Main Street United Methodist Church.
+- **childcare:** Camp Joy Head Start Center - Clinch Valley Community Action, Cedar Bluff Head Start Center - Clinch Valley Community Action, Richlands Head Start Center - Clinch Valley Community Action.
+- **education:** Southwest Regional Adult Education, Tazewell County Public Library - Pocahontas Branch.
+- **financial_help:** Clinch Valley Community Action - VITA Tax Preparation.
+- **home_health:** Interim HealthCare of Tazewell.
+- **medical:** Tazewell VA Clinic, Bluestone Health Clinic - Bluefield.
+- **other:** Camp Joy Summer Day Camp - Clinch Valley Community Action, Tazewell County Animal Control and Public Animal Shelter, 29th Judicial District CASA Program, Project13Three, Tazewell County Emergency Management.
+- **shelter:** Cumberland Plateau Regional Housing Authority, Bluefield Union Mission, Volunteers of America Chesapeake and Carolinas - Supportive Services for Veteran Families.
+- **utility_help:** Clinch Valley Community Action - Emergency Services and EFSP Utility Assistance.
