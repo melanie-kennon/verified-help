@@ -417,3 +417,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Food / shelter / help:** Outreach Mission Inc. (own site — SECU Community Shelter, access line), Bread Basket of Sanford, Christians United Outreach Center (Food Bank CENC partner sources), Salvation Army Sanford (own site), Family Promise, Sanford Housing Authority (own FAQ/HUD), Habitat Sanford.
 - **Health / behavioral health:** Daymark Recovery (Lee center + substance-use), Monarch (own site), Piedmont Health Services (HRSA), Helping Hand Clinic (own site), Central Carolina Hospital, SAMHSA OTP directory (Sanford Treatment Center).
 - **Orgs / state:** Central Carolina Community College, COLTS (County of Lee Transit), NCWorks / NC DHHS EIPD listings, Johnston-Lee-Harnett Community Action, Partnership for Children & Families of Lee County, CCSA child-care search, Lee County Libraries.
+
+## Dec 10, 2026 Pamlico County deep pass (seed_new/pamlico-deep.json, 33 rows)
+
+- **Health:** Hope Clinic (own site/release — free clinic, Bayboro), Contentnea Health, Pamlico County Health Department, PORT Health / Easterseals PORT New Bern (SAMHSA OTP listing).
+- **Food / shelter / help:** Religious Community Services New Bern (own site — publishes Pamlico service), Habitat for Humanity of Pamlico County (habitat.org affiliate listing), Food Bank of Central & Eastern NC partner sources, Pamlico County Senior Services (county 2026 nutrition bid notice).
+- **Orgs / state:** Pamlico Community College, Craven-Pamlico Regional Library (CPRL — library's 2025 move), CARTS (Craven County official site), NCWorks / NCDHHS Voc Rehab listings (New Bern), Legal Aid of North Carolina, Liberty Home Care and Kingdom 1st Home Care listings.
