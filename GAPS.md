@@ -2024,3 +2024,45 @@ Programmatic validation passed: JSON parses; 46 rows; every row has exactly the 
 - 429: none.
 - Existing-edit: none (0 Nottoway rows in seed_resources.json).
 - Validation: 48 rows, exact 30-field schema matching manassas-park-va-deep.json, county/state/dates/verified/is_national correct, category and audience codes valid per config.py, no duplicate (name, phone, county) within file or vs seed (9,791 rows), DV row hidden, every row has phone and source URL.
+
+## Floyd (VA) deep pass (Dec 10, 2026) — 0 → 54 entries; what is still missing or flagged
+
+Count: 54 distinct listings/programs in `seed_new/floyd-va-deep.json` (population given 15,476; 0 prior VA rows for Floyd).
+
+Categories: food 12, medical 6, mental_health 5, shelter 4, other 4, financial_help 3, childcare 3, clothing 3, education 3, addiction 2, domestic_violence 2, home_health 2, jobs 2, utility_help 1, transport 1, legal_aid 1.
+
+Sources (primary/current where possible; exact URLs in each row's `source`): Virginia DSS local agency list; 211 Virginia; New River Community College Floyd student-resources page and recovery directory; Floyd Times Floyd County Food Resources (updated 2026-01-12, from SustainFloyd/Thrive guides) and NRHD article; Virginia Navigator/Senior Navigator/Disability Navigator; NRVCS Raft and Community Transit rider guide; Women's Resource Center of the NRV; New River Community Action program/emergency-assistance pages; Virginia DOE VQB5 and adult education; Tri-Area Community Health; Carilion Clinic; SVLAS; Virginia DARS/DVS; Habitat NRV; Floyd County Parks & Recreation; Amedisys; Floyd County preschool application 2026-2027.
+
+Key facts:
+- Floyd DSS (540) 745-9316, 120 W. Oxford St. Bldg A-2; child care subsidy and utility/rent benefits as distinct programs.
+- Floyd Health Department/WIC 123 Parkview Rd NE, closed Wednesdays, 540-745-2142.
+- NRVCS crisis/Raft 540-961-8400; Floyd Clinic 540-745-2047 (address omitted, see conflicts).
+- WRC DV/sexual assault 24h 540-639-1123, address/city/zip blank, hide_address 1; Floyd explicitly in service area, Floyd Times noted 69 Floyd hotline calls FY2025-26 and no Floyd office yet.
+- NRCA Floyd office now 120 Epperly Mill Rd SW (older 323 Floyd Hwy S superseded): emergency assistance 540-745-2102 (200% poverty), Head Start 540-745-2120, CHIP/Baby Shop, CARES, VITA; Central Intake 540-639-3159, after-hours 540-320-7028; To Our House winter shelter Nov 7 2026-Mar 27 2027.
+- Strong local food network: Plenty! (Floyd residents, home delivery), Floyd Free Fridge at library, Bountiful Blessings, Calvary Baptist, Copper Hill Brethren (+clothing bank), Eagles Nest, Harris Chapel, Havens Chapel, Stonewall House of Prayer.
+- Tri-Area Community Health Floyd FQHC-style primary care; no hospital in county — Carilion NRV Medical Center Christiansburg listed plainly as regional.
+- Aging: home-delivered meals, homemaker, Monday Floyd congregate meal at library; Community Transit OAA on-demand.
+
+Gaps:
+- No verified general homeless shelter, hospital, fixed-route transit, or housing authority/voucher administrator located in Floyd County; shelter is regional via NRCA Central Intake (Christiansburg/Radford area), hospital Christiansburg.
+- No current verified Virginia Career Works center address explicitly serving Floyd found (regional board in Radford only, weak sourcing) — jobs covered by DARS Christiansburg and NRCC Workforce.
+- Infant/toddler childcare very thin after closures (below); only Head Start/VPI/subsidy verified as aid-relevant.
+- Dental in-county not verified; CHC NRV Montgomery Center (Christiansburg) carries dental.
+- Habitat NRV phone not in primary snippet — left blank.
+
+Conflicts:
+- NRVCS Floyd Clinic address: older NRVCS/rehab listings 260 Webbs Mill Road vs NRCC 2026 recovery directory 274 Floyd Hwy S — address omitted, row says call to confirm. Hours also conflict across directories — omitted.
+- Bountiful Blessings (540) 397-1588 and New Harvest Ministries (540) 392-1588 listed at same 6236 Floyd Highway S., Willis, same third-Saturday 11-1 in Floyd Times — likely same distribution; only Bountiful Blessings seeded to avoid duplication, phone conflict flagged here.
+- Angels in the Attic hours vary by season/source (DOC directory vs place listings) — hours omitted, call to confirm.
+- Eagles Nest second phone (540) 838-5765 also published; seeded (540) 745-4001.
+- NRCA older annual report addresses (323 Floyd Hwy S, Floyd Elementary Head Start) superseded by current 120 Epperly Mill Rd.
+
+Closed/excluded:
+- Copper Hill Child Care closed end of October 2026 (Floyd Times: phone disconnected, for sale) — excluded despite VQB5/2026-27 application still naming Copper Hill Daycare mixed delivery.
+- Milestones Childcare, Floyd — also closed per Floyd Times day-care article — excluded.
+- National hotlines excluded per brief.
+
+429: none.
+Existing-row edits: none (0 prior Floyd rows; no seed duplicates).
+
+Validation: 54 rows; exact 30-field schema matching manassas-park-va-deep.json; county Floyd/VA, verified, is_national 0, dates 2026-12-10; categories/audiences all config.py codes; no duplicate (name,phone,county) in file or seed_resources.json; DV rows address/city/zip blank + hide_address 1; every source has exact tool-returned URL.

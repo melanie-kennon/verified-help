@@ -1428,3 +1428,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Nottoway County Department of Social Services, Piedmont Senior Resources - VICAP Medicare Counseling.
 - **home_health:** Amedisys Home Health Care - Crewe, Amedisys Hospice Care - Blackstone.
 - **other:** Crossroads Community Services Board - Developmental Disability Services, Piedmont Senior Resources - Long-Term Care Ombudsman, Infant and Toddler Connection of the Heartland, Virginia Veteran and Family Support - Central Region.
+
+## Dec 10, 2026 Floyd (VA) deep pass (seed_new/floyd-va-deep.json, 54 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Floyd County Health Department - WIC, New River Community Action - Floyd Food Pantry, Plenty! Farm and Food Bank, Floyd Free Fridge, Bountiful Blessings, Calvary Baptist Church - Food Distribution, Copper Hill Church of the Brethren - Food Pantry, Eagles Nest Regeneration, Harris Chapel - Food Pantry, Havens Chapel - Food Pantry, Stonewall House of Prayer - Food Pantry, New River Valley Agency on Aging - Home Delivered Meals.
+- **clothing:** Floyd CHIP Baby Shop, Angels in the Attic Thrift Store, Copper Hill Church of the Brethren - Clothing Bank.
+- **shelter:** New River Community Action - Central Intake / Homeless Hotline, New River Community Action - To Our House Winter Shelter, New River Family Shelter (via NRCA Central Intake), Habitat for Humanity of the New River Valley.
+- **domestic_violence:** Women's Resource Center of the New River Valley - Domestic Violence Services, Women's Resource Center of the New River Valley - Sexual Assault Services.
+- **mental_health:** New River Valley Community Services - Raft Crisis Hotline, New River Valley Community Services - Emergency Services, New River Valley Community Services - Floyd Clinic, New River Valley Community Services - New Horizons, New River Valley Community Services - In Home Services for Children and Adolescents.
+- **addiction:** New River Valley Community Services - Substance Abuse Services, Carilion Clinic Saint Albans Hospital.
+- **medical:** Floyd County Health Department, New River Community Action - CHIP (Children's Health Improvement Partnership), Tri-Area Community Health at Floyd, Carilion Clinic Family Medicine - Floyd, Carilion New River Valley Medical Center, Community Health Center of the New River Valley - Montgomery Center.
+- **utility_help:** Floyd County Department of Social Services - Utility and Rent Benefits.
+- **childcare:** Floyd County Department of Social Services - Child Care Subsidy, NRCA Floyd Head Start, Floyd County Public Schools - Virginia Preschool Initiative (VPI).
+- **education:** Jessie Peterman Memorial Library, Floyd County Public Schools, New River Community College - Adult Education (Region 4).
+- **legal_aid:** Southwest Virginia Legal Aid Society - Christiansburg Field Office.
+- **transport:** Community Transit - OAA On-Demand Transportation.
+- **jobs:** Virginia DARS - Christiansburg Rehabilitative Services Office, New River Community College - Workforce Development.
+- **financial_help:** Floyd County Department of Social Services, New River Community Action - Emergency Assistance, Floyd, New River Community Action - Volunteer Income Tax Assistance (VITA).
+- **home_health:** New River Valley Agency on Aging - Homemaker Services, Amedisys Hospice Care - Roanoke (serves Floyd).
+- **other:** New River Community Action - Virginia CARES, New River Valley Agency on Aging - Floyd Congregate Meal / Active Adults, New River Valley Disability Resource Center, Virginia Department of Veterans Services - West Region (VVFS).
