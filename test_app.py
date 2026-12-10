@@ -869,6 +869,8 @@ check("subscribe page offers custom pricing to major government agencies",
       b"Major government agency? Contact Melanie for pricing." in r.data)
 check("subscribe page shows the live Stripe button now the link is set",
       appmod.config.STRIPE_PAYMENT_LINK.encode() in r.data)
+check("subscribe page shows the scan-to-subscribe QR code",
+      b"qr-subscribe.png" in r.data)
 check("subscribe page no longer says setup is in progress",
       b"Subscription setup is in progress" not in r.data)
 check("price and Stripe link are both set in config",

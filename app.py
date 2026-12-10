@@ -643,7 +643,8 @@ def preview():
         "preview.html", total=total, state_rows=state_rows,
         county_count=county_count, category_counts=category_counts,
         samples=samples,
-        price_label=config.SUBSCRIPTION_PRICE_LABEL)
+        price_label=config.SUBSCRIPTION_PRICE_LABEL,
+        stripe_link=config.STRIPE_PAYMENT_LINK)
 
 
 @app.route("/subscription")

@@ -140,4 +140,8 @@ check("subscribe page links to the preview", b'href="/preview"' in r.data)
 check("subscribe page labels the preview button",
       b"Preview the directory" in r.data)
 
+r = client.get("/preview")
+check("preview page shows the scan-to-subscribe QR code",
+      b"qr-subscribe.png" in r.data)
+
 print("\n%d checks passed" % PASSED)

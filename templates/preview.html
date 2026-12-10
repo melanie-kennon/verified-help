@@ -47,5 +47,9 @@
   <a class="btn btn-outline-primary" href="{{ url_for('pro_signup') }}">Request access</a>
   <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">Log in</a>
 </p>
+{% if stripe_link %}
+<p>Or scan to subscribe:</p>
+<p><img src="{{ url_for('static', filename='qr-subscribe.png') }}" alt="QR code — scan to subscribe to Verified Aid" width="180" height="180"></p>
+{% endif %}
 <p class="text-muted">If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.</p>
 {% endblock %}
