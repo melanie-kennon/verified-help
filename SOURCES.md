@@ -3227,3 +3227,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Housing Authority of Kingstree, Eastern Carolina Housing Organization (ECHO) - Williamsburg County Access, ECHO Supportive Services for Veteran Families - Williamsburg County, SC.
 - **transport:** Williamsburg County Transit System.
 - **utility_help:** Waccamaw Economic Opportunity Council - Williamsburg County Office, Waccamaw Economic Opportunity Council Weatherization (Conway).
+
+## Union County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/union-sc-deep.json` names its exact checked URL.
+
+- **addiction:** Healthy U Behavioral Health Services.
+- **childcare:** Union County First Steps, Jonesville Head Start, Carlsan Head Start Center.
+- **clothing:** Goodwill - Union.
+- **domestic_violence:** Project R.E.S.T. - serves Union County, SC, Safe Passage - sexual assault, serves Union County, SC.
+- **education:** Union County Adult Education, Spartanburg Community College - Union Campus, USC Union, Union County Carnegie Library, Carlisle Branch Library, Jonesville Branch Library.
+- **financial_help:** Union County DSS, United Way of the Piedmont VITA - serves Union County, SC.
+- **food:** The Salvation Army of Union County, The Potter Storehouse Inc. - Jonesville, Mon Aetna Food Ministry, Mon Aetna Food Ministry - Life Changing Ministry, Mon Aetna Food Ministry - New Life Baptist, Mon Aetna Food Ministry - Bethlehem Baptist, Mon Aetna Food Ministry - Buffalo Baptist, Mon Aetna Food Ministry - CrossKeys Community Center, Mon Aetna Food Ministry - Lockhart First Baptist Church, Mon Aetna Food Ministry - McBeth Baptist Church, Bikers Against Hunger - Union, Common Ground Ministries of Union.
+- **home_health:** Hospice Care of South Carolina - Union, Interim HealthCare of the Upstate - serves Union, SC, Amedisys Home Health - serves Union County, SC.
+- **jobs:** SC Works Center - Union, SC Vocational Rehabilitation - Jonesville.
+- **legal_aid:** South Carolina Legal Services - Spartanburg, serves Union County, SC.
+- **medical:** Union County Public Health Department - WIC, ReGenesis Health Care - Union, Union Medical Center, Spartanburg VA Clinic - serves Union County area, SC, Nurse-Family Partnership - Union County.
+- **mental_health:** Union Mental Health Clinic, SC Mobile Crisis - serves Union County, SC, C4 Services - Union, The Prodigal's Home - Jonesville.
+- **other:** Children's Advocacy Center of Spartanburg, Cherokee and Union Counties, Union County Council on Aging, Catawba Area Agency on Aging - serves Union County, SC, Grace United Methodist Church - Salkehatchie Home Repair, Union County Disabilities and Special Needs Board, Able South Carolina - Upstate, serves Union County, SC, Union County Veterans Affairs, SC 211 / United Way of the Piedmont - serves Union County, SC, Union County Emergency Services, American Red Cross - Union County, SC, Union County Animal Shelter, SC Probation, Parole and Pardon Services - Union County, SC Department of Juvenile Justice - Union, SCDMV - Union, Union County YMCA, Union County Sheriff's Office - victim support.
+- **shelter:** Union Housing Authority.
+- **utility_help:** Carolina Community Actions - Union.
