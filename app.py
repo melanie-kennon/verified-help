@@ -584,6 +584,68 @@ def subscribe():
         stripe_link=config.STRIPE_PAYMENT_LINK)
 
 
+# A fixed, hand-picked sample for the public preview page: one
+# listing per kind of help, spread across the covered states,
+# chosen for rich published intake details. Selection is by
+# (name, county) so it stays deterministic as the seed grows —
+# the same eight listings every time, never a search result.
+PREVIEW_SAMPLE = [
+    ("North Raleigh Ministries", "Wake"),
+    ("New Directions of Horry County", "Horry"),
+    ("Bethany House of Northern Virginia", "Alexandria"),
+    ("REAL Crisis Intervention", "Pitt"),
+    ("Tennessee REDLINE (Addiction Treatment Referral Line)", ""),
+    ("Covenant HomeCare", "Knox"),
+    ("Atlanta Legal Aid Society - Fulton (Downtown Headquarters)",
+     "Fulton"),
+    ("Randolph County Partnership for Children", "Randolph"),
+]
+
+
+@app.route("/preview")
+def preview():
+    """Public preview: what the directory is, in real numbers and
+    a small fixed sample of real listings — without opening the
+    directory itself. Coverage numbers are read from the database
+    at request time, never hard-coded. There is deliberately no
+    search, browse, or filtering here: query strings change
+    nothing, and the full directory stays behind the paid gate.
+    Sample listings go through can_show_address() like every
+    other page, so a domestic violence sample never shows a
+    street address."""
+    db = get_db()
+    total = db.execute(
+        "SELECT COUNT(*) FROM resources WHERE " + public_where()
+        ).fetchone()[0]
+    state_rows = db.execute(
+        "SELECT state, COUNT(*) AS n FROM resources"
+        " WHERE is_national = 0 AND " + public_where()
+        + " AND state != '' GROUP BY state ORDER BY state").fetchall()
+    county_count = db.execute(
+        "SELECT COUNT(DISTINCT state || '|' || county) FROM resources"
+        " WHERE is_national = 0 AND " + public_where()
+        + " AND county != ''").fetchone()[0]
+    category_counts = {code: 0 for code in CATEGORIES}
+    for row in db.execute(
+            "SELECT category, COUNT(*) AS n FROM resources WHERE "
+            + public_where() + " GROUP BY category").fetchall():
+        if row["category"] in category_counts:
+            category_counts[row["category"]] = row["n"]
+    samples = []
+    for name, county in PREVIEW_SAMPLE:
+        row = db.execute(
+            "SELECT * FROM resources WHERE name = ?"
+            " AND COALESCE(county, '') = ? AND " + public_where(),
+            (name, county)).fetchone()
+        if row is not None:
+            samples.append(row)
+    return render_template(
+        "preview.html", total=total, state_rows=state_rows,
+        county_count=county_count, category_counts=category_counts,
+        samples=samples,
+        price_label=config.SUBSCRIPTION_PRICE_LABEL)
+
+
 @app.route("/subscription")
 def subscription():
     """Where an approved-but-unpaid professional lands: their
@@ -1148,6 +1210,7 @@ def sitemap():
     urls = [
         url_for("index", _external=True),
         url_for("how_it_works", _external=True),
+        url_for("preview", _external=True),
         url_for("subscribe", _external=True),
         url_for("pro_signup", _external=True),
         url_for("pro_login", _external=True),

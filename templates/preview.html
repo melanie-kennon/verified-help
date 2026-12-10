@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block title %}Preview the directory — Verified Aid{% endblock %}
+{% block content %}
+<h1>Preview the Verified Aid directory</h1>
+<p><strong>One place for every social service — for the professionals who find help for other people.</strong></p>
+<p>This page shows what is inside the directory: the real coverage, counted from the live database, and a small sample of real listings shown exactly as a paid account sees them. The full directory — searching and browsing every listing — is for subscribed organizations only. There is no free access.</p>
+
+<h2>Coverage</h2>
+<p>The directory currently holds <strong>{{ total }} verified listings</strong> covering <strong>{{ county_count }} counties</strong> in <strong>{{ state_rows | length }} states</strong>, plus nationwide help lines. Every listing is checked before it goes in, and checked again every day.</p>
+<div class="row">
+  <div class="col-md-6">
+    <h3>Listings by state</h3>
+    <ul>
+      {% for row in state_rows %}
+      <li>{{ state_name(row.state) }}: {{ row.n }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="col-md-6">
+    <h3>Listings by kind of help</h3>
+    <ul>
+      {% for code, label in categories.items() %}
+      <li>{{ label }}: {{ category_counts[code] }}</li>
+      {% endfor %}
+    </ul>
+  </div>
+</div>
+
+<h2>Sample listings</h2>
+<p>These are {{ samples | length }} real listings out of {{ total }}, picked to show the range of help and the detail on every listing — who can use it, what to bring, how intake works, what it costs. Domestic violence listings never show a street address, here or anywhere on Verified Aid.</p>
+{% for r in samples %}
+{% include "_sample_card.html" %}
+{% endfor %}
+
+<h2>What a paid account unlocks</h2>
+<ul>
+  <li><strong>Search the full directory</strong> — all {{ total }} listings — by ZIP code (results ranked: places that serve the ZIP first, then the ZIP's county, then nationwide), by county and city, by kind of help, and by who the help is for: children, seniors, families, veterans, women and children, and more.</li>
+  <li><strong>Full intake details on every listing</strong>, so a professional can get a person through the door on the first try.</li>
+  <li><strong>Checked every day.</strong> Listings are re-checked daily; a place that closes or stops answering comes off the list, and new places are added as they are found.</li>
+  <li><strong>Safety built in.</strong> Domestic violence listings never show a street address — only the organization, the general area, and a real way to reach intake.</li>
+</ul>
+{% if price_label %}
+<p><strong>Price: {{ price_label }}</strong>. Major government agency? Contact Melanie for pricing.</p>
+{% endif %}
+<p>
+  <a class="btn btn-primary" href="{{ url_for('subscribe') }}">Subscribe your organization</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('pro_signup') }}">Request access</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">Log in</a>
+</p>
+<p class="text-muted">If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.</p>
+{% endblock %}

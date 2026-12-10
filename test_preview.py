@@ -1,0 +1,143 @@
+"""Tests for the public /preview page of Verified Aid. Run with:
+python3 test_preview.py
+
+Uses a throwaway database file. Never touches the live site.
+
+The preview page is public on purpose: real coverage numbers and
+a small FIXED sample of listings, so an organization can see what
+the directory is before subscribing. It must never become a back
+door into the directory — no search, no browse, no filtering, and
+the domestic violence address rule applies to the sample exactly
+as it does everywhere else.
+"""
+
+import json
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+TEST_DB = "/tmp/test_verifiedhelp_preview.db"
+if os.path.exists(TEST_DB):
+    os.remove(TEST_DB)
+
+import app as appmod  # noqa: E402
+
+appmod.DB_PATH = TEST_DB
+appmod.app.config["TESTING"] = True
+os.environ.pop("ALLOW_DEMO_LOGINS", None)
+
+client = appmod.app.test_client()
+
+PASSED = 0
+
+
+def check(name, ok):
+    global PASSED
+    assert ok, name
+    PASSED += 1
+    print("ok -", name)
+
+
+# The fixed sample the preview page must show, in order.
+SAMPLE_NAMES = [
+    "North Raleigh Ministries",
+    "New Directions of Horry County",
+    "Bethany House of Northern Virginia",
+    "REAL Crisis Intervention",
+    "Tennessee REDLINE (Addiction Treatment Referral Line)",
+    "Covenant HomeCare",
+    "Atlanta Legal Aid Society - Fulton (Downtown Headquarters)",
+    "Randolph County Partnership for Children",
+]
+
+CARD_MARKER = b'class="card mb-3 sample-listing"'
+
+
+# --- the page itself, logged out -------------------------------------------
+
+r = client.get("/preview")
+check("preview loads logged out", r.status_code == 200)
+check("preview has the crisis banner", b"In danger right now? Call" in r.data)
+check("preview says Built by Melanie Kennon",
+      b"Built by Melanie Kennon" in r.data)
+check("preview labels its sample section", b"Sample listings" in r.data)
+check("preview says what a paid account unlocks",
+      b"What a paid account unlocks" in r.data)
+check("preview shows the set price",
+      b"$29/month per organization" in r.data)
+check("preview links to the subscribe page", b'href="/subscribe"' in r.data)
+check("preview links to the access-request page",
+      b'href="/signup"' in r.data)
+
+# --- live coverage numbers, read from the database --------------------------
+
+with appmod.app.app_context():
+    db = appmod.get_db()
+    expected_total = db.execute(
+        "SELECT COUNT(*) FROM resources WHERE " + appmod.public_where()
+    ).fetchone()[0]
+    expected_nc = db.execute(
+        "SELECT COUNT(*) FROM resources WHERE state = 'NC'"
+        " AND is_national = 0 AND " + appmod.public_where()
+    ).fetchone()[0]
+check("preview shows the live total listing count",
+      ("<strong>%d verified listings</strong>" % expected_total).encode()
+      in r.data)
+check("preview shows the live per-state count",
+      ("North Carolina: %d" % expected_nc).encode() in r.data)
+check("preview shows category counts",
+      b"Domestic Violence Support:" in r.data
+      and b"Home Health:" in r.data)
+
+# --- the fixed sample --------------------------------------------------------
+
+check("preview renders exactly the fixed number of sample listings",
+      r.data.count(CARD_MARKER) == len(SAMPLE_NAMES))
+for name in SAMPLE_NAMES:
+    check("sample includes %s" % name, name.encode() in r.data)
+check("sample shows intake details",
+      b"Who can use it:" in r.data and b"What to bring:" in r.data
+      and b"How intake works:" in r.data)
+check("a real listing outside the sample does not leak onto preview",
+      b"Augusta Rescue Mission" not in r.data)
+
+# --- the domestic violence address rule holds on the sample -----------------
+
+with appmod.app.app_context():
+    db = appmod.get_db()
+    dv_row = db.execute(
+        "SELECT * FROM resources WHERE name = ?",
+        ("Bethany House of Northern Virginia",)).fetchone()
+check("the DV sample listing is in the database", dv_row is not None)
+check("can_show_address refuses the DV sample listing",
+      dv_row is not None and not appmod.can_show_address(dv_row))
+check("preview prints the DV no-address safety note",
+      r.data.count(b"No street address is shown for domestic violence"
+                   b" services") == 1)
+
+# --- no search, browse, or filtering through /preview ------------------------
+
+r2 = client.get("/preview?q=shelter&state=NC&category=shelter&zip=27288"
+                "&county=Forsyth&audience=families")
+check("preview with query params still loads", r2.status_code == 200)
+check("query params do not change the sample size",
+      r2.data.count(CARD_MARKER) == len(SAMPLE_NAMES))
+for name in SAMPLE_NAMES:
+    check("query params keep sample listing %s" % name,
+          name.encode() in r2.data)
+check("query params do not pull in other listings",
+      b"Augusta Rescue Mission" not in r2.data)
+
+# --- the links from the public pages -----------------------------------------
+
+r = client.get("/")
+check("landing page links to the preview", b'href="/preview"' in r.data)
+check("landing page labels the preview button",
+      b"Preview the directory" in r.data)
+r = client.get("/subscribe")
+check("subscribe page links to the preview", b'href="/preview"' in r.data)
+check("subscribe page labels the preview button",
+      b"Preview the directory" in r.data)
+
+print("\n%d checks passed" % PASSED)

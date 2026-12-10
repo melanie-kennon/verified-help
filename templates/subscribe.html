@@ -32,6 +32,7 @@
 <p>Subscription setup is in progress. To subscribe now, contact Melanie: send an access request below with your organization's name, and she will set your organization up directly.</p>
 {% endif %}
 <p>
+  <a class="btn btn-outline-primary" href="{{ url_for('preview') }}">Preview the directory</a>
   <a class="btn btn-outline-primary" href="{{ url_for('pro_signup') }}">Request access</a>
   <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">Log in</a>
 </p>

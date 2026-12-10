@@ -7,7 +7,10 @@
 <h2>For organizations</h2>
 <p>Verified Aid is a <strong>paid professional product</strong>. There is no free access. Organizations subscribe through the owner, and the subscription gives their staff accounts access to the full directory: verified listings for every kind of help, the full intake details on each listing (who can use it, what to bring, how intake works, what it costs), and data that is checked again every day so nobody is sent to a place that has closed or moved.</p>
 <p>Every staff account is still approved by hand, and an account can only use the directory while its organization's subscription is active.</p>
-<p><a class="btn btn-outline-primary" href="{{ url_for('subscribe') }}">How organizations subscribe</a></p>
+<p>
+  <a class="btn btn-primary" href="{{ url_for('preview') }}">Preview the directory</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('subscribe') }}">How organizations subscribe</a>
+</p>
 {% if waiting %}
 <div class="alert alert-info">Your request is still waiting for approval. The owner reviews every request by hand. Please check back later.</div>
 {% endif %}
