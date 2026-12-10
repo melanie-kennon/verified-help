@@ -3630,3 +3630,28 @@ sheet, Legal Aid Justice Center, CareerOneStop, St. Joseph's Villa / Region 4, H
 - West End Presbyterian pantry had no published phone — omitted.
 - Clothing (3) and utility help (2) thinnest relative to county size; western Henrico has no
   FISH-equivalent emergency-aid org verified (FISH is eastern Henrico only).
+
+
+## Lynchburg (VA) deep pass (Dec 10, 2026) — 5 → 92 entries; what is still missing or flagged
+
+# Lynchburg city, VA (county "Lynchburg") — wave 20 notes
+Date: 2026-12-10. New rows: 87 (existing 5 not duplicated; no phone overlap). All 16 categories covered.
+
+Primary sources: Interfaith Outreach Association Community Resource Book updated April 2026; Lynchburg City Schools Community Resource Guide revised 10/16/2026; City of Lynchburg winter 2026-27 warming/overnight shelter page; official YWCA Central Virginia, LRHA, Amedisys, VA, Virginia DVS, Virginia DOE pages; 211 Virginia. URL in every row's source. No 429s.
+
+DV safety: 2 rows (YWCA DVPP (434) 528-1041; SARP 1-888-947-7273), hide_address=1, no address/city/zip, phone intake. YWCA Residential Program (single women, public Church St address in Apr 2026 guide) is a separate non-DV shelter row. Note YWCA SARP page footer also prints 1-434-528-1041; body text and LCS guide give SARP hotline 1-888-947-7273, used here.
+
+Conflicts resolved/flagged:
+- Lyn-CAG: 300 12th St (Apr 2026 guide, 211, Mar 2026 VADOC) used over older 1010/915 Main St in LCS guide; zip 24504 per 211/VADOC (Interfaith printed 24506).
+- LRHA: official site 1948 Thomson Dr 24501 used over older 918 Commerce St.
+- Salvation Army: 2215 Park Ave (city page) over 2212 in one LCS section.
+- MORE Aid: 3015 Roundelay (city/LCS) over 3051 typo in Interfaith.
+- Blue Ridge Pregnancy Center: address conflicts (3701 Old Forest vs 1915 Thomson main office) — street address omitted, call to confirm.
+- Tree of Life 2027 12th zip printed both 24501/24504 — zip omitted. Zips only where published; several pantry rows have no zip.
+- Lynchburg Public Library main Memorial Ave branch closed for renovations (city winter 2026 page) — seeded open Downtown Branch only.
+- Mainspring Recovery dropped: phones conflict (571-621-5991 vs 571-621-7007).
+- Goodwill dropped: guides conflict Lynchburg vs Madison Heights (Amherst) address.
+- Old Dominion Job Corps, Oxford Houses individual houses, CASA of Central Virginia (Bedford address found, no Lynchburg phone verified), MoveUP (no phone), Gentiva/Heartland and Home Instead (conflicting addresses/phones) not seeded.
+- Miriam's House 409 Magnolia per Apr 2026 guide; intake routed via CHIA. Boys & Girls Club 1101 Madison per Oct 2026 LCS guide (a places listing showed Langhorne Rd — recheck live).
+
+Gaps: home_health thin beyond existing Centra Home Health (Amedisys + Centra Hospice only verified cleanly); legal_aid beyond existing Virginia Legal Aid is victim/witness, court services, CPS/APS; no immigrant-specific local org verified (ESL via Adult Learning Center, Hispanic families group via Healthy Families). Shelter is strong: CHIA, Refuge on Memorial (low-barrier, extra winter beds to Mar 15 2027), Salvation Army, Miriam's House.

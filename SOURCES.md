@@ -2430,3 +2430,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** CARITAS Emergency Shelter - Men, CARITAS Emergency Shelter - Women, HomeAgain Richmond - Family Shelter, HomeAgain Richmond - Permanent Supportive Housing, Commonwealth Catholic Charities - Housing Resource Center, Salvation Army - Inclement Weather Shelter, Salvation Army - Chamberlayne Men's Emergency Shelter.
 - **transport:** GRTC - Bus Service, GRTC CARE Paratransit, GRTC LINK Microtransit.
 - **utility_help:** Henrico County DSS - Energy Assistance, Eastern Henrico FISH - Rent and Utility Assistance.
+
+
+## Dec 10, 2026 Lynchburg (VA) deep pass (seed_new/lynchburg-va-deep.json, 87 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Roads to Recovery, BrightView Lynchburg Addiction Treatment Center, Pathways Treatment Center, Alcoholics Anonymous - Lynchburg, UP Foundation.
+- **childcare:** Lyn-CAG Head Start - Lynchburg, HumanKind Early Head Start, Boys and Girls Club of Greater Lynchburg, Zion City Outreach, Healthy Families of Central Virginia - HumanKind.
+- **clothing:** Park View Clothing Connection, The Lighthouse Community Center, Agape Center Lynchburg.
+- **domestic_violence:** YWCA Central Virginia Domestic Violence Prevention Program, YWCA Central Virginia Sexual Assault Response Program (SARP).
+- **education:** Central Virginia Community College, Lynchburg City Schools Adult Learning Center, Jubilee Family Development Center, Beacon of Hope Lynchburg, Legacy Education Center, Lynchburg Public Library - Downtown Branch, Lynchburg City Schools.
+- **financial_help:** MORE Aid - St. Thomas More Catholic Church, Thomas Road Baptist Church Financial Assistance, Park View Community Resource Center, United Way of Central Virginia.
+- **food:** Lynchburg Daily Bread, Park View Community Mission - Food for Families, Blue Ridge Area Food Bank - Lynchburg Warehouse, Holy Cross Catholic Church Food Bags, Diamond Hill Baptist Church Food Pantry, Court Street Baptist Church Food Pantry, Fairview Christian Church Food Pantry, Tree of Life Ministries Food Pantry and Bread Ministry, The Fillin' Station - Timberlake United Methodist Church, Lynchburg Meals on Wheels, Rivermont Emergency Food Pantry, Lynchburg First Church of the Nazarene Compassionate Ministries.
+- **home_health:** Amedisys Home Health Care - Lynchburg, Centra Hospice - Lynchburg.
+- **jobs:** Virginia Department for Aging and Rehabilitative Services - Lynchburg Office, Virginia Employment Commission - Lynchburg, Park View Life Skills Institute.
+- **legal_aid:** Lynchburg Victim/Witness Program, Lynchburg Court Service Unit, Lynchburg Child Protective Services, Lynchburg Adult Protective Services.
+- **medical:** Free Clinic of Central Virginia, Community Access Network, Johnson Health Center - Lynchburg, Lynchburg Women's and Pediatric Health - Johnson Health Center, Lynchburg Health Department, Centra Lynchburg General Hospital, Centra Virginia Baptist Hospital, Centra PACE, Private First Class Desmond T. Doss VA Clinic, Blue Ridge Pregnancy Center.
+- **mental_health:** Centra Virginia Baptist Hospital - Acute Psychiatric Inpatient, Bridges Treatment Center, Kids' Haven, Five18 Counseling, Strategic Therapy Associates - Lynchburg, Centra Autism and Developmental Services Center, Family Insight, P.C. - Lynchburg.
+- **other:** Central Virginia Alliance for Community Living, Virginia Department of Veterans Services - Lynchburg Office, American Red Cross - Lynchburg, Big Brothers Big Sisters of Central Virginia, Deaf and Hard of Hearing Services Center - Lynchburg, United Methodist Family Services - Lynchburg, Habitat for Humanity ReStore Lynchburg, No Walls Ministry - Rivermont Evangelical Presbyterian Church, Infant and Toddler Connection of Virginia - Central Point of Entry.
+- **shelter:** CHIA - Coordinated Homeless Intake and Access, The Refuge on Memorial, The Salvation Army - Lynchburg Shelter, Miriam's House, Lynchburg Redevelopment and Housing Authority, Lynchburg Covenant Fellowship, Rush Homes, YWCA Central Virginia Residential Program.
+- **transport:** Greater Lynchburg Transit Company, Dial a Ride / New Freedom - Central Virginia Alliance for Community Living, HumanKind Ways to Work, The Lighthouse Free Rides to Work and School.
+- **utility_help:** Interfaith Outreach Association, Lynchburg Community Action Group (Lyn-CAG).
