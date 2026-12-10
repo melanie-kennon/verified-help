@@ -2661,3 +2661,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Spartanburg Housing, A Way Home - A Place to Call Home, Angels Charge Ministry, Hope Center for Children, Habitat for Humanity of Spartanburg.
 - **transport:** SPARTA Bus - Spartanburg Area Regional Transit, Dial-A-Ride - Spartanburg Regional Transportation Services.
 - **utility_help:** GLEAMNS Spartanburg LIHEAP Office, Operation Hope (Landrum), St. Vincent de Paul Society (Spartanburg Districts 5 and 6).
+
+
+## Dec 10, 2026 Lexington (SC) deep pass (seed_new/lexington-sc-deep.json, 64 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** LRADAC - Lexington, Lexington Treatment Specialists, The Courage Center - Lexington.
+- **childcare:** Lexington County First Steps, Head Start - Lexington Facility, Midlands Primary Learning Center, YMCA of Columbia - Lexington One Y-Club Afterschool.
+- **clothing:** Goodwill - Lexington W. Main Street, Goodwill - West Columbia Sunset Boulevard, Central SC Habitat ReStore.
+- **domestic_violence:** Sistercare, Inc., Pathways to Healing.
+- **education:** Lexington County Public Library - Main, Lexington County Public Library - Batesburg-Leesville, Midlands Technical College - Airport Campus, Midlands Technical College - Batesburg-Leesville Campus, Lexington One Adult Education, Lexington Two & Four Adult Education, Clemson Cooperative Extension - Lexington County.
+- **financial_help:** Aiken/Barnwell Counties Community Action Agency - CSBG Lexington, Lexington County Community Development.
+- **food:** Mission Lexington, Harvest Hope Food Bank - Midlands, Calvary Chapel of Lexington Food Pantry, Christian Ministry Center of Batesburg-Leesville, Chapin We Care Center, Sharing God's Love Crisis Ministry, Brookland-Lakeview Empowerment Center - Community Food Table, God's People in Service Ministry Center, WIC - Lexington County, WIC - Batesburg, Lexington County Recreation & Aging Commission - Meals on Wheels.
+- **home_health:** Amedisys Home Health Care - Lexington, Amedisys Hospice Care - West Columbia, Interim HealthCare of the Midlands.
+- **jobs:** SC Vocational Rehabilitation - Lexington Area Office.
+- **legal_aid:** South Carolina Legal Services - Columbia, Eleventh Circuit Public Defender's Office - Lexington.
+- **medical:** Lexington County Health Department, Lexington Medical Center, Good Samaritan Clinic - West Columbia, Cooperative Health - Cayce/West Columbia Primary Care Center, Cooperative Health - Pelion Pediatrics and Family Practice, Cooperative Health Batesburg-Leesville, Brookland Community Pediatrics.
+- **mental_health:** Lexington County Community Mental Health Center - Adult Clinic, Lexington County Community Mental Health Center - Child, Adolescent & Family Services, Lexington County Community Mental Health Center - Batesburg-Leesville Clinic, Lexington County Community Mental Health Center - Swansea-Gaston Clinic, Three Rivers Behavioral Health - Midlands.
+- **other:** Lexington County Veterans Affairs, Dickerson Children's Advocacy Center, Babcock Center, Central Midlands Area Agency on Aging.
+- **shelter:** Transitions Homeless Center, Samaritan's Well, Nancy K. Perry Children's Shelter, SC Housing - Housing Choice Voucher Program, Housing Authority of the City of Cayce, Central South Carolina Habitat for Humanity.
+- **transport:** The COMET, The COMET - DART Paratransit.
+- **utility_help:** Aiken/Barnwell Counties Community Action Agency - LIHEAP Lexington, God's Helping Hands.

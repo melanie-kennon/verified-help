@@ -4101,3 +4101,47 @@ JSON parses; 65 rows; exactly the Roanoke 30-key set every row; categories/audie
 
 ## Gaps
 - No verified current WIC/health-department local phone; legal aid and transport thin (2 each combined); DV is Project R.E.S.T. + Children's Advocacy Center only; childcare is programs/voucher centers, no ABC voucher office row; Chesnee/Cowpens/Pacolet/Inman coverage beyond existing HOPE and Buck Creek is thin; no general single-adult shelter beyond existing Miracle Hill verified current.
+
+
+## Lexington (SC) deep pass (Dec 10, 2026) — 3 → 67 entries; what is still missing or flagged
+
+# Wave 21 — Lexington County, SC notes (2026-12-10)
+
+## Counts
+- Existing SC Lexington: 3 (Lexington County DSS other; SC Works Lexington jobs; PruittHealth @ Home - Columbia home_health) — none duplicated.
+- New: 64 in `seed_new/lexington-sc-deep.json`. **Total 67** (target 55-75).
+- New by category (all 16 covered): food 11, clothing 3, shelter 6, domestic_violence 2, mental_health 5, addiction 3, medical 7, utility_help 2, childcare 4, education 7, legal_aid 2, transport 2, jobs 1 (+existing SC Works), financial_help 2, home_health 3 (+existing PruittHealth), other 4 (+existing DSS).
+
+## Anchors
+Mission Lexington (216 Harmon, food/crisis); Harvest Hope Midlands (explicit Lexington service); Calvary Chapel pantry; Chapin We Care; Sharing God's Love (published service_zips 29210,29212,29063 — only row with service_zips); Christian Ministry Center Batesburg-Leesville; God's People in Service Gaston; Brookland-Lakeview; Transitions (explicit Lexington, adults); Samaritan's Well (reopened Jan 2025); Nancy K. Perry; SC Housing HCV (Lexington named); Cayce Housing Authority (HUD, 41 Cayce units); Sistercare 803-765-9428 and Pathways to Healing 803-771-7273 (both DV, blank address/city/zip, hide=1); 4 LCCMHC clinics + Three Rivers; LRADAC Lexington, Lexington Treatment Specialists (SCEMD 2026 list, no SAMHSA source), Courage Center; health dept, Lexington Medical Center, Good Samaritan, 4 Cooperative Health sites; ABCCAA Cayce LIHEAP+CSBG (OEO explicit Lexington); COMET + DART; VR Lexington; Amedisys Lexington/West Columbia hospice, Interim Midlands (audiences seniors,adults,disabled — never home_health_patients).
+
+## Duplicate validation
+Exact 30 fields/order vs roanoke-va-deep.json; config categories/audiences; dates 2026-12-10, verified, is_national 0, SC/Lexington; phone+real source URL every row; no national hotlines/SAMHSA. No duplicate names in file; no match to existing SC Lexington. Vs full seed (13,198 rows at check, ignoring state): 7 intentional cross-county regional rows already seeded under SC Richland — Harvest Hope Midlands, Transitions, Sistercare, Pathways to Healing, The COMET, COMET DART, Central Midlands AAA — each explicitly serves Lexington County, following existing seed convention (952 exact name+phone cross-county groups). Coordinator: keep as Lexington rows, do not treat as accidental dupes. Near-matches distinct: LRADAC Lexington 803-726-9400 vs Richland Columbia site 803-726-9300; Courage Center Lexington vs Richland site; MTC Airport/Batesburg vs Beltline; Amedisys Lexington vs Columbia.
+
+## Lexington NC/VA/KY collisions
+Full seed has Lexington-city rows: NC Davidson 35, NC Rowan 1; VA Lexington 40, Rockbridge 33, Buena Vista 20, Bath 6, Alleghany 1, Covington 1 — none used. Web collisions excluded: NCWorks/Goodwill Career Center Lexington NC, Lexington KY rescue/Boys & Girls Club, Boys & Girls Clubs of Columbia MO.
+
+## Conflicts (chosen value first; call to confirm)
+- Mission Lexington phone 803-957-6656 (2026 guides/FBLEX) vs 803-785-6930 (county Sept-Oct 2026 newsletter), 803-785-6900, store 803-785-6940. Hours from county newsletter.
+- Samaritan's Well 803-785-4357 (county list, Nov 2026 guide) vs 803-785-0129 (Dickerson rev. 1/9/2025, GracesList), 803-699/669-7790. Had closed (plumbing/no board), reopened Jan 2025 — included, phone needs live check.
+- God's People in Service 803-955-9251 vs Midlands Tech 843-857-3097.
+- Sharing God's Love ZIP 29063 vs GetCareSC 29212 for 147 Friarsgate.
+- Christian Ministry / Chapin We Care / Brookland-Lakeview hours vary by source — county hours or blank used; Brookland main phone 803-744-7943 vs pantry 803-744-7925/803-753-0611.
+- LCCMHC Batesburg 119-A Malibu Dr (BHDD locations) vs 120 W. Church St Ste A (BHDD directory).
+- LRADAC ZIP 29073 vs 29072 on one referral form. Batesburg WIC 229 vs 231 W. Church; remote only.
+- Good Samaritan 803-358-8339 vs older 803-796-4484. Pathways hotline 803-771-7273 vs sheriff directory 803-790-3011.
+- First Steps 420 Hendrix Portable A (SC First Steps) vs 416 Black Ave; old Batesburg address stale.
+- Central Midlands AAA 220 Stoneridge Ste 350 (AAA office) vs 236 Stoneridge (CMCOG main).
+- Cooperative Health Pelion "Edmunds" vs "Edmund" Hwy. Habitat ReStore clothing now listed vs older "clothes not accepted".
+
+## Closures / excluded unverifiable
+- Harvest Hope Cayce, 1775 12th St Ext — closed Nov 2018; stale listings excluded.
+- Excluded for weak/single-source or no published phone/address: Mount Pleasant Swansea Outreach, Corpus Christi pantry, First Calvary TEFAP, Christway Baptist, Church of Christ Sunset Blvd, Turner Memorial AME, Christ Central Hope Plaza, PACES Pelion, Ebenezer PH South Congaree, South Lexington Emergency Food Pantry, Beulah UMC Gaston, Mission Lexington Swansea Outreach (803-568-3112, no address), Mission Store separate row, Batesburg-Leesville Head Start, Lexington Three Lifelong Learning (ZIP/phone conflict), Lexington One/Three district offices (address conflicts), Boys & Girls Clubs Midlands (no clean local phone+address), Goodwill career center (no verified Lexington site), WellPartner dental, Able SC, Family Promise/Homeless No More (Lexington service not explicit enough), Dominion EnergyShare toll-free (applied for via community action agency already listed), 211/national hotlines.
+
+## Gaps
+No general adult homeless shelter physically in Lexington County verified (Transitions, Columbia, carries it; Samaritan's Well is women/children transitional). Clothing is thrift/ReStore only standalone (free clothing inside Mission/Sharing/Christian Ministry descriptions). Jobs thin beyond SC Works + VR. Rural south/west (Swansea, Pelion, Gaston) covered but thin; no verified Swansea pantry. Transit only portions of county (COMET/DART). Dental, immigrant-specific, and veteran housing not verified.
+
+## Shared / existing conflicts (not edited)
+- Existing Lexington County DSS audience is only `children` though description covers SNAP/Medicaid/TANF/energy/child-care/protective services — coordinator may widen.
+- Existing SC Works Lexington source URL points to Trident page (https://scworks.org/about-us/statewide-centers/trident); phone/address confirmed via SC Works Midlands/OPE Region 5.
+- Seed grew during research (13,121 → 13,198, Richland deep pass landed) — re-validated against final seed above.
