@@ -2010,3 +2010,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Homeless Connection Line - Greater Richmond Continuum of Care, Habitat for Humanity Peninsula and Greater Williamsburg.
 - **transport:** Bay Transit - Demand Response, The Span Center - Ride Connection.
 - **utility_help:** Charles City DSS - Dominion EnergyShare, Charles City DSS - Virginia Energy Assistance Program.
+
+
+## Dec 10, 2026 Galax (VA) deep pass (seed_new/galax-va-deep.json, 43 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Mount Rogers Community Services - Fernwood Substance Use Treatment, Life Center of Galax.
+- **childcare:** Galax City DSS - Child Care Subsidy, Rooftop of Virginia CAP - Galax Head Start Center, Rooftop of Virginia CAP - Galax Early Head Start Center, Galax Elementary School - Pre-K (VPI).
+- **clothing:** Willing Partners - Thrift Store, Goodwill Store and Donation Center - Galax, Galax Community Services Center.
+- **domestic_violence:** Family Resource Center, Inc..
+- **education:** Wytheville Community College at the Crossroads Institute, Mount Rogers Regional Adult Education, Galax Public Library.
+- **financial_help:** Rooftop of Virginia Community Action Program, Salvation Army - Galax Service Unit, Rooftop of Virginia CAP - Volunteer Income Tax Assistance (VITA), Galax City Department of Social Services.
+- **food:** God's Storehouse - Galax, Willing Partners - Food Pantry, Rooftop of Virginia - Senior Citizens Lunch Site, Galax, Endless Possibilities Church / Loaves and Fishes - Food Boxes, District Three Senior Services - Home Delivered Meals, WIC - Galax City Health Department.
+- **home_health:** Twin County Hospice, Mountain Valley Hospice - Galax Office.
+- **jobs:** Virginia Career Works - Galax Center at Crossroads Institute, People Incorporated - Workforce Programs at Crossroads Institute, Virginia DARS - Wytheville Rehabilitative Services Office.
+- **legal_aid:** Southwest Virginia Legal Aid Society - Marion Office.
+- **medical:** Ohlen R. Wilson Health Center - Free Clinic of the Twin Counties, Twin County Regional Healthcare, Galax City Health Department.
+- **mental_health:** Mount Rogers Community Services - Fernwood Counseling Center, Mount Rogers Community Services - 24-Hour Crisis Services.
+- **other:** District Three Senior Services - Area Agency on Aging, Appalachian Independence Center - Galax Office.
+- **shelter:** Galax Hope House Ministries - Hostel of the Good Shepherd, Rooftop of Virginia - Housing Choice Voucher Program, Open Door Community - Planning District 3 Crisis Assistance, Rooftop of Virginia CAP - Essential Home Repair.
+- **transport:** Mountain Lynx Transit - City of Galax (District Three).
+- **utility_help:** Rooftop of Virginia - Weatherization Assistance Program, Galax City DSS - Energy Assistance Program.

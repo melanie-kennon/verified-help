@@ -2919,3 +2919,26 @@ Very small rural county; many verified services are regional (Richmond/Henrico/N
 ## Collision / rate limit
 - Pre-write scan of seed_new/*.json + seed_resources.json: 0 existing Charles City VA rows; no charles* seed file.
 - No 429/rate-limit response encountered.
+
+
+## Galax (VA) deep pass (Dec 10, 2026) — 0 → 43 entries; what is still missing or flagged
+
+# Wave 18 Galax city, VA
+
+File: seed_new/galax-va-deep.json — 43 candidate rows (structural checks below; see caveats).
+Categories: food 6, shelter 4, financial_help 4, childcare 4, medical 3, clothing 3, education 3, jobs 3, mental_health 2, addiction 2, utility_help 2, home_health 2, other 2, transport 1, domestic_violence 1, legal_aid 1.
+
+## Method / caveats (important)
+- 11 rows newly researched this run from official/211/VQB5 sources: Galax City DSS (general, Energy Assistance, Child Care Subsidy), Galax City Health Department, WIC, Southwest Virginia Legal Aid (service area explicitly includes Galax City), Rooftop Head Start + Early Head Start, Galax Public Library, Galax Elementary Pre-K, Appalachian Independence Center Galax office.
+- Remaining rows adapted from existing same-day (2026-12-10) Carroll/Grayson deep files where the site is in Galax or the source text explicitly includes Galax (Family Resource Center DV, Open Door Planning District 3, DARS Wytheville, Mount Rogers Regional Adult Education, District Three Senior Services). Their source URLs are carried over; I did NOT individually re-fetch each copied source this run, so coordinator may want spot re-checks before treating them as independently re-verified.
+- Two adapted rows were re-checked this run: Mountain Lynx Transit City of Galax (WCC community resources: public transportation in City of Galax, phone 276-236-3055) and Rooftop Weatherization (Virginia DHCD provider list shows Galax — Rooftop, (276) 236-7131).
+- Galax-specific wording edits were made to copied descriptions/eligibility; a wording-flag scan for stale Carroll/Grayson-only phrasing returned none.
+- Excluded: Twin County United Way Galax (place listing says permanently closed), weak place-only childcare/home-health listings, national hotlines.
+- Shelter note: Galax Hope House is homeless men / Life Plan program; Open Door crisis assistance is regional Planning District 3 (DHCD March 2024 directory) — no general women/families shelter in Galax documented. DV shelter via Family Resource Center.
+- Salvation Army Galax service unit: directory-only, no street address/hours — call-first wording.
+- No 429s encountered.
+
+## Structural checks run
+All rows: name, allowed category, county=Galax, state=VA, status, source containing URL, description, intake_process, phone present — problems: none. Internal duplicates (name+county+category): none. Exact collisions vs other seed_new/*.json + seed_resources.json on name+county+category: none (same organizations exist under Carroll/Grayson counties, expected). DV row: hide_address=1, address='', zip='', phone intake.
+
+No shared edits, commit, or Turso.
