@@ -2178,3 +2178,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** The Improvement Association - Homeless and Emergency Programs, St. Joseph's Villa Housing Resource Center - Crater Area Coalition on Homelessness.
 - **transport:** Crater District Area Agency on Aging - Senior Transportation, Jamestown-Scotland Ferry.
 - **utility_help:** Surry County DSS Virginia - Energy Assistance Program, project:HOMES - Weatherization, Surry County Virginia, The Salvation Army Suffolk - EnergyShare for Surry, Virginia.
+
+
+## Dec 10, 2026 Covington (VA) deep pass (seed_new/covington-va-deep.json, 48 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Alleghany Highlands Community Services Guinan Center - Substance Use Treatment.
+- **childcare:** Alleghany-Covington Department of Social Services - Child Care Subsidy, Infant & Toddler Connection of the Alleghany Highlands, Mountain View Elementary - Virginia Preschool Initiative, Alleghany Highlands YMCA West Early Learning Center.
+- **clothing:** McAllister Memorial Presbyterian Church Clothes Closet, Salvation Army Covington - Clothing, Salvation Army Covington Thrift Store, Goodwill Store and Donation Center - Covington.
+- **domestic_violence:** Safehome Systems.
+- **education:** Roanoke Valley-Alleghany Adult Education, Alleghany Highlands Public Schools, Jackson River Technical Center, Mountain Gateway Community College, Alleghany Highlands Regional Library, Boys Home of Virginia.
+- **financial_help:** Alleghany-Covington Department of Social Services, Total Action for Progress - TAP Covington.
+- **food:** WIC - Covington Clinic, COPE Food Pantry - McAllister Memorial Presbyterian Church, South Covington Care Pantry, Good News Christian Fellowship Food Pantry, Local Office on Aging - Meals on Wheels Covington.
+- **home_health:** ConnectionsPlus Healthcare + Hospice - Clifton Forge, AmeriCare Plus - Alleghany.
+- **jobs:** Virginia Career Works Covington Center, Virginia DARS Division of Rehabilitative Services - Roanoke.
+- **legal_aid:** Alleghany Highlands Victim/Witness Assistance Program, Blue Ridge Legal Services - Lexington Office.
+- **medical:** Covington Health Department, BabyCare Program - Covington, LewisGale Hospital Alleghany.
+- **mental_health:** Alleghany Highlands Community Services - Crisis Services, Alleghany Highlands Community Services Guinan Center - Mental Health, Alleghany House Clubhouse Program.
+- **other:** Local Office on Aging - City of Covington, Virginia Cooperative Extension - Alleghany County, Alleghany Highlands YMCA, Blue Ridge Independent Living Center.
+- **shelter:** Alleghany Highlands Community Services - Permanent Supportive Housing, Covington Redevelopment and Housing Authority, Dolly Ann Apartments - Community Housing Partners, City of Roanoke Central Intake - Coordinated Entry.
+- **transport:** Local Office on Aging - Vital Transportation Covington, RADAR Mountain Express.
+- **utility_help:** Alleghany-Covington Department of Social Services - Energy Assistance, Salvation Army Covington - Dominion EnergyShare, TAP Weatherization Assistance Program - Covington.

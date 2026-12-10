@@ -3243,3 +3243,39 @@ Exact Galax keys on all rows; categories within allowed set (all 15 present);
 county/state/date uniform (Surry/VA/2026-12-10); every row has phone, source
 URL, description, intake; no internal duplicates; zero collisions vs seed +
 all seed_new; DV rules verified.
+
+
+## Covington (VA) deep pass (Dec 10, 2026) — 0 → 48 entries; what is still missing or flagged
+
+# Covington independent city, VA — wave 19 notes (2026-12-10)
+
+Count: 48 rows, county="Covington", VA. No pre-existing Covington-county rows in seed_resources.json or seed_new/; collision check (name, phone, county) against seed + all seed_new = none. Exact Galax keys/format, date 2026-12-10. All rows have a real phone, source URL, description and intake. service_zips blank throughout (none published in sources used). DV: address='', zip='', hide_address=1, published 24-hour hotline only, no shelter location.
+
+Categories: education 6, food 5, childcare 4, shelter 4, clothing 4, other 4, utility_help 3, medical 3, mental_health 3, financial_help 2, legal_aid 2, transport 2, home_health 2, jobs 2, addiction 1, domestic_violence 1. All 16 categories covered.
+
+Alleghany VA rows were leads only; every row independently re-verified in current web sources (VDSS, VDH, AHCS, 211 Virginia, DHCD, DARS, LOA Covington page, VDOE, org sites). Regional rows only where Covington is explicitly named (LOA, BRLS, DARS, BRILC, Roanoke Central Intake, Adult Education Region 5, MGCC, ConnectionsPlus, AmeriCare, ITC) or clearly nearest public service stated (LewisGale Hospital Alleghany, Low Moor — stated as nearest hospital).
+
+## Gaps
+- No verified year-round general homeless shelter in Covington; shelter coverage is Roanoke Central Intake coordinated entry (Covington explicitly listed), AHCS Permanent Supportive Housing (serious mental illness), Covington RHA vouchers, Dolly Ann Apartments, plus Safehome DV shelter under domestic_violence.
+- No free clinic / FQHC / dental clinic verified in Covington; medical is health department, BabyCare and nearest hospital.
+- Addiction thin (1): AHCS Guinan Center only with a phone. Recover Virginia (161 Maple Ave, peer drop-in, VADOC + chamber ribbon-cutting Sept 2025) excluded — no published phone found.
+- No verified Habitat affiliate, pregnancy center, or mutual-aid group with a phone in Covington.
+- TAP Head Start partnership sites mentioned by TAP, but a current Covington center address/phone could not be independently verified (directory-only 574 W Indian Valley listing) — not seeded as a separate row.
+
+## Closed / excluded
+- Recover Virginia — active but phoneless in sources (above).
+- National hotlines and duplicate program padding excluded; Hazel E. Lawler Center not seeded separately (same 211 early-intervention description/phone as Infant & Toddler Connection).
+- Connections Child Care & Learning Center — only an old licensing inspection surfaced, current status unverifiable.
+
+## Conflicts resolved
+- DSS phone: current VDSS (540) 444-7100 used; older directories show (540) 965-1780.
+- AHCS crisis: AHCS own site 540-965-6537 (after 5PM 1-800-446-0128) used; 211 lists emergency (540) 965-2100 ext 0 / after hours 540-965-1770.
+- TAP weatherization: DHCD lists Covington (540) 283-4879 (Alleghany row is 283-4899) — Covington number used.
+- South Covington Care Pantry: AmpleHarvest (updated Nov 22, 2025) primary 540-968-6480, alternate 540-962-6377 noted in description.
+- AmeriCare Plus: own site (844) 407-2273 used, not older local numbers. ConnectionsPlus Clifton Forge regional (540) 862-8820 (HQ 463-1848).
+- MGCC: (540) 863-2800 (College Board/official listings); 211 shows 863-2820.
+- Covington RHA: 211 106 North Maple / (540) 946-9230 used; older HUD-derived listings show 1011 N Rockbridge.
+- Goodwill/Salvation Army thrift hours conflict across listings — hours left blank, call to ask. RADAR brochure is 2019 (hosted 2025; GTFS feed current to 2027) — schedule/fare left blank.
+
+## 429s
+None.
