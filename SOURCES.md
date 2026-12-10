@@ -1092,3 +1092,22 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Shenandoah Valley Department of Social Services (Waynesboro Office), The Salvation Army - Waynesboro Financial Aid, HERO of Waynesboro (Housing Emergency Relief Organization).
 - **home_health:** Augusta Health Home Health, Augusta Health Hospice of the Shenandoah.
 - **other:** Staunton-Augusta-Waynesboro Habitat for Humanity - ReStore, Community Action Partnership of Staunton, Augusta, and Waynesboro (CAPSAW), Valley Program for Aging Services (VPAS), Virginia Department of Veterans Services - Staunton Office, Embrace Waynesboro Community Center, The Arc of Augusta, Valley Associates for Independent Living (VAIL).
+
+## Dec 10, 2026 Lee (VA) deep pass (seed_new/lee-va-deep.json, 51 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC Program - Lee County, MEOC Home-Delivered Meals, MEOC Congregate Meals, Feeding Southwest Virginia, Feeding SWVA Mobile Food Pantry - Friendship Baptist Church.
+- **shelter:** Lee County Redevelopment & Housing Authority, Lee County Redevelopment & Housing Authority - Homeownership, Family Crisis Support Services - Emergency Shelter, Harvest Child Care Ministries - Emergency & Assessment Shelter, Junction Center for Independent Living - Rental Assistance.
+- **domestic_violence:** Family Crisis Support Services - Domestic Violence, Hope House of Scott County.
+- **mental_health:** Frontier Health - Lee County Behavioral Health, Clarvida of Virginia - Pennington Gap.
+- **addiction:** Frontier Health - Lee County Substance Use and Project LINK, SaVida Health - Pennington Gap.
+- **medical:** Lee County Health Department (LENOWISCO), Lee County Community Hospital (Ballad Health), Stone Mountain Health Services - St. Charles Community Health Clinic, Stone Mountain Health Services - St. Charles Dental, St. Charles Respiratory Care Center, Stone Mountain Health Services - Jonesville Family Health Center, Western Lee County Health Clinic, Jonesville VA Clinic.
+- **utility_help:** Lee County Department of Social Services - Energy Assistance, AppCAA Weatherization Program, MEOC Emergency Fuel Fund.
+- **childcare:** Healthy Families Southwest Virginia, Lee County Head Start.
+- **education:** Lee County Public Schools, Lee County Public Library (Pennington Gap), Mountain Empire Community College, Regional Adult & Career Education (RACE1), Lee County Career and Technical Center.
+- **legal_aid:** Southwest Virginia Legal Aid Society.
+- **transport:** Mountain Empire Transit.
+- **jobs:** Virginia Career Works - Wise Center, SWVA Works - Lee County, Virginia DARS - Norton Office.
+- **financial_help:** Lee County Department of Social Services, Appalachian Community Action and Development Agency (AppCAA), AppCAA VITA Tax Preparation - Jonesville Office.
+- **home_health:** Mountain Empire PACE, Ballad Health Homecare - Norton, Amedisys Home Health Care - Abingdon.
+- **other:** Frontier Health Developmental Services - Lee, Scott and Wise Counties, Mountain Empire Older Citizens (MEOC) - Area Agency on Aging, Appalachia Service Project - Jonesville Center, Junction Center for Independent Living, Virginia Department of Veterans Services - Big Stone Gap, Virginia Cooperative Extension - Lee County.

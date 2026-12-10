@@ -1385,3 +1385,74 @@ Conflicts logged (value used):
 - ZIPs left blank where returned source did not show one (library, Boys & Girls Club, Love INC thrift, River City Bread Basket, HERO, DV).
 
 Existing-row edits: none made. Possible follow-up for parent: Staunton/Augusta rows already note most of these conflicts; Augusta-pass VPAS Cafe note is now resolved for Waynesboro (211 lists VPAS Cafe 540-942-1838 as distinct senior center row here). No edit required.
+
+## Lee (VA) deep pass (Dec 10, 2026) — 0 → 51 entries; what is still missing or flagged
+
+File: `seed_new/lee-va-deep.json` — **51 rows**, all dates 2026-12-10, status verified, state VA.
+No existing Lee/VA rows in seed_resources.json (the GAPS.md Lee section is Lee County NC/Sanford).
+
+## Category counts
+medical 8, other 6, food 5, shelter 5, education 5, financial_help 3, utility_help 3,
+home_health 3, jobs 3, mental_health 2, addiction 2, domestic_violence 2, childcare 2,
+transport 1, legal_aid 1, **clothing 0 (genuine gap, see below)**.
+
+Validation (programmatic): JSON parses; exact Russell field set on every row; categories/audiences
+valid against config.py; county/state/status/dates correct; DV rows blank address + hide_address 1 +
+published hotline; unique (name, phone, county); no key overlap with seed; every source = name + URL
+actually returned by tools; forbidden word absent from mental_health rows. Errors: none.
+
+## Sources summary
+Official/government first: Virginia DSS, VDH LENOWISCO, VA (Jonesville clinic), HUD PHA report,
+Virginia DHCD (weatherization + crisis directory), DARS, Virginia DVS, Virginia DOE, NCES,
+CareerOneStop, Virginia Workforce Connection, VDSS licensed-facility inspection, CDC NPIN,
+Virginia DOC District 18 directory. Org official: Frontier Health, Clarvida, SaVida, Ballad Health,
+Stone Mountain, AppCAA, MEOC, ASP, SVLAS, MECC, RACE1, Feeding SWVA, Lonesome Pine Library,
+Virginia Cooperative Extension, LCCTC, Harvest. Alliance (VSDV) for both DV rows. 211 Virginia /
+VirginiaNavigator / SeniorNavigator / DisabilityNavigator / VeteransNavigator for program detail.
+UVA Wise Upward Bound Resource Book as corroboration only. Two thinner rows flagged below
+(Friendship mobile pantry directory listing verified Oct 1 2026; home-health service areas from
+CMS-derived directories paired with official contact pages).
+
+## Gaps / unverifiable (not rowed, not padded)
+- **Clothing/thrift: no strong standalone Lee row verified.** Goodwill Tenneva's official Virginia
+  stores are Wise and Gate City — no Lee store, Lee service not verified. Harmony's Hope Closet
+  (Pennington Gap) is Facebook/place-listing only, category ambiguous (listed Food Bank), no phone/ZIP.
+  Salvation Army Big Stone Gap corps permanently closed per prior Wise GAPS; old regional claims not used.
+- Food small local layer thin: Friendship Baptist mobile pantry is strongest (no published phone).
+  Graceful Blessings Food Pantry IRS-directory only (33766 Main St, Jonesville; no phone/hours) — omitted.
+  Jonesville First UMC food help in one weak directory only — omitted.
+- No verified in-county general homeless shelter; regional Family Crisis shelter (Norton) + Harvest
+  children's emergency shelter carry it. Community Aid Fund 276-546-1080 and SHARE Homeless
+  Intervention 276-386-6441 appear only in older regional lists — not independently verified.
+- Not specifically verified for Lee, so omitted: DSS child care subsidy as a distinct row, Ballad
+  financial assistance as a distinct row (billing number noted in hospital row), Health Wagon Lee
+  service, hospice serving Lee, Habitat, free clinic distinct from the Stone Mountain FQHC,
+  Children's Advocacy Center, Lonesome Pine Office on Youth, Rose Hill Community Library (county
+  directory only, no phone/current official confirmation), Kinship Navigator (address spelling/status
+  unconfirmed), Stepping Stones Academy (place listing says possibly temporarily closed).
+- Kids Central checked: serves Norton/Wise/Dickenson, NOT Lee. Lee Head Start is school-division run;
+  its site opened to sign-in, so address/phone/hours rest on the place listing; ZIP left blank.
+- 429 lines: **none**.
+
+## Closed / excluded
+- Ballad Pennington Gap urgent care clinic — closed per Ballad.
+- Salvation Army Big Stone Gap corps — permanently closed (prior Wise GAPS).
+
+## Conflicts (resolved conservatively, unknowns left blank)
+- DSS: VDSS snippet P.O. Box 348, Jonesville 24264 vs 211/VirginiaNavigator physical 108 Hill St 24263 — used physical.
+- Stone Mountain Jonesville phone: 211 clinic (276) 546-3001 vs official site (276) 299-1659 (appears HQ/general) — used 211.
+- St. Charles clinic hours conflict (CDC vs place listing) — hours omitted.
+- LCRHA: HUD/211 124 Garden Dr vs VADOC/navigator 1223 Chapel/Chappell Dr — used HUD.
+- Schools: NCES 155 Vo Tech Dr, Jonesville vs 211 181 Vo Tech Dr Ben Hur / 153 School Board Place — used NCES.
+- ASP Jonesville phone: official (423) 946-5009 vs older 276-346-3377 — used official.
+- Family Crisis shelter address: SeniorNavigator 701 Kentucky Ave SE vs Wise research Guest House
+  5668 Freedom Blvd (admin vs shelter unclear) — street left blank, phone assessment stated.
+- Mountain Empire Transit fare: 211 still shows $0.75/$1.50; prior Wise GAPS said MEOC's own page had
+  demand-response free / METGo! $1 from Oct 1 2025 — cost omitted, row says call to confirm fare.
+- AppCAA Jonesville phone in weak directories (276-346-0054) not used; official/DHCD and VITA numbers used.
+- Extension street address only in a 2018 newsletter — omitted. Amedisys ZIP not captured — blank.
+
+## Existing-row edit needed?
+No. Zero existing Lee/VA rows and no (name, phone, county) overlap with the seed. Note for merger:
+Hope House of Scott County now has a current VSDV Alliance listing serving Lee + Scott (hotline
+888-250-4325) — earlier Wise notes had it only in old/conflicting sources; Scott County work may want it.
