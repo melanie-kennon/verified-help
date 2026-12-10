@@ -253,3 +253,8 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 
 - **County backbone:** NCWorks Yadkin Community Resource Assistance Guide (Mar 9, 2026 — Solus Christus, The Ark in Elkin, church pantries and closets) and Yadkin County's frequently-called numbers list.
 - **Orgs' own sites:** YVEDDI (yveddi.com — Family Violence & Sexual Assault Program, crisis 336-679-2072; Senior Services brochure), Daymark Recovery Services (daymarkrecovery.org — Yadkin Outpatient Center, 250 Service Rd), Yadkin Christian Ministries (Novant MyCommunity listing, reviewed Nov 27, 2026), Tri-County Christian Ministry (published ZIP-limited service area for Boonville/Hamptonville), Hands of Hope Medical Clinic (county 2025 Annual Report).
+
+## Dec 10, 2026 Alexander County deep pass (seed_new/alexander-deep.json, 45 rows)
+
+- **Guides:** OurJourney Alexander County guide (Nov 2025 — 957 Mobile Café, United Way of Alexander County, Stony Point Christian Ministries, Greenway Taylorsville bus), NC Department of Adult Correction Alexander resources list (Safe Harbor Rescue Mission), WPCOG community guide (Christian Crisis Center, Salvation Army Family Store free-clothing Tuesdays, county home health), Disability Rights NC (county PORT Team, R.E.C.O.V.E.R.Y. University).
+- **Orgs' own sites / federal:** Christian Crisis Center (AmpleHarvest listing, updated May 2026), I-CARE, Inc. community action (CSBG/weatherization and Head Start centers), RHA Health Services Taylorsville, SAMHSA/OurJourney (ARMS opioid treatment program, published self-pay rates), Greenway Public Transportation brochure.
