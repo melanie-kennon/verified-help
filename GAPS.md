@@ -2732,3 +2732,14 @@ Key corrections: Cumberland Health Dept relocated July 14 2025 from 15 Foster Rd
 Gaps: no verified in-county general homeless shelter (STEPS line is route), no in-county hospital, clothing thin (1 phone-only), childcare centers in-county not verified beyond subsidy/Head Start/ITC, no verified in-county addiction residential.
 service_zips only Centra PACE (DMAS published list).
 No 429s. One county page fetch failed; not retried, used 211/county directory instead.
+
+
+## Richmond County (VA) deep pass (Dec 10, 2026) — 0 → 47 entries; what is still missing or flagged
+
+# Wave 18 Richmond County, VA (Warsaw) — NOT Richmond city
+Count: 47 rows. Categories: medical 6, education 6, childcare 6, other 5, shelter 5, food 4, financial_help 2, utility_help 2, transport 2, mental_health 2, home_health 2, domestic_violence 1, clothing 1, addiction 1, legal_aid 1, jobs 1.
+Collisions: seed_resources has 5 VA rows county="Richmond" (city: Central Virginia Legal Aid, City DSS, Feed More, YWCA Richmond, VCU BAYADA) — none are Richmond County; zero (name,phone,county) collisions with new county="Richmond County" rows.
+Gaps: no verified year-round general homeless shelter in-county (Essex ECHO seasonal Dec-Mar + Bay Aging housing crisis + Haven DV carry it); only one verified church pantry published in-county (Warsaw UMC Community Food Pantry, first Friday) plus Healthy Harvest hub/WIC/Meals on Wheels — Healthy Harvest partner map not text-extractable, so other small pantries not guessed; clothing thin (Haven thrift only; Goodwill Warsaw is donation center, excluded as not a help store); jobs thin (American Job Center only).
+Unverifiable/excluded: Quin Rivers/Thrive homeless prevention phone on school page (540-479-4363) not corroborated for current Richmond County service — excluded; Northern Neck Food Bank Gleaning place listing (likely Healthy Harvest alias) excluded; DARS Warsaw place listing not corroborated on DARS site — excluded; YMCA preschool phone conflicts in directories (761-5998 vs DOE 333-4117) — used Virginia DOE VQB5; Shoppe for Haven's Sake older VADOC address 5726 Richmond Rd superseded by 4314 Richmond Road / 333-6404; Riverside Home Health phone conflict place vs CMS-derived — used CMS-derived 443-6276, flag recheck; Mackey-Thompson phones vary (NCES 333-3560, DOE VQB5 333-6200) — used DOE.
+Closed: none confirmed closed in sources checked; YMCA Richmond County Preschool place listing said possibly temporarily closed but DOE VQB5 profile current — kept with DOE contact.
+DV: Haven only, no address/city/zip, hide_address=1, 24/7 hotline intake. No national hotlines. service_zips blank (none published). No 429 encountered.

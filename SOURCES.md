@@ -1884,3 +1884,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** STEPS, Inc. Emergency Homeless Housing Line - Cumberland, Piedmont Habitat for Humanity - Home Repairs Cumberland.
 - **transport:** Piedmont Senior Resources Non-Emergency Medical Transportation - Cumberland, Blackstone Area Bus System - Buckingham-Cumberland Line.
 - **utility_help:** Cumberland County DSS (Virginia) - Energy Assistance Program, project:HOMES Weatherization - Cumberland County.
+
+
+## Dec 10, 2026 Richmond County (VA) deep pass (seed_new/richmond-county-va-deep.json, 47 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Warsaw Recovery Center.
+- **childcare:** Family Development Center - Northern Neck Head Start, Mackey-Thompson Learning Center Pre-K, Cuddlebugs Child Development Center, YMCA Warsaw Baptist Church Preschool, Infant & Toddler Connection of the Middle Peninsula - Northern Neck, Boys & Girls Club of the Northern Neck - Richmond County.
+- **clothing:** Shoppe for Haven's Sake Thrift Shop.
+- **domestic_violence:** The Haven Shelter and Services.
+- **education:** Richmond County Public Library, Rappahannock Community College - Warsaw Campus, RCC Regional Adult Education Program, Northern Neck Technical Center, Richmond County Public Schools, Virginia Cooperative Extension - Richmond County.
+- **financial_help:** Richmond County Department of Social Services, The Salvation Army Richmond County VA (Warsaw) Service Unit.
+- **food:** Richmond County Health Department - WIC, Healthy Harvest Food Bank, Warsaw United Methodist Church Community Food Pantry, Bay Aging Meals on Wheels.
+- **home_health:** Riverside Home Health - Warsaw, Visiting Angels Northern Neck-Middle Peninsula.
+- **jobs:** Northern Neck American Job Center.
+- **legal_aid:** Legal Aid Works - Tappahannock.
+- **medical:** Richmond County Health Department, Northern Neck - Middlesex Free Health Clinic, Ledwith-Lewis Free Clinic, VCU Health Family Medicine and Pediatrics at Warsaw, VCU Health Tappahannock Hospital, The Orchard - Riverside.
+- **mental_health:** Middle Peninsula Northern Neck Community Services Board - Warsaw, MPNN CSB COPE Crisis Hotline.
+- **other:** Bay Aging - Area Agency on Aging, Bay Aging Caregiver Support, Richmond County Family YMCA, Northern Neck CASA, Richmond County Animal Shelter.
+- **shelter:** College Green Apartments I, College Green Apartments II, Warsaw Manor Apartments, Bay Aging - Northern Neck/Middle Peninsula Housing Crisis Assistance, Essex ECHO.
+- **transport:** Bay Transit, Northern Neck Commuter Services (NeckRide).
+- **utility_help:** Richmond County Department of Social Services - EnergyShare, Bay Aging Weatherization Assistance.
