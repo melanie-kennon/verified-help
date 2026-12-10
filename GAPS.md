@@ -702,3 +702,10 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **A Touch of the Father's Love** has relocated several times; the row uses its 2025 Charity Navigator address (5193 Momeyer Way, Nashville) and says to call first.
 - **Mental health / addiction in-county is thin** — most providers sit in Rocky Mount serving Edgecombe; no Tarboro-headquartered home health agency was verified (the 3 home-health rows are Wilson / Rocky Mount / Roanoke Rapids agencies documented as serving Edgecombe).
 - **DV:** My Sister's House (already listed) remains the only verified local DV program; no other local DV shelter was verifiable. The National DV Hotline was not re-rowed for the county — the national entry already covers it.
+
+## Hertford County deep pass (Dec 10, 2026) — 10 → 61 entries; what is still missing or flagged
+
+- **Clothing is the weakest category** — only The Cultivator's free clothing swaps verified; no verifiable in-county thrift store or clothes closet, and no Salvation Army corps/store serving Hertford was found (nearest is Elizabeth City, out of county).
+- **No general (non-women-only) homeless shelter in-county was verifiable**; the shelter rows are Grace N Mercy (women), the housing authority and the CADA voucher program.
+- **DV:** Roanoke-Chowan SAFE (already listed) remains the only local DV provider; state/national referral rows were added, and the National DV Hotline was not re-rowed (national entry covers it).
+- **Legal aid:** nothing verifiable beyond the already-listed Legal Aid of NC Ahoskie and Greenville offices. The health department's former Winton site (801 N King St) is permanently closed — the current Ahoskie site was rowed.
