@@ -1079,6 +1079,24 @@ body = r.get_data(as_text=True)
 check("336-723-8125" in body,
       "Forsyth DV search finds the Family Services crisis line")
 
+# --- Guilford County deep pass --------------------------------------------
+login_as_pro()
+r = client.get("/search?county=Guilford&state=NC")
+body = r.get_data(as_text=True)
+check(r.status_code == 200 and "Interactive Resource Center" in body,
+      "Guilford search finds the Interactive Resource Center")
+check("Open Door Ministries" in body and "Leslie's House" in body
+      and "Trillium Health Resources" in body,
+      "Guilford search finds the High Point layer and the county MCO")
+r = client.get("/search?zip=27262")
+body = r.get_data(as_text=True)
+check("Open Door Ministries" in body and "Serves ZIP 27262" in body,
+      "ZIP 27262 now finds real High Point listings at the top tier")
+r = client.get("/zip/27262")
+body = r.get_data(as_text=True)
+check("Open Door Ministries" in body and "High Point Transit" in body,
+      "browse-by-ZIP page for 27262 lists the High Point layer")
+
 os.environ.pop("ADMIN_PASSWORD", None)
 os.remove(TEST_DB)
 check("test database cleaned up", not os.path.exists(TEST_DB))
