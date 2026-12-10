@@ -1842,3 +1842,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Bay Aging - Northern Neck/Middle Peninsula Housing Crisis Assistance, Bay Aging Port Town Village I and II, Habitat for Humanity Middlesex.
 - **transport:** Bay Transit.
 - **utility_help:** Middlesex County Social Services - Energy Assistance Program, Bay Aging Weatherization Assistance.
+
+
+## Dec 10, 2026 Essex (VA) deep pass (seed_new/essex-va-deep.json, 52 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Middle Peninsula Northern Neck CSB - Substance Use, Tappahannock, Master Center for Addiction Medicine - Tappahannock.
+- **childcare:** Essex Department of Social Services - Child Care Subsidy, Mount Landing Children's Center, Tender Care Children's Center, Mile High Kids and Community Development - Essex, Blossoms Childcare Center, Ephesus Baptist Church Child Care.
+- **clothing:** Rappahannock Goodwill Store - Tappahannock.
+- **domestic_violence:** The Haven Shelter and Services.
+- **education:** Essex Public Library, Essex County Public Schools, Virginia Cooperative Extension - Essex County, Rappahannock Community College - Warsaw Campus, Northern Neck Technical Center, Chesapeake Bay Governor's School.
+- **financial_help:** Essex County Department of Social Services.
+- **food:** Essex Department of Social Services - SNAP, Essex County WIC, Seventh Day Adventist Community Services Food Pantry, Healthy Harvest Food Bank, Bay Aging - Meals on Wheels.
+- **home_health:** Bay Aging - Home and Personal Care, Bay Aging - Veteran Directed Care, AmeriCare Plus Home Care - Northern Neck, Home Instead - Northern Neck, Hospice of Virginia - Tappahannock.
+- **jobs:** Northern Neck American Job Center, Rappahannock Community College Career and Transition Services.
+- **legal_aid:** Legal Aid Works - Tappahannock.
+- **medical:** Essex County Health Department, VCU Health Tappahannock Hospital, Ledwith-Lewis Free Clinic, Essex Rehabilitation and Care.
+- **mental_health:** Ledwith-Lewis Free Clinic - Mental Health, Middle Peninsula Northern Neck CSB - Essex Counseling Center, MPNN Behavioral Health COPE Crisis Hotline.
+- **other:** Essex County Department of Social Services - Adult Protective Services, Essex County Christmas Mother Program, Bay Aging - Options Counseling and Intake, Bay Aging - VICAP Medicare Counseling, Bay Aging - Caregiver Support, Tappahannock / Essex County Animal Shelter.
+- **shelter:** Bay Aging - Housing Crisis and Coordinated Entry, Bay Aging - Housing Choice Vouchers, Tappahannock Greens, Rappahannock Apartments, Foxchase Apartments.
+- **transport:** Bay Transit, Bay Transit Express - Rivah Ride Tappahannock.
+- **utility_help:** Essex Department of Social Services - Energy Assistance, Bay Aging Weatherization Assistance.

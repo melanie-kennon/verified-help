@@ -2712,3 +2712,11 @@ Category counts: other 7, education 7, medical 5, childcare 5, food 4, home_heal
 None.
 
 Validation: JSON parses, exact Lancaster key order/set, categories/audiences valid, DV hidden, every row phone + source URL, county/state/status/dates correct, no duplicates/collisions. No shared files edited, no commit/push/Turso.
+
+
+## Essex (VA) deep pass (Dec 10, 2026) — 0 → 52 entries; what is still missing or flagged
+
+# Wave 18 Essex County VA
+52 rows, all 16 categories. No existing Essex VA rows in seed_resources; no (name,phone,county) collisions.
+DV: The Haven (Essex in service area), hotline only, no city/address/zip, hide_address=1. No national hotlines. service_zips blank (none published in sources used).
+Gaps: no verified general year-round homeless shelter in Essex found — Bay Aging housing crisis/coordinated entry, HCV and 3 affordable properties carry shelter. Food thin beyond SDA pantry (Wed 12-3 in Oct 2026 notice; street omitted due to conflicting church/pantry addresses), Healthy Harvest partners, SNAP/WIC/Meals on Wheels. Clothing only Goodwill verified. First Baptist food distribution lead was a weak place listing with an unverified 703 phone — excluded. Salvation Army service unit / Essex Churches Together general aid not verified with a real local intake — excluded (Christmas Mother kept, 2026 notice). DARS Greater Richmond serves Essex but official/211 address conflict — omitted. COPE uses official MPNN 804-693-2673 (older directories show 800-542-2673). Foxchase zip and a few Tappahannock zips left blank where source did not publish them. No 429s.
