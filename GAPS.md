@@ -4415,3 +4415,9 @@ SC Office of Economic Opportunity (LIHEAP/CSBG/weatherization), SC DSS county an
 ## Validation
 JSON parses; 52 rows; every row has exactly the same 30 keys in the same order as seed_new/dorchester-sc-deep.json; categories all within the allowed 16 with none missing; county=Darlington, state=SC, status=verified, is_national=0; all dates 2026-12-10; every row has a formatted real phone and a source URL, and the phone appears in intake_process; DV row hidden with blank address/city/ZIP; no internal duplicate keys and no key collisions (name+phone+county, ignoring state) against seed_resources.json or any other seed_new file; no overlap with the 3 existing Darlington rows.
 
+
+
+## Cherokee (SC) deep pass (Dec 10, 2026) — 5 → 52 entries; what is still missing or flagged
+
+47 new + 5 existing = 52, all 16 categories in new file. Food layer from Second Harvest Cherokee pantry list (Encounter, Iron City, Pure Heart Blacksburg, Lighthouse Baptist, Salvation Army Gaffney, Word of Deliverance), soup kitchen, Meals on Wheels. DV Project R.E.S.T. - Cherokee County (formerly SAFE Homes), 864-583-9803 / 1-800-273-5066, hidden. LIHEAP GLEAMNS Gaffney; Piedmont Community Actions CSBG. EXISTING-ROW CONFLICT NOT EDITED: Cherokee County Rescue Mission (Miracle Hill) seed phone 864-268-4357 vs Miracle Hill official page 227 Henderson St Gaffney 29341, 864-488-0376 — live re-check. Excluded Limestone University (closed 2025), Boys & Girls Club Gaffney (permanently closed); Blacksburg Senior Center consolidated into Gaffney. Chesnee town is Spartanburg County; no verified Macedonia service; no general public transit (senior medical + Medicaid ModivCare only). Cherokee Mental Health 133 Wilmac Road (BHDD) vs older 125 E Robinson. Some unsupported ZIPs/hours blanked. (/tmp research notes lost in tmp wipe; summary from researcher report.)
+

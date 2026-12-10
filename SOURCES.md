@@ -3025,3 +3025,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Trent Hill Center for Children & Families, Housing Authority of Darlington, Housing Authority of Hartsville, Darlington County Habitat for Humanity, Eastern Carolina Housing Organization (ECHO) - Darlington County.
 - **transport:** Pee Dee Regional Transportation Authority - Darlington County.
 - **utility_help:** Darlington County Community Action Agency - LIHEAP, Weatherization Assistance - Darlington County.
+
+## Dec 10, 2026 Cherokee (SC) deep pass (seed_new/cherokee-sc-deep.json, 47 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Clear Skye Treatment Center - Gaffney.
+- **childcare:** Children's Advocacy Center of Spartanburg, Cherokee and Union Counties, Gaffney Head Start - Piedmont Community Actions, Cherokee County First Steps, Cherokee County Family YMCA.
+- **clothing:** PEACHCenter Ministries, Goodwill Store - Gaffney.
+- **domestic_violence:** Project R.E.S.T. - Cherokee County.
+- **education:** Cherokee County Public Library - Gaffney, Blacksburg Public Library, Spartanburg Community College - Cherokee County Campus, Cherokee County Adult Education, Clemson Extension - Cherokee County.
+- **financial_help:** Piedmont Community Actions - Cherokee CSBG Office, Salvation Army Cherokee - Emergency Assistance.
+- **food:** Encounter Church Food Pantry - Gaffney, Iron City Ministries Food Pantry, Lighthouse Baptist Church Food Pantry - Cherokee County, Pure Heart Food Pantry, Salvation Army Gaffney Food Pantry, Word of Deliverance Food Pantry, Salvation Army Cherokee County Soup Kitchen, Cherokee County Meals on Wheels.
+- **home_health:** Bon Secours Hospice by Compassus - Gaffney, Serenity Hospice Care - Gaffney.
+- **jobs:** Goodwill Gaffney Career and Training Center, SC Vocational Rehabilitation - Gaffney Area Office.
+- **legal_aid:** South Carolina Legal Services - Cherokee County, Cherokee County Public Defender Office.
+- **medical:** Cherokee County Health Department - SC DPH, ReGenesis Health Care - Gaffney Health Center, Cherokee Medical Center, CMC Immediate Care Center - Gaffney, Free Medical Clinic of Cherokee County, Cherokee Pregnancy Center.
+- **mental_health:** Cherokee Mental Health Clinic.
+- **other:** Senior Centers of Cherokee County, Cherokee County Disabilities and Special Needs Board, Cherokee County Veterans Affairs Office, Palmetto Patriots Home, Appalachian Area Agency on Aging.
+- **shelter:** Gaffney Housing Authority, Habitat for Humanity of Cherokee County SC, Cherokee Children's Home - Gaffney.
+- **transport:** Senior Centers of Cherokee County - Medical Transportation, ModivCare Medicaid Transportation - Region 1 Cherokee.
+- **utility_help:** GLEAMNS LIHEAP - Cherokee County.
