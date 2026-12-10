@@ -2577,3 +2577,13 @@ edits, no commit/push, no Turso.
 - Shared York-Poquoson DSS; Emmaus SHINE/mobile pantry (published zips 23662/23693), Church Women United, Parish Thrift, Bargain Box/YCVA, Yorkminster Deacons' Fund, PAA meals. DV hidden: Avalon (757) 258-5051, Transitions (757) 723-7774, Center for Sexual Assault Survivors (757) 236-5260. CBH, THRIVE, Housing Crisis Hotline, legal aid, VDH/WIC, Lackey, project:HOMES, Riverside.
 ### Gaps / conflicts / excluded
 - No in-city hospital/general shelter; transport only PAA 60+ medical rides, no fixed route; childcare thin, Trinity Preschool weak data excluded; Bacon Street Yorktown permanently-closed place record excluded/live re-check. Bargain Box hours, Salvation Army/Career Works phones, Colonial CASA address conflicts handled blank/call. Regional only where Poquoson named. No 429; zero collisions.
+
+
+## Northampton (VA) deep pass (Dec 10, 2026) — 0 → 55 entries; what is still missing or flagged
+
+**Count:** 55; all 16: food 11, other 6, education 6, medical 5, shelter 4, financial/childcare/home_health/jobs 3 each, utility/mental_health/clothing/legal 2 each, addiction/DV/transport 1 each. Exact sources in JSON.
+### Key facts
+- Eastern Shore agencies explicitly serving Northampton: ESCSB/crisis/substance use, ESCADV, ESAAA/CAA, A-NPDC coordinated entry/Section 8 (waitlist listed open, call), STAR, ESRH, Foodbank; DSS/health/WIC; Trinity, Franktown, Epworth, African Baptist, Bayview, Dos Santos, Social Ministry, Arc, sheriff senior calls, migrant Head Start. ESCADV (757) 787-1329 24/7 hidden.
+### Gaps / conflicts / excluded
+- No year-round general shelter in-county; clothing thinnest; STAR only transport (CBBT toll omitted); Social Ministry phone directory-based; Salvation Army unit insufficient. Conflicts Cheriton hours, migrant Head Start/Riverside phones, ESCSB/Career Works addresses, Bayview. Closed: Nassawadox hospital, Bayview CHC/Franktown medical consolidated 2020.
+- **Collision check:** zero (name,phone,county) vs full seed incl Northampton NC and other seed_new; VA offices disambiguated. No 429.

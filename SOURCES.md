@@ -1674,3 +1674,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** York-Poquoson Department of Social Services, THRIVE Peninsula - Financial Assistance, York County Volunteer Association - Family Assistance, United Way of the Virginia Peninsula - Community Assistance Network, City of Poquoson - Real Estate Tax Relief for the Elderly and Disabled.
 - **home_health:** Riverside Regional Home Health, Riverside Hospice - In-Home Hospice Services.
 - **other:** Peninsula Agency on Aging - Care Coordination and Caregiver Support, Colonial Behavioral Health - Child and Adolescent Developmental Disabilities Case Management, Virginia Health Department - Low-Income Safety Seat Program, Salvation Army Virginia Peninsula - Mobile Canteen and Emergency Assistance, Colonial CASA, Poquoson Parks and Recreation.
+
+
+## Dec 10, 2026 Northampton (VA) deep pass (seed_new/northampton-va-deep.json, 55 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Northampton County Health Department (Virginia), Foodbank of Southeastern Virginia and the Eastern Shore - Eastern Shore Branch, Trinity United Methodist Church Food Pantry (Cape Charles), Bayview Heritage Mobile Pantry, African Baptist Church Mobile Pantry (Cheriton), Franktown Methodist Church Food Pantry, Epworth United Methodist Church - Meals for the Hungry (Exmore), Exmore Town Park Mobile Pantry, Myrtle Landing Apartments Mobile Pantry, Dos Santos Eastville Mobile Distribution, ESAAA/CAA - Home Delivered Meals.
+- **clothing:** Dos Santos Thrift Store (Onley), Light House Thrift Shop.
+- **shelter:** Eastern Shore Coalition Against Domestic Violence - Emergency Shelter, Community Partners of the Eastern Shore - Coordinated Entry (A-NPDC), Accomack-Northampton Regional Housing Authority - Section 8 Housing Choice Vouchers, Eastern Shore of Virginia Habitat for Humanity.
+- **domestic_violence:** Eastern Shore Coalition Against Domestic Violence (ESCADV).
+- **mental_health:** Eastern Shore Community Services Board, Eastern Shore Community Services Board - Emergency Services.
+- **addiction:** Eastern Shore Community Services Board - Substance Use Services.
+- **medical:** Northampton County Health Department (Virginia), Eastville Community Health Center - Eastern Shore Rural Health, Franktown Community Health Center - Dental (Eastern Shore Rural Health), Riverside Shore Memorial Hospital, Accomack-Northampton Pregnancy Center.
+- **utility_help:** Northampton County DSS - Energy Assistance (Virginia), ESAAA/CAA - Emergency Services.
+- **childcare:** Northampton County DSS - Child Care Assistance (Virginia), Hare Valley Head Start (Exmore), East Coast Migrant Head Start (Cheriton).
+- **education:** Eastern Shore Community College - Adult Education, GED and English Language Learning, Eastern Shore Literacy Council, Virginia Cooperative Extension - Northampton County Office, Northampton County Public Schools - McKinney-Vento Homeless Liaison (Virginia), Northampton Free Library, Cape Charles Memorial Library.
+- **legal_aid:** Legal Aid Society of Eastern Virginia, Northampton County Victim/Witness Program (Virginia).
+- **transport:** STAR Transit.
+- **jobs:** Eastern Shore Virginia Career Works Center, Eastern Shore One-Stop Center (ESCC), Virginia DARS - Division of Rehabilitative Services, Eastern Shore Office.
+- **financial_help:** Northampton County Department of Social Services (Virginia), Accomack-Northampton Regional Housing Authority - Homeless Intervention Program, Northampton Social Ministry.
+- **home_health:** ESAAA/CAA - Home Healthcare and Personal Care, Riverside Home Health Eastern Shore, Riverside Shore Hospice.
+- **other:** Eastern Shore Habitat ReStore (Exmore), Eastern Shore Area Agency on Aging / Community Action Agency (ESAAA/CAA), Virginia Department of Veterans Services - Accomac Benefits Office, Eastern Shore Center for Independent Living (ESCIL), The Arc of the Eastern Shore, Northampton County Senior Outreach Program (Sheriff's Office).
