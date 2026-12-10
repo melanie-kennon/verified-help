@@ -2614,3 +2614,12 @@ edits, no commit/push, no Turso.
 - Tri-County/Mahalia's Place DV (434) 572-1136 hidden; Tri-County weatherization/EnergyShare/Virginia Homeless Solutions; Crossroads, CVHS, Heart of Virginia, Piedmont Senior Resources, VLAS, Career Works Keysville, SVCC, Habitat, income-restricted apartments; church food layer and Learning Center.
 ### Gaps / conflicts / excluded
 - STEPS Madeline's House/homeless excluded (Charlotte coverage not shown), local Head Start only. No in-county general shelter, hospital, nursing home, general transit, free closet; clothing one low-cost thrift with phone conflict. Piedmont Habitat ReStore and old preschool closed. Meals on Wheels, Centra Keysville, CVHS pharmacy, Home Recovery, APEX, weak childcare/library branches omitted pending primary confirmation. SVCC Single Stop phoneless. No 429; zero collisions incl Charlotte NC.
+
+
+## Greensville (VA) deep pass (Dec 10, 2026) — 0 → 54 entries; what is still missing or flagged
+
+**Count:** 54; all 16: food 8, education 6, childcare/medical/shelter 5 each, other/mental_health 4 each, utility/jobs 3 each, financial/clothing/addiction/home_health 2 each, DV/transport/legal 1 each. Exact sources in JSON.
+### Key facts
+- Joint Greensville/Emporia DSS, health/WIC, GET transit, Greater Reach CSB crisis 804-862-8000, Improvement Association/Head Start; Samaritan soup kitchen/thrift, El Shaddai, Elnora Jarrell food/closet, school market, Habitat, senior center. Family Violence Sexual Assault Unit (434) 348-0100 hidden. Jackson-Feild, FQHC, hospital, VA/DVS, home health.
+### Gaps / conflicts / excluded
+- Emporia housing authority city-only excluded. Closed: Goodwill Emporia, Adult Activity Services, old VEC office. No general shelter in-county; DHCD coordinated entry St Joseph's Villa 804-722-1181. Clothing/legal/transport thin. Conflicts Samaritan, health/WIC phones, YMCA area code, Southside Outreach. No 429; zero collisions.

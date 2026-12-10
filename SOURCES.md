@@ -1758,3 +1758,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Charlotte County Department of Social Services, SVCC Single Stop - Daniel Campus.
 - **home_health:** Charlotte County Department of Social Services - Adult Services, Centra PACE - Farmville, 1st Care At Home - Hospice.
 - **other:** Piedmont Senior Resources Area Agency on Aging, Crossroads Community Services Board Developmental Disability and Case Management, Charlotte County Victim Witness Assistance Program, Virginia Veteran and Family Support - Central Region.
+
+
+## Dec 10, 2026 Greensville (VA) deep pass (seed_new/greensville-va-deep.json, 54 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Greensville/Emporia Department of Social Services - SNAP, Samaritan Helping Hands Home Soup Kitchen, El Shaddai Ministry, Elnora Jarrell Worship Center, Greensville Elementary School Free School Food Market, Feed More, Greensville/Emporia Health Department - WIC, Crater District Area Agency on Aging - Southside Meals on Wheels.
+- **clothing:** Elnora Jarrell Worship Center - Clothes Closet, Samaritan Thrift Store.
+- **shelter:** project:HOMES - Essential Home and Accessibility Repair, Southside Outreach Group - Housing Counseling, St. Joseph's Villa - Crater Area Coalition on Homelessness Coordinated Entry, Trinity Woods, Emporia Greensville Habitat.
+- **domestic_violence:** Family Violence Sexual Assault Unit.
+- **mental_health:** Greater Reach CSB - Emporia-Greensville Counseling Services, Greater Reach Community Services Board - 24-Hour Crisis Line, Greater Reach CSB - Specialized Children's Services, Jackson-Feild Behavioral Health Services.
+- **addiction:** Greater Reach Community Services Board - Substance Use Services, Jackson-Feild - Addiction and Recovery Treatment.
+- **medical:** Greensville/Emporia Health Department, Bon Secours Southern Virginia Medical Center, Emporia Medical Center (Southern Dominion Health System), Roger A. Palmer Jr DDS, Emporia VA Clinic.
+- **utility_help:** Greensville/Emporia Department of Social Services - Energy Assistance, Greensville/Emporia Department of Social Services - EnergyShare, project:HOMES - Weatherization.
+- **childcare:** Greensville/Emporia Department of Social Services - Child Care Assistance, The Improvement Association Greensville Head Start, The Improvement Association Child Development Center, Family YMCA of Emporia-Greensville Child Care Center, Mrs. Joan Green Family Day Home.
+- **education:** Greensville County Public Schools, Greensville Elementary School - Virginia Preschool Initiative, Southside Virginia Community College - Southside Virginia Education Center, Southside Programs for Adult Continuing Education (SPACE), Richardson Memorial Library (Meherrin Regional Library), Virginia Cooperative Extension Greensville/Emporia.
+- **legal_aid:** Virginia Legal Aid Society.
+- **transport:** Greensville Emporia Transit (GET).
+- **jobs:** American Job Center - Emporia, Crater Regional Workforce Development Board, Virginia DARS Division of Rehabilitative Services - Petersburg Office.
+- **financial_help:** Greensville/Emporia Department of Social Services, The Salvation Army Greensville County Service Unit.
+- **home_health:** Adoration Home Health - Emporia, Care Advantage Home Care - Emporia.
+- **other:** Greensville/Emporia Department of Social Services - Adult Protective Services, Emporia-Greensville Senior Center, Virginia Department of Veterans Services - Emporia Office, The Improvement Association.
