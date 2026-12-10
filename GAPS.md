@@ -4631,3 +4631,32 @@ No verified local provider found / not seeded: mortgage_assistance, eviction_pre
 Gaps remain: year-round women/families shelter, water/phone funds, diapers, vision, trafficking, reentry nonprofit, car repair, immigrant services, verified holiday intake.
 
 Validation: JSON parses; 15 rows; exactly 30 example keys + help_types; categories/audiences/help_types valid; formatted phones in intake; source URLs present and checked; no DV rows; 0 dup (name,phone,county) vs seed or within file; county="Galax", VA, 2026-12-10, verified, is_national 0.
+
+
+## Sussex (VA) second deep pass (Dec 10, 2026, wave 23) — 44 → 56 entries; what is still missing or flagged
+
+# Sussex County, VA — Wave 23 second deeper pass
+12 new rows in seed_new/sussex-va-wave23.json (existing 44 inspected; GAPS Sussex flags rechecked). Small honest add; no padding.
+
+Key finds: Push Faith House own site resolves prior conflicts — clothing closet 304 N County Dr Ste C Wakefield 757-758-0254 Thu 12-4 by appt; main 205 Jarratt Ave 757-758-4778, CACH Coordinated Entry Point, but youth (18-24 Apr-Nov) and cold-weather (Dec-Mar) shelters are in Dendron, Surry County — stated plainly, call first. Community Coalition of Sussex Stith Center, Jarratt (weather/cooling/warming shelter, public internet; early-childhood center NOT open, late 2027 planned — not tagged childcare). Wakefield Foundation seniors+meal and AA. Ivor Dental (SeniorNavigator lists Sussex; closes prior dental flag). Crater Hospice, county tax relief, animal shelter, Waverly Village affordable, Waverly Rehab, DSS Child Care Subsidy, Greater Reach PACT.
+
+## Geography checked
+Sussex Court House/Sussex, Stony Creek, Waverly, Wakefield, Jarratt (carefully — split Sussex/Greensville), Yale, Homeville, Grizzard, Pocahontas, Dendron (Surry, only as Push shelter location), Ivor/Petersburg/Emporia regional. No verified provider found in Yale/Homeville/Grizzard etc.
+
+## 58-type checklist
+Found new+existing: food_pantry_groceries, hot_meals, food_benefits, clothing, emergency_shelter (seasonal/weather/DV, no year-round general in-county), permanent_affordable_housing, rental_assistance (HCV vouchers only), power_bill_help, gas_heating_cooling_help, emergency_financial_help (DSS/Improvement, call), public_benefits, veterans_services, seniors_aging_services, disability_services, medical_care, dental_care, pregnancy_maternal (WIC), home_health, hospice, mental_health, crisis_suicide_help, addiction_treatment, domestic_violence, sexual_assault, legal_aid, childcare, education_ged, job_training, employment, transportation (senior/limited), furniture_household_goods (Goodwill Petersburg only), home_repair_weatherization, tax_help (county relief, not VITA site), youth_services (schools/Extension), family_support_case_management, disaster_relief, pet_help, support_groups, information_referral.
+No verified provider: transitional_housing, mortgage_assistance, eviction_prevention (beyond legal aid), water_sewer_bill_help, phone_internet_help (bill help; CCSV has on-site internet only), vision_care, pharmacy_prescription_help, detox, recovery_housing_support, human_trafficking, diapers_baby_supplies, hygiene_showers_laundry, car_repair, id_documents (nearest DMV Emporia not explicitly Sussex-serving, not rowed), reentry, immigrant_refugee_services, holiday_school_supplies, burial_funeral_help, other_help.
+
+## Veterans/rental/power
+Veterans: existing VDVS Petersburg (Sussex explicit) remains; no verified VFW/Legion post in Sussex VA (Waverly results were Iowa; Sussex NJ/DE excluded); Emporia VA Clinic 434-348-1055 found but source does not explicitly name Sussex — not rowed under strict regional rule. Rental: HCV + Waverly Village new; no emergency rent fund verified (Salvation Army Central VA utility help lists Henrico/Richmond/Petersburg/Hopewell/Mechanicsville only, no rent; Waverly service unit still Unspecified address, 202 number — excluded). Power: existing DSS Energy Assistance + Improvement EnergyShare (Dominion Oct 2026 list reconfirmed Sussex); Prince George Electric Round Up is for education, not bills.
+
+## Exclusions/conflicts
+Sussex Trace (real, 2025-26 county bond rehab) — phones conflict 804-834-3131 / 804-676-0089 / 757-220-2874, not rowed. Covington Court/Waverly Elderly no reliable phone. Jackson-Feild Jarratt is Greensville County per state directory, no explicit Sussex service. Sussex Lions (757-240-3296 projects/questions; vision/hearing screenings, food drives) — no clear help intake, not rowed. True Vine/Saint Luke/Wakefield UMC pantries still unconfirmed. AA Help and Hope Waverly listing shows temporary closure — Wakefield Foundation AA used instead. CASA: no Sussex VA program found (NJ excluded). United Way VITA Sussex coverage not explicit. USDA 504 statewide, no local intake rowed. Animal shelter phone 804-898-5371 from county page (other directories differ).
+
+## Existing-row conflict — decisive correction proposed (not edited)
+District 19 CSB renamed Greater Reach Community Services Board in 2025 (DBHDS https://dbhds.virginia.gov/resources/greater-reach-csb/ ; Hopewell/Dinwiddie records). Existing 3 District 19 rows should be renamed; phones/services appear unchanged. Also GAPS clothing/shelter/dental gaps now partly closed by new rows above. VLAS Sussex assignment flag remains.
+
+## Gaps
+No year-round general shelter in-county, no in-county hospital/dental, transport senior-only, diapers/furniture/vision/detox/reentry/burial none verified, childcare centers thin (CCSV center 2027).
+
+Validation: JSON parses; 30 example keys + help_types; categories/audiences/help_types valid; phones in intake; source URLs checked; no DV rows; no (name,phone,county) dup vs seed/within; service_zips blank.

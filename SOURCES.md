@@ -3100,3 +3100,14 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **other:** Virginia Department of Veterans Services - Wytheville Office, Galax Carroll Grayson Animal Shelter, Galax City Emergency Management, Virginia DMV - Galax Customer Service Center.
 - **shelter:** Elisha's House Warming Shelter, Northway Apartments, Harmony Village Apartments, Glendale Apartments - Galax.
 - **utility_help:** Rooftop of Virginia - Neighbor to Neighbor Electric Bill Help.
+
+## Dec 10, 2026 Sussex (VA) second deep pass (seed_new/sussex-va-wave23.json, 12 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **childcare:** Sussex County Department of Social Services - Child Care Subsidy.
+- **clothing:** Push Faith House Clothing Closet.
+- **financial_help:** Sussex County Commissioner of the Revenue - Real Estate Tax Relief.
+- **medical:** Ivor Dental Center (Horizon Health Services), Crater Community Hospice, Waverly Rehabilitation and Healthcare Center.
+- **mental_health:** Greater Reach Community Services Board - Program of Assertive Community Treatment (PACT).
+- **other:** Community Coalition of Sussex Virginia - Millard and Florence Stith Community Center, The Wakefield Foundation - Sussex County Seniors and AA Meeting, Sussex County Animal Shelter.
+- **shelter:** Push Faith House, Waverly Village Apartment Homes.
