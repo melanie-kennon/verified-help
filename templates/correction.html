@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Organizations: ask for a correction</h1>
 <p>If your organization's hours, phone, intake rules, winter season, or anything else has changed, tell us. Melanie reviews every request by hand and checks it against your published information before anything changes. This form shows no directory data, creates no account, and is not a claimed listing.</p>
-<p>Please do not include any client information.</p>
+<p>{{ correction_sla }}</p><p>{{ correction_sla }}</p><p>Please do not include any client information.</p>
 <form method="post">
   <div class="mb-3"><label class="form-label" for="organization">Organization</label><input class="form-control" id="organization" name="organization" required maxlength="200"></div>
   <div class="row">

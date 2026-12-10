@@ -7,7 +7,7 @@
 <p>This page shows what is inside the directory: the real coverage, counted from the live database, and a small sample of real listings shown exactly as a paid account sees them. The full directory — searching and browsing every listing — is for approved, paid professionals only. There is no free access.</p>
 
 <h2>Coverage</h2>
-<p>The directory currently holds <strong>{{ total }} verified listings</strong> covering <strong>{{ county_count }} counties</strong> in <strong>{{ state_rows | length }} states</strong>, plus nationwide help lines. Every listing is checked before it goes in, and checked again every day.</p>
+<p>The directory currently holds <strong>{{ total }} verified listings</strong> covering <strong>{{ county_count }} counties</strong> in <strong>{{ state_rows | length }} states</strong>, plus nationwide help lines. Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.</p>
 <div class="row">
   <div class="col-md-6">
     <h3>Listings by state</h3>
@@ -37,7 +37,7 @@
 </details>
 
 <h2>Sample listings</h2>
-<p>These are {{ samples | length }} real listings out of {{ total }}, picked to show the range of help and the detail on every listing — who can use it, what to bring, how intake works, what it costs. Domestic violence listings never show a street address, here or anywhere on Verified Aid.</p>
+<p>These are {{ samples | length }} real listings out of {{ total }}, picked to show the range of help and intake details where published — who can use it, what to bring, how intake works, what it costs, or call to ask. Domestic violence listings never show a street address, here or anywhere on Verified Aid.</p>
 {% for r in samples %}
 {% include "_sample_card.html" %}
 {% endfor %}
@@ -45,11 +45,13 @@
 <h2>What a paid account unlocks</h2>
 <ul>
   <li><strong>Search the full directory</strong> — all {{ total }} listings — by ZIP code (results ranked: places that serve the ZIP first, then the ZIP's county, then nationwide), by county and city, by every type of help — veterans services, rental assistance, power bill help, food, shelter, and more — and by who the help is for: children, seniors, families, veterans, women and children, and more.</li>
-  <li><strong>Full intake details on every listing</strong>, so a professional can get a person through the door on the first try.</li>
-  <li><strong>Real help right now.</strong> A Right Now screen by ZIP or county: winter shelters and warming stations first, who answers 24/7, open now from published hours, hours not published shown as "call", last intake and after-hours numbers, barrier filters, situation pages, printable handouts and county cheat sheets, and honest county gaps with the nearest real options.</li>
-  <li><strong>Checked every day.</strong> Listings are re-checked daily; a place that closes or stops answering comes off the list, and new places are added as they are found.</li>
+  <li><strong>Intake details where published</strong>, with call to ask where they are not, plus source and check date.</li>
+  <li><strong>Real help right now.</strong> A Right Now screen by ZIP or county: winter shelters and warming stations first, who answers 24/7, open now from published hours, hours not published shown as "call", last intake and after-hours numbers, barrier filters, situation pages, printable handouts and county cheat sheets, and honest county gaps, approximate ZIP-center distance across the NC/VA line, and a one-tap Tonight plan.</li>
+  <li><strong>Checked honestly.</strong> Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.</li>
   <li><strong>Safety built in.</strong> Domestic violence listings never show a street address — only the organization, the general area, and a real way to reach intake.</li>
 </ul>
+<p><a class="btn btn-outline-primary" href="{{ url_for('proof_index') }}">Check your county — counts only</a></p><p>{{ no_paid_placement }}</p>
+<p><a class="btn btn-outline-primary" href="{{ url_for('proof_index') }}">Check your county — counts only</a></p><p>{{ no_paid_placement }}</p>
 {% include "_pricing.html" %}
 <p>
   <a class="btn btn-primary" href="{{ url_for('subscribe') }}">See pricing and subscribe</a>

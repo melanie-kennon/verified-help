@@ -4,7 +4,7 @@
 <div class="card mb-2 border-warning"><div class="card-body py-2">
   <p class="mb-1"><strong>No verified {{ gap.label }} listing in this county in Verified Aid.</strong></p>
   {% if gap.options %}
-  <p class="mb-1">Nearest real options in the linked counties:</p>
+  <p class="mb-1">Real options in the linked counties:</p>
   {% for r in gap.options %}{% include "_compact_card.html" %}{% endfor %}
   {% else %}
   <p class="mb-0">No verified listing in the linked counties either. Call <a href="tel:211">211</a> for a live specialist.</p>

@@ -34,12 +34,13 @@
       </select>
       <label class="form-label mt-2" for="f-sort">Sort</label>
       <select class="form-select" id="f-sort" name="sort">
-        <option value="">Best match / ZIP order (not distance)</option>
+        <option value="">Best match</option>
+        <option value="distance" {% if f.get('sort') == 'distance' %}selected{% endif %}>Nearest ZIP center (approximate, needs ZIP)</option>
         <option value="open_now" {% if f.get('sort') == 'open_now' %}selected{% endif %}>Open now first</option>
         <option value="last_checked" {% if f.get('sort') == 'last_checked' %}selected{% endif %}>Last checked first</option>
         <option value="name" {% if f.get('sort') == 'name' %}selected{% endif %}>Name</option>
       </select>
-      <p class="text-muted mt-2">Hours not published or not plain enough to read are never guessed. Open-now uses Eastern time.</p>
+      <p class="text-muted mt-2">Hours not published or not plain enough to read are never guessed. Open-now uses Eastern time. {{ distance_note }} Domestic-violence and hidden-address listings never get a distance.</p>
     </div>
   </div>
 </details>

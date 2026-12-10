@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block title %}Phone checks — Verified Aid{% endblock %}{% block content %}
+<h1>Phone-check queue</h1><p>Tonight layer first, oldest first. This page makes no calls. Call, then record the real date.</p>
+<form method="get" class="card p-3 mb-3"><div class="row g-2 align-items-end">
+<div class="col-md-3"><label class="form-label" for="a-state">State</label><input class="form-control" id="a-state" name="state" maxlength="2" value="{{ state }}"></div>
+<div class="col-md-6"><label class="form-label" for="a-county">County (optional)</label><input class="form-control" id="a-county" name="county" value="{{ county }}"></div>
+<div class="col-md-3"><button class="btn btn-primary w-100">Show queue</button></div></div></form>
+{% for e in queue %}<div class="card mb-2"><div class="card-body">
+<span class="badge bg-primary">{{ e.priority_reason }}</span> <strong>{{ e.name }}</strong> · {{ e.city }}, {{ e.county }}, {{ e.state }}
+<p class="mb-1">{% if e.phone %}<a href="tel:{{ tel_link(e.phone) or e.phone }}"><strong>{{ e.phone }}</strong></a>{% else %}<strong>No phone number recorded</strong>{% endif %} · {{ e.source_date_label }}</p>
+<form method="post" action="{{ url_for('admin_phone_checked', resource_id=e.id) }}" class="row g-2 align-items-end">
+<input type="hidden" name="next" value="{{ request.full_path }}">
+<div class="col-md-4"><label class="form-label" for="d-{{ e.id }}">Date you called</label><input class="form-control" id="d-{{ e.id }}" type="date" name="checked_on" value="{{ today }}" max="{{ today }}"></div>
+<div class="col-md-4"><button class="btn btn-outline-primary">Mark phone-checked</button></div></form>
+</div></div>{% else %}<p>Nothing in this queue.</p>{% endfor %}
+{% endblock %}

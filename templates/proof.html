@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}Proof — {{ county }}, {{ state }}{% endblock %}{% block content %}
+<h1>{{ county_label(county, state) }} — proof</h1>
+<p class="lead"><strong>{{ proof.total }} verified listings</strong> counted {{ proof.as_of }}.</p>
+<div class="row g-2">
+{% for n,v in [('Phone-checked, with date',proof.phone_checked_with_date),('Phone-checked this month',proof.phone_checked_this_month),('Website-checked, with date',proof.website_checked_with_date),('Winter listings',proof.winter_total),('Winter confirmed this season',proof.winter_confirmed),('Winter call-to-confirm',proof.winter_call_to_confirm),('Listings with barrier rules',proof.barriers_filled_listings),('Listings with referral rules',proof.referral_accepts_filled),('Older than 90 days',proof.stale_over_90_days)] %}
+<div class="col-6 col-md-4"><div class="card h-100"><div class="card-body"><div class="fs-3"><strong>{{ v }}</strong></div>{{ n }}</div></div></div>{% endfor %}</div>
+<ul class="mt-3">
+<li>Source recorded: {{ proof.source_coverage.count }} ({{ proof.source_coverage.percent }}%)</li>
+<li>Check date recorded: {{ proof.last_checked_coverage.count }} ({{ proof.last_checked_coverage.percent }}%)</li>
+<li>Both: {{ proof.source_and_date_coverage.count }} ({{ proof.source_and_date_coverage.percent }}%)</li>
+<li>Check method not recorded: {{ proof.check_method_not_recorded }}</li></ul>
+<h2>What is not here yet</h2>
+{% if missing %}<p>No verified listing in Verified Aid in this county for:</p><ul>{% for x in missing %}<li>{{ x }}</li>{% endfor %}</ul>
+{% else %}<p>Every essential kind we check has at least one verified listing. That is not a promise of room, money, or eligibility.</p>{% endif %}
+<details><summary>How these counts work</summary><ul>{% for k,v in proof.definitions.items() %}<li><strong>{{ k.replace('_',' ') }}:</strong> {{ v }}</li>{% endfor %}</ul></details>
+<p class="mt-3">{{ no_paid_placement }}</p><p>{{ correction_sla }}</p>
+<p><a class="btn btn-primary" href="{{ url_for('subscribe') }}">Pricing</a> <a class="btn btn-outline-primary" href="{{ url_for('preview') }}">Preview</a></p>
+{% endblock %}

@@ -23,9 +23,10 @@
 <ul>{% for slug, sit in situations.items() %}<li><a href="{{ url_for('situation_detail', slug=slug) }}">{{ sit.title }}</a></li>{% endfor %}</ul>
 {% endif %}
 {% if places %}
-{% if nearby %}<p class="text-muted">Nearby counties are linked in the directory's own data by shared ZIP codes and published service areas: {% for c, s in nearby %}{{ county_label(c, s) }}{% if not loop.last %}, {% endif %}{% endfor %}. That is ZIP order, not a distance claim.</p>{% endif %}
+{% if nearby %}<p class="text-muted">Nearby counties are linked in the directory's own data by shared ZIP codes and published service areas: {% for c, s in nearby %}{{ county_label(c, s) }}{% if not loop.last %}, {% endif %}{% endfor %}. A 35-mile approximate ZIP radius may also add cross-border listings when you start with a ZIP.</p>{% endif %}
 {% for county, state in places %}<p><a class="btn btn-outline-primary" href="{{ url_for('county_cheat_sheet', state=state, county=county) }}">Printable cheat sheet — {{ county_label(county, state) }}</a></p>{% endfor %}
 
+{% include "_ce.html" %}
 <h2 class="mt-4">Winter shelters and warming stations ({{ groups.winter|length }})</h2>
 {% if groups.winter %}{% for r in groups.winter %}{% include "_compact_card.html" %}{% endfor %}
 {% else %}<p><strong>No verified winter shelter or warming station listing for this place in Verified Aid.</strong> Call <a href="tel:211">211</a> — cold-weather plans change by the night.</p>{% endif %}

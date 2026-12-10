@@ -3,6 +3,10 @@
 {% block content %}
 <h1>Data quality, county by county</h1>
 <p><a href="{{ url_for('admin') }}">Admin</a> · <a href="{{ url_for('admin_data_quality', state='NC') }}">North Carolina</a> · <a href="{{ url_for('admin_data_quality', state='VA') }}">Virginia</a> · <a href="{{ url_for('admin_data_quality') }}">All</a></p>
+<p><a class="btn btn-primary" href="{{ url_for('admin_phone_checks') }}">Phone-check queue</a></p>
+<form method="post" action="{{ url_for('admin_changes_refresh') }}"><button class="btn btn-outline-primary">Refresh what changed</button> <span class="text-muted">First run saves a baseline.</span></form>
+<p><a class="btn btn-primary" href="{{ url_for('admin_phone_checks') }}">Phone-check queue</a></p>
+<form method="post" action="{{ url_for('admin_changes_refresh') }}"><button class="btn btn-outline-primary">Refresh what changed</button> <span class="text-muted">First run saves a baseline.</span></form>
 <p>Missing is the work list. Unknown hours and barriers are shown honestly to professionals; filling them from published information is the deep pass.</p>
 <div class="table-responsive"><table class="table table-sm">
 <thead><tr><th>County</th><th>Listings</th><th>No hours</th><th>Hours not readable</th><th>No barriers</th><th>No referral rules</th><th>No check method</th><th>No phone</th><th>Winter</th><th>Winter unconfirmed</th><th></th></tr></thead>

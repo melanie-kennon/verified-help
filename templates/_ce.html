@@ -1,0 +1,10 @@
+{% if ce_banners is defined and ce_banners %}
+{% for b in ce_banners %}
+<section class="card border-primary mb-3"><div class="card-body">
+<h2 class="h5">Start here for shelter — {{ county_label(b.county, b.state) }}</h2>
+<p>Coordinated Entry may control shelter and housing intake. Each listing below says system, walk-in, mixed, or call to ask. Domestic violence keeps its own hotline route.</p>
+{% for r in b.doors %}{% include "_compact_card.html" %}{% else %}<p><strong>{{ b.missing }}</strong></p>{% endfor %}
+</div></section>
+{% endfor %}
+{% endif %}
+{% if ce_generic is defined and ce_generic %}<p class="alert alert-info"><strong>Coordinated Entry may control intake.</strong> Pick a ZIP or county to see that county's verified door, or call the listing and 211. We will not guess a number.</p>{% endif %}

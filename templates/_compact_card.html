@@ -15,7 +15,7 @@
     {% if r.phone %}{% if tel_link(r.phone) %}<a href="tel:{{ tel_link(r.phone) }}"><strong>{{ r.phone }}</strong></a>{% else %}<strong>{{ r.phone }}</strong>{% endif %}{% endif %}
     {% if r.after_hours_phone %} · After hours: <a href="tel:{{ tel_link(r.after_hours_phone) or r.after_hours_phone }}">{{ r.after_hours_phone }}</a>{% endif %}
     {% if r.referral_phone %} · Referral: {{ r.referral_phone }}{% endif %}
-    {% if r.website %} · <a href="{{ r.website }}" target="_blank" rel="noopener">Website</a>{% endif %}
+    {% if safe_url(r.website) %} · <a href="{{ safe_url(r.website) }}" target="_blank" rel="noopener">Website</a>{% endif %}
   </p>
   {% if r.hours %}<p class="mb-1">Hours: {{ r.hours }} — <strong>{{ open_label(r, w) }}</strong></p>
   {% else %}<p class="mb-1"><strong>Hours not published — call.</strong></p>{% endif %}
@@ -33,5 +33,8 @@
   </p>{% endif %}
   {% if can_show_address(r) %}<p class="mb-1">{{ r.address }}{% if r.zip %}, {{ r.zip }}{% endif %} · <a href="{{ directions_url(r) }}" target="_blank" rel="noopener">Directions</a></p>
   {% elif r.category == 'domestic_violence' %}<p class="mb-1 text-muted">No street address is shown for domestic violence services. Call the hotline.</p>{% endif %}
-  {% if trust_label(r) %}<p class="mb-0 text-muted">{{ trust_label(r) }}{% if stale_days(r) is not none and stale_days(r) > 90 %} — <strong>older than 90 days, call first</strong>{% endif %}</p>{% endif %}
+  {% if origin_zip is defined and origin_zip and distance_text(r, origin_zip) %}<p class="mb-1"><strong>{{ distance_text(r, origin_zip) }}</strong></p>{% endif %}
+  {% if is_homeless_result(r) %}<p class="mb-1">{{ routing_label(r) }}</p>{% endif %}
+  <p class="mb-0 text-muted">{{ source_date_label(r) }}</p>
+  <details class="no-print"><summary>What to say when you call</summary><ol>{% for line in call_script(r) %}<li>{{ line }}</li>{% endfor %}</ol><p class="text-muted">No client information is stored.</p></details>
 </div></div>

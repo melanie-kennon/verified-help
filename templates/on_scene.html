@@ -1,0 +1,30 @@
+{% extends "base.html" %}{% block title %}On Scene Tonight — Verified Aid{% endblock %}{% block content %}
+<h1>On Scene Tonight</h1><p class="lead">Where can we take this person, and who do we call first?</p>
+<p class="text-muted">{{ live_meaning }}</p>
+<form method="get" class="card p-3 mb-3 border-primary">{% set location_button="Show on scene" %}{% include "_location_fields.html" %}
+<div class="form-check mt-2"><input class="form-check-input" type="checkbox" id="disaster" name="disaster" value="1" {% if disaster %}checked{% endif %}><label class="form-check-label" for="disaster">Disaster mode — official FEMA disaster shelters only</label></div></form>
+{% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
+{% if places %}
+{% include "_weather.html" %}
+<h2>Warm place and temperature rule</h2>
+{% for r in winter %}{% include "_compact_card.html" %}<p><strong>{{ thresholds[r.id].label }}</strong></p>
+{% else %}<p>No verified winter or warming listing here. Call 211.</p>{% endfor %}
+<h2 class="mt-4">Crisis receiving and co-response</h2>
+<p>Only models the listing itself names. Unknown means call to ask.</p>
+{% for c in cards %}<div class="card mb-2"><div class="card-body">
+<h3 class="h6"><a href="{{ url_for('resource_detail', resource_id=c.id) }}">{{ c.name }}</a></h3>
+<p>{{ c.model_labels|join(' · ') }} · {{ c.city }}, {{ c.county }}, {{ c.state }}{% if c.phone %}<br><a href="tel:{{ tel_link(c.phone) or c.phone }}"><strong>{{ c.phone }}</strong></a>{% endif %}</p>
+<details><summary>Drop-off checklist</summary><ul>{% for x in c.checklist %}<li>{{ x.label }}: <strong>{{ x.display }}</strong>{% if x.evidence %} — {{ x.evidence }}{% endif %}</li>{% endfor %}</ul>
+<p>Hours: {{ c.hours or "Call to ask" }} · {{ c.note }} Source: {{ c.source or "not recorded" }}</p></details></div></div>
+{% else %}<p><strong>No listing here explicitly names crisis receiving, mobile crisis, co-response, detox diversion, or SANE.</strong> Call 988, the local crisis line in Right Now, or 211.</p>{% endfor %}
+{% if disaster %}<h2 class="mt-4">Disaster mode</h2>
+{% if fema %}<p>{{ fema.message }}</p>{% if fema.updated_label %}<p class="text-muted">{{ fema.updated_label }}</p>{% endif %}
+{% for x in fema.shelters %}<div class="card mb-2"><div class="card-body py-2"><strong>{{ x.name }}</strong> · {{ x.address }}, {{ x.city }}, {{ x.state }} {{ x.zip }}<br>Status as sent: {{ x.status_as_sent }} · {{ x.organization }}</div></div>{% endfor %}
+{% else %}<p>Disaster shelters are shown only for NC/VA places.</p>{% endif %}{% endif %}
+{% endif %}
+<details class="mt-4"><summary><strong>Official links</strong></summary>
+{% for x in links %}<p><a href="{{ x.url }}" target="_blank" rel="noopener"><strong>{{ x.label }}</strong></a>{% if x.eligible_only %} <span class="badge bg-secondary">eligible staff only</span>{% endif %}<br>{{ x.note }}{% if x.phone %} · {{ x.phone }}{% endif %} <span class="text-muted">Checked {{ x.verified_on }}.</span></p>{% endfor %}</details>
+<details class="mt-3"><summary><strong>Guide cards</strong></summary>{% for c in guides %}{% include "_guide_card.html" %}{% endfor %}</details>
+<p class="mt-3"><a class="btn btn-outline-secondary" href="{{ url_for('wellness') }}">For you — responder wellness</a></p>
+<p class="text-muted">{{ disclaimer }}</p>
+{% endblock %}

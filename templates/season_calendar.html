@@ -1,0 +1,16 @@
+{% extends "base.html" %}{% block title %}Season calendar — Verified Aid{% endblock %}{% block content %}
+<h1>Season calendar</h1><p>Published dates and temperature rules. Call before sending anyone.</p>
+<form method="get" class="card p-3 mb-3"><div class="row g-2 align-items-end">
+<div class="col-md-3"><label class="form-label" for="s-state">State</label><select class="form-select" id="s-state" name="state">{% for c in ['NC','VA','SC','TN','GA','WV'] %}<option value="{{ c }}" {% if state==c %}selected{% endif %}>{{ states[c] }}</option>{% endfor %}</select></div>
+<div class="col-md-6"><label class="form-label" for="s-county">County (optional)</label><input class="form-control" id="s-county" name="county" value="{{ county }}"></div>
+<div class="col-md-3"><button class="btn btn-primary w-100">Show season</button></div></div></form>
+{% if calendar %}<p class="text-muted">As of {{ calendar.as_of }}. {{ calendar.note }}</p>
+{% for key,title in [('winter_confirmed','Winter — this season confirmed'),('winter_call_to_confirm','Winter — call to confirm'),('cooling','Cooling — call to confirm'),('summer_meals','Summer meals — call to confirm')] %}
+<details class="mb-3" {% if key=='winter_confirmed' %}open{% endif %}><summary><strong>{{ title }} ({{ calendar.counts[key] }})</strong></summary>
+{% for e in calendar.groups[key] %}<div class="card mb-2"><div class="card-body py-2">
+<strong><a href="{{ url_for('resource_detail', resource_id=e.id) }}">{{ e.name }}</a></strong> · {{ e.city }}, {{ e.county }}, {{ e.state }}
+{% if e.phone %}<br><a href="tel:{{ tel_link(e.phone) or e.phone }}"><strong>{{ e.phone }}</strong></a>{% endif %}
+<p class="mb-1">{{ e.season_label or e.season_status or "Call to confirm." }}{% if e.season_dates %} Dates: {{ e.season_dates }} ({{ e.window }}).{% endif %}{% if e.temp_threshold %} Temperature: {{ e.temp_threshold }}.{% endif %}{% if e.check_in_time %} Check-in: {{ e.check_in_time }}.{% endif %}</p>
+<p class="text-muted mb-0">Source: {{ e.source or "not recorded" }} · Last checked {{ e.last_checked or "not recorded" }}</p></div></div>
+{% else %}<p>None found in Verified Aid for this place.</p>{% endfor %}</details>{% endfor %}{% endif %}
+{% endblock %}

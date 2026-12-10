@@ -48,16 +48,21 @@ class Row(tuple):
     give the app the same by-name access it already uses.
     """
 
-    def __new__(cls, values, columns):
+    def __new__(cls, values, columns, index=None):
         self = super().__new__(cls, tuple(values))
         self._columns = tuple(columns)
+        # One name -> position dict, shared by every row a cursor
+        # returns. A linear scan of ~45 columns for every
+        # row["name"] was a hidden tax on every Turso page.
+        self._index = index if index is not None else {
+            name: i for i, name in enumerate(self._columns)}
         return self
 
     def __getitem__(self, key):
         if isinstance(key, str):
             try:
-                index = self._columns.index(key)
-            except ValueError:
+                index = self._index[key]
+            except KeyError:
                 raise IndexError("no such column: %r" % (key,))
             return super().__getitem__(index)
         return super().__getitem__(key)
@@ -71,6 +76,8 @@ class _Cursor:
 
     def __init__(self, cursor):
         self._cursor = cursor
+        self._columns = None
+        self._index = None
 
     @property
     def description(self):
@@ -87,8 +94,12 @@ class _Cursor:
     def _wrap(self, row):
         if row is None:
             return None
-        columns = [d[0] for d in (self._cursor.description or [])]
-        return Row(row, columns)
+        if self._columns is None:
+            self._columns = tuple(
+                d[0] for d in (self._cursor.description or []))
+            self._index = {name: i
+                           for i, name in enumerate(self._columns)}
+        return Row(row, self._columns, self._index)
 
     def fetchone(self):
         return self._wrap(self._cursor.fetchone())

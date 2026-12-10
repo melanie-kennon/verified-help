@@ -52,6 +52,7 @@ Run it locally with:  python3 app.py
 """
 
 import csv
+import json
 import datetime
 import hmac
 import io
@@ -59,7 +60,7 @@ import os
 import re
 import threading
 import time
-from urllib.parse import parse_qsl, quote, urlencode
+from urllib.parse import parse_qsl, quote, urlencode, urlsplit
 from functools import wraps
 
 from flask import (
@@ -74,6 +75,10 @@ import help_types as htmod
 import indepth as idmod
 import seed as seedmod
 import situations as sitmod
+import geo
+import onscene as osmod
+import search_quality as sqmod
+import upgrades as upmod
 
 app = Flask(__name__)
 # A real site on the internet needs a long random secret key kept private.
@@ -339,6 +344,26 @@ def init_db():
             detail TEXT,
             created_at TEXT
         );
+        CREATE TABLE IF NOT EXISTS listing_snapshots (
+            listing_key TEXT PRIMARY KEY,
+            data TEXT NOT NULL,
+            updated_at TEXT
+        );
+        CREATE TABLE IF NOT EXISTS listing_changes (
+            id INTEGER PRIMARY KEY,
+            listing_key TEXT,
+            resource_id INTEGER,
+            kind TEXT,
+            name TEXT,
+            county TEXT,
+            state TEXT,
+            category TEXT,
+            field TEXT,
+            old_value TEXT,
+            new_value TEXT,
+            summary TEXT,
+            detected_at TEXT
+        );
     """)
     db.commit()
     # Migration for databases created before the intake fields
@@ -395,7 +420,9 @@ def init_db():
             "CREATE INDEX IF NOT EXISTS idx_favorites_pro"
             " ON favorites (professional_id)",
             "CREATE INDEX IF NOT EXISTS idx_saved_searches_pro"
-            " ON saved_searches (professional_id)"):
+            " ON saved_searches (professional_id)",
+            "CREATE INDEX IF NOT EXISTS idx_listing_changes_place"
+            " ON listing_changes (state, county, detected_at)"):
         db.execute(statement)
     db.commit()
     count = db.execute("SELECT COUNT(*) FROM resources").fetchone()[0]
@@ -488,6 +515,16 @@ def inject_helpers():
         "t": t,
         "ui_language": ui_language(),
         "eastern_now": idmod.now_eastern(),
+        "safe_url": safe_url,
+        "source_date_label": upmod.source_date_label,
+        "distance_text": distance_text,
+        "distance_note": geo.DISTANCE_NOTE,
+        "is_homeless_result": upmod.is_homeless_result,
+        "routing_label": upmod.routing_label,
+        "no_paid_placement": upmod.NO_PAID_PLACEMENT,
+        "correction_sla": upmod.CORRECTION_SLA,
+        "contact_email": contact_email(),
+        "call_script": call_script,
     }
 
 
@@ -616,7 +653,7 @@ def requested_indepth_filters():
         "language": language if language in ("spanish", "interpreters")
         else "",
         "sort": sort if sort in ("open_now", "last_checked", "name",
-                                 "zip") else "",
+                                 "zip", "distance") else "",
     }
 
 
@@ -699,17 +736,20 @@ def status_rank(resource, when):
 
 
 def sort_listings(rows, sort, when):
-    """Explicit sorts a professional can pick. There is no
-    distance sort: the directory holds no coordinates, so ZIP
-    order (serves the ZIP, county, nearby, nationwide) is the
-    honest closest-first, and it is labeled that way."""
+    """Explicit sorts. Distance is handled by distance_sort_rows,
+    which needs an origin ZIP and protects hidden listings."""
     if sort == "open_now":
         return sorted(rows, key=lambda r: (
             status_rank(r, when), (r["name"] or "").lower()))
     if sort == "last_checked":
+        def checked(r):
+            try:
+                return datetime.date.fromisoformat(
+                    str(r["last_checked"] or "")[:10]).toordinal()
+            except ValueError:
+                return 0
         return sorted(rows, key=lambda r: (
-            r["last_checked"] or "", (r["name"] or "").lower()),
-            reverse=True)
+            -checked(r), (r["name"] or "").lower()))
     if sort == "name":
         return sorted(rows, key=lambda r: (r["name"] or "").lower())
     return rows
@@ -789,7 +829,7 @@ def place_clause(places):
 
 
 def listings_for_places(db, places, include_nearby=True,
-                        include_national=True):
+                        include_national=True, origin_zip=""):
     """(rows, scope, nearby) for a county/ZIP place.
 
     scope maps listing id -> 0 local, 1 linked county, 2 nationwide.
@@ -801,6 +841,10 @@ def listings_for_places(db, places, include_nearby=True,
         sql, p = place_clause(nearby)
         clauses.append(sql)
         params += p
+    if origin_zip and include_nearby:
+        sql, p = radius_clause(origin_zip)
+        if sql:
+            clauses.append(sql); params += p
     if include_national:
         clauses.append("is_national = 1")
     rows = db.execute(
@@ -949,8 +993,8 @@ def referral_summary(resource):
     after = idmod.field(resource, "after_hours_phone")
     if after:
         lines.append("After hours: " + after)
-    if resource["website"]:
-        lines.append("Website: " + resource["website"])
+    if safe_url(resource["website"]):
+        lines.append("Website: " + safe_url(resource["website"]))
     if can_show_address(resource):
         lines.append("Address: %s, %s %s %s" % (
             resource["address"], resource["city"] or "",
@@ -973,9 +1017,8 @@ def referral_summary(resource):
             lines.append("%s: %s" % (label, idmod.field(resource, name)))
     if idmod.season_label(resource):
         lines.append(idmod.season_label(resource))
-    trust = idmod.trust_label(resource)
-    if trust:
-        lines.append("Verified Aid: " + trust + ". Call to confirm.")
+    lines.append("Verified Aid: " + upmod.source_date_label(resource)
+                 + " Call to confirm.")
     return "\n".join(lines)
 
 
@@ -1011,6 +1054,178 @@ def safe_next(raw, fallback="/"):
     return fallback
 
 
+
+# ---------------------------------------------------------------------------
+# P0/P1 calm helpers: distance, routing, plain call words
+# ---------------------------------------------------------------------------
+# Melanie, Dec 10 2026: user friendly, as easy as possible, not a
+# mess, not chaotic, but more info than any other site. So the
+# surface stays small (Tonight / Search / Situations / More) and
+# depth lives behind one tap or a details expander.
+
+ZIP_RADIUS_MILES = 35
+SEARCH_PAGE_SIZE = 25
+PRINT_EXPIRY_DAYS = 30
+
+
+def contact_email():
+    """Only a real monitored address the owner configured."""
+    value = (os.environ.get("VERIFIED_AID_CONTACT") or "").strip()
+    return value if re.fullmatch(r"[^\s@]+@[^\s@]+\.[^\s@]+", value) else ""
+
+
+def safe_url(url):
+    """An http/https URL with a host, or "". Listing data must never
+    become a javascript: or data: href."""
+    value = str(url or "").strip()
+    if not value or any(c.isspace() or ord(c) < 32 for c in value):
+        return ""
+    try:
+        parts = urlsplit(value)
+    except ValueError:
+        return ""
+    return value if parts.scheme in ("http", "https") and parts.netloc else ""
+
+
+def distance_text(resource, origin_zip=""):
+    if not origin_zip or resource is None:
+        return ""
+    try:
+        if resource["is_national"]:
+            return ""
+    except (KeyError, IndexError, TypeError):
+        pass
+    if geo.is_distance_hidden(resource):
+        return ""
+    miles = geo.distance_miles(origin_zip, resource)
+    if miles is None:
+        return "Distance unknown — ZIP not in the Census data"
+    return geo.format_miles(miles)
+
+
+def distance_sort_rows(rows, origin_zip):
+    """Hidden first in prior order, known nearest, unknown, national.
+
+    Domestic-violence / hidden-address listings get no distance and
+    are never buried at the bottom of a crisis list for lacking one.
+    """
+    rows = list(rows)
+    if not origin_zip or geo.zip_centroid(origin_zip) is None:
+        return rows
+    hidden, known, unknown, national = [], [], [], []
+    for i, r in enumerate(rows):
+        if r["is_national"]:
+            national.append(r)
+        elif geo.is_distance_hidden(r):
+            hidden.append(r)
+        else:
+            miles = geo.distance_miles(origin_zip, r)
+            (known if miles is not None else unknown).append(
+                (miles if miles is not None else 0, i, r))
+    known.sort(key=lambda x: (x[0], x[1]))
+    return hidden + [r for _, _, r in known] + [r for _, _, r in unknown] + national
+
+
+def radius_clause(origin_zip, miles=ZIP_RADIUS_MILES):
+    """SQL-narrowed Census radius. Hidden rows are excluded from the
+    radius-only clause: inclusion itself would narrow a location."""
+    zips = [z for z, _ in geo.zips_within(origin_zip, miles)]
+    if not zips:
+        return "", []
+    return ("(zip IN (%s) AND category != 'domestic_violence'"
+            " AND COALESCE(hide_address, 0) = 0 AND is_national = 0)"
+            % ", ".join("?" * len(zips))), zips
+
+
+def coordinated_entry_banners(db, rows, places):
+    """One honest banner per known county, only on homeless results."""
+    if not places or not any(upmod.is_homeless_result(r) for r in rows):
+        return []
+    banners = []
+    for county, state in sorted(places):
+        doors = upmod.coordinated_entry_for(rows, state, county)
+        if not doors:
+            county_rows = db.execute(
+                "SELECT * FROM resources WHERE county = ? AND state = ?"
+                " AND is_national = 0 AND " + public_where(),
+                (county, state)).fetchall()
+            doors = upmod.coordinated_entry_for(county_rows, state, county)
+        banners.append({
+            "county": county, "state": state, "doors": doors or [],
+            "missing": "" if doors else
+            upmod.coordinated_entry_missing_message(state, county)})
+    return banners
+
+
+def call_script(resource):
+    """Plain words for the call. No client information is asked for,
+    filled in, or stored; published facts stay published facts."""
+    lines = ["Hello, I am calling from a helping agency about %s."
+             % (resource["name"] or "this service"),
+             "Is this the right number for intake today?"]
+    if idmod.field(resource, "last_intake"):
+        lines.append("Your listing says last intake %s. Is that right today?"
+                     % idmod.field(resource, "last_intake"))
+    else:
+        lines.append("What time is last intake today?")
+    if upmod.is_homeless_result(resource):
+        lines.append("Do we start with Coordinated Entry, a referral, "
+                     "or can the person walk in?")
+        lines.append("Is there room tonight? I know the directory "
+                     "cannot promise a bed.")
+    unknown = [label for _k, label, value in idmod.barrier_rows(resource)
+               if value == "Call to ask"]
+    if unknown:
+        lines.append("Please tell me the rules for: %s."
+                     % ", ".join(x.lower() for x in unknown[:6]))
+    if not (resource["what_to_bring"] or "").strip():
+        lines.append("What should the person bring, and what if they "
+                     "do not have it?")
+    else:
+        lines.append("Your listing says bring: %s. Is that still right?"
+                     % resource["what_to_bring"])
+    lines.append("What happens if the first plan does not work — "
+                 "who should we call next?")
+    lines.append("Thank you. I will not share client details beyond "
+                 "what intake needs and policy allows.")
+    return lines
+
+
+def situation_call_script(situation, first=None):
+    lines = ["Hello, I am calling for a person who needs help now.",
+             "What is the safest first step, and what time is last intake?"]
+    if first:
+        lines.append("I found %s in Verified Aid. Is this the right "
+                     "intake number?" % first["name"])
+    lines += ["What rules could turn them away — ID, record, sobriety, "
+              "couples, pets, wheelchair, children, or medical needs?",
+              "What should they bring, and what if they have nothing?",
+              "If you cannot help tonight, who should we call next?"]
+    return lines
+
+
+def print_expiry(printed):
+    return printed + datetime.timedelta(days=PRINT_EXPIRY_DAYS)
+
+
+def _pick_rows(rows, scope, codes, when, limit=3, used=None):
+    used = used if used is not None else set()
+    out = []
+    for code in codes:
+        cands = [r for r in rows if r["id"] not in used
+                 and type_matches(r, [code]) and has_intake_contact(r)]
+        cands.sort(key=lambda r: (scope.get(r["id"], 2),
+                                  status_rank(r, when),
+                                  (r["name"] or "").lower()))
+        for r in cands:
+            if len(out) >= limit:
+                break
+            out.append(r); used.add(r["id"])
+        if len(out) >= limit:
+            break
+    return out
+
+
 # ---------------------------------------------------------------------------
 # Spanish site chrome (honest scope)
 # ---------------------------------------------------------------------------
@@ -1037,6 +1252,14 @@ SPANISH = {
     "Find help near you": "Encuentre ayuda cerca de usted",
     "Search": "Buscar",
     "Skip to content": "Saltar al contenido",
+    "Tonight": "Esta noche", "More": "Más",
+    "Tonight plan": "Plan para esta noche",
+    "On scene": "En el lugar", "For your job": "Para su trabajo",
+    "What changed": "Qué cambió", "Benefits": "Beneficios",
+    "Season calendar": "Calendario de temporada",
+    "County proof": "Prueba del condado",
+    "Large print": "Letra grande", "Print": "Imprimir",
+    "Call first": "Llame primero",
 }
 
 
@@ -1103,42 +1326,56 @@ def service_zips_list(resource):
     return [z for z in re.split(r"[\s,]+", str(raw).strip()) if z]
 
 
-def text_score(resource, tokens, phrase, help_codes=()):
-    """How well a listing matches the search words.
+def _word_match(token, text):
+    """Whole word (optional plural s), never a substring: rent is
+    not current, car is not care, men is not women."""
+    forms = {token}
+    if token.endswith("s") and len(token) > 3:
+        forms.add(token[:-1])
+    return any(re.search(r"\b%s(?:s)?\b" % re.escape(f), text or "")
+               for f in forms)
 
-    Category match counts most (the word "food" should find food
-    listings first), then the name, then description and place.
-    An exact-phrase match gets a bonus, so a search that used to
-    work as a phrase still lands on top.
-    """
-    name = (resource["name"] or "").lower()
-    desc = (resource["description"] or "").lower()
-    cat_code = (resource["category"] or "").lower()
-    cat_name = CATEGORIES.get(resource["category"], "").lower()
-    place = " ".join(p for p in (resource["city"], resource["county"],
-                                 resource["state"]) if p).lower()
+
+def _token_fields(resource):
+    return {
+        "name": (resource["name"] or "").lower(),
+        "desc": (resource["description"] or "").lower(),
+        "cat": ((resource["category"] or "") + " "
+                + CATEGORIES.get(resource["category"], "")).lower(),
+        "place": " ".join(x for x in (resource["city"], resource["county"],
+                                      resource["state"]) if x).lower()}
+
+
+def text_score(resource, tokens, phrase, help_codes=()):
+    """Word-boundary ranking. Description may rank; admission is
+    decided separately in search() under the audit rule."""
+    f = _token_fields(resource)
     score = 0
     for token in tokens:
-        forms = {token}
-        if token.endswith("s") and len(token) > 3:
-            forms.add(token[:-1])
-        if any(f == cat_code or f in cat_name for f in forms):
-            score += 3
-        if any(f in name for f in forms):
-            score += 2
-        if any(f in desc for f in forms):
-            score += 1
-        if any(f in place for f in forms):
-            score += 1
-    if phrase and len(phrase) > 3 and (phrase in name or phrase in desc):
+        if _word_match(token, f["cat"]): score += 3
+        if _word_match(token, f["name"]): score += 2
+        if _word_match(token, f["desc"]): score += 1
+        if _word_match(token, f["place"]): score += 1
+    if phrase and len(phrase) > 3 and (phrase in f["name"] or phrase in f["desc"]):
         score += 5
-    # Plain words for a type of help count most of all: "power
-    # bill", "lights", "rent", or "veterans" should find every
-    # listing tagged for that help, whatever words it uses.
     if help_codes:
-        score += 6 * len(set(help_codes)
-                         & set(htmod.help_type_list(resource)))
+        offered = set(htmod.help_type_list(resource)); offered.add(resource["category"])
+        score += 6 * len(set(help_codes) & offered)
     return score
+
+
+def intent_boost(resource, intents, when):
+    """Rank and offer, never hide. Unknown hours stay, labelled call."""
+    boost = 0
+    intents = set(intents or ())
+    if intents & {"tonight", "open_now", "24_7"}:
+        boost += {0: 4, 1: 3, 2: 1, 3: 0}[status_rank(resource, when)]
+    if "winter" in intents and is_winter(resource): boost += 4
+    if "same_day" in intents and idmod.clean_yes_no(
+            idmod.field(resource, "same_day")) == "yes": boost += 3
+    if "after_hours" in intents and (is_24_7(resource)
+            or idmod.field(resource, "after_hours_phone")): boost += 3
+    return boost
 
 
 def resolve_zip_places(db, zip_code):
@@ -1152,39 +1389,32 @@ def resolve_zip_places(db, zip_code):
 
 
 def zip_tier(resource, zip_code, places, nearby=()):
-    """Rank a listing for a ZIP search: (tier, plain-words label),
-    or None when the listing does not belong in this ZIP's results.
+    """Serves ZIP, county, linked or Census-radius, nationwide.
 
-    Tier 0: the listing serves this ZIP (its own ZIP, or the ZIP
-    is in its published service-area ZIPs — never guessed).
-    Tier 1: the ZIP's own county — or, when the ZIP is not in the
-    data at all, the same first-3-digits ZIP area. Tier 2: a
-    nearby county linked in the directory's own data by shared
-    ZIPs and service areas (see linked_counties), so an Eden
-    search also surfaces Caswell help. Tier 3: nationwide. This
-    is ZIP order, not a distance claim: the directory holds no
-    coordinates.
+    A hidden listing's own ZIP never earns the serves tier or radius
+    inclusion; a published service-area ZIP may, because the
+    organization itself publishes that area.
     """
     zips = service_zips_list(resource)
-    if (resource["zip"] or "") == zip_code or zip_code in zips:
+    hidden = geo.is_distance_hidden(resource)
+    if zip_code in zips or (not hidden and (resource["zip"] or "") == zip_code):
         return (0, "Serves ZIP " + zip_code)
     if places and (resource["county"], resource["state"]) in places:
         county = resource["county"] or ""
-        if resource["state"] == "VA" or county.endswith("County"):
-            label = county
-        else:
-            label = county + " County"
+        label = county if resource["state"] == "VA" or county.endswith("County") else county + " County"
         return (1, label)
     if (resource["county"], resource["state"]) in set(nearby):
-        return (2, "Nearby — " + county_label(resource["county"],
-                                              resource["state"]))
+        return (2, "Nearby — " + county_label(resource["county"], resource["state"]))
+    if not hidden and not resource["is_national"]:
+        miles = geo.distance_miles(zip_code, resource)
+        if miles is not None and miles <= ZIP_RADIUS_MILES:
+            return (2, "Within about %d miles — %s" % (
+                ZIP_RADIUS_MILES, county_label(resource["county"], resource["state"])))
     if resource["is_national"]:
         return (3, "Nationwide")
     if not places:
-        prefix = zip_code[:3]
-        own = resource["zip"] or ""
-        if own.startswith(prefix) or any(
-                z.startswith(prefix) for z in zips):
+        prefix = zip_code[:3]; own = resource["zip"] or ""
+        if (not hidden and own.startswith(prefix)) or any(z.startswith(prefix) for z in zips):
             return (1, "Same ZIP area (" + prefix + "xx)")
     return None
 
@@ -1192,7 +1422,7 @@ def zip_tier(resource, zip_code, places, nearby=()):
 def zip_sql(db, zip_code):
     """(SQL clause, params, places, nearby) narrowing a ZIP search
     in the database instead of reading every listing: the ZIP
-    itself, its county, linked counties, and nationwide lines —
+    itself, its county, linked counties, a 35-mile Census ZIP radius (hidden rows excluded), and nationwide lines —
     or the same ZIP area when the ZIP is not in the data."""
     places = resolve_zip_places(db, zip_code)
     nearby = linked_counties(db, places) if places else []
@@ -1203,6 +1433,9 @@ def zip_sql(db, zip_code):
             sql, p = place_clause(group)
             clauses.append(sql)
             params += p
+    sql, p = radius_clause(zip_code)
+    if sql:
+        clauses.append(sql); params += p
     if not places:
         clauses += ["zip LIKE ?", "service_zips LIKE ?"]
         params += [zip_code[:3] + "%", "%" + zip_code[:3] + "%"]
@@ -1222,9 +1455,13 @@ def current_professional():
     pro_id = session.get("professional_id")
     if not pro_id:
         return None
-    db = get_db()
-    return db.execute(
+    cached = g.get("current_professional_cache")
+    if cached is not None and cached[0] == pro_id:
+        return cached[1]
+    row = get_db().execute(
         "SELECT * FROM professionals WHERE id = ?", (pro_id,)).fetchone()
+    g.current_professional_cache = (pro_id, row)
+    return row
 
 
 def pro_is_paid(pro):
@@ -1315,6 +1552,11 @@ def security_headers(response):
         "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
         "img-src 'self' data:; connect-src 'self'; "
         "frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+    if session.get("professional_id") or session.get("is_admin"):
+        response.headers["Cache-Control"] = "private, no-store"
+        response.headers.setdefault("Vary", "Cookie")
+    response.headers.setdefault(
+        "Permissions-Policy", "camera=(), microphone=(), geolocation=()")
     if request.is_secure:
         response.headers.setdefault(
             "Strict-Transport-Security", "max-age=31536000")
@@ -1348,6 +1590,12 @@ def set_language(code):
 # ---------------------------------------------------------------------------
 # Public pages
 # ---------------------------------------------------------------------------
+
+@app.route("/healthz")
+def healthz():
+    """Liveness only; deliberately never touches the directory."""
+    return Response("ok\n", mimetype="text/plain")
+
 
 @app.route("/")
 def index():
@@ -1507,7 +1755,7 @@ def subscription():
 @approved_professional_required
 def search():
     db = get_db()
-    q = (request.args.get("q") or "").strip()
+    q = (request.args.get("q") or "").strip()[:300]
     state = (request.args.get("state") or "").strip().upper()
     county = (request.args.get("county") or "").strip()
     city = (request.args.get("city") or "").strip()
@@ -1515,90 +1763,120 @@ def search():
     category = (request.args.get("category") or "").strip()
     audience = (request.args.get("audience") or "").strip()
     help_type = requested_help_type()
-    where = [public_where()]
-    params = []
+    expanded = sqmod.expand_query(q) if q else {
+        "tokens": [], "codes": [], "intents": [], "suggestion": None,
+        "corrections": {}, "phrases": [], "zip": "", "original": ""}
+    if expanded["zip"] and not zip_code:
+        zip_code = expanded["zip"]
+    # Audit exact rule: precise codes, fallback only, NEVER union.
+    help_codes = list(expanded["codes"]) or (
+        list(htmod.search_help_types(q)) if q else [])
+    tokens = list(expanded["tokens"])
+    where = [public_where()]; params = []
     if state:
-        # National lifelines work everywhere, so they stay in.
-        where.append("(state = ? OR is_national = 1)")
-        params.append(state)
-    if county:
-        where.append("(county LIKE ? OR is_national = 1)")
-        params.append("%" + county + "%")
-    if city:
-        where.append("(city LIKE ? OR is_national = 1)")
-        params.append("%" + city + "%")
+        where.append("(state = ? OR is_national = 1)"); params.append(state)
+    for column, value in (("county", county), ("city", city)):
+        if value:
+            esc = value.replace(chr(92), chr(92)*2).replace("%", chr(92)+"%").replace("_", chr(92)+"_")
+            where.append("(" + column + " LIKE ? ESCAPE '" + chr(92) + "' OR is_national = 1)")
+            params.append("%" + esc + "%")
     zip_is_place = len(zip_code) == 5 and zip_code.isdigit()
     zip_places, zip_nearby = set(), []
     if zip_is_place:
-        clause, clause_params, zip_places, zip_nearby = zip_sql(
-            db, zip_code)
-        where.append(clause)
-        params += clause_params
-    if zip_code and not zip_is_place:
-        # Not a full ZIP: keep the old exact-match behavior.
-        where.append("(zip = ? OR is_national = 1)")
-        params.append(zip_code)
+        clause, clause_params, zip_places, zip_nearby = zip_sql(db, zip_code)
+        where.append(clause); params += clause_params
+    elif zip_code:
+        where.append("(zip = ? OR is_national = 1)"); params.append(zip_code)
     if category and category in CATEGORIES:
-        where.append("category = ?")
-        params.append(category)
+        where.append("category = ?"); params.append(category)
     rows = db.execute(
         "SELECT * FROM resources WHERE " + " AND ".join(where)
         + " ORDER BY is_national DESC, state, county, city, name",
         params).fetchall()
     if audience and audience in AUDIENCES:
-        # A resource matches when it is tagged for this group, or
-        # when it serves everyone.
         rows = [r for r in rows
-                if audience in audience_list(r)
-                or "everyone" in audience_list(r)]
+                if audience in audience_list(r) or "everyone" in audience_list(r)]
     else:
         audience = ""
     rows = filter_by_help_type(rows, help_type)
-    filters = requested_indepth_filters()
-    when = requested_time()
-    rows, unknown_hours_excluded = apply_indepth_filters(
-        rows, filters, when)
-    # Natural-language words: match word by word, best first.
-    tokens = query_tokens(q)
-    help_codes = htmod.search_help_types(q)
+    filters = requested_indepth_filters(); when = requested_time()
+    rows, unknown_hours_excluded = apply_indepth_filters(rows, filters, when)
     scores = {}
     if tokens or help_codes:
-        phrase = " ".join(q.lower().split())
-        kept = []
+        phrase = " ".join(q.lower().split()); kept = []
         for r in rows:
-            s = text_score(r, tokens, phrase, help_codes)
-            if s > 0:
-                scores[r["id"]] = s
+            offered = set(htmod.help_type_list(r)); offered.add(r["category"])
+            f = _token_fields(r)
+            name_place = any(_word_match(t, f["name"]) or _word_match(t, f["place"])
+                             or _word_match(t, f["cat"]) for t in tokens)
+            if help_codes:
+                # Description substring/words may rank, not admit.
+                admit = bool(set(help_codes) & offered) or name_place
+            else:
+                admit = name_place or any(_word_match(t, f["desc"]) for t in tokens)
+            if admit:
+                scores[r["id"]] = (text_score(r, tokens, phrase, help_codes)
+                                   + intent_boost(r, expanded["intents"], when))
                 kept.append(r)
         rows = kept
-    # ZIP-first tiers: serves-this-ZIP, then the ZIP's county,
-    # then national listings. Each card shows its tier in words.
+    elif expanded["intents"]:
+        scores = {r["id"]: intent_boost(r, expanded["intents"], when) for r in rows}
+        rows = sorted(rows, key=lambda r: -scores[r["id"]])
     tier_labels = {}
     if zip_is_place:
         tiered = []
         for r in rows:
             tier = zip_tier(r, zip_code, zip_places, zip_nearby)
             if tier is not None:
-                tier_labels[r["id"]] = tier[1]
-                tiered.append((tier[0], r))
-        tiered.sort(key=lambda item: (
-            item[0], -scores.get(item[1]["id"], 0),
-            (item[1]["name"] or "").lower()))
-        rows = [r for _tier, r in tiered]
+                tier_labels[r["id"]] = tier[1]; tiered.append((tier[0], r))
+        tiered.sort(key=lambda item: (item[0], -scores.get(item[1]["id"], 0),
+                                      (item[1]["name"] or "").lower()))
+        rows = [r for _t, r in tiered]
     elif tokens or help_codes:
+        # Local before national on a tie (audit fix).
         rows = sorted(rows, key=lambda r: (
-            -scores.get(r["id"], 0), 0 if r["is_national"] else 1,
+            -scores.get(r["id"], 0), 1 if r["is_national"] else 0,
             r["state"] or "", r["county"] or "", r["city"] or "",
             (r["name"] or "").lower()))
-    if filters["sort"] in ("open_now", "last_checked", "name"):
+    if filters["sort"] == "distance" and zip_is_place:
+        rows = distance_sort_rows(rows, zip_code)
+    elif filters["sort"] in ("open_now", "last_checked", "name"):
         rows = sort_listings(rows, filters["sort"], when)
+    places = set(zip_places)
+    if not places and county:
+        places = {(r["county"], r["state"]) for r in rows
+                  if not r["is_national"] and r["county"]
+                  and (not state or r["state"] == state)
+                  and county.lower() in r["county"].lower()}
+        if len(places) > 3: places = set()
+    ce_banners = coordinated_entry_banners(db, rows, places)
+    ce_generic = bool(not ce_banners and any(upmod.is_homeless_result(r) for r in rows))
+    total = len(rows)
+    try: page = max(1, int(request.args.get("page") or 1))
+    except ValueError: page = 1
+    pages = max(1, (total + SEARCH_PAGE_SIZE - 1) // SEARCH_PAGE_SIZE)
+    page = min(page, pages)
+    page_rows = rows[(page-1)*SEARCH_PAGE_SIZE:page*SEARCH_PAGE_SIZE]
+    def page_url(n):
+        args = [(k, v) for k, vals in request.args.lists() if k != "page" for v in vals]
+        return url_for("search") + "?" + urlencode(args + [("page", n)])
+    suggestion_url = ""
+    if expanded["suggestion"]:
+        args = [(k, v) for k, vals in request.args.lists()
+                if k not in ("page", "q") for v in vals]
+        suggestion_url = url_for("search") + "?" + urlencode(
+            [("q", expanded["suggestion"])] + args)
     return render_template(
-        "search.html", results=rows, q=q, state=state, county=county,
-        city=city, zip_code=zip_code, category=category,
-        audience=audience, help_type=help_type,
-        tier_labels=tier_labels, filters=filters, when=when,
-        unknown_hours_excluded=unknown_hours_excluded,
-        nearby=zip_nearby)
+        "search.html", results=page_rows, total=total, page=page, pages=pages,
+        prev_url=page_url(page-1) if page > 1 else "",
+        next_url=page_url(page+1) if page < pages else "",
+        q=q, state=state, county=county, city=city, zip_code=zip_code,
+        origin_zip=zip_code if zip_is_place else "", category=category,
+        audience=audience, help_type=help_type, tier_labels=tier_labels,
+        filters=filters, when=when, expanded=expanded, help_codes=help_codes,
+        suggestion_url=suggestion_url, ce_banners=ce_banners,
+        ce_generic=ce_generic,
+        unknown_hours_excluded=unknown_hours_excluded, nearby=zip_nearby)
 
 
 @app.route("/zip")
@@ -1645,8 +1923,14 @@ def browse_zip_code(zip_code):
             {tier_labels[r["id"]] for r in groups[1]})) or "This county"
     else:
         middle_label = "Same ZIP area (" + zip_code[:3] + "xx)"
+    all_rows = groups[0] + groups[1] + groups[2] + groups[3]
+    distance_rows = (distance_sort_rows(all_rows, zip_code)
+                     if filters["sort"] == "distance" else None)
     return render_template(
-        "zip.html", zip_code=zip_code, serves=groups[0],
+        "zip.html", zip_code=zip_code, origin_zip=zip_code,
+        distance_rows=distance_rows,
+        ce_banners=coordinated_entry_banners(db, all_rows, places),
+        serves=groups[0],
         area=groups[1], nearby_rows=groups[2], national=groups[3],
         tier_labels=tier_labels, middle_label=middle_label,
         help_type=help_type, filters=filters, when=when,
@@ -1842,10 +2126,12 @@ def right_now():
               "closed": []}
     nearby, scope, gaps = [], {}, []
     unknown_hours_excluded = 0
+    ce_banners = []
     if places:
         rows, scope, nearby = listings_for_places(
             db, places,
-            include_nearby=request.args.get("nearby") != "0")
+            include_nearby=request.args.get("nearby") != "0",
+            origin_zip=loc["zip_code"])
         if category in CATEGORIES:
             rows = [r for r in rows if r["category"] == category]
         else:
@@ -1865,6 +2151,11 @@ def right_now():
                 groups["always"].append(r)
             else:
                 groups[idmod.resource_open_status(r, when)].append(r)
+        if filters["sort"] == "distance" and loc["zip_code"]:
+            # Within each status group; hidden first, never buried.
+            groups = {k: distance_sort_rows(v, loc["zip_code"])
+                      for k, v in groups.items()}
+        ce_banners = coordinated_entry_banners(db, rows, places)
         if len(places) == 1 and not help_type and not category:
             (county, state), = places
             local = [r for r in listings_for_places(
@@ -1877,14 +2168,15 @@ def right_now():
         when=when, filters=filters, help_type=help_type,
         category=category, situations=sitmod.SITUATIONS,
         county_options=_county_options(db),
-        unknown_hours_excluded=unknown_hours_excluded, **loc)
+        unknown_hours_excluded=unknown_hours_excluded,
+        origin_zip=loc["zip_code"], ce_banners=ce_banners, **loc)
 
 
 # ---------------------------------------------------------------------------
 # Situation pages
 # ---------------------------------------------------------------------------
 
-def _situation_listings(db, situation, places, when):
+def _situation_listings(db, situation, places, when, origin_zip=""):
     """First call, backups, and tomorrow — real listings only.
 
     Ranked local before linked before nationwide, then 24/7, open,
@@ -1892,7 +2184,7 @@ def _situation_listings(db, situation, places, when):
     situation. A listing is never repeated across the three lists,
     and a kind with no verified listing stays honestly empty.
     """
-    rows, scope, nearby = listings_for_places(db, places)
+    rows, scope, nearby = listings_for_places(db, places, origin_zip=origin_zip)
     used = set()
 
     def pick(codes, limit):
@@ -1942,12 +2234,17 @@ def situation_detail(slug):
     places, label, problem = resolve_location(
         db, loc["zip_code"], loc["state"], loc["county"])
     when = requested_time()
-    found = (_situation_listings(db, situation, places, when)
+    found = (_situation_listings(db, situation, places, when, loc["zip_code"])
              if places else None)
     return render_template(
         "situation.html", slug=slug, situation=situation,
         places=places, label=label, problem=problem, found=found,
         when=when, disclaimer=sitmod.DISCLAIMER,
+        origin_zip=loc["zip_code"],
+        ce_banners=(coordinated_entry_banners(
+            db, found["first"] + found["backups"], places) if found else []),
+        script=situation_call_script(
+            situation, found["first"][0] if found and found["first"] else None),
         county_options=_county_options(db), **loc)
 
 
@@ -1962,13 +2259,14 @@ def situation_handout(slug):
     places, label, problem = resolve_location(
         db, loc["zip_code"], loc["state"], loc["county"])
     when = requested_time()
-    found = (_situation_listings(db, situation, places, when)
+    found = (_situation_listings(db, situation, places, when, loc["zip_code"])
              if places else None)
     return render_template(
         "handout_situation.html", slug=slug, situation=situation,
         label=label, problem=problem, found=found, when=when,
         disclaimer=sitmod.DISCLAIMER,
         printed=idmod.now_eastern(),
+        expires=print_expiry(idmod.now_eastern()),
         large_print=request.args.get("large") == "1")
 
 
@@ -1988,6 +2286,7 @@ def resource_handout(resource_id):
     return render_template(
         "handout_resource.html", r=resource,
         printed=idmod.now_eastern(),
+        expires=print_expiry(idmod.now_eastern()),
         large_print=request.args.get("large") == "1")
 
 
@@ -2021,9 +2320,312 @@ def county_cheat_sheet(state, county):
         always=[r for r in rows if is_24_7(r)],
         by_category=by_category, scope=scope, nearby=nearby,
         gaps=county_gaps(db, state, county, local), when=when,
-        help_type=help_type, printed=idmod.now_eastern(),
+        ce_banners=coordinated_entry_banners(db, rows, places),
+        help_type=help_type, printed=idmod.now_eastern(), expires=print_expiry(idmod.now_eastern()),
         disclaimer=sitmod.DISCLAIMER,
         large_print=request.args.get("large") == "1")
+
+
+
+# ---------------------------------------------------------------------------
+# Calm P0/P1: Tonight first, everything else one tap behind More
+# ---------------------------------------------------------------------------
+
+_onscene_client = None
+
+
+def get_onscene_client():
+    global _onscene_client
+    if _onscene_client is None:
+        _onscene_client = osmod.OnSceneClient(timeout=4)
+    return _onscene_client
+
+
+def _weather(loc, places):
+    """Official NWS only for NC/VA, only when a place is known.
+    Four-second client timeouts and module caching keep a feed
+    outage from hanging the page; feed-down dicts render as such."""
+    states = sorted({st for _c, st in places if st in osmod.STATES})
+    if not states:
+        return {"alerts": [], "forecast": None, "states": []}
+    client = get_onscene_client()
+    alerts = []
+    for st in states:
+        try:
+            alerts.append(client.nws_alerts(st))
+        except Exception:  # noqa: BLE001 - page must still help
+            alerts.append({"status": "unavailable", "area": st, "alerts": [],
+                           "message": "National Weather Service feed unavailable. Use the official link.",
+                           "official_url": "https://api.weather.gov/alerts/active?area=" + st})
+    point = geo.zip_centroid(loc["zip_code"]) if loc["zip_code"] else None
+    if point is None and places:
+        county, state = sorted(places)[0]
+        point = geo.county_centroid(state, county)
+    forecast = None
+    if point:
+        try:
+            forecast = client.nws_tonight_low(point[0], point[1])
+        except Exception:  # noqa: BLE001
+            forecast = {"status": "unavailable", "tonight": None,
+                        "message": "National Weather Service forecast unavailable. Call to confirm."}
+    return {"alerts": alerts, "forecast": forecast, "states": states}
+
+
+def _low_f(weather):
+    f = (weather or {}).get("forecast") or {}
+    return (f.get("tonight") or {}).get("low_f") if f.get("status") == "ok" else None
+
+
+@app.route("/more")
+@approved_professional_required
+def more():
+    return render_template("more.html", modes=upmod.MODES)
+
+
+@app.route("/tonight")
+@approved_professional_required
+def tonight():
+    """One tap: warm place, hot meal, crisis, Coordinated Entry,
+    weather, what to bring, print. Short lists; depth is linked,
+    not dumped."""
+    db = get_db(); loc = _location_args(); when = requested_time()
+    places, label, problem = resolve_location(db, loc["zip_code"], loc["state"], loc["county"])
+    plan = None
+    if places:
+        rows, scope, nearby = listings_for_places(db, places, origin_zip=loc["zip_code"])
+        used = set()
+        warm = _pick_rows(rows, scope, ["winter_shelter", "warming_station", "emergency_shelter"], when, 3, used)
+        meal = _pick_rows(rows, scope, ["hot_meals", "food_pantry_groceries"], when, 2, used)
+        crisis = (_pick_rows(rows, scope, ["crisis_suicide_help"], when, 2, used)
+                  + _pick_rows(rows, scope, ["domestic_violence"], when, 1, used))
+        weather = _weather(loc, places)
+        low = _low_f(weather)
+        bring, seen = [], set()
+        for r in warm + meal + crisis:
+            text = (r["what_to_bring"] or "").strip()
+            if text and text.lower() not in seen:
+                seen.add(text.lower()); bring.append((r["name"], text))
+        states = sorted({st for _c, st in places if st in osmod.STATES})
+        docs = [c for st in states for c in osmod.guide_cards(st)
+                if c["slug"].endswith("-documents")]
+        plan = {"warm": warm, "meal": meal, "crisis": crisis, "scope": scope,
+                "nearby": nearby, "weather": weather,
+                "thresholds": {r["id"]: osmod.threshold_comparison(low, r) for r in warm},
+                "bring": bring, "docs": docs,
+                "ce_banners": coordinated_entry_banners(db, rows, places)}
+    printed = idmod.now_eastern()
+    return render_template("tonight.html", places=places, label=label,
+                           problem=problem, plan=plan, when=when,
+                           origin_zip=loc["zip_code"], printed=printed,
+                           expires=print_expiry(printed),
+                           large_print=request.args.get("large") == "1",
+                           county_options=_county_options(db), **loc)
+
+
+@app.route("/border")
+@approved_professional_required
+def border():
+    """NC/VA border mode: the state line is not a filter."""
+    db = get_db(); zip_code = (request.args.get("zip") or "").strip()
+    help_type = requested_help_type(); when = requested_time(); rows = []; places = set()
+    if len(zip_code) == 5 and zip_code.isdigit():
+        clause, params, places, nearby = zip_sql(db, zip_code)
+        found = db.execute("SELECT * FROM resources WHERE " + public_where()
+                           + " AND " + clause, params).fetchall()
+        found = [r for r in found if zip_tier(r, zip_code, places, nearby) is not None]
+        rows = distance_sort_rows(filter_by_help_type(found, help_type), zip_code)[:50]
+    return render_template("border.html", zip_code=zip_code, origin_zip=zip_code,
+                           rows=rows, help_type=help_type, when=when, places=places)
+
+
+@app.route("/modes")
+@approved_professional_required
+def modes_index():
+    return render_template("modes.html", modes=upmod.MODES)
+
+
+@app.route("/modes/<slug>")
+@approved_professional_required
+def mode_detail(slug):
+    mode = upmod.mode_by_slug(slug)
+    if mode is None:
+        return render_template("404.html"), 404
+    db = get_db(); loc = _location_args(); when = requested_time()
+    places, label, problem = resolve_location(db, loc["zip_code"], loc["state"], loc["county"])
+    rows, scope = [], {}
+    if places:
+        all_rows, scope, _n = listings_for_places(db, places, origin_zip=loc["zip_code"])
+        used = set()
+        for code in mode["help_types"]:
+            rows += _pick_rows(all_rows, scope, [code], when, 2, used)
+        rows = rows[:12]
+    return render_template("mode.html", mode=mode, places=places, label=label,
+                           problem=problem, rows=rows, scope=scope, when=when,
+                           origin_zip=loc["zip_code"], situations=sitmod.SITUATIONS,
+                           county_options=_county_options(db), **loc)
+
+
+@app.route("/patrol-sheet/<state>/<county>")
+@approved_professional_required
+def patrol_sheet(state, county):
+    state = state.upper()
+    if state not in STATES:
+        return render_template("404.html"), 404
+    db = get_db(); places, label, problem = resolve_location(db, "", state, county)
+    if not places:
+        return render_template("404.html"), 404
+    (county, state), = places; when = requested_time()
+    rows, scope, nearby = listings_for_places(db, places); used = set()
+    sections = []
+    for title, codes, limit in (
+            ("Warm place tonight", ["winter_shelter", "warming_station", "emergency_shelter"], 4),
+            ("Crisis", ["crisis_suicide_help"], 3),
+            ("Domestic violence hotline", ["domestic_violence"], 2),
+            ("Hot meal", ["hot_meals"], 3),
+            ("Ride", ["transportation"], 2)):
+        sections.append((title, _pick_rows(rows, scope, codes, when, limit, used)))
+    printed = idmod.now_eastern()
+    return render_template("patrol_sheet.html", state=state, county=county, label=label,
+                           sections=sections, scope=scope, when=when,
+                           ce_banners=coordinated_entry_banners(db, rows, places),
+                           printed=printed, expires=print_expiry(printed),
+                           large_print=request.args.get("large") == "1",
+                           disclaimer=sitmod.DISCLAIMER)
+
+
+@app.route("/season-calendar")
+@approved_professional_required
+def season_calendar():
+    db = get_db(); state = (request.args.get("state") or "").strip().upper()
+    county = (request.args.get("county") or "").strip(); calendar = None
+    if state in STATES:
+        where = [public_where(), "state = ?", "is_national = 0"]; params = [state]
+        if county:
+            where.append("lower(county) = lower(?)"); params.append(county)
+        else:
+            where.append("(COALESCE(season_status,'') != '' OR COALESCE(season_dates,'') != ''"
+                         " OR help_types LIKE '%winter_shelter%' OR help_types LIKE '%warming_station%'"
+                         " OR lower(COALESCE(name,'') || ' ' || COALESCE(description,'')) LIKE '%cooling%'"
+                         " OR lower(COALESCE(name,'') || ' ' || COALESCE(description,'')) LIKE '%summer meal%')")
+        rows = db.execute("SELECT * FROM resources WHERE " + " AND ".join(where)
+                          + " ORDER BY county, name", params).fetchall()
+        calendar = upmod.calendar_entries(rows)
+    return render_template("season_calendar.html", state=state, county=county,
+                           calendar=calendar, county_options=_county_options(db))
+
+
+@app.route("/benefits")
+@approved_professional_required
+def benefits():
+    db = get_db(); state = (request.args.get("state") or "NC").strip().upper()
+    if state not in ("NC", "VA"): state = "NC"
+    topic = (request.args.get("topic") or "").strip()
+    county = (request.args.get("county") or "").strip(); local = []
+    if county:
+        rows = db.execute("SELECT * FROM resources WHERE state = ? AND lower(county) = lower(?)"
+                          " AND is_national = 0 AND " + public_where() + " ORDER BY name",
+                          (state, county)).fetchall()
+        local = filter_by_help_type(rows, "public_benefits")[:10]
+    return render_template("benefits.html", state=state, topic=topic, county=county,
+                           doors=upmod.doors_for(state, topic or None), local=local,
+                           when=requested_time(), county_options=_county_options(db))
+
+
+@app.route("/changes")
+@approved_professional_required
+def changes():
+    """What changed this week by default. Listing facts only."""
+    db = get_db(); state = (request.args.get("state") or "").strip().upper()
+    county = (request.args.get("county") or "").strip()
+    try: days = min(365, max(1, int(request.args.get("days") or 7)))
+    except ValueError: days = 7
+    where, params = [], []
+    if request.args.get("all") != "1":
+        where.append("detected_at >= ?")
+        params.append((idmod.now_eastern().date() - datetime.timedelta(days=days)).isoformat())
+    if state: where.append("state = ?"); params.append(state)
+    if county: where.append("lower(county) = lower(?)"); params.append(county)
+    sql = "SELECT * FROM listing_changes"
+    if where: sql += " WHERE " + " AND ".join(where)
+    rows = db.execute(sql + " ORDER BY detected_at DESC, id DESC LIMIT 200", params).fetchall()
+    return render_template("changes.html", rows=rows, state=state, county=county,
+                           days=days, show_all=request.args.get("all") == "1")
+
+
+@app.route("/on-scene")
+@approved_professional_required
+def on_scene():
+    db = get_db(); loc = _location_args(); when = requested_time()
+    places, label, problem = resolve_location(db, loc["zip_code"], loc["state"], loc["county"])
+    disaster = request.args.get("disaster") == "1" or os.environ.get("VERIFIED_AID_DISASTER_MODE") == "1"
+    weather = {"alerts": [], "forecast": None, "states": []}
+    winter, thresholds, cards, scope, fema = [], {}, [], {}, None
+    states = sorted({st for _c, st in places if st in osmod.STATES})
+    if places:
+        rows, scope, _n = listings_for_places(db, places, origin_zip=loc["zip_code"])
+        weather = _weather(loc, places); low = _low_f(weather)
+        winter = [r for r in rows if is_winter(r) and scope.get(r["id"], 2) < 2][:12]
+        thresholds = {r["id"]: osmod.threshold_comparison(low, r) for r in winter}
+        cards = osmod.onscene_listings(rows)
+        if disaster and states:
+            try:
+                fema = get_onscene_client().fema_disaster_shelters(
+                    states[0] if len(states) == 1 else None, disaster_mode=True)
+            except Exception:  # noqa: BLE001
+                fema = {"status": "unavailable", "shelters": [],
+                        "message": "FEMA feed unavailable. Call local emergency management or 211."}
+    guides = [c for st in (states or ["NC", "VA"]) for c in osmod.guide_cards(st)
+              if not c["slug"].endswith("-responder-wellness")]
+    links = []
+    for st in (states or [None]):
+        for link in osmod.link_outs(st):
+            if link["slug"] not in {x["slug"] for x in links}: links.append(link)
+    return render_template("on_scene.html", places=places, label=label, problem=problem,
+                           weather=weather, winter=winter, thresholds=thresholds,
+                           cards=cards, scope=scope, fema=fema, disaster=disaster,
+                           guides=guides, links=links, when=when,
+                           origin_zip=loc["zip_code"], disclaimer=osmod.DISCLAIMER,
+                           live_meaning=osmod.LIVE_MEANING,
+                           county_options=_county_options(db), **loc)
+
+
+@app.route("/wellness")
+@approved_professional_required
+def wellness():
+    state = (request.args.get("state") or "").strip().upper()
+    states = [state] if state in osmod.STATES else ["NC", "VA"]
+    cards = [c for st in states for c in osmod.guide_cards(st)
+             if c["slug"].endswith("-responder-wellness")]
+    return render_template("wellness.html", cards=cards, state=state)
+
+
+@app.route("/proof")
+def proof_index():
+    state = (request.args.get("state") or "").strip().upper()
+    county = (request.args.get("county") or "").strip()
+    if state in STATES and county:
+        return redirect(url_for("county_proof_page", state=state, county=county))
+    return render_template("proof_index.html")
+
+
+@app.route("/proof/<state>/<county>")
+def county_proof_page(state, county):
+    """Public sales proof: counts only. No names, phones, addresses,
+    listing details, competitor claims, or live availability."""
+    state = state.upper()
+    if state not in STATES:
+        return render_template("404.html"), 404
+    db = get_db()
+    rows = db.execute("SELECT * FROM resources WHERE state = ? AND lower(county) = lower(?)"
+                      " AND is_national = 0", (state, county)).fetchall()
+    if not rows:
+        return render_template("404.html"), 404
+    county = rows[0]["county"]
+    public = [r for r in rows if r["status"] in ("verified", "flagged")]
+    missing = [label for code, label in GAP_CHECKS
+               if not any(_gap_matches(r, code) for r in public)]
+    return render_template("proof.html", state=state, county=county,
+                           proof=upmod.county_proof(rows), missing=missing)
 
 
 # ---------------------------------------------------------------------------
@@ -2540,6 +3142,9 @@ def admin_export_county(state, county):
         row["help_types"] = ",".join(htmod.help_type_list(r))
         if not can_show_address(r):
             row["address"] = ""
+            row["zip"] = ""  # a hidden ZIP is a location claim too
+        row = {k: ("'" + str(v) if str(v).lstrip()[:1] in ("=", "+", "-", "@", "\t", "\r") else v)
+               for k, v in row.items()}
         writer.writerow(row)
     audit(db, "county CSV export", "%s, %s" % (county, state))
     db.commit()
@@ -2578,6 +3183,74 @@ def admin_run_check():
     return redirect(url_for("admin"))
 
 
+
+@app.route("/admin/phone-checks")
+@admin_required
+def admin_phone_checks():
+    """Tonight layer first. This page makes no calls; Melanie calls,
+    then records the real date."""
+    db = get_db(); state = (request.args.get("state") or "NC").strip().upper()
+    if state not in STATES: state = "NC"
+    county = (request.args.get("county") or "").strip()
+    where = [public_where(), "state = ?"]; params = [state]
+    if county:
+        where.append("lower(county) = lower(?)"); params.append(county)
+    rows = db.execute("SELECT * FROM resources WHERE " + " AND ".join(where), params).fetchall()
+    queue = upmod.phone_check_queue(rows, limit=100)
+    return render_template("admin_phone_checks.html", queue=queue, state=state,
+                           county=county, today=idmod.now_eastern().date().isoformat())
+
+
+@app.route("/admin/resource/<int:resource_id>/phone-checked", methods=["POST"])
+@admin_required
+def admin_phone_checked(resource_id):
+    db = get_db()
+    raw = (request.form.get("checked_on") or "").strip()
+    try:
+        day = datetime.date.fromisoformat(raw) if raw else idmod.now_eastern().date()
+    except ValueError:
+        flash("That date was not readable. Nothing changed."); return redirect(url_for("admin_phone_checks"))
+    if day > idmod.now_eastern().date():
+        flash("A phone check cannot be in the future. Nothing changed.")
+        return redirect(url_for("admin_phone_checks"))
+    if db.execute("SELECT id FROM resources WHERE id = ?", (resource_id,)).fetchone() is None:
+        return render_template("404.html"), 404
+    db.execute("UPDATE resources SET check_method = 'phone', last_checked = ? WHERE id = ?",
+               (day.isoformat(), resource_id))
+    audit(db, "listing phone-checked", "%s on %s" % (resource_id, day.isoformat()))
+    db.commit(); flash("Phone check recorded.")
+    return redirect(safe_next(request.form.get("next"), url_for("admin_phone_checks")))
+
+
+@app.route("/admin/changes/refresh", methods=["POST"])
+@admin_required
+def admin_changes_refresh():
+    """Baseline first, then address-free diffs. No email, no client
+    information, no last_checked spam."""
+    db = get_db()
+    old = {r["listing_key"]: json.loads(r["data"]) for r in db.execute(
+        "SELECT listing_key, data FROM listing_snapshots").fetchall()}
+    rows = db.execute("SELECT * FROM resources").fetchall()
+    new = upmod.snapshot_listings(rows)
+    entries = upmod.diff_snapshots(old, new) if old else []
+    now = idmod.now_eastern().isoformat(timespec="seconds")
+    for e in entries:
+        db.execute(
+            "INSERT INTO listing_changes (listing_key, resource_id, kind, name,"
+            " county, state, category, field, old_value, new_value, summary, detected_at)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (e.get("key"), e.get("id"), e.get("kind"), e.get("name"), e.get("county"),
+             e.get("state"), e.get("category"), e.get("field"), e.get("old"),
+             e.get("new"), e.get("summary"), now))
+    db.execute("DELETE FROM listing_snapshots")
+    db.executemany("INSERT INTO listing_snapshots (listing_key, data, updated_at) VALUES (?, ?, ?)",
+                   [(k, json.dumps(v, sort_keys=True), now) for k, v in new.items()])
+    audit(db, "change snapshot refresh", "%d changes" % len(entries) if old else "baseline")
+    db.commit()
+    flash("Change baseline saved." if not old else "Changes refreshed: %d new entries." % len(entries))
+    return redirect(url_for("admin_data_quality"))
+
+
 # ---------------------------------------------------------------------------
 # Search engines: robots.txt and sitemap
 # ---------------------------------------------------------------------------
@@ -2601,7 +3274,9 @@ def robots_txt():
     # saved lists, and admin are never for search engines.
     private = ("search", "browse", "zip", "resource", "right-now",
                "situations", "cheat-sheet", "saved", "saved-searches",
-               "admin", "subscription")
+               "admin", "subscription", "tonight", "more", "border",
+               "modes", "patrol-sheet", "season-calendar", "benefits",
+               "changes", "on-scene", "wellness")
     body = "User-agent: *\nAllow: /\n" + "".join(
         "Disallow: /%s\n" % p for p in private)
     return Response(body + "Sitemap: %s/sitemap.xml\n" % _site_url(),
@@ -2621,6 +3296,7 @@ def sitemap():
         url_for("pro_signup", _external=True),
         url_for("pro_login", _external=True),
         url_for("provider_correction", _external=True),
+        url_for("proof_index", _external=True),
     ]
     today = datetime.date.today().isoformat()
     body = ['<?xml version="1.0" encoding="UTF-8"?>',

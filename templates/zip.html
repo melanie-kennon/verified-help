@@ -2,11 +2,13 @@
 {% block title %}Help for ZIP {{ zip_code }} — Verified Aid{% endblock %}
 {% block content %}
 <h1>Help for ZIP {{ zip_code }}</h1>
-<p>Every listing that serves this ZIP code, in order: first the listings that serve this ZIP itself, then the rest of the county, then nearby counties linked in the directory's own data by shared ZIP codes and published service areas, then help lines that work anywhere. A listing only claims a ZIP when its own published source states it. This is ZIP order, not a distance claim.</p>
+<p>Every listing that serves this ZIP code, in order: first the listings that serve this ZIP itself, then the rest of the county, then nearby counties linked in the directory's own data by shared ZIP codes and published service areas, then help lines that work anywhere. A listing only claims a ZIP when its own published source states it. Listings within about 35 approximate ZIP-center miles are also included, across the state line. {{ distance_note }} Domestic-violence and hidden-address listings never get a distance.</p>
 <p><a class="btn btn-primary" href="{{ url_for('right_now', zip=zip_code) }}">Real help right now for {{ zip_code }}</a></p>
 {% if unknown_hours_excluded %}<p class="alert alert-warning">The open-now filter set aside {{ unknown_hours_excluded }} listings with unpublished or unreadable hours. Unknown is not closed.</p>{% endif %}
+{% include "_ce.html" %}
+<p><a class="btn btn-outline-primary" href="{{ url_for('browse_zip_code', zip_code=zip_code, sort='distance', help_type=help_type) }}">Nearest first</a> <a class="btn btn-outline-primary" href="{{ url_for('tonight', zip=zip_code) }}">Tonight's plan</a></p>
 {% include "_help_type_filter.html" %}
-{% if total %}
+{% if distance_rows is not none %}<h2>Nearest ZIP center first</h2><p class="text-muted">Hidden-address listings first, without a distance; then known distances; unknown; nationwide.</p>{% for r in distance_rows %}{% include "_resource_card.html" %}{% endfor %}{% elif total %}
   <p>{{ total }} {{ 'listing' if total == 1 else 'listings' }}.</p>
   {% if serves %}
   <h2 class="mt-4">Serves ZIP {{ zip_code }}</h2>

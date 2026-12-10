@@ -1,0 +1,6 @@
+<details class="card mb-2"><summary class="card-body"><strong>{{ c.title }}</strong> <span class="text-muted">checked {{ c.checked_on }}</span></summary>
+<div class="card-body pt-0"><ol>{% for x in c.steps %}<li>{{ x }}</li>{% endfor %}</ol>
+{% for x in c.cautions %}<p><strong>{{ x }}</strong></p>{% endfor %}
+{% for ph in c.phones %}<p>{{ ph.label }}: <a href="tel:{{ tel_link(ph.number) or ph.number }}"><strong>{{ ph.number }}</strong></a></p>{% endfor %}
+<p>Official source: {% for src in c.sources %}<a href="{{ src.url }}" target="_blank" rel="noopener">{{ src.label }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+<p class="text-muted">{{ c.disclaimer }}</p></div></details>

@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block title %}More — Verified Aid{% endblock %}{% block content %}
+<h1>{{ t("More") }}</h1><p class="lead">Everything else, without crowding tonight.</p>
+<h2 class="h5 mt-4">Work</h2><div class="row g-2">
+<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('modes_index') }}">For your job<br><small>Police, EMS, jail, discharge, school, library</small></a></div>
+<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('on_scene') }}">On scene<br><small>Weather, crisis receiving, official links</small></a></div>
+<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('border') }}">NC/VA border<br><small>Nearest across the state line</small></a></div>
+<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('right_now') }}">Right Now, full list</a></div></div>
+<h2 class="h5 mt-4">Plan ahead</h2><div class="row g-2">
+<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('changes') }}">What changed this week</a></div>
+<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('season_calendar') }}">Season calendar</a></div>
+<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('benefits') }}">Benefits door</a></div>
+<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('proof_index') }}">County proof</a></div></div>
+<details class="mt-4"><summary><strong>Saved, browse, and about</strong></summary><p>
+<a class="btn btn-outline-secondary" href="{{ url_for('saved') }}">Saved</a>
+<a class="btn btn-outline-secondary" href="{{ url_for('browse') }}">Browse by State</a>
+<a class="btn btn-outline-secondary" href="{{ url_for('how_it_works') }}">How verification works</a>
+<a class="btn btn-outline-secondary" href="{{ url_for('wellness') }}">For you — responder wellness</a></p></details>
+{% endblock %}

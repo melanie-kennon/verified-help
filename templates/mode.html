@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}{{ mode.title }} — Verified Aid{% endblock %}{% block content %}
+<h1>{{ mode.title }}</h1><p>{{ mode.who }}</p>
+<ol>{% for x in mode.steps %}<li>{{ x }}</li>{% endfor %}</ol>
+<form method="get" class="card p-3 mb-3 border-primary">{% set location_button="Show help here" %}{% include "_location_fields.html" %}</form>
+{% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
+{% if places %}<h2>Start with these — {{ label }}</h2>
+{% for county,state in places %}<p><a class="btn btn-primary" href="{{ url_for('patrol_sheet', state=state, county=county) }}">Printable county sheet</a>
+<a class="btn btn-outline-primary" href="{{ url_for('tonight', zip=zip_code, state=state, county=county) }}">Tonight's plan</a></p>{% endfor %}
+{% for r in rows %}{% include "_compact_card.html" %}{% else %}<p>No verified listings of these kinds here. Call 211.</p>{% endfor %}{% endif %}
+<details class="mt-3"><summary><strong>Situation guides and filters</strong></summary>
+<ul>{% for slug in mode.situation_slugs %}{% if situations.get(slug) %}<li><a href="{{ url_for('situation_detail', slug=slug, zip=zip_code, state=state, county=county) }}">{{ situations[slug].title }}</a></li>{% endif %}{% endfor %}</ul>
+<p>{{ mode.filter_warning }}</p></details>
+{% endblock %}
