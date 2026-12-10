@@ -644,3 +644,10 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **DV:** no new DV row — Safe Space, Inc. (already listed, 919-497-5599) remains the only published DV intake for Franklin County.
 - **Coordinator normalization:** three new home-health agency rows (Amedisys Franklinton home health and hospice, Transitions LifeCare) arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge, following the wave-7 convention.
 - **Multi-program rows:** the Salvation Army of Henderson was filed as three distinct programs (food distribution, shelter, financial help) under distinct names at the same 252-438-7107 number, and Franklin-Vance-Warren Opportunity as four (Head Start, weatherization, Career-Up, Section 8) — kept as distinct program rows following the multi-program pattern.
+
+## Greene County deep pass (Dec 10, 2026) — 9 → 47 entries; what is still missing or flagged
+
+- **No verified general homeless shelter in Greene County.** The housing rows are the Greene County Public Housing Agency and Greene Lamp's Emergency Solutions Grant / Back @ Home housing help — placement and prevention, not a walk-in shelter. The statewide shelter-gaps note already lists Greene.
+- **DV:** no new DV row — SAFE in Lenoir-Greene (already listed) remains the published DV intake serving Greene County.
+- **Clothing stays thin:** the only clothing row verified is the Greene Pregnancy Center's Baby Boutique (baby items). No general clothing closet or thrift store with published Greene County details was verified in this pass.
+- **Coordinator dedupe:** three programs were filed twice under the same name and phone — the Public Housing Agency (kept once, as the shelter row), the health department's WIC program (kept as both a food row and a renamed WIC Clinic Services medical row), and Greene Lamp's CSBG Self-Sufficiency Program (kept as both a jobs row and a renamed CSBG Emergency Assistance financial-help row). Four new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
