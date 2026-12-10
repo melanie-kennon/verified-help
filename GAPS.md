@@ -2265,3 +2265,53 @@ hide_address 1; cost/documents/waitlist/languages/accessibility/service_zips lef
 
 ### Validation
 - JSON parses; 49 rows; exact 30-field schema matching manassas-park-va-deep.json on every row; category/audience codes checked against config.py CATEGORIES/AUDIENCES; county/state/status/is_national and all three dates = 2026-12-10; intake_how only phone/walk_in; source = name + exact tool-returned URL on every row; no duplicate (name, phone, county) within file or against seed_resources.json (10,046 rows at validation); DV row address/zip/city blank, hide_address 1; uncertain documents/cost/waitlist/languages/accessibility/service_zips/what_to_bring/hours left blank rather than guessed.
+
+## Nelson (VA) deep pass (Dec 10, 2026) — 0 → 51 entries; what is still missing or flagged
+
+**Count:** 51 listings in `seed_new/nelson-va-deep.json` (population given 14,775; 0 existing VA rows for Nelson).
+
+**Categories:** food 9, other 9, shelter 5, financial_help 3, home_health 3, medical 3, mental_health 3, education 3, childcare 2, domestic_violence 2, clothing 2, jobs 2, transport 2, utility_help 1, addiction 1, legal_aid 1. All 16 config categories covered.
+
+**Sources used (primary/current, exact URLs in each row's `source`):** Nelson County (social services, community organizations — page timestamp 2026-10-20, veteran services, PATH press release), 211 Virginia, Virginia Department of Health, Region Ten Street Sheet V36 / Disability Navigator, Shelter for Help in Emergency, SARA, The Haven, PACEM, NCCDF, Piedmont Habitat, Nelson County Pantry, Emmanuel Greenwood, Grace Episcopal Massies Mill, Virginia/Senior Navigator, Virginia DARS, Rockfish Valley Community Center, Blue Ridge Medical Center via 211, Central Virginia Farm Workers Initiative, Virginia Career Works Piedmont, PVCC TJACE, JMRL, Nelson County Public Schools, PATH, Hospice of the Piedmont, Blue Ridge Respite policies page + Wintergreen Valley Association fall 2026 newsletter.
+
+**Key facts:**
+- DSS 203 Front Street, Lovingston, (434) 263-7160 — SNAP/TANF/Medicaid/FAMIS, Cooling/Fuel/Crisis Fuel, Child Day Care Subsidies, Companion Care (211).
+- Health department relocated Nov 2024 to Nelson Heritage Center, 1645 Thomas Nelson Highway, Arrington; clinic 434-263-8315. WIC same site, (434) 972-6200.
+- Region Ten Nelson Counseling Center, 71 Tanbark Plaza, Lovingston, (434) 263-4889, Mon–Thu 8–6 / Fri 8–5; 24/7 crisis (434) 972-1800 (second line 434-230-9704).
+- DV rows hidden (address/city/zip blank, hide_address 1): Shelter for Help in Emergency (Planning District Ten incl. Nelson, 24h 434-293-8509) and SARA (explicitly Nelson, free, 24h (434) 977-7273).
+- Homeless Information Line 434-207-2328 explicitly covers Nelson; voicemail-only, callbacks within 3 business days 8am–8pm (June 2026). PACEM is Charlottesville rotating cold-weather shelter, stated plainly as not in Nelson, no residency rule published; 2026-27 season Oct 27, 2026–Apr 12, 2027.
+- NCCDF (repair/rehab, 10 accessible below-market rentals — vacancies not stated, first-time homeownership), Piedmont Habitat repairs explicitly include Nelson homeowners resident 12+ months.
+- Food: Nelson County Pantry (last Saturday, Nelson only, proof of residency first visit), Heritage Center (3rd Thursday 9–11), Oak Hill Baptist (county listing, no hours), Rockfish Gap/Emmanuel Bread Fund (1st Saturday 9–11, Albemarle+Nelson), Grace Massies Mill Blessings Pantry 24/7, fourth-Monday Candlelight drive-thru+lunch, Thankful Thursday meal, JABA home-delivered meals, WIC.
+- Unity in Community: limited rent/grocery/co-pay/fuel aid, clothes closet, household/furniture. Treasure Chest Thrift, Afton.
+- Blue Ridge Medical Center, Arrington, sliding-scale primary/pediatrics and dental, application required.
+- Blue Ridge Respite: people with dementia or Parkinson's and caregivers, Mondays/Wednesdays/Fridays 10–2 pm at Rockfish Presbyterian Church, 5016 Rockfish Valley Hwy, Nellysford, $45/day up to 4 hours, need-based assistance first-come, phone 434-373-7829.
+- Hospice of the Piedmont serves Nelson; JAUNT curb-to-curb + Lovingston commuter; PATH Transportation Assistance Fund (65+/disabled, income guidelines, expanded Oct 1, 2026); Legal Aid Justice Center, DARS, IRC, Arc Nelson Day Support, TJACE @ PVCC at Nelson Memorial Library, VPI preschool, American Legion Post 17 volunteer VSO.
+
+**Gaps:**
+- No verified year-round general homeless shelter in Nelson, no hospital in Nelson, no current free clinic explicitly serving Nelson, no verified current community-action replacement after MACAA.
+- Charlottesville Free Clinic medical service area excludes Nelson; The Haven day shelter service area Albemarle/Charlottesville only (HIL kept, day shelter excluded).
+- Head Start current status unclear post-MACAA; VPI is the verified preschool row.
+- Skilled home-health nursing explicitly serving Nelson not solidly verified (Home Instead phone conflict; omitted). Home_health = DSS Companion Care, Hospice of the Piedmont, Blue Ridge Respite.
+- Blue Ridge Area Food Bank mobile pantry current schedule unresolved (one browser search failed; not repeated). New Faith UMC pantry only in Sept 2025 profile — omitted. Dominion EnergyShare Nelson territory/local agency not explicitly established.
+- Utility (1), addiction (1), legal (1) are thin but real; Unity also does fuel/electric aid under financial_help.
+
+**Conflicts (resolved as noted, unknowns left blank):**
+- DSS public (434) 263-7160 vs state directory (434) 263-7163 — used county/211 public line.
+- Nelson Pantry "last Saturday" (own/211) vs VDH "4th Saturday" — used last Saturday.
+- Heritage pantry phone 434-215-9850 (VDH) vs (434) 760-2900 (June 2026 list); VDH mislabeled city Lovingston — used Arrington, VDH phone. Re-check live.
+- Rockfish Gap hours 9–11 (own current) vs 8–10 (Sept 2025 profile); phone/city/zip not on own page — left blank.
+- NCCDF (434) 263-8074 vs TJPDC typo 463-8074. JABA voice/fax reversed in 211 — used county (office 434-817-5268, helpline 434-817-5244).
+- Blue Ridge Medical hours conflicted — omitted. CVFWI phone 7004 vs 7005 — omitted phone. Literacy Volunteers 434-263-8862 (county) vs 263-6447 (2025 profile) — used county.
+- Blue Ridge Respite Heritage Center days: fall 2026 newsletter Tuesdays & Thursdays vs county Thursdays only — row uses only the own-policies Rockfish Presbyterian Mon/Wed/Fri schedule.
+- Library hours conflicted/current-day only — omitted. County "Adult Education-GED" may be stale/duplicate of TJACE — omitted.
+
+**Closed / excluded:**
+- MACAA (Monticello Area Community Action Agency): surrendered Head Start grant Jan 2024, closed Mar 31, 2024 — county/2025 profile listings are stale. No MACAA, Hope House, or MACAA Head Start rows.
+- Take Me Home Thrift Shop, Lovingston: still closed after Thanksgiving storm roof/flood damage as observed 2026-12-10 — excluded, re-check later.
+- Old health-department address (4038 Thomas Nelson Highway) is stale — that is now Blue Ridge Medical Center's address in sources; health dept is at the Heritage Center.
+
+**429:** none. One browser search failed (Blue Ridge Area Food Bank mobile pantry/Arrington); not repeated per instruction, logged as gap above.
+
+**Existing-edit:** none — no Nelson rows existed in seed; no existing seed/docs/code edited, no commit/push/Turso.
+
+**Validation:** JSON parses; 51 rows; exact 30-field schema matching manassas-park-va-deep.json; county Nelson / VA / verified / is_national 0 / all dates 2026-12-10; categories and audiences all config codes; DV rows blank address/city/zip with hide_address 1; service_zips blank throughout; every source has name + exact tool-returned URL; no national hotlines; no duplicate (name, phone, county) within file or against existing seed JSON (checked recursively).

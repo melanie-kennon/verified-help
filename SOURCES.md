@@ -1528,3 +1528,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Clarke County Department of Social Services, FISH of Clarke County - Emergency Assistance.
 - **home_health:** Blue Ridge Care - Hospice and Palliative Care, Valley Health Home Health, James River Home Health & Hospice - Winchester.
 - **other:** Seniors First, The Shenandoah Area Agency on Aging, Clarke County Senior Center, People Incorporated of Virginia - Woodstock Office, Access Independence, Inc..
+
+## Dec 10, 2026 Nelson (VA) deep pass (seed_new/nelson-va-deep.json, 51 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Arrington (Nelson County), Nelson County Pantry, Heritage Center Food Pantry, Oak Hill Baptist Church Food Pantry, Rockfish Gap Food Pantry - Emmanuel Bread Fund, Grace Episcopal Church - Blessings Pantry, Grace Episcopal Church and Candlelight Ministries - Drive-Thru Pantry and Lunch, Grace Episcopal Church - Thankful Thursday Meal, JABA Home Delivered Meals - Nelson County.
+- **clothing:** Unity in Community Clothes Closet, Treasure Chest Thrift Store - Rockfish Valley Community Center.
+- **shelter:** Homeless Information Line - Coordinated Entry, PACEM Cold Weather Shelter (Charlottesville), Nelson County Community Development Foundation - Home Repair and Rehab, Nelson County Community Development Foundation - Affordable Rentals, Piedmont Habitat for Humanity - Home Repairs.
+- **domestic_violence:** Shelter for Help in Emergency, Sexual Assault Resource Agency (SARA).
+- **mental_health:** Region Ten Nelson Counseling Center, Region Ten - 24-Hour Crisis and Emergency Services, The Women's Initiative.
+- **addiction:** Region Ten Nelson Counseling Center - Substance Use Services.
+- **medical:** Nelson County Health Department, Blue Ridge Medical Center, Blue Ridge Medical Center - Dental.
+- **utility_help:** Nelson County Social Services - Energy Assistance.
+- **childcare:** Nelson County Social Services - Child Day Care Subsidies, Nelson County Public Schools - VPI Preschool.
+- **education:** Nelson Memorial Library, TJACE @ PVCC - Nelson County, Literacy Volunteers of Nelson County.
+- **legal_aid:** Legal Aid Justice Center - Charlottesville.
+- **transport:** JAUNT - Nelson County Curb-to-Curb and Lovingston Commuter, PATH Transportation Assistance Fund.
+- **jobs:** Virginia Career Works - Piedmont, Virginia DARS - Charlottesville DRS Office.
+- **financial_help:** Nelson County Social Services, Nelson County Community Development Foundation - First-Time Homeownership, Unity in Community Outreach Ministry - Financial Assistance.
+- **home_health:** Nelson County Social Services - Companion Care, Hospice of the Piedmont, Blue Ridge Respite.
+- **other:** Region Ten Nelson - Developmental Disability Case Management, JABA Cecilia Epps Community Senior Center, JABA Senior Helpline - Jefferson Area Board for Aging, Unity in Community Outreach Ministry - Household Items and Furniture, Central Virginia Farm Workers Initiative, Independence Resource Center, Arc of the Piedmont - Nelson Day Support, OAR Jefferson Area Community Corrections, American Legion Post 17 - Veterans Service Officer.
