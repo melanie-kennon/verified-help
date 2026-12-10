@@ -1477,3 +1477,26 @@ Gaps/conflicts:
 - No 429s encountered.
 Existing row edits needed: none (no prior Prince Edward rows).
 Validation: JSON/schema keys match russell, categories/audiences valid, DV hide_address=1/address blank/phone present, no SAMHSA in mental_health, unique (name,phone,county), dates 2026-12-10.
+
+## Scott (VA) deep pass (Dec 10, 2026) — 0 → 53 entries; what is still missing or flagged
+
+Count: 53 rows in seed_new/scott-va-deep.json, county exactly "Scott", state VA, all verified 2026-12-10. No existing Scott rows were in seed_resources.json.
+
+Category counts: food 7, medical 5, shelter 5, education 5, other 5, mental_health 4, home_health 4, financial_help 3, utility_help 3, childcare 3, addiction 3, jobs 2, domestic_violence 1, clothing 1, transport 1, legal_aid 1. All 16 categories covered.
+
+Sources summary: official org/government first — Virginia DSS/DHCD/DMAS/DARS/DOE/DVS/VDH LENOWISCO, Virginia Workforce Connection, AppCAA Scott County page (opened), MEOC, Clinch River Health Services, Health Wagon, Frontier Health, SVLAS, MECC, Feeding Southwest Virginia (opened); 211 Virginia / VirginiaNavigator / SeniorNavigator for FCSS, DDC, RACE1, schools, Junction Center; VADOC District 18 directory for Joy in Recovery (address withheld, hide_address 1 — not clearly a public visitor address); Affordable Housing Online for housing authority programs (HUD contact report corroborated address/phone).
+
+Key coverage: DSS + energy + child care subsidy; health dept + WIC (Scott WIC line (276) 386-8008); Frontier/PD1 clinic, 24/7 crisis (Scott hotline (276) 225-0976), prevention, Project LINK, ReVIDA Duffield OBAT; Hope House DV (1-888-250-4325, no address); FCSS shelter + central intake (DHCD LENOWISCO contact), Scott housing authority; AppCAA financial/weatherization/Neighbor to Neighbor/housing counseling/VITA/CHORE/Imagination Library/hygiene/Christmas Cart/New Eyes; SCMA, HOPE Duffield, DDC pantries + Feeding SWVA; Clinch River medical + behavioral, Health Wagon, Pharmacy Connect; MEOC AAA/meals x2/transit/PACE/personal care/Healthy Families/CAC; legal aid, SWVA Works, DARS, RACE1, schools, Shoemaker Head Start/Pre-K, library, MECC, DVS veterans, Junction Center.
+
+Gaps/conflicts/unverifiable:
+- No in-county hospital verified, and Norton Community Hospital was NOT rowed: its navigator service area lists Norton/Wise only, so Scott service was not source-verified. No general homeless shelter in Scott itself — FCSS Norton (source-verified Scott) carries it. No Habitat affiliate serving Scott verified.
+- Clothing thinnest: only AppCAA Christmas Cart rowed. A Gate City private thrift place listing was dropped — no operator/nonprofit/assistance program verified.
+- Home health/hospice: no Scott-serving skilled agency/hospice verified from an official source (Amedisys Abingdon listing did not include Scott); MEOC PACE/personal care, AppCAA CHORE and DDC Caring carry home_health.
+- Conflicts (value used): DSS Suite 101 (state DSS) vs 211 Suite 204; Frontier 1006 U.S. Hwy 23 N (Frontier directory) vs 211 "South"; Clinch River (276) 386-5003 (official site) vs 211 (276) 467-2201; Mountain Empire Transit free demand-response (MEOC current) vs 211 old fares; METGo! zones do NOT include Scott; SCMA hours conflicted (Tue closing) so hours left blank/call; FCSS 701 Kentucky Ave (shelter/intake sources) vs 5668 Freedom Blvd on some 211 program rows; AppCAA Christmas Cart page phone appeared as a likely typo, main number used; Hope House office (276) 386-1373 (211/Action Alliance) vs VADOC outreach (276) 386-1313 — hotline 1-888-250-4325 rowed. This current 211/Action Alliance verification supersedes GAPS.md's earlier "old sources only" Hope House note for Scott (Wise row decision unchanged).
+- SWVA Works Scott County: Virginia Workforce Connection lists city Saint Charles, call for appointment, no street address — rowed that way; a secondary CareerOneStop mirror showed a Gate City address, not used.
+- Addington Hall (Duffield PD1) not rowed — only old budget/place listings, current program unverified. Scott County hospital/Ballad Gate City clinic not verified current.
+- No 429s encountered.
+
+Existing row edits needed: none made; none required in seed (no prior Scott rows). Coordinator may want to note in GAPS.md that Hope House is now current-211 verified for Scott/Lee.
+
+Validation: JSON parses; schema keys identical to russell-va-deep.json; categories/audiences in config.py; DV address "" hide_address 1 with hotline; unique (name,phone,county); no SAMHSA in mental_health; every source has name + tool-returned URL.

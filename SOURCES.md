@@ -1131,3 +1131,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Prince Edward County Department of Social Services.
 - **home_health:** Centra Home Health - Farmville, Centra Hospice - Farmville, Home Recovery Home Health - Farmville.
 - **other:** Crossroads Community Services Board - Case Management, Piedmont Senior Resources Area Agency on Aging, Pregnancy Support Center of Southside Virginia, Virginia Department of Veterans Services - Farmville Appointments, Infant and Toddler Connection - Longwood University.
+
+## Dec 10, 2026 Scott (VA) deep pass (seed_new/scott-va-deep.json, 53 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Scott County Health Department, Scott County Ministerial Association Food Pantry, HOPE Christian Ministries - Duffield Food Pantry, Dungannon Development Commission - Food Pantry, Feeding Southwest Virginia - Abingdon Distribution Center and Hunger & Help Line, Mountain Empire Older Citizens - Home Delivered Meals, Mountain Empire Older Citizens - Congregate Nutrition Program.
+- **clothing:** AppCAA - Scott County Christmas Cart.
+- **shelter:** Family Crisis Support Services - Temporary Emergency Shelter, Family Crisis Support Services - Homelessness Prevention and Central Intake, Scott County Redevelopment and Housing Authority, AppCAA - Housing Counseling Program, Dungannon Development Commission - Project Help Home Repair.
+- **domestic_violence:** Hope House of Scott County.
+- **mental_health:** Frontier Health - Scott County Behavioral Health, Planning District One Behavioral Health Services - Emergency Services, Planning District One Behavioral Health Services - Prevention Services, Clinch River Health Services - Behavioral Health Office.
+- **addiction:** Frontier Health - Project LINK Scott County, ReVIDA Recovery Centers - Duffield, Joy in Recovery.
+- **medical:** Scott County Health Department - LENOWISCO Health District, AppCAA - New Eyes for the Needy, Clinch River Health Services, The Health Wagon, Pharmacy Connect of Southwest Virginia (MEOC).
+- **utility_help:** Scott County Department of Social Services - Energy Assistance Program, AppCAA - Weatherization Assistance Program, AppCAA - Neighbor to Neighbor Utility Assistance.
+- **childcare:** Scott County Department of Social Services - Child Care Subsidy, Healthy Families Southwest Virginia (MEOC), Shoemaker Elementary School - Pre-K, Head Start and Early Head Start.
+- **education:** AppCAA - Dolly Parton's Imagination Library (Scott County), Regional Adult & Career Education of Lee, Scott, Wise & Norton Public Schools, Scott County Public Schools, Scott County Public Library - Lonesome Pine Regional Library, Mountain Empire Community College.
+- **legal_aid:** Southwest Virginia Legal Aid Society - Castlewood Field Office and Centralized Intake.
+- **transport:** Mountain Empire Transit.
+- **jobs:** SWVA Works - Scott County, Virginia DARS - Division of Rehabilitative Services, Norton Office.
+- **financial_help:** Scott County Department of Social Services, Appalachian Community Action and Development Agency (AppCAA) - Financial Opportunities Center, AppCAA - Tax Preparation Service (VITA).
+- **home_health:** AppCAA - CHORE Program, Dungannon Development Commission - DDC Caring In-Home Assistance, Mountain Empire PACE, Mountain Empire Older Citizens - Personal Care Services.
+- **other:** AppCAA - Scott County Hygiene Voucher Program, Mountain Empire Older Citizens (MEOC) - Area Agency on Aging, Southwest Virginia Children's Advocacy Center (MEOC), Virginia Department of Veterans Services - Big Stone Gap Office, Junction Center for Independent Living.
