@@ -742,3 +742,8 @@ A county pass is NOT complete with only the major organizations and main numbers
 
 - **No verified general homeless shelter inside Pender County** — shelter coverage is regional (Cape Fear Coordinated Entry, Salvation Army Center of Hope and Family Promise in Wilmington) plus county housing vouchers and WARM NC repairs.
 - **The old NCWorks Career Center at 904-A S Walker St, Burgaw is permanently closed** — the current Access Point (110 W Wilmington St) was rowed. Head Start sites, standalone literacy and Vocational Rehabilitation serving Pender stayed unverified after a 429 cutoff; addiction and legal aid have nothing verifiable beyond the already-listed Coastal Horizons and Legal Aid of NC Wilmington rows. The National DV Hotline and NC 211 county copies were not re-rowed where the national entries already cover them (the Pender NC 211 row was kept — earlier waves rowed NC 211 for a few counties; the DV hotline was not).
+
+## Beaufort County deep pass (Dec 10, 2026) — 12 → 65 entries; what is still missing or flagged
+
+- **Agape Community Health Center's Aurora site ('coming soon') and Carolina Avenue, Washington site (opening 2026)** appear in HRSA listings but are not open per Agape's own site — not rowed; only the main Washington FQHC is listed.
+- **Washington Housing Authority's public housing and Section 8 waiting lists were reported closed as of late 2026** — the organization is operating; the row flags the closed lists. Addiction is thin beyond the already-listed PORT/Agape services (AA Beaufort County Group and NA Down East Area rows only). DV: Ruth's House (already listed) remains the only verifiable county DV provider.
