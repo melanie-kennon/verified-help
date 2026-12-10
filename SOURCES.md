@@ -2744,3 +2744,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Haven of Rest Rescue Mission, Salvation Army Stringer Emergency Lodge, Family Promise of Anderson County, Anderson Housing Authority, Habitat for Humanity of Anderson County.
 - **transport:** Electric City Transit, Senior Solutions / Meals on Wheels Upstate SC - Transportation, Clemson Area Transit - Pendleton Route.
 - **utility_help:** SHARE - Anderson Office, Salvation Army Anderson - Utility Assistance.
+
+
+## Dec 10, 2026 Beaufort (SC) deep pass (seed_new/beaufort-sc-deep.json, 52 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Nexus Care of Beaufort County - Bluffton Office, Bridge House of Beaufort.
+- **childcare:** Beaufort County First Steps SC, Beaufort-Jasper EOC Head Start and Early Head Start, Boys & Girls Clubs of the Lowcountry - Bluffton.
+- **clothing:** Bluffton Self Help - Clothing Closet, Palmetto Goodwill - Bluffton Store, The Church Mouse Thrift Shop.
+- **domestic_violence:** Hopeful Horizons - Sexual Assault Services.
+- **education:** Technical College of the Lowcountry - Beaufort Mather Campus, Technical College of the Lowcountry - New River Campus, Beaufort County Adult Education SC, Beaufort County SC Library - Beaufort Branch.
+- **financial_help:** Bluffton Self Help - Emergency Financial Assistance.
+- **food:** The Salvation Army of the Lowcountry - Beaufort Food Pantry, Allen Chapel AME Church Food Pantry, Brick Baptist Church Food Pantry, Canaan Missionary Baptist Church Food Pantry, Community Bible Church Food Pantry - Beaufort SC, St. Francis Center Food Pantry, Bluffton Community Kitchen, Church of the Cross Food Pantry - Bluffton, Sandalwood Community Pantry, Meals on Wheels in Bluffton-Hilton Head.
+- **home_health:** Amedisys Home Health Care - Bluffton, Home Sweet Home In-Home Care Services.
+- **jobs:** SC Vocational Rehabilitation - Beaufort Area Office, Palmetto Goodwill Career Opportunity Center - Beaufort SC.
+- **legal_aid:** Lowcountry Legal Volunteers, South Carolina Legal Services - Beaufort County Intake.
+- **medical:** SC DPH - Beaufort County Health Department SC, Port Royal Medical Center, Sheldon Medical Center, St. Helena Medical Center, Good Neighbor Medical Clinic - Beaufort SC, Bluffton Jasper Volunteers in Medicine, Volunteers In Medicine Clinic - Hilton Head Island, Beaufort Memorial Hospital.
+- **mental_health:** Coastal Empire Community Mental Health Center - Beaufort Clinic, Coastal Empire Community Mental Health Center - Hilton Head Clinic, NAMI Lowcountry.
+- **other:** Beaufort County SC Veterans Affairs Office, Lowcountry Area Agency on Aging, Beaufort County SC Disabilities and Special Needs, Child Abuse Prevention Association - Beaufort SC.
+- **shelter:** Family Promise of Beaufort County, Beaufort Housing Authority - SC, Habitat for Humanity of the Lowcountry - Homeownership.
+- **transport:** Palmetto Breeze - Lowcountry Regional Transportation Authority, Lowcountry Outreach - Angel Rides.
+- **utility_help:** Beaufort-Jasper EOC - LIHEAP, Deep Well Project - Rent and Utility Help.

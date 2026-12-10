@@ -4160,3 +4160,8 @@ No general adult homeless shelter physically in Lexington County verified (Trans
 ## Anderson (SC) deep pass (Dec 10, 2026) — 4 → 65 entries; what is still missing or flagged
 
 61 new + 4 existing = 65, all 16. Second Harvest 4-21-26 pantry list small layer; SC DSS/DPH/DMH/HUD/VA/DEW/GetCare/ACOG/SHARE official. Pantry phone differences from older guides—2026 used, live recheck advised. PERC 864-845-5535 serves northern Anderson; Clemson Community Care western Anderson call-confirm. SC Works moved Pearman Dairy. Gaps addiction thin, no in-county SCLS office, clothing mostly thrift. Excluded Salvation Army Clemson Blvd permanently closed, AnMed Wellspring, Red Cross conflicts, stale shelters.
+
+
+## Beaufort (SC) deep pass (Dec 10, 2026) — 8 → 60 entries; what is still missing or flagged
+
+52 new + 8 existing = 60, all 16. Beaufort NC collisions avoided by SC disambiguation. No verified general year-round single-adult shelter; Family Promise families-only. Lighthouse Mission possibly temporarily closed and Streets of America excluded. Existing HELP of Beaufort likely stale (not edited): Second Helpings 1600 Ribaut Rd Port Royal 29935 vs seed 502 Charles. Habitat application closed Mar 2026 stated. Conflicts documented in research; omitted Hilton Head hospital conflicts, NHC, Literacy Center, Port Royal Boys & Girls Club apparent closure.
