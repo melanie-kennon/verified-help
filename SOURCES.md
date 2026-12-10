@@ -2199,3 +2199,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Alleghany Highlands Community Services - Permanent Supportive Housing, Covington Redevelopment and Housing Authority, Dolly Ann Apartments - Community Housing Partners, City of Roanoke Central Intake - Coordinated Entry.
 - **transport:** Local Office on Aging - Vital Transportation Covington, RADAR Mountain Express.
 - **utility_help:** Alleghany-Covington Department of Social Services - Energy Assistance, Salvation Army Covington - Dominion EnergyShare, TAP Weatherization Assistance Program - Covington.
+
+
+## Dec 10, 2026 Emporia (VA) deep pass (seed_new/emporia-va-deep.json, 53 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Greater Reach Community Services Board - Substance Use Services.
+- **childcare:** Greensville/Emporia Department of Social Services - Child Care Subsidy, The Improvement Association Greensville Head Start, The Improvement Association Child Development Center, Family YMCA of Emporia-Greensville Child Care Center, Mrs. Joan Green Family Day Home.
+- **clothing:** Elnora Jarrell Worship Center - Clothes Closet, Samaritan Thrift Store.
+- **domestic_violence:** Family Violence Sexual Assault Unit.
+- **education:** Greensville County Public Schools, Southside Virginia Community College - Southside Virginia Education Center, Southside Programs for Adult Continuing Education (SPACE), Richardson Memorial Library (Meherrin Regional Library), Virginia Cooperative Extension Greensville/Emporia.
+- **financial_help:** Greensville/Emporia Department of Social Services, Greensville/Emporia Department of Social Services - Emergency Assistance, The Salvation Army - Greensville Service Unit.
+- **food:** Greensville/Emporia Department of Social Services - SNAP, Samaritan Helping Hands Home - Soup Kitchen, El Shaddai Ministry, Elnora Jarrell Worship Center, Greensville Elementary School - Free School Food Market, Feed More, Greensville/Emporia Health Department - WIC, Crater District Area Agency on Aging - Home Delivered Meals.
+- **home_health:** Adoration Home Health - Emporia, Care Advantage Home Care - Emporia, Crater Community Hospice.
+- **jobs:** Greensville/Emporia Department of Social Services - VIEW Employment Services, Virginia Career Works - Emporia Center, Crater Regional Workforce Development Board, Virginia DARS - DRS Petersburg Office.
+- **legal_aid:** Virginia Legal Aid Society - Suffolk Office.
+- **medical:** Greensville/Emporia Health Department, Bon Secours Southern Virginia Medical Center, Emporia Medical Center (Southern Dominion Health System), Emporia VA Clinic.
+- **mental_health:** Greater Reach CSB - Emporia-Greensville Counseling Services, Greater Reach Community Services Board - 24-Hour Crisis Line, Greater Reach CSB - Specialized Children's Services.
+- **other:** Crater District Area Agency on Aging, Emporia/Greensville Senior Center, Virginia Department of Veterans Services - Emporia Office, The Improvement Association, Crater District Satellite Center for Independent Living.
+- **shelter:** project:HOMES - Essential Home and Accessibility Repair, St. Joseph's Villa - Housing Resource Center in Petersburg, Trinity Woods, Emporia Greensville Habitat.
+- **transport:** Greensville Emporia Transit (GET).
+- **utility_help:** Greensville/Emporia Department of Social Services - Energy Assistance, Greensville/Emporia Department of Social Services - EnergyShare, project:HOMES - Weatherization.

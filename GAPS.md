@@ -3279,3 +3279,43 @@ Alleghany VA rows were leads only; every row independently re-verified in curren
 
 ## 429s
 None.
+
+
+## Emporia (VA) deep pass (Dec 10, 2026) — 0 → 53 entries; what is still missing or flagged
+
+# Emporia independent city, VA — wave 19 notes (2026-12-10)
+
+Count: 53 rows. Categories: food 8, childcare 5, other 5, education 5, jobs 4, medical 4, shelter 4, financial_help 3, utility_help 3, mental_health 3, home_health 3, clothing 2, addiction 1, domestic_violence 1, transport 1, legal_aid 1. All 16 allowed categories covered.
+
+No pre-existing county="Emporia" rows in seed_resources.json or seed_new; no (name,phone,county) collisions. Greensville rows used as leads only; current sources independently checked (DSS/SeniorNavigator/211, Oct 22 2025 Greensville/Emporia DSS food release, VDH, Bon Secours, Greater Reach, DOE VQB5/DOE adult ed, SVCC, DARS, DHCD, Dominion Oct 2026, St. Joseph's Villa, etc.). No national hotlines, no service_zips invented (all blank).
+
+## Gaps
+- No verified general homeless shelter physically in Emporia found; shelter = St. Joseph's Villa Housing Resource Center (explicitly serves Emporia), Trinity Woods senior Section 8, Habitat, project:HOMES EHARP.
+- Addiction thin: only Greater Reach substance use verified for Emporia. Jackson-Feild (Jarratt adolescent residential) excluded — regional/private, not explicitly Emporia-serving in sources checked.
+- Clothing thin: Elnora Jarrell clothes closet + Samaritan Thrift.
+- Legal aid is regional Suffolk office explicitly including Emporia City; no local office.
+- Dental lead (Roger A. Palmer Jr DDS) not independently re-verified this pass — omitted rather than padded.
+- Southside Outreach housing counseling omitted: source said Greensville, not explicitly Emporia.
+
+## Closed / excluded
+- Virginia Employment Commission at 1300 Greensville County Circle Room 105 listed Permanently Closed in place listing — used current 321 Halifax Street American Job Center instead.
+- One-day Community Food Distribution (Nov 21, 2025, Bon Secours) excluded as past/one-off.
+- Phoneless leads excluded unless a real phone was found elsewhere (El Shaddai and school food market phones found via place/school listings; schedules from DSS release).
+
+## Conflicts (flagged, chosen source noted)
+- Samaritan soup kitchen: DSS Oct 2025 = 405 North Main, 434-336-1104, Mon-Fri 11-12 (used); older VA DOC = 301 Atlantic, (434) 634-2905 (that number/address matches Samaritan Thrift Store).
+- Job Center phone: 211/Virginia Works local = (434) 637-5233 (used); CareerOneStop = 434-634-2326. Virginia Works page also misprints ZIP 23874; 23847 used from 211/CareerOneStop.
+- YMCA childcare: VQB5 = 434-348-9622 (used); old DSS inspections show (757) 348-9622.
+- Greensville Head Start: agency 434-634-2490 used; DSS inspection shows (434) 336-0907 (also elementary school number).
+- Senior Center hours: SeniorNavigator "several days, usually 10am-2pm" vs place listing Mon-Fri 9-6 — hours left in description as SeniorNavigator wording, hours field blank.
+- Legal Aid Suffolk address 155 East Washington (SeniorNavigator, used) vs older DOC 2480 Pruden Blvd.
+- Care Advantage 317 N Main (used) vs another listing 320 S Main, same phone.
+
+## DV
+Family Violence Sexual Assault Unit only: address='', zip='', city='', hide_address=1, published phone (434) 348-0100, no shelter location (public office address seen in search deliberately not recorded).
+
+## 429
+None encountered.
+
+## Unverifiable / call-to-ask
+Many hours/eligibility/documents left blank or "call to ask" where not published; Habitat/thrift rows rest on place listings; Improvement Association street address omitted (PO Box only in navigator source; other sources conflict on street).
