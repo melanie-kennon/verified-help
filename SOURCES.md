@@ -3307,3 +3307,23 @@ Each entry's own `source` field in `seed_new/dillon-sc-deep.json` names its exac
 - **shelter:** Pee Dee Community Action Emergency Shelter Program - Dillon, SC, ECHO Eastern Carolina Housing Organization - serves Dillon County, SC, Housing and Community Redevelopment Authority of Marlboro County - serves Dillon County, SC, The Salvation Army Florence Emergency Shelter - serves Dillon County, SC.
 - **transport:** Pee Dee Regional Transportation Authority - Dillon County, SC.
 - **utility_help:** Pee Dee Community Action Partnership - Dillon, SC, Weatherization Assistance - Dillon County, SC.
+
+## Marlboro County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/marlboro-sc-deep.json` names its exact checked URL.
+
+- **addiction:** Trinity Behavioral Care - Marlboro County.
+- **childcare:** Marlboro County First Steps, CMEOC Head Start - Blenheim, CMEOC Head Start - McColl.
+- **domestic_violence:** Pee Dee Coalition Against Domestic and Sexual Assault - Marlboro County, SC.
+- **education:** Marlboro County Adult Education, Northeastern Technical College Marlboro Campus - Bennettsville, Marian Wright Edelman Public Library - Bennettsville, Clemson Extension - Marlboro County, Marlboro County School District.
+- **financial_help:** Salvation Army Florence Corps - serves Marlboro County, SC, Community Development Corporation of Marlboro County, USDA Rural Development Florence Area Office - serves Marlboro County, SC, Social Security Administration - Bennettsville.
+- **food:** Harvest Hope Food Bank Pee Dee - serves Marlboro County, SC, Ebenezer UMC Outreach - Bennettsville, Level Green UMC Food Pantry - Bennettsville, Word of Life Christian Center Ministries - Bennettsville, Senior Box at Grace Temple Fellowship Church - Wallace, Community Kitchen of Bennettsville, Bread of Life Food Pantry - Bennettsville, Wallace Family Life Center.
+- **home_health:** Hospice of Scotland County - Bennettsville.
+- **jobs:** SC Vocational Rehabilitation - Marlboro Area Office and Training Center.
+- **legal_aid:** South Carolina Legal Services Florence Office - serves Marlboro County, SC, Marlboro County Public Defender - Bennettsville.
+- **medical:** CareSouth Carolina Bennettsville Center, CareSouth Carolina Bennettsville Pediatric Center, CareSouth Carolina Bennettsville Women's Center, CareSouth Carolina McColl Center, CSC Community Pharmacy - Bennettsville, CSC Community Pharmacy - McColl, Marlboro County Health Department and WIC, McLeod Health Cheraw - serves Marlboro County, SC.
+- **mental_health:** Tri-County Community Mental Health Center - Marlboro Clinic, SC Mobile Crisis - Marlboro County, SC.
+- **other:** SC 211 - Marlboro County, SC, Durant Children's Center Hartsville - serves Marlboro County, SC, Man 2 Man Fatherhood Initiative - Bennettsville, Marlboro County Council on Aging, Vantage Point Pee Dee Area Agency on Aging - serves Marlboro County, SC, Marlboro County Disabilities and Special Needs Board, Marlboro County Veterans Affairs, SC Department of Juvenile Justice - Marlboro County, SC Probation, Parole and Pardon Services - Marlboro County, Humane Society of Marlboro County, Marlboro County Emergency Management, American Red Cross Florence Service Center - serves Marlboro County, SC, Nora's Caring Companions Adult Day Care Center - Bennettsville.
+- **shelter:** Housing Authority of Bennettsville, Marlboro County Housing and Redevelopment Authority - Clio, Eastern Carolina Housing Organization (ECHO) - Marlboro County Access, ECHO Supportive Services for Veteran Families - Marlboro County, SC.
+- **transport:** Pee Dee Regional Transportation Authority - serves Marlboro County, SC.
+- **utility_help:** Chesterfield-Marlboro Economic Opportunity Council - Bennettsville.
