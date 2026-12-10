@@ -2587,3 +2587,12 @@ edits, no commit/push, no Turso.
 ### Gaps / conflicts / excluded
 - No year-round general shelter in-county; clothing thinnest; STAR only transport (CBBT toll omitted); Social Ministry phone directory-based; Salvation Army unit insufficient. Conflicts Cheriton hours, migrant Head Start/Riverside phones, ESCSB/Career Works addresses, Bayview. Closed: Nassawadox hospital, Bayview CHC/Franktown medical consolidated 2020.
 - **Collision check:** zero (name,phone,county) vs full seed incl Northampton NC and other seed_new; VA offices disambiguated. No 429.
+
+
+## Lunenburg (VA) deep pass (Dec 10, 2026) — 0 → 51 entries; what is still missing or flagged
+
+**Count:** 51; all 16: food 10, other 6, education 5, childcare 4, home_health/medical/mental_health/shelter/jobs 3 each, financial/utility/transport/legal 2 each, clothing/addiction/DV 1 each. Exact sources in JSON.
+### Key facts
+- Cornerstone FOCCUS pantry/clothing, Community Resource Services, Kenbridge UMC, People's Community Center, County Ministries, Healthy Food Boxes, STEPS Head Start, Greenglo, libraries, Victoria Place/Village Estates. Madeline's House via STEPS 1-866-297-1564 hidden.
+### Gaps / conflicts / excluded
+- No in-county general shelter/hospital; STEPS emergency housing and VCU Community Memorial are pathways. Salvation Army Victoria phone not in service and superseded Hope Community Services excluded; regional without explicit support excluded. Conflicts Cornerstone phone, CRS site/hours, VEC Farmville 221/223 Sunchase, Crossroads addresses. No 429; zero collisions.

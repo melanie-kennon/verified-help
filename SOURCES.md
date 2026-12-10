@@ -1695,3 +1695,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Northampton County Department of Social Services (Virginia), Accomack-Northampton Regional Housing Authority - Homeless Intervention Program, Northampton Social Ministry.
 - **home_health:** ESAAA/CAA - Home Healthcare and Personal Care, Riverside Home Health Eastern Shore, Riverside Shore Hospice.
 - **other:** Eastern Shore Habitat ReStore (Exmore), Eastern Shore Area Agency on Aging / Community Action Agency (ESAAA/CAA), Virginia Department of Veterans Services - Accomac Benefits Office, Eastern Shore Center for Independent Living (ESCIL), The Arc of the Eastern Shore, Northampton County Senior Outreach Program (Sheriff's Office).
+
+
+## Dec 10, 2026 Lunenburg (VA) deep pass (seed_new/lunenburg-va-deep.json, 51 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Lunenburg County Department of Social Services - SNAP, Cornerstone FOCCUS Food Pantry, Community Resource Services Food Pantry, Kenbridge United Methodist Church - Food Resource, People's Community Center - Food Resource, Piedmont Health District - Healthy Food Boxes (Lunenburg), Feed More, Lunenburg County Health Department - WIC, Piedmont Senior Resources - Home-Delivered Meals, Piedmont Senior Resources - Friendship Cafe, Lunenburg Senior Center.
+- **clothing:** Cornerstone Food Pantry - Clothing and School Supplies.
+- **shelter:** STEPS, Inc. - Housing Initiatives and Emergency Homeless Housing, Victoria Place Apartments, Village Estates.
+- **domestic_violence:** Madeline's House (STEPS, Inc.).
+- **mental_health:** Southern Dominion Health System - Counseling and Behavioral Health, Lunenburg, Crossroads Community Services Board - Lunenburg Clinic, Crossroads Community Services Board - Emergency/Crisis Intervention.
+- **addiction:** Crossroads Community Services Board - Substance Use Counseling, Lunenburg.
+- **medical:** Lunenburg County Health Department, Lunenburg Medical Center (Southern Dominion Health System), VCU Health Community Memorial Hospital.
+- **utility_help:** Lunenburg County Department of Social Services - Energy Assistance, Community Housing Partners - Weatherization (Lunenburg).
+- **childcare:** Lunenburg County Department of Social Services - Child Care Assistance, STEPS Head Start - Lunenburg, Lunenburg County Public Schools - Preschool, Greenglo Child Care Center.
+- **education:** Southside Virginia Community College - Adult Education, Southside Virginia Community College - John H. Daniel Campus and Workforce Development, Lunenburg County Public Schools, Ripberger Public Library, Victoria Public Library.
+- **legal_aid:** Piedmont Senior Resources - Legal Services for Seniors, Virginia Legal Aid Society - Farmville Office.
+- **transport:** Piedmont Senior Resources - Non-Emergency Medical Transportation, Blackstone Area Bus System (BABS) - Town and County Transit.
+- **jobs:** STEPS, Inc. - Employment Services, Virginia Workforce Center - Farmville (Virginia Employment Commission), Virginia DARS Division of Rehabilitative Services - South Boston Office.
+- **financial_help:** Lunenburg County Department of Social Services, STEPS, Inc. - Whole Family Supportive Services.
+- **home_health:** Lunenburg County Social Services - Companion/Homemaker Services, VCU Health Community Memorial Hospital - Home Health and Hospice, Piedmont Senior Resources - In-Home and Personal Care Aide Services.
+- **other:** Lunenburg County Ministries, Crossroads Community Services Board - Developmental Disability Services, Crossroads Community Services Board - Veteran Peer Specialist, Piedmont Senior Resources Area Agency on Aging, Virginia Department of Veterans Services - South Hill Office, Virginia Cooperative Extension - Lunenburg County.
