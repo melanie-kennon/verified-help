@@ -3288,3 +3288,22 @@ Each entry's own `source` field in `seed_new/jasper-sc-deep.json` names its exac
 - **shelter:** Family Promise of the Lowcountry - serves Jasper County, SC, Lowcountry Continuum of Care Homeless Connection Line - serves Jasper County, SC, South Carolina Regional Housing Authority No. 3 - serves Jasper County, SC, Habitat for Humanity of the Lowcountry - serves Jasper County, SC.
 - **transport:** Palmetto Breeze Transit - serves Jasper County, SC.
 - **utility_help:** Beaufort-Jasper Economic Opportunity Commission - Jasper Office.
+
+## Dillon County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/dillon-sc-deep.json` names its exact checked URL.
+
+- **addiction:** Trinity Behavioral Care - Dillon County, SC, CARPS SC - Dillon, SC.
+- **childcare:** Dillon County First Steps, Whittaker Head Start - Little Rock, SC.
+- **domestic_violence:** Pee Dee Coalition Against Domestic and Sexual Assault - Dillon County, SC.
+- **education:** Dillon Adult Education, Northeastern Technical College Dillon Campus.
+- **financial_help:** ECHO SSVF Veteran Services - serves Dillon County, SC.
+- **food:** Johnson Foundation - Dillon, SC, Manning Baptist - Dillon, SC, Outreach Family Fellowship - Dillon, SC, Vision Educational Center - Dillon, SC, Hamer Church of God - Hamer, SC, Serenity House (Saving Grace Temple) - Dillon, SC, Harvest Hope Food Bank Pee Dee - serves Dillon County, SC.
+- **jobs:** SC Vocational Rehabilitation - Dillon, SC.
+- **legal_aid:** South Carolina Legal Services Florence Office - serves Dillon County, SC, Dillon County Public Defender (4th Circuit).
+- **medical:** Dillon County Health Department / WIC Office, CareSouth Carolina - Dillon, SC, CareSouth Carolina Latta Center, CareSouth Carolina Community Pharmacy - Latta, SC, CareSouth Carolina Lake View Center, McLeod Dillon, The Pregnancy Center of Dillon County, Florence VA Clinic - serves Dillon County area, SC.
+- **mental_health:** Tri-County Community Mental Health Center - Dillon Clinic, SC Mobile Crisis - serves Dillon County, SC.
+- **other:** The CARE House of the Pee Dee - serves Dillon County, SC, Man 2 Man Fatherhood Initiative - Dillon County, SC, Dillon County Council on Aging, Pee Dee / Vantage Point Area Agency on Aging - serves Dillon County, SC, Marion/Dillon DSN Board, Dillon County Library System Main - Dillon, SC, Sadie Carmichael Branch Library - Lake View, SC, Latta Branch Library - Latta, SC, SC Probation, Parole and Pardon Services - Dillon County, SC Department of Juvenile Justice - Dillon County, Dillon County Veterans Affairs, SC 211 - serves Dillon County, SC, American Red Cross Eastern SC Florence Service Center - serves Dillon County, SC, Dillon County Emergency Management, Dillon County Animal Shelter / Animal Control.
+- **shelter:** Pee Dee Community Action Emergency Shelter Program - Dillon, SC, ECHO Eastern Carolina Housing Organization - serves Dillon County, SC, Housing and Community Redevelopment Authority of Marlboro County - serves Dillon County, SC, The Salvation Army Florence Emergency Shelter - serves Dillon County, SC.
+- **transport:** Pee Dee Regional Transportation Authority - Dillon County, SC.
+- **utility_help:** Pee Dee Community Action Partnership - Dillon, SC, Weatherization Assistance - Dillon County, SC.
