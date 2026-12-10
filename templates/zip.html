@@ -2,7 +2,9 @@
 {% block title %}Help for ZIP {{ zip_code }} — Verified Aid{% endblock %}
 {% block content %}
 <h1>Help for ZIP {{ zip_code }}</h1>
-<p>Every listing that serves this ZIP code, in order: first the listings that serve this ZIP itself, then the rest of the county, then help lines that work anywhere. A listing only claims a ZIP when its own published source states it.</p>
+<p>Every listing that serves this ZIP code, in order: first the listings that serve this ZIP itself, then the rest of the county, then nearby counties linked in the directory's own data by shared ZIP codes and published service areas, then help lines that work anywhere. A listing only claims a ZIP when its own published source states it. This is ZIP order, not a distance claim.</p>
+<p><a class="btn btn-primary" href="{{ url_for('right_now', zip=zip_code) }}">Real help right now for {{ zip_code }}</a></p>
+{% if unknown_hours_excluded %}<p class="alert alert-warning">The open-now filter set aside {{ unknown_hours_excluded }} listings with unpublished or unreadable hours. Unknown is not closed.</p>{% endif %}
 {% include "_help_type_filter.html" %}
 {% if total %}
   <p>{{ total }} {{ 'listing' if total == 1 else 'listings' }}.</p>
@@ -15,6 +17,12 @@
   {% if area %}
   <h2 class="mt-4">{{ middle_label }}</h2>
   {% for r in area %}
+    {% include "_resource_card.html" %}
+  {% endfor %}
+  {% endif %}
+  {% if nearby_rows %}
+  <h2 class="mt-4">Nearby counties</h2>
+  {% for r in nearby_rows %}
     {% include "_resource_card.html" %}
   {% endfor %}
   {% endif %}

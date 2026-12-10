@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Situations — Verified Aid{% endblock %}
+{% block content %}
+<h1>What do I do right now?</h1>
+<p>Pick the situation, then a ZIP or county. Each page gives the first call, backups, tonight, tomorrow, and a printable handout — from real verified listings, never invented ones.</p>
+<p class="alert alert-warning">{{ disclaimer }}</p>
+<div class="row">
+{% for slug, sit in situations.items() %}
+<div class="col-md-6 mb-3"><div class="card h-100"><div class="card-body">
+  <h2 class="h5"><a href="{{ url_for('situation_detail', slug=slug, zip=zip_code, state=state, county=county) }}">{{ sit.title }}</a></h2>
+  <p class="mb-1">{{ sit.summary }}</p><p class="text-muted mb-0">For: {{ sit.who }}</p>
+</div></div></div>
+{% endfor %}
+</div>
+{% endblock %}

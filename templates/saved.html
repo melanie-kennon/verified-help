@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Saved — Verified Aid{% endblock %}
+{% block content %}
+<h1>Saved</h1>
+<p class="text-muted">Your listings and searches only. Verified Aid never stores client information — do not put a client's name in a saved search.</p>
+<h2>Saved listings</h2>
+{% for r in favorites %}{% include "_compact_card.html" %}{% else %}<p>None yet. Open a listing and save it.</p>{% endfor %}
+<h2 class="mt-4">Saved searches</h2>
+{% for s in searches %}
+<p><a href="{{ url_for('search') }}?{{ s.query_string }}"><strong>{{ s.name }}</strong></a>
+<form method="post" action="{{ url_for('delete_saved_search', search_id=s.id) }}" class="d-inline"><button class="btn btn-sm btn-outline-secondary" type="submit">Delete</button></form></p>
+{% else %}<p>None yet. Run a search and save it from the results page.</p>{% endfor %}
+<h2 class="mt-4">Recently viewed (this browser only)</h2>
+{% for r in recent %}{% include "_compact_card.html" %}{% else %}<p>Nothing viewed yet this session.</p>{% endfor %}
+{% endblock %}

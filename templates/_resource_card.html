@@ -5,6 +5,9 @@
       <span class="badge verified-badge ms-1">Verified</span>
       {% if r.is_national %}<span class="badge bg-secondary ms-1">Nationwide</span>{% endif %}
       {% if tier_labels is defined and tier_labels and tier_labels.get(r.id) %}<span class="badge bg-info text-dark ms-1">{{ tier_labels[r.id] }}</span>{% endif %}
+      {% if r.status == 'flagged' %}<span class="badge bg-warning text-dark ms-1">Re-check pending — call first</span>{% endif %}
+      {% if is_24_7(r) %}<span class="badge bg-success ms-1">24/7</span>{% endif %}
+      {% if is_winter(r) %}<span class="badge bg-primary ms-1">Winter / warming</span>{% endif %}
     </h5>
     <p class="mb-1"><strong>{{ category_name(r.category) }}</strong>
       &middot; {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}</p>
@@ -28,6 +31,11 @@
     {% elif r.category == 'domestic_violence' %}
       <p class="mb-1 text-muted">No street address is shown for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.</p>
     {% endif %}
-    {% if r.hours %}<p class="mb-0 text-muted">Hours: {{ r.hours }}</p>{% endif %}
+    {% if r.hours %}<p class="mb-1 text-muted">Hours: {{ r.hours }} — <strong>{{ open_label(r, when if when is defined and when else eastern_now) }}</strong></p>
+    {% else %}<p class="mb-1"><strong>Hours not published — call.</strong></p>{% endif %}
+    {% if r.last_intake %}<p class="mb-1">Last intake: {{ r.last_intake }}</p>{% endif %}
+    {% if r.after_hours_phone %}<p class="mb-1">After hours: {{ r.after_hours_phone }}</p>{% endif %}
+    {% if is_winter(r) or r.season_status %}<p class="mb-1"><strong>{{ season_label(r) or "Season not confirmed on this listing — call to confirm before sending anyone." }}</strong>{% if r.temp_threshold %} Temperature rule: {{ r.temp_threshold }}.{% endif %}</p>{% endif %}
+    {% if trust_label(r) %}<p class="mb-0 text-muted">{{ trust_label(r) }}{% if stale_days(r) is not none and stale_days(r) > 90 %} — <strong>older than 90 days, call first</strong>{% endif %}</p>{% endif %}
   </div>
 </div>

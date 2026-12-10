@@ -11,6 +11,9 @@
   {% endfor %}
 </ul>
 {% endif %}
+<p><a class="btn btn-primary" href="{{ url_for('right_now', state=state, county=county) }}">Real help right now</a>
+<a class="btn btn-outline-primary" href="{{ url_for('county_cheat_sheet', state=state, county=county) }}">Printable cheat sheet</a></p>
+{% if gaps %}<h2>What is not here</h2>{% include "_gaps.html" %}{% endif %}
 <h2>Help in {{ county }}</h2>
 {% include "_help_type_filter.html" %}
 {% if resources %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Ask for a correction — Verified Aid{% endblock %}
+{% block content %}
+<h1>Organizations: ask for a correction</h1>
+<p>If your organization's hours, phone, intake rules, winter season, or anything else has changed, tell us. Melanie reviews every request by hand and checks it against your published information before anything changes. This form shows no directory data, creates no account, and is not a claimed listing.</p>
+<p>Please do not include any client information.</p>
+<form method="post">
+  <div class="mb-3"><label class="form-label" for="organization">Organization</label><input class="form-control" id="organization" name="organization" required maxlength="200"></div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label" for="county">County</label><input class="form-control" id="county" name="county" maxlength="80"></div>
+    <div class="col-md-3 mb-3"><label class="form-label" for="state">State</label><input class="form-control" id="state" name="state" maxlength="2" placeholder="NC"></div>
+  </div>
+  <div class="mb-3"><label class="form-label" for="contact_email">Your work email</label><input class="form-control" type="email" id="contact_email" name="contact_email" maxlength="200"></div>
+  <div class="mb-3"><label class="form-label" for="correction">What should change?</label><textarea class="form-control" id="correction" name="correction" rows="5" required maxlength="3000"></textarea></div>
+  <div class="mb-3"><label class="form-label" for="source_url">Link to your published information</label><input class="form-control" type="url" id="source_url" name="source_url" maxlength="500"></div>
+  <div class="d-none"><label>Leave this empty <input name="website_hp"></label></div>
+  <button class="btn btn-primary" type="submit">Send the correction request</button>
+</form>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}{{ situation.title }} — Verified Aid{% endblock %}
+{% block content %}
+<h1>{{ situation.title }}</h1>
+<p>{{ situation.summary }}</p>
+<p class="text-muted">For: {{ situation.who }}</p>
+<p class="alert alert-warning">{{ disclaimer }}</p>
+<form method="get" class="card p-3 mb-4 border-primary">
+  {% set location_button = "Show the real listings here" %}
+  {% include "_location_fields.html" %}
+  <div class="row g-2 mt-1"><div class="col-md-4">
+    <label class="form-label" for="sit-at">Plan for another time (Eastern, optional)</label>
+    <input class="form-control" type="datetime-local" id="sit-at" name="at" value="{{ request.args.get('at','') }}">
+  </div></div>
+</form>
+{% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
+<h2>Tonight</h2>
+<ol>{% for step in situation.tonight %}<li>{{ step }}</li>{% endfor %}</ol>
+{% if found %}
+  {% set scope = found.scope %}
+  <h2 class="mt-4">First call — {{ label }}</h2>
+  {% if found.nothing %}<p><strong>No verified listing of this kind in this county or its linked counties in Verified Aid.</strong> Call <a href="tel:211">211</a> for a live specialist{% if slug in ('suicidal-teen',) %}, or 988 for a mental health crisis{% endif %}.</p>
+  {% else %}
+    {% if found.no_local_first %}<p class="alert alert-warning"><strong>No verified listing of this kind in this county itself.</strong> These are the nearest real options in linked counties, or nationwide lines.</p>{% endif %}
+    {% for r in found.first %}{% include "_compact_card.html" %}{% endfor %}
+  {% endif %}
+  <h2 class="mt-4">If the first place says no</h2>
+  {% for r in found.backups %}{% include "_compact_card.html" %}{% else %}<p>No verified backup listing here. Call <a href="tel:211">211</a>.</p>{% endfor %}
+  <h2 class="mt-4">Tomorrow</h2>
+  <ol>{% for step in situation.tomorrow %}<li>{{ step }}</li>{% endfor %}</ol>
+  {% for r in found.tomorrow %}{% include "_compact_card.html" %}{% endfor %}
+  <p class="mt-3">
+    <a class="btn btn-primary" href="{{ url_for('situation_handout', slug=slug, zip=zip_code, state=state, county=county) }}">Printable handout</a>
+    <a class="btn btn-outline-primary" href="{{ url_for('situation_handout', slug=slug, zip=zip_code, state=state, county=county, large=1) }}">Large print</a>
+  </p>
+{% else %}
+  <h2>Tomorrow</h2>
+  <ol>{% for step in situation.tomorrow %}<li>{{ step }}</li>{% endfor %}</ol>
+  <p>Pick a ZIP or county above to see the real listings, in order.</p>
+{% endif %}
+<p class="text-muted">{{ situation.notes }}</p>
+{% endblock %}
