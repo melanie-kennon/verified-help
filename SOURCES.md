@@ -2241,3 +2241,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Family Crisis Support Services - Planning District 1 Crisis Assistance, Norton Redevelopment and Housing Authority, Junction Center - Rental Assistance Vouchers, Commonwealth Catholic Charities - Norton.
 - **transport:** Mountain Empire Transit.
 - **utility_help:** Norton City DSS - Energy Assistance, AppCAA - Weatherization Assistance Program.
+
+
+## Dec 10, 2026 Albemarle (VA) deep pass (seed_new/albemarle-va-deep.json, 72 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Addiction Allies (Charlottesville), Addiction Recovery Systems (Charlottesville), UVA Office Based Opioid Treatment (OBOT) Clinic, Charlottesville Area Harm Reduction.
+- **childcare:** Albemarle County Bright Stars Preschool, Piedmont Family YMCA Jefferson School Early Learning Center, Child Health Partnership (CHIP), ReadyKids Healthy Families, Donor Diapers.
+- **clothing:** CVBA Clothing Center, Green Olive Tree Thrift Store, Crozet Cares Closet.
+- **domestic_violence:** Shelter for Help in Emergency (SHE), Sexual Assault Resource Agency (SARA Charlottesville).
+- **education:** Thomas Jefferson Adult Career Education (TJACE), Literacy Volunteers of Charlottesville/Albemarle, Sin Barreras, Piedmont Virginia Community College, Jefferson-Madison Regional Library - Central Branch, MACAA Project Discovery.
+- **financial_help:** Alliance for Interfaith Ministries (AIM), Love INC of Greater Charlottesville, Piedmont Housing Alliance Financial Opportunity Center and Housing Hub.
+- **food:** Emergency Food Network, Loaves and Fishes Food Pantry, Church of the Incarnation Food Pantry, St. Paul's Episcopal Church Food Pantry (Owensville), New Beginnings Christian Community Food Pantry, Buck Mountain Episcopal Church Food Pantry, Meals on Wheels of Charlottesville/Albemarle, JABA Home Delivered Meals, Charlottesville/Albemarle WIC.
+- **home_health:** Hospice of the Piedmont, Adoration Home Health - Charlottesville.
+- **jobs:** Virginia Career Works - Albemarle Center, UVA Pipelines and Pathways, WorkSource Enterprises.
+- **legal_aid:** Legal Aid Justice Center (Charlottesville), Central Virginia Legal Aid Society (Charlottesville), Albemarle County Victim/Witness Program.
+- **medical:** Charlottesville/Albemarle Health Department, Charlottesville Free Clinic, Central Virginia Health Services (Charlottesville), Planned Parenthood Charlottesville Health Center, Teen and Young Adult Health Center, UVA Medical Center, Sentara Martha Jefferson Hospital, LifeSpring (Charlottesville).
+- **mental_health:** On Our Own (Charlottesville), The Women's Initiative, NAMI Blue Ridge, ReadyKids Counseling, ReadyKids Teen Warmline.
+- **other:** Jefferson Area Board for Aging (JABA), Albemarle Housing Improvement Program (AHIP), International Rescue Committee - Charlottesville, Independence Resource Center, The Arc of the Piedmont, Virginia Department of Veterans Services (Charlottesville), OAR - Offender Aid and Restoration (Charlottesville).
+- **shelter:** Salvation Army Emergency Shelter (Charlottesville), The Haven, PACEM Cold Weather Shelter, Homeless Information Line (Charlottesville Area), MACAA Hope House, Albemarle County Housing Choice Vouchers.
+- **transport:** JAUNT Regional Public Transit, Charlottesville Area Transit (CAT), Community Bikes Cville.
+- **utility_help:** Albemarle County Emergency Relief Program (ACERP), Dominion EnergyShare (local intake), Start a Spark.

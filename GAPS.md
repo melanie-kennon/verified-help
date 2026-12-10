@@ -3345,3 +3345,29 @@ All 15 categories present: medical 6, childcare 5, food 4, shelter 4, other 4, e
 - No verified general homeless shelter bed in-city beyond the DHCD crisis-assistance contact and CCC homeless services (call to ask).
 - Clothing vouchers (Red Barn) rest on VirginiaNavigator; confirm live.
 - Spero Health and Groups Recover Together rows are location-level only; program/insurance details not stated.
+
+
+## Albemarle (VA) deep pass (Dec 10, 2026) — 3 → 75 entries; what is still missing or flagged
+
+# Albemarle County, VA — wave 20 notes (2026-12-10)
+
+New rows: 72 (existing 3 = 75 total). Existing Albemarle DSS, Region Ten, and UVA Continuum Home Health not duplicated; ACERP and Housing Choice Vouchers are distinct named county programs.
+
+Category counts (new): food 9, medical 8, other 7, shelter 6, education 6, mental_health 5, childcare 5, addiction 4, clothing 3, jobs 3, legal_aid 3, transport 3, utility_help 3, financial_help 3, domestic_violence 2, home_health 2.
+
+## Sources summary
+- Charlottesville/Albemarle Street Sheet v37, last updated 5/5/26 (Charlottesville Access Project) — small local layer: church pantries, closets, shelters, clinics, employment, transport, with 434 phones unless noted.
+- Charlottesville Housing Resources Guide updated July 1, 2025 (Charlottesville Tomorrow) — ACERP, AIM, PACEM, Homeless Information Line, vouchers, legal aid, Arc.
+- Official/government: Virginia Department of Health Blue Ridge (health dept/WIC/food guide), Albemarle County schools (Bright Stars), CareerOneStop (Albemarle job center), 211 Virginia, UVA, Sentara.
+- Official orgs: MACAA, JABA, IRC, Piedmont Family YMCA, Hospice of the Piedmont, Adoration, PVCC, JMRL; VSDV Alliance / UVA for DV.
+
+## Gaps / conflicts / exclusions
+- DV rows (SHE, SARA) have blank address and hide_address=1 despite office addresses appearing in directories; hotline phones only.
+- MACAA Community Outreach utility/rent help was NOT rowed: its own page lists Charlottesville and Fluvanna/Louisa/Nelson, not Albemarle. Only Hope House and Project Discovery (Albemarle explicitly for Project Discovery) used. MACAA address/phone conflict: current site 1 Morton Dr Suite 200, (434) 987-5273 vs older 1025 Park St, 434-295-3171 — current site used.
+- ReadyKids teen line is no longer 24/7 (warmline since Sept 1, 2025 per 211) — recorded as such.
+- Emergency Food Network days: VDH guide lists Mon/Wed/Fri/Sat; street sheet Mon/Wed/Fri. VDH version used, call-ahead noted.
+- Central Virginia Legal Aid: 434-296-8851 (housing guide) and 800-552-7977 (street sheet) both recorded.
+- City-only services excluded (e.g. Home to Hope for Charlottesville residents, Charlottesville rent relief for city residents). National hotlines not re-rowed. No-phone rows limited to Crozet Cares Closet and Start a Spark, both with published website/intake and hours/apply page.
+- Several additional verified orgs were trimmed to stay in target range (Blue Ridge Area Food Bank walk-in, Network2Work, PATH, extra hospices, Belmont Baptist pantry); they are not closures.
+- No 429s encountered. Zips blank where source did not publish them; service_zips blank throughout.
+- Home health beyond existing UVA Continuum is hospice/home-health offices verified from org listings; service-area detail should be confirmed by phone.
