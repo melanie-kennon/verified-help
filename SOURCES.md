@@ -1330,3 +1330,22 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Appomattox Department of Social Services, Lynchburg Community Action Group - Emergency Assistance.
 - **home_health:** Centra Home Health, Centra Hospice.
 - **other:** Appomattox Department of Social Services - Adult Protective Services, Central Virginia Alliance for Community Living, Lynchburg Area Center for Independent Living, Virginia Department of Veterans Services - Lynchburg Office.
+
+## Dec 10, 2026 Buckingham (VA) deep pass (seed_new/buckingham-va-deep.json, 53 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Buckingham County Department of Social Services - SNAP, Buckingham County Health Department - WIC, Piedmont Health District Healthy Food Boxes - Buckingham, Dillwyn Crystal Cathedral Mobile Food Delivery, By God's Grace Mission Center - Frances Redwood Center, Maysville Presbyterian Church Food Resource, Blue Ridge Area Food Bank - Lynchburg, Piedmont Senior Resources Home-Delivered Meals, Piedmont Senior Resources Friendship Cafe - Buckingham.
+- **shelter:** STEPS, Inc. Emergency Homeless Housing Line, Buckingham Housing Development Corp. Inc., Piedmont Habitat for Humanity - Home Repairs, Piedmont Habitat for Humanity - Homeownership.
+- **domestic_violence:** Madeline's House (STEPS, Inc.).
+- **mental_health:** Crossroads Community Services Board, Crossroads Community Services Board - Emergency Crisis Services.
+- **addiction:** Crossroads Community Services Board - Substance Use Services, The Bridge Ministry - Buckingham Campus.
+- **medical:** Buckingham County Health Department, CVHS Buckingham Health Center, CVHS Buckingham Health Center - Dental, Heart of Virginia Free Clinic, Centra Southside Community Hospital, Heritage Hall Dillwyn.
+- **utility_help:** Buckingham County Department of Social Services - Energy Assistance, project:HOMES Weatherization Assistance Program.
+- **childcare:** Buckingham County Department of Social Services - Child Care Assistance, STEPS Head Start & Childcare - Buckingham, Buckingham Preschool, Infant & Toddler Connection of the Heartland.
+- **education:** Buckingham County Public Library, Buckingham County Public Schools, Southside Virginia Community College Adult Education - Region 14, Piedmont Virginia Community College, Virginia Cooperative Extension - Buckingham County.
+- **legal_aid:** Virginia Legal Aid Society - Farmville Office.
+- **transport:** Piedmont Senior Resources Non-Emergency Medical Transportation, Blackstone Area Bus System - Buckingham-Cumberland Line, JAUNT Regional Public Transit - Buckingham.
+- **jobs:** STEPS, Inc. Workforce Development, DARS Division of Rehabilitative Services - Charlottesville Office, Virginia Employment Commission Workforce Center - Farmville.
+- **financial_help:** Buckingham County Department of Social Services, Centra Southside Community Hospital - Financial Assistance, Buckingham County Tax Stabilization for the Elderly and Disabled.
+- **home_health:** Centra Home Health - Farmville, Centra Hospice - Farmville.
+- **other:** Ellis Acres Park, Piedmont Senior Resources Area Agency on Aging, Virginia Department of Veterans Services - Lynchburg Office, Independence Resource Center, American Red Cross Central Virginia Chapter - Charlottesville, Buckingham County Emergency Services Child Safety Seat Checks.
