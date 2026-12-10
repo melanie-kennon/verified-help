@@ -1291,3 +1291,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Bristol City Department of Social Services, Salvation Army Bristol - Rent and Emergency Assistance, People Incorporated VITA - Bristol Tax Preparation, Ballad Health Financial Assistance.
 - **home_health:** Ballad Health Hospice House - Bristol, CenterWell Home Health - Bristol.
 - **other:** A Place to Be - Day Services, District Three Senior Services - Area Agency on Aging, Virginia Department for the Blind and Vision Impaired - Bristol Regional Office, Appalachian Independence Center, Virginia Department of Veterans Services - Abingdon Office.
+
+## Dec 10, 2026 Manassas Park (VA) deep pass (seed_new/manassas-park-va-deep.json, 54 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Prince William Health District - WIC Manassas Office, NVFS Hunger Resource Center - SERVE Campus, House of Mercy - Food Pantry, Manassas Baptist Church - Food Pantry, St. Thomas United Methodist Church - Food Pantry, Bull Run Unitarian Universalists - Food Pantry, All Saints Catholic Church - Bethany Food Pantry, Trinity Episcopal Church - Food Pantry, Sacred Heart Catholic Church - Drive-Thru Food Pantry, Prince William Area Agency on Aging - Meals on Wheels.
+- **clothing:** House of Mercy - Community Thrift Store, Manassas Baptist Church - Clothes Closet, St. Thomas United Methodist Church - Community Clothes Closet.
+- **shelter:** Prince William Area Coordinated Entry System (CES), NVFS SERVE Family Shelter, Manassas Baptist Church - Hypothermia Shelter (Western Prince William), City of Manassas Housing Office - Housing Choice Voucher Program, Habitat for Humanity Prince William County.
+- **domestic_violence:** ACTS - Domestic Violence Services (Turning Points), ACTS - Sexual Assault Services.
+- **mental_health:** Prince William County Community Services - Emergency Services (Manassas), Prince William County Community Services - Same Day Access (Manassas), ACTS - Suicide Prevention Crisis Hotline.
+- **addiction:** Prince William County Community Services - Opioid and Alcohol Recovery Support (CMAT), Prince William County Community Services - Adult Outpatient Services.
+- **medical:** Prince William Health District - Manassas Clinic, UVA Health Prince William Medical Center, GPW Health Center - Manassas, Mother of Mercy Free Medical Clinic - Manassas.
+- **utility_help:** Manassas Park Department of Social Services - Energy Assistance.
+- **childcare:** Manassas Park Department of Social Services - Childcare Assistance, Cougar Elementary - Virginia Preschool Initiative and ECSE Pre-K, Infant and Toddler Connection of Prince William, Manassas and Manassas Park.
+- **education:** Manassas Park City Library, Manassas Park City Schools, Northern Virginia Community College - Manassas Campus, BEACON for English Language and Literacy.
+- **legal_aid:** Legal Services of Northern Virginia - Manassas, Catholic Charities Hogar Immigration Services.
+- **transport:** OmniRide Access Paratransit, OmniRide Local and Connect - Manassas Park.
+- **jobs:** Virginia Career Works - Prince William Center (Woodbridge), Virginia Department for Aging and Rehabilitative Services - Manassas Office.
+- **financial_help:** Manassas Park Department of Social Services, St. Vincent de Paul Society - All Saints Conference, Virginia Cooperative Extension - Prince William Housing and Financial Education.
+- **home_health:** Visiting Angels - Manassas (Manassas Park home care), Comfort Kare.
+- **other:** Prince William Area Agency on Aging - Information and Assistance, Prince William Senior Center - Manassas, Independence Empowerment Center, Virginia Department of Veterans Services - Manassas, Prince William County Mobile Drop-In Center (West), Manassas Park Community Center.

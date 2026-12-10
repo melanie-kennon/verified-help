@@ -1781,3 +1781,51 @@ None. `seed_resources.json` has 0 existing Bristol, VA rows (re-checked at valid
 JSON parses; 54 rows; exact Russell key set every row; county/state/status/dates correct; categories/audiences valid against config.py; unique names and (name, category, county, state); DV address blank/hide_address 1/phone present; every row has phone and source name + URL; no SAMHSA in mental_health; is_national 0 throughout. ERRORS [].
 
 No changes to seed_resources.json, docs, git, or Turso.
+
+## Manassas Park (VA) deep pass (Dec 10, 2026) — 0 → 54 entries; what is still missing or flagged
+
+Date: 2026-12-10. File: seed_new/manassas-park-va-deep.json — 54 listings, county exactly "Manassas Park".
+
+## Category counts
+food 10, other 6, shelter 5, medical 4, education 4, financial_help 3, childcare 3, mental_health 3, clothing 3, addiction 2, domestic_violence 2, legal_aid 2, jobs 2, transport 2, home_health 2, utility_help 1. All 16 categories, all 10 audiences represented.
+
+## Sources summary
+Backbone: Prince William Area Continuum of Care Community Resource Guide, July 2025 (pwcva.gov), explicitly "Serving Prince William County and the Cities of Manassas and Manassas Park" — used only for western/area-wide rows, not ZIP-restricted eastern pantries. Plus City of Manassas Park (DSS 100 Nadia St, community center), VDSS/VDH/DARS/VDOE, Prince William County (Community Services, AAA, CES/DV policy appendices), 211 Virginia, NVFS, City of Manassas housing office, PWCS July 2026 resource guide, NOVA, OmniRide, library, Visiting Angels. Every row has source name + tool-returned URL. No national hotlines re-rowed; no SAMHSA.
+
+## Key local facts
+- Manassas Park has its OWN DSS (100 Nadia Street 2nd Floor, 703-335-8880) for SNAP/Medicaid/TANF/childcare/EA — confirms GAPS.md correction; Prince William County DSS NOT rowed for benefits.
+- Housing Choice Vouchers for Manassas Park are administered by City of Manassas Housing Office (~365 vouchers both cities); waiting list CLOSED for new applications.
+- DV: ACTS Turning Points 703-221-4951 (24h, safe house) + Sexual Assault 703-497-1192; address "" hide_address 1.
+- Shelter access is CES 703-792-3366; NVFS SERVE 90-bed family shelter explicitly serves Manassas Park; hypothermia single adults at Manassas Baptist.
+- Local layer in-city: DSS x3, City Library (100 Park Central Plaza), City Schools, Cougar Elementary VPI/ECSE pre-K, Community Center (99 Adams St).
+
+## Gaps / unverifiable / excluded
+- No verified food pantry, thrift store, shelter, hospital or FQHC physically inside Manassas Park; residents use Manassas/area sites. A Manassas Park Bible Church emergency-assistance lead (2024 guide) was not corroborated currently — left out.
+- Utility help thin (1 row): ACTS Emergency Assistance page frames eligibility as PWC households / City of Manassas utility bills, so Manassas Park eligibility NOT verified — excluded. Salvation Army Woodbridge current service area for Manassas Park not verified in the 2026 guide snippet — excluded. CES prevention (utility/rent arrears, funding-dependent) noted in CES row; St. Vincent de Paul covers utilities for Manassas/Manassas Park.
+- NVFS SERVE Head Start classroom described by NVFS as serving Prince William County families — Manassas Park eligibility not explicit, left out (VPI/ECSE + DSS childcare + Infant & Toddler Connection rowed instead). Head Start at Cougar appears in older school budgets; current VDOE VQB5 profile lists only VPI/ECSE funding, so not claimed.
+- PWCS Adult Education/GED: one secondary source says it serves Manassas Park City adults, official page snippet did not confirm — left out; BEACON (explicit service area) rowed.
+- Hospice: Capital Caring Manassas listing was place-data only, no verified service-area/intake — left out. Home health = Visiting Angels (explicit Manassas Park page) + Comfort Kare (CoC guide).
+- Community action agency: none verified specifically for Manassas Park (NVFS/ACTS/CES fill role).
+- Career Works Manassas Center exists in VA Workforce Connection (703-530-3073, limited Wed/Fri hours) but address not returned; rowed the CoC-listed Prince William Center instead — possible follow-up.
+- Phone-less rows (source gave none, left blank): Bull Run UU, Trinity Episcopal, Sacred Heart drive-thru, Mobile Drop-In West.
+
+## Conflicts
+- GPW Health Center: 211 still lists GPW; Oct 2026 secondary sources report a rename to Lunera Health. Kept 211 name/phone 703-680-7950 — flag for live re-check/rename across Manassas and Prince William rows too.
+- OmniRide fares/hours: 2019 paratransit brochure says $3.10; 2024 schedule says local zero-fare. Cost/hours left blank with call-to-confirm.
+- House of Mercy ZIP: city guide snippet said 20110, PWCS 2026/VA DOC say 8170 Flannery Ct 20109 — used 20109. Thrift hours vary by guide; used PWCS July 2026 (Mon-Sat 10-6).
+- St. Vincent de Paul phone: older 703-368-2429 vs 211 (571) 516-3200 — used 211.
+- DARS Manassas address: older 9300 West Courthouse Rd vs current DARS site 7900 Sudley Road Suite 309 — used current. (Existing Manassas/other rows may need same check.)
+- DSS lobby hours conflict (9-4 vs 9-4:30) — hours left blank.
+- NVFS SERVE campus addresses 10054/10056/10058 Dean Dr; shelter/food rowed at 10056 per CoC/211.
+
+## Closed
+- Housing Choice Voucher waiting list closed (not a closure of program). No other closures verified; old Manassas free clinic closure (pre-2017) superseded by Mother of Mercy.
+
+## 429s
+None.
+
+## Existing-edit flag
+No existing Manassas Park rows in seed_resources.json (0), so no edits needed there. Cross-jurisdiction flags only: GPW→Lunera rename check and DARS address check for Manassas/Prince William rows; manassas-deep.json contains apparent duplicate names (Legal Services x2, House of Mercy thrift variants, Veterans Services x2) — not touched per instructions.
+
+## Validation
+Schema keys identical to russell-va-deep.json; categories/audiences valid per config.py; DV address ""/hide 1/phone present; unique (name,category,county); dates 2026-12-10; VA verified; service_zips blank throughout (not source-verified per row).
