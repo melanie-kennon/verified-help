@@ -2925,3 +2925,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Our Daily Rest, The Hub Ministries - West Union, Collins Family Ministries, SC Regional Housing Authority - Seneca, Oconee County Habitat for Humanity.
 - **transport:** Seneca Transit, Senior Solutions - Oconee County, SC Medicaid Medical Transportation - Oconee County.
 - **utility_help:** SHARE - Oconee County Community Services, Oconee United Ministries, The Salvation Army - Oconee County, GLEAMNS Weatherization - Oconee County.
+
+## Dec 10, 2026 Greenwood (SC) deep pass (seed_new/greenwood-sc-deep.json, 56 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Cornerstone - Greenwood, Faith Home Christian Recovery.
+- **childcare:** GLEAMNS Head Start, Greenwood County First Steps, Boys & Girls Clubs of the Lakelands - Starz24 Teen Center, Community Initiatives - Toddler Learning Center, Greenwood Family YMCA.
+- **clothing:** Salvation Army Thrift Store - Greenwood, Goodwill Store - Greenwood.
+- **domestic_violence:** Beyond Abuse.
+- **education:** Greenwood County Adult Education Center, Piedmont Technical College - Greenwood Campus, Greenwood County Library - Greenwood, Greenwood County Library - Ninety Six, Greenwood County Library - Ware Shoals, Lander University.
+- **financial_help:** The Salvation Army of Greenwood, Greenwood County DSS, United Way of the Lakelands - Resource HUB.
+- **food:** Food Bank of the Lakelands, Greenwood Soup Kitchen, Immanuel Lutheran Church Food Pantry, Piedmont Agency on Aging - Senior Meals.
+- **home_health:** Amedisys Home Health Care - Greenwood.
+- **jobs:** Greenwood SC Works Center, Goodwill Career and Training Center - Greenwood.
+- **legal_aid:** South Carolina Legal Services - Intake, Eighth Circuit Public Defender - Greenwood County Office, Abbeville/Greenwood County Guardian ad Litem Office.
+- **medical:** Greater Greenwood United Ministry - Free Medical Clinic, Carolina Health Centers, Carolina Health Centers - The Pendergrass Family Health Center, Carolina Health Centers - The Children's Center, Carolina Health Centers - Village Family Practice, Self Regional Healthcare, Greenwood County Health Department, Community Initiatives - La Clinica Gratis, Healthy Learners - Upstate (Greenwood), Greenwood Genetic Center.
+- **mental_health:** Beckman Center for Mental Health Services, Self Regional Behavioral Health Center, Western Carolina Psychiatric Associates.
+- **other:** Housing Authority of Greenwood, Greenwood County Veterans Affairs, Upper Savannah Area Agency on Aging, Burton Center for Disabilities and Special Needs, SC Commission for the Blind - Greenwood.
+- **shelter:** Greenwood Pathway House, Connie Maxwell Children's Ministries - Crisis Care, Connie Maxwell Children's Ministries - Family Care, United Housing Coalition - Greenwood Emergency Solutions.
+- **transport:** MAT TRANS - Greenwood County, SC Medicaid Non-Emergency Transportation - ModivCare Region 1, Piedmont Agency on Aging - Senior Transportation.
+- **utility_help:** GLEAMNS Human Resources Commission - Greenwood LIHEAP, Greater Greenwood United Ministry - Crisis Ministry.

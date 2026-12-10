@@ -4306,3 +4306,21 @@ DV: Safe Harbor 800-291-2139 (option 1 phone intake) and First Light 855-810-488
 Gaps/notes: Dot's Kitchen phone conflicts across guides (864-647-5509 TCTC library used vs 864-903-1791 older guide) - flagged. Oconee United Ministries address 114 vs 115 W S 1st conflicting, address left blank. Ripple of One address conflicting, blank. No verified Mountain Rest/Long Creek standalone site with phone (Golden Corner mobile covers outlying towns; Calvary Long Creek Hwy Westminster included). Ride To Work Ministry has online application but no verified phone found, excluded. Community Tree 1 phone not confirmed on current county page, excluded. Salem covered by library; West Union by Hub Ministries; Fair Play by Agape; Tamassee by DAR/Starlight.
 Trimmed to target range, no padding.
 
+
+
+## Greenwood (SC) deep pass (Dec 10, 2026) — 2 → 58 entries; what is still missing or flagged
+
+# Wave 22 Greenwood County, SC — notes (2026-12-10)
+
+56 new rows in seed_new/greenwood-sc-deep.json; existing 2 (Meg's House DV, Prisma Health Home Health-Upstate) not duplicated => 58 total. All 16 categories in new file: medical 10, education 6, childcare 5, other 5, food 4, shelter 4, financial_help/mental_health/legal_aid/transport 3 each, clothing/utility_help/addiction/jobs 2 each, domestic_violence 1, home_health 1.
+
+Geography: mostly Greenwood (county seat, where services concentrate); Ware Shoals clinic + library, Ninety Six library; Hodges/Troy/Coronaca/Promised Land covered via Piedmont Agency on Aging, Cornerstone, MAT TRANS and county-wide programs — no standalone verified pantry/clinic with a real phone found in those communities. MAT TRANS office is in McCormick but service is Greenwood-courthouse radius.
+
+Key resolutions: DSS 1118 Phoenix St 29648 (2026 SC DSS SNAP toolkit); health dept 864-942-3600 (DPH distributors/news; 864-227-5970 is vital records); Piedmont AOA 808 S Emerald 29648 (GetCareSC/FMCSA); Healthy Learners current 1125 E Cambridge, 803-530-8658 (2025-26 handbook, districts 50/51/52); Village Family Practice 864-889-0404 (CDC, not HRSA-mirror 864-547-8250); Public Defender 528 Monument (current SCCID); GAL 104 Maxwell 864-321-5785 (state); SC Works Mon-Thu 8:30-4 (2026 Upper Savannah); Amedisys Greenwood official location page for home health.
+
+Exclusions: Kinard Manor Recovery (place data permanently closed, conflicting phones); GAMES Coalition as standalone (DV transitional housing now routed via United Housing Coalition intake 864-241-0462, included as ESG row); A Place for Us residential (officially closed); Habitat ReStore (permanently closed); SC Legal Services old Greenwood street office (used statewide intake, no address); Food Pantry of Ware Shoals (no real phone found); NHC HomeCare / Self Regional home health (address/phone unresolved); Greenwood CPW Cares standalone (no official assistance page; GGUM Crisis Ministry covers utility help); Bethany Center/Phoenix Suite CHC sites (avoid padding, mirror-only); SC Vocational Rehabilitation Greenwood (local phone only in old procurement doc; Commission for the Blind at same address included); Red Cross, CrossRoads, BabyNet, Lifetime Discoveries (not current-verified).
+
+DV: Beyond Abuse hide_address=1, no address/city/ZIP in JSON or these notes. Home health audience seniors,adults,disabled.
+
+Validation: JSON parses; exactly Dorchester 30 keys every row; allowed categories; Greenwood/SC/verified/2026-12-10/is_national 0; phone format; source+URL; no (name,phone,county) duplicates within file or vs full seed ignoring state; DV hidden; no errors.
+
