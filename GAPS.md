@@ -4822,3 +4822,40 @@ See 15 types above; thinnest: dental/vision, diapers, childcare center, detox, i
 
 ## Validation
 JSON parses; 50 rows; exactly 31 keys (30 schema + help_types); categories/audiences/help_types valid vs config.py; phones ###-###-####; source URLs present and checked 2026-12-10; DV rows hide_address=1 with blank address/city/ZIP; no duplicate (name,phone,county) vs seed (14,477 rows) or within file ignoring state; dates 2026-12-10, status verified, is_national 0; home-health audience seniors,adults,disabled; Pathways referral hub information_referral only; no other_help.
+
+
+## Clarendon (SC) deep pass (Dec 10, 2026, wave 23) — 2 → 58 entries; what is still missing or flagged
+
+# Clarendon County, SC — Wave 23 deep pass (2026-12-10)
+
+## Count
+- **56 new rows** in `seed_new/clarendon-sc-deep.json`; 2 existing SC Clarendon rows (Clarendon Behavioral Health Services, McLeod Home Health) = **58 total**.
+- Categories in new rows: all 16 except addiction (already existing). Food/church layer, housing, medical, DV/sexual assault, jobs/education, childcare, transport, legal, utility, home health covered.
+
+## Geography checked
+Manning, Summerton, Turbeville, Paxville, Alcolu, New Zion, Gable (Abundant Life found), Davis Station, Rimini, Sardinia, Wyboo, Taw Caw, Jordan, Foreston, Wilson. No verified provider with published phone found in Davis Station, Rimini, Sardinia, Wyboo, Taw Caw, Jordan, Foreston or Wilson. Regional rows plainly located in Sumter, Florence, Columbia, Kingstree only where source explicitly serves Clarendon (ECHO, Harvest Hope Pee Dee, Santee-Lynches AAA, SWRTA, Amedisys Kingstree, McLeod Hospice, VR Sumter, Midlands Fatherhood, United Way, Alston Wilkes, Sumter VA/SSA) plus statewide SC Mobile Crisis and SC Thrive listed by SC DSS.
+
+## 58-type checklist
+Found in new (46): childcare, clothing, crisis_suicide_help, dental_care, diapers_baby_supplies, disability_services, disaster_relief, domestic_violence, education_ged, emergency_financial_help, emergency_shelter (DV regional only), employment, eviction_prevention, family_support_case_management, food_benefits, food_pantry_groceries, furniture_household_goods, gas_heating_cooling_help, holiday_school_supplies, home_health, home_repair_weatherization, hospice, hot_meals (senior meal delivery), human_trafficking, hygiene_showers_laundry (reentry hygiene kits), id_documents, information_referral, job_training, legal_aid, medical_care, mental_health, permanent_affordable_housing, pet_help, pharmacy_prescription_help, power_bill_help, pregnancy_maternal, public_benefits, reentry, rental_assistance, seniors_aging_services, sexual_assault, support_groups, tax_help, transportation, veterans_services, youth_services.
+Plus existing: addiction_treatment, home_health. **47/58 found.**
+No verified provider: burial_funeral_help, car_repair, detox, immigrant_refugee_services (migrant Head Start noted in row, not tagged immigrant), mortgage_assistance, other_help, phone_internet_help, recovery_housing_support, transitional_housing, vision_care, water_sewer_bill_help.
+
+## Veterans / rental / power
+- Veterans: Clarendon County Veterans Affairs 803-435-2527 (Manning), ECHO SSVF, Sumter VA Clinic 803-938-9901.
+- Rental: ECHO homelessness prevention (arrears/rent/deposit, Clarendon explicit) is the live route; SC Housing HCV waitlist CLOSED; Wateree rental reported backlogged/not accepting Nov 23 2026 (CornerHelp) — not tagged rental; Santee-Lynches TBRA was a dated March application window, not rowed; SC Stay Plus closed.
+- Power: Wateree LIHEAP Manning 803-435-4337 / energy 803-626-1696; ECHO utility arrears. SC OEO: LIHEAP heating/cooling only, NOT water/sewer. Santee Electric Operation Round Up rowed only as emergency financial, not guaranteed bill pay.
+
+## Exclusions / closures / conflicts
+- Vision By Design Manning: same phone 803-435-8593 as Council on Aging — excluded duplicate risk.
+- Oak Grove AME Lake City: county/phone unclear. Salvation Army Sumter: no current explicit Clarendon service. Sistercare: does not serve Clarendon. Safe Harbor Clarendon: new nonprofit, no intake phone, safe house is future goal. AA/NA Manning meetings: no verified phone. Habitat Clarendon: no published phone found. Manning Migrant Head Start 621-A W Huggins: place listing for 623 W Huggins/same phone shows permanently closed — excluded. Peaks at Landing: wrong ZIP. Trinity Homes: no phone. Palmetto Training Manning: current operation/address unverified. CenterWell Manning: no own-source address.
+- Conflicts noted in rows/notes: Macedonia pantry hours; Paxville CDC phones 803-460-3090 (Harvest Hope map, used) vs 803-452-5124 / 803-225-8290; McLeod Clarendon 803-435-8463 vs 803-433-3000; Abundant Life site 803-460-1994 (used) vs footer 8034601944; Fleming-Felder 10 State Rd S-14-28 vs old 1423 Hotel St; Well Watered phone is founder/organizer number published in Manning Live (803-662-2923), no phone on own site — live re-check advised; HopeHealth dental/pharmacy from GetCareSC service list, row says call to confirm site services; Pee Dee Coalition and Pathways both state-listed for Clarendon sexual assault — both rowed, Pee Dee not tagged DV.
+- Tax: old 2022 local VITA not current; SC Thrive free filing used.
+
+## Existing-row conflicts
+Clarendon Behavioral Health existing 803-435-9545 is corroborated as a contact; 803-435-2121 also appears as general number — not decisively wrong, no edit proposed. McLeod Home Health: no conflict found.
+
+## Gaps
+No verified general (non-DV) emergency homeless shelter in Clarendon County; no transitional housing, detox/recovery housing, vision, water/sewer or phone/internet bill help, car repair, burial, mortgage assistance, immigrant/refugee services, soup kitchen (hot meals only senior delivery), showers/laundry (only hygiene kits). Rural communities outside Manning/Summerton/Turbeville/Paxville/Alcolu/New Zion/Gable thin.
+
+## Validation
+Programmatic: JSON parses, 56 rows, exact 31 keys, valid categories/audiences/help_types, formatted phones with phone in intake_process, source URLs, DV hide_address=1 with blank address/city/ZIP (3 rows), no duplicate (name,phone,county) within file or vs seed ignoring state, other_help rule, county/state/status/is_national correct. Errors: [].

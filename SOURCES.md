@@ -3189,3 +3189,22 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Center of Hope - Chester, Salvation Army of York, Chester and Lancaster Counties - Center of Hope Shelter, Bethel Men's Shelters, Housing Authority of Chester, i58, Inc., Battered But Not Broken, Catawba Area Coalition for the Homeless (CACH).
 - **transport:** Senior Services Inc. of Chester County - Chester County Connector.
 - **utility_help:** Carolina Community Actions - Chester LIHEAP and CSBG, Carolina Community Actions - Weatherization, Chester County.
+
+## Dec 10, 2026 Clarendon (SC) deep pass (seed_new/clarendon-sc-deep.json, 56 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **childcare:** Clarendon County First Steps, Fleming-Felder Head Start Center.
+- **clothing:** The Friendship House - First Baptist Church of Manning.
+- **domestic_violence:** YWCA of the Upper Lowlands, Pathways to Healing, Pee Dee Coalition Against Domestic and Sexual Assault.
+- **education:** Harvin Clarendon County Library - Main Branch, Clarendon County Adult Education - Turbeville, Central Carolina Technical College F.E. DuBose Campus, Clemson Extension Clarendon County.
+- **financial_help:** Clarendon County DSS, Social Security Office - Sumter, Santee Electric Cooperative Operation Round Up, SC Thrive.
+- **food:** Laurel Hill AME Church Food Pantry, United Ministries of Clarendon, Howard Chapel AME Church Food Pantry, Macedonia Baptist Church Food Pantry, Saint Mary's Catholic Church Food Pantry, Paxville Community Development Corporation, Harvest Hope Food Bank - Pee Dee, Well Watered Ministries - The Well, Summerton, Well Watered Ministries - The Well at Turbeville.
+- **home_health:** Amedisys Home Health Care - Kingstree.
+- **jobs:** SC Works Manning Center, SC Vocational Rehabilitation - Sumter Area Office.
+- **legal_aid:** South Carolina Legal Services - Clarendon County.
+- **medical:** Clarendon County Health Department, HopeHealth in Manning, McLeod Health Clarendon, McLeod Hospice of the Pee Dee, Sumter VA Clinic.
+- **mental_health:** Santee-Wateree Mental Health Center - Clarendon County Clinic, SC Department of Mental Health Mobile Crisis.
+- **other:** Abundant Life Community Resource Center, Clarendon County Veterans Affairs, Clarendon County Council on Aging, Santee-Lynches Area Agency on Aging, Clarendon County Disabilities and Special Needs Board, SCDMV - Manning, Clarendon County Emergency Management, Alston Wilkes Society - Sumter/Clarendon/Lee, Turbeville Children's Home, United Way of Sumter, Clarendon and Lee Counties, A Second Chance Animal Shelter of Clarendon County, CARE House of the Pee Dee - Clarendon County Satellite Office, Midlands Fatherhood Coalition - Sumter.
+- **shelter:** Eastern Carolina Housing Organization (ECHO), SC Housing Housing Choice Voucher Program, Holly Court Apartments, Manning Gardens, Mannington Place Apartments, Manning Lane Apartments, Independence Place.
+- **transport:** Santee Wateree Regional Transportation Authority.
+- **utility_help:** Wateree Community Actions - Clarendon County Office.
