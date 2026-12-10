@@ -2866,3 +2866,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Dream Center Opportunity Village, Family Promise of Pickens County, Pickens County Shelter of Hope, Housing Authority of Easley.
 - **transport:** CATbus Clemson Area Transit.
 - **utility_help:** SHARE LIHEAP - Pickens County, Pickens Presbyterian Church Utility and Kerosene Help, Blue Ridge Electric Watts of Love.
+
+## Dec 10, 2026 Sumter (SC) deep pass (seed_new/sumter-sc-deep.json, 61 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Sumter Behavioral Health Services, Celebrate Recovery - Sumter.
+- **childcare:** Sumter County First Steps, Rubye J. Johnson Head Start, Goodwill Head Start - Mayesville, Morris College Head Start, Stateburg Head Start, South Sumter Head Start, Pike Early Head Start Center, Fulton Center Early Head Start.
+- **clothing:** Palmetto Goodwill Store - Sumter.
+- **domestic_violence:** Pathways to Healing - Sumter County Sexual Assault Services.
+- **education:** Sumter Adult Education, Central Carolina Technical College - Main Campus, Morris College, USC Sumter, Sumter County Library - Downtown, Sumter County Library - Wesmark Branch, Sumter County Library - South Sumter Branch.
+- **financial_help:** Sumter United Ministries Crisis Relief Ministry.
+- **food:** Salvation Army of Sumter Food Pantry, Christian Charities of Sumter, Emmanuel UMC Soup Kitchen, First Baptist Community Improvement Corporation Monthly Food Pantry, FoodShare Sumter Hub - United Way, Services of Hope SNAP Outreach - Sumter, Sumter Senior Services - Meals on Wheels and Senior Centers.
+- **home_health:** Amedisys Home Health Care - Sumter.
+- **jobs:** SC Works Sumter Center, SC Vocational Rehabilitation - Sumter, Palmetto Goodwill Career Opportunity Center - Sumter.
+- **legal_aid:** South Carolina Legal Services - Sumter County Intake.
+- **medical:** Sumter United Ministries Free Medical Clinic, Sumter County Health Department, Prisma Health Tuomey Hospital, Tandem Health Adult Medicine, Tandem Health Obstetrics and Gynecology, Tandem Health Pediatrics, Tandem Health Dental, Tandem Health Family Medicine Pinewood, Sandhills Medical - Sumter, Sumter VA Clinic, Sumter Pregnancy Center.
+- **mental_health:** Santee-Wateree Mental Health Center, Santee-Wateree Child, Adolescent and Family Services.
+- **other:** Sumter United Ministries Construction Ministry, The Advocacy Pregnancy and Parenting Center, Durant Children's Center - Sumter, Housing Authority of the City of Sumter - Public Housing, Housing Authority of the City of Sumter - Housing Choice Voucher, Habitat for Humanity Sumter, Habitat Sumter ReStore, Sumter County Disabilities and Special Needs Board, Alston Wilkes Society - Sumter County, Midlands Fatherhood Coalition - Sumter, Sumter County Veterans Affairs.
+- **shelter:** Sumter United Ministries Emergency Shelter.
+- **transport:** Santee Wateree Regional Transportation Authority, SWRTA ADA Paratransit Dial-A-Ride.
+- **utility_help:** Wateree Community Actions LIHEAP - Sumter, Wateree Community Actions Weatherization - Sumter.

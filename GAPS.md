@@ -4263,3 +4263,16 @@ Gaps: transport only CATbus (Clemson/Central; no verified county-wide public/sen
 
 Existing rows not edited: Pickens County DSS (TANF-directory source, not re-verified here), AnMed Home Health, Prisma Health Home Health-Upstate — no conflicts found with new rows.
 
+
+
+## Sumter (SC) deep pass (Dec 10, 2026) — 3 → 64 entries; what is still missing or flagged
+
+# Wave 22 Sumter County SC — notes (2026-12-10)
+61 new rows in seed_new/sumter-sc-deep.json; existing 3 (Sumter County DSS, YWCA Upper Lowlands DV, McLeod Home Health) = 64 total. All 16 categories in new file. No 429s.
+Sources: official org/gov pages cited per row (Sumter United Ministries, Salvation Army USA, City of Sumter, United Way, SC DSS/DPH/BHDD/OEO/GetCare, Prisma, Tandem, Sandhills, VA, WCAI, Housing Authority, Habitat, SC Works, Palmetto Goodwill, SWRTA, First Steps, Sumter Schools, CCTC, Morris, USC, county library, Amedisys, SCLS). LIHEAP Sumter office: City listing + findhelp listing reviewed Nov 27 2026; weatherization from SC OEO PDF. First Baptist pantry from 2026 church Facebook flyers (monthly, call for date).
+Conflicts flagged in rows: Tandem Dental address (official careers page 1105 N Lafayette Ste C vs HRSA-derived 12 Barnette — call to confirm); VA Sumter (VA marketplace 245 N Bultman vs older 407 N Salem — call first); Health Dept had 2025 temporary relocation, DPH Dec 9 2026 page lists 105 N Magnolia; Salvation Army 14 vs 16 Kendrick (used 16, corps page).
+Excluded: Harvest Hope partner pantries (aggregator-only, official map not exposed: Berea SDA, Canty, Calvary Pinewood senior box etc.), Ebenezer AME Mayesville, Prisma home health/hospice (CMS-derived only), Santee-Lynches AAA (exact current source not captured), city senior apartments bulk, Circle Park (Florence, not Sumter), Alston Wilkes SSVF (Sumter not listed), Habitat ReStore as clothing (explicitly does not accept clothing — filed other).
+Gaps: only one verified general emergency shelter (SUM); clothing thinnest (Goodwill thrift; SUM Crisis also gives clothing, in description); rural coverage limited to Pinewood (Tandem) and Mayesville (Goodwill Head Start) plus Stateburg Head Start (Sumter address) — no authoritative Dalzell/Wedgefield/Rembert service verified; legal aid is statewide SCLS intake, no Sumter walk-in office found.
+DV: Pathways to Healing sexual-assault row hide_address=1, no address/city/zip, 24h hotline. Existing YWCA not duplicated.
+Validation: JSON parses, exactly 30 fields/row, allowed categories, phone+source URL+dates+SC/Sumter/verified all rows, service_zips blank (none published), no (name,phone,county) dupes within file or vs seed_resources.json, DV hidden.
+
