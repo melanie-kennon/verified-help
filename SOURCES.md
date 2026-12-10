@@ -3367,3 +3367,23 @@ Each entry's own `source` field in `seed_new/abbeville-sc-deep.json` names its e
 - **shelter:** Housing Authority of Abbeville, South Carolina Regional Housing Authority No. 1 - serves Abbeville County, SC, United Housing Connections / Upstate Continuum of Care - serves Abbeville County, SC.
 - **transport:** SC Medicaid Non-Emergency Transportation - ModivCare Region 1.
 - **utility_help:** GLEAMNS Human Resources Commission - Abbeville.
+
+## Fairfield County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/fairfield-sc-deep.json` names its exact checked URL.
+
+- **addiction:** Fairfield Behavioral Health Services.
+- **childcare:** Fairfield County First Steps, Fairfield Elementary Head Start Center - GLEAMNS.
+- **domestic_violence:** Sistercare - serves Fairfield County, SC.
+- **education:** Midlands Technical College Fairfield Campus, Fairfield County Adult Education, Clemson Extension Fairfield County.
+- **financial_help:** Fairfield County DSS.
+- **food:** Fairfield Community Food Bank, Saint Luke Baptist Church Food Pantry, Macedonia Baptist Church Food Pantry - Ridgeway, Harvest Hope Food Bank - serves Fairfield County, SC, Fairfield Forward / Food Share Fairfield.
+- **home_health:** Patricia Home Care, Agape Care South Carolina - serves Fairfield County, SC.
+- **jobs:** SC Works Winnsboro Center.
+- **legal_aid:** South Carolina Legal Services - serves Fairfield County, SC.
+- **medical:** Fairfield County Public Health Department, Winnsboro Pediatrics & Family Practice - Cooperative Health, Fairfield Medical Associates, Prisma Health Family Medicine - Winnsboro, Welvista - serves Fairfield County, SC, WellPartners Dental and Eye - United Way of the Midlands, Ridgeway Manor Healthcare Center.
+- **mental_health:** Columbia Area Mental Health Center - Fairfield Clinic, Winnsboro, SC Mobile Crisis - serves Fairfield County, SC.
+- **other:** Palmetto Citizens Against Sexual Assault - serves Fairfield County, SC, Fairfield County Council on Aging, Central Midlands Area Agency on Aging - serves Fairfield County, SC, Fairfield DSN Board, Able South Carolina - serves Fairfield County, SC, Midlands Fatherhood Coalition - serves Fairfield County, SC, Fairfield County Library - Main Branch, SC Department of Probation, Parole and Pardon Services - Fairfield County, SC Department of Juvenile Justice - Fairfield County, United Way of the Midlands 211 - Fairfield County, SC, American Red Cross Central SC Chapter - serves Fairfield County, SC, Fairfield County Animal Control and Adoption Center, Fairfield County Veterans Affairs, Dorn VA Homeless Veterans Program - Midlands.
+- **shelter:** Good Samaritan House of Fairfield County - Christ Central Ministries, Transitions Homeless Center - serves Fairfield County, SC, SC Housing Housing Choice Voucher Program - Fairfield County, Winnsboro Arms Apartments, Winnfield West Apartments, Fairfield Senior Village, Castlewood Apartments, One80 Place Midlands Office.
+- **transport:** Fairfield County Transit System.
+- **utility_help:** Carolina Community Actions - Fairfield County, Winnsboro, Fairfield Electric Cooperative - Operation Round Up, Winnsboro.

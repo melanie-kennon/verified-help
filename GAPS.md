@@ -5018,3 +5018,12 @@ Validation: exact keys, config codes, phones in intake, DV hide_address/blank ad
 
 
 Validation: exact keys, config codes, phones in intake, DV hide_address/blank address+ZIP, no duplicates vs seed, source URLs.
+
+## Fairfield County, SC — wave 24 deep pass (2026-12-10)
+
+0 -> 51 entries (+51 new, verified only, no existing rows edited). Cities: {'Winnsboro': 32, 'Columbia': 15, '(phone/blank)': 1, 'Lancaster': 1, 'Ridgeway': 2}. Categories: {'financial_help': 1, 'medical': 7, 'addiction': 1, 'mental_health': 2, 'domestic_violence': 1, 'other': 14, 'food': 5, 'shelter': 8, 'utility_help': 2, 'childcare': 2, 'jobs': 1, 'education': 3, 'legal_aid': 1, 'transport': 1, 'home_health': 2}.
+
+58 help types checked explicitly incl. veterans_services (3 rows), rental_assistance (2), power_bill_help (2). Found (43): food_pantry_groceries, hot_meals, food_benefits, clothing, emergency_shelter, transitional_housing, permanent_affordable_housing, rental_assistance, eviction_prevention, power_bill_help, gas_heating_cooling_help, phone_internet_help, emergency_financial_help, public_benefits, veterans_services, seniors_aging_services, disability_services, medical_care, dental_care, vision_care, pharmacy_prescription_help, pregnancy_maternal, home_health, hospice, mental_health, crisis_suicide_help, addiction_treatment, domestic_violence, sexual_assault, legal_aid, childcare, education_ged, job_training, employment, transportation, hygiene_showers_laundry, home_repair_weatherization, reentry, youth_services, family_support_case_management, disaster_relief, pet_help, information_referral. Exhausted gaps in new rows (15): mortgage_assistance, water_sewer_bill_help, detox, recovery_housing_support, human_trafficking, diapers_baby_supplies, furniture_household_goods, car_repair, id_documents, tax_help, immigrant_refugee_services, holiday_school_supplies, burial_funeral_help, support_groups, other_help.
+
+
+Validation: exact keys, config codes, phones in intake, DV hide_address/blank address+ZIP, no duplicates vs seed, source URLs.
