@@ -2367,3 +2367,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** HELP, Inc. Emergency and Transitional Shelter, A Night's Welcome - HELP Cold Weather Shelter, Regional Housing Crisis Hotline, Hampton Redevelopment and Housing Authority - Public Housing, Hampton Redevelopment and Housing Authority - Section 8/HCV, PORT Winter Shelter Program - LINK of Hampton Roads, Menchville House, Peninsula Rescue Mission.
 - **transport:** Hampton Roads Transit (HRT), Hampton Roads Transit Paratransit, Peninsula Agency on Aging - Transportation.
 - **utility_help:** Hampton Human Services - Energy Assistance, The Salvation Army Virginia Peninsula - Utility and Emergency Assistance, project:HOMES - Virginia Weatherization Assistance, Hampton.
+
+
+## Dec 10, 2026 Norfolk (VA) deep pass (seed_new/norfolk-va-deep.json, 72 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Norfolk Community Services Board - Opioid Treatment Program, BrightView Norfolk Addiction Treatment Center.
+- **childcare:** Norfolk Department of Human Services - Child Care Assistance, Catholic Charities of Eastern Virginia - Parenting Services, HRCAP Oakmont North Head Start.
+- **clothing:** Ghent Area Ministries - Coat Closet, CHKD Thrift Store - Little Creek.
+- **domestic_violence:** YWCA South Hampton Roads - Almost Home Shelter, Survivor Ventures.
+- **education:** Tidewater Community College - Norfolk Campus, Norfolk Public Schools - Adult Basic Education, Norfolk Public Schools, Slover Library.
+- **financial_help:** Norfolk Department of Human Services - TANF, Catholic Charities of Eastern Virginia - Housing and Financial Counseling, The Up Center - Housing and Financial Counseling, Ghent Area Ministries - Emergency Assistance.
+- **food:** Norfolk Department of Human Services - SNAP, Norfolk WIC - Women, Infants and Children, Ghent Area Ministries - Food Pantry, St. Columba Ecumenical Ministries - Food Pantry, Basilica of Saint Mary - Food Pantry, Basilica of Saint Mary - Soup Kitchen, The Salvation Army - Norfolk Food Pantry, Abundant Life Apostolic Church of Christ - Food Pantry, Battlefield Church of Christ - Food Pantry, Burning Bush Worship Center - Food Pantry, Campostella Heights SDA - Food Pantry, Centro de Apoyo Familiar - Food Pantry, Episcopal Church of the Advent - Food Pantry, First Baptist Church Norfolk - Food Pantry.
+- **home_health:** Norfolk Department of Human Services - Home-Based Adult Services, Interim HealthCare of Virginia Beach, Hampton Roads Home Care.
+- **jobs:** Virginia Works - Norfolk Center, Virginia DARS - Norfolk/VA Beach Office, Eggleston Services.
+- **legal_aid:** Legal Aid Society of Eastern Virginia - Norfolk.
+- **medical:** Norfolk Department of Public Health, Norfolk Department of Public Health - BabyCare, Hampton Roads Community Health Center - Park Place Medical Center, Hampton Roads Community Health Center - CommuniCare, Hampton Roads Community Health Center - Little Creek, Hampton Roads Community Health Center - Dental Care, EVMS HOPES Clinic, Children's Hospital of The King's Daughters, LGBT Life Center - Norfolk.
+- **mental_health:** Norfolk Community Services Board - Emergency Services, Norfolk Community Services Board - Adult Intake, CHKD Children's Pavilion, Kempsville Center for Behavioral Health, The Up Center - Outpatient Counseling, NAMI Coastal Virginia, Alzheimer's Association Southeastern Virginia.
+- **other:** Senior Services of Southeastern Virginia, Primeplus Senior Center, Endependence Center, Virginia Department of Veterans Services - Norfolk Office.
+- **shelter:** Norfolk Behavioral Health Services - The Center, Union Mission - Bashford Men's Shelter, Union Mission - Women and Children's Shelter, The Salvation Army - Emergency Men's Shelter, Norfolk Redevelopment and Housing Authority - Public Housing, Norfolk Redevelopment and Housing Authority - Housing Choice Voucher, Housing Crisis Hotline - Greater Hampton Roads, St. Columba Ecumenical Ministries - Day Center, Virginia Supportive Housing - Norfolk, Seton Youth Shelters.
+- **transport:** Hampton Roads Transit, Hampton Roads Transit - Paratransit.
+- **utility_help:** Catholic Charities of Eastern Virginia - Financial Assistance, STOP Inc..

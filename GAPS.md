@@ -3515,3 +3515,44 @@ Validation: JSON parses; every row exactly the 30 Norton fields in same order; n
 - Salvation Army utility $600/disconnect-notice detail comes from a city resource list; row warns funding/rules change.
 - Boys & Girls Club Citizens Unit and Alternatives youth programs had place-only or conflicting addresses; skipped.
 - Home health: Amedisys and Riverside added to existing Sentara; hospice-specific row not verified separately.
+
+
+## Norfolk (VA) deep pass (Dec 10, 2026) — 4 → 76 entries; what is still missing or flagged
+
+# Norfolk city, VA — Wave 20 research notes (2026-12-10)
+
+## Count
+- 72 new rows in `norfolk-va-deep.json` + 4 existing = **76 total**.
+- No existing listing duplicated by name. Distinct programs at existing agencies are included (Norfolk DHS SNAP / Child Care Assistance / TANF / home-based adult services; YWCA Almost Home Shelter — distinct shelter program sharing the existing crisis-hotline number (757) 251-0144; flag if merge logic keys on phone alone).
+- No 429 / rate-limit errors occurred.
+
+## Categories (new rows)
+food 14, shelter 10, medical 9, mental_health 7, education 4, financial_help 4, other 4, childcare 3, jobs 3, home_health 3, clothing 2, addiction 2, domestic_violence 2, transport 2, utility_help 2, legal_aid 1. All 16 categories covered.
+
+## Safety / format
+- Both domestic_violence rows (YWCA Almost Home Shelter, Survivor Ventures): address "", city "", zip "", hide_address 1, confidential phone intake. No shelter address from any search result was used.
+- Seton Youth Shelters also left address-less (confidential youth shelter, hotline intake).
+- service_zips only where published: Episcopal Church of the Advent 23503,23505,23518. All others blank.
+- 7 Foodbank partner pantries have no published phone; phone left "" with walk_in intake and real published hours rather than attributing the Foodbank's number.
+- No national hotlines. Dates all 2026-12-10. Real source URL on every row.
+
+## Excluded / ambiguous
+- Norfolk Emergency Utility (Water) help: city page said "Funding is currently not available" — excluded.
+- STOP Inc.: current street address conflicts across directories (Norfolk / Virginia Beach / Chesapeake) — row kept with blank address and a call-to-confirm note; verify official address on recheck.
+- Senior Services of Southeastern Virginia: used official-site address 2551 Eltham Avenue, Suite Q, Norfolk, VA 23513 (older directories show 6350 Center Drive); program-level rows not split because program details were secondary.
+- Sentara Norfolk General / Sentara Leigh omitted: only secondary sources found, Leigh phone conflicted ((757) 261-6000 vs (757) 261-6700). Medical still deep via HRCHC, CHKD, health department, HOPES, LGBT Life Center.
+- Garden of Hope GED omitted: phone conflict across sources.
+- Norfolk State University omitted: official phone not verified.
+- ForKids not given its own row: official-site verification not completed; its Housing Crisis Hotline (757) 587-4202 is included from The Planning Council.
+- Salvation Army day-services row dropped: 211 phone looked like a typo.
+- The Center (city 100-bed shelter): address shown is the city housing/homeless services contact office, phrased as such — call first.
+- CHKD Thrift Store ZIP not published in result — left blank.
+- Norfolk CSB child intake (Robin Hood Road) not used: secondary source only.
+
+## Gaps
+- legal_aid thin (1, though it is the regional Legal Aid Society of Eastern Virginia with central intake).
+- clothing thin (Ghent coat closet + CHKD thrift); no verified free clothing closet beyond Ghent found.
+- addiction 2 (CSB opioid treatment + BrightView); residential treatment not verified in-city.
+- Childcare is subsidy/Head Start/parenting support; YMCA childcare not established, not claimed.
+- Utility help is referral-based (Catholic Charities via Housing Crisis Hotline) + STOP weatherization; city emergency water funding unavailable.
+- Follow-ups for a later wave: Sentara hospitals from official site, Norfolk State, ForKids official, STOP address, Senior Services program split, Garden of Hope phone, more Foodbank pantries (many more partners listed than used).
