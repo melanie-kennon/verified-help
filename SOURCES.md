@@ -168,3 +168,10 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Guides / food:** NCWorks Cabarrus Community Resource Assistance Guide (ncworks.gov, Oct 2024) and the Second Harvest Food Bank of Metrolina partner pantry list — church pantries (Baptist Sharing House, Opportunity House, Cupboard of Love, Mt. Pleasant Food Ministry and others), Rowan-Cabarrus Community College.
 - **County / health:** Cabarrus Health Alliance (cabarrushealth.org — health, dental, LiVe Well counseling, older-adult resources); Cabarrus County (cabarruscounty.us — CCTS transit eligibility/intake, Veterans Services, senior centers).
 - **Orgs / state:** CVAN (cvan.org) and the City of Concord; Vaya Partners walk-in/crisis pages and Daymark Cabarrus; Legal Aid of NC; Habitat for Humanity Cabarrus; NCHFA partner list (Prosperity Unlimited); Salvation Army USA and ShelterListings for the Center of Hope.
+
+## Dec 10, 2026 Caswell County deep pass (seed_new/caswell-deep.json, 28 rows)
+
+- **County (caswellcountync.gov):** Senior Services / Meals on Wheels, CATS transit, Section 8 housing assistance, Family Services (DV), Health Department, department directory.
+- **Food small layer:** Caswell County Parish (caswellcountyparish.org) and FoodPantries.org — emergency food eligibility (3–5 days of food, once a month), clothing/household/utility help; Caswell Local Foods Council (caswelllocalfoods.org) and Caswell News — Shady Grove UMC, Locust Hill UMC, County Outreach Ministry, and the county's six-pantry list.
+- **Health:** HRSA / CDC NPIN health-center data via Compassion Health Care (compassionhealthcare.org) and Piedmont Health Services — Caswell Family Medical Center sites, Prospect Hill, Person Family Dental's Caswell site.
+- **Behavioral health / other:** Vaya Partners and RHA Health Services (Caswell walk-in center and mobile crisis 1-844-709-4097); Caswell Partnership for Children (caswellchildren.org); Piedmont Community College (piedmontcc.edu); Piedmont Triad Regional Council NCWorks list; NC DMVA county veterans-service-officer roster (milvets.nc.gov).
