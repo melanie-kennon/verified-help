@@ -1251,3 +1251,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Southampton County Department of Social Services, STOP Inc. (Supporting Transformational Opportunities for People), Franklin Cooperative Ministry - Emergency Assistance.
 - **home_health:** Southampton Memorial Home Health, Edmarc - Pediatric Hospice and Home Health.
 - **other:** Senior Services of Southeastern Virginia - Area Agency on Aging, James L. Camp Jr. Family YMCA, Habitat for Humanity ReStore - Southampton/Franklin, Endependence Center, Inc. - Center for Independent Living, Virginia Department of Veterans Services - East Region / Franklin Outreach, Franklin-Southampton Area United Way, Derrick Thompson Foundation - Diaper Bank.
+
+## Dec 10, 2026 King William (VA) deep pass (seed_new/king-william-va-deep.json, 53 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - King William County Health Department, Thrive Virginia - King William County Feeding Program, CornerStone Community Development Center - Food Program, Good Neighbor Center of West Point, Moments of Hope Outreach - Mo Hope Pantry, Bay Aging - Meals on Wheels.
+- **clothing:** The Fix Thrift, CornerStone Community Development Center - Lily Field Clothing Shed, Hanover and King William Habitat for Humanity ReStore.
+- **shelter:** Thrive Virginia - Homelessness Prevention Services, Moments of Hope Outreach - Emergency Shelter Program, Bay Aging - Housing Crisis, Winters Point Apartments (Bay Aging), Hanover and King William Habitat for Humanity, Academy Apartments.
+- **domestic_violence:** Project Hope at Thrive Virginia, Bridges of Change DV Shelter, Avalon Center.
+- **mental_health:** Middle Peninsula Northern Neck Community Services Board - Mental Health Evaluation, Middle Peninsula Northern Neck Community Services Board - Crisis Intervention Hotline.
+- **addiction:** Middle Peninsula Northern Neck Community Services Board - COPE Substance Abuse Crisis Hotline, The Fix Ministry.
+- **medical:** King William County Health Department - Three Rivers Health District, CornerStone Community Development Center - Free Health Clinic, CVHS King William Health Center.
+- **utility_help:** King William County Department of Social Services - Energy Assistance, Bay Aging - Weatherization Assistance Program.
+- **childcare:** King William County Department of Social Services - Child Day Care Subsidy, WJCC-CAA Head Start, Parent Child Development Corporation - Smart Start, Greater West Point Family YMCA.
+- **education:** Rappahannock Community College - Glenns Campus, Middle Peninsula Regional Adult & Career Education, Bridging Communities Regional Career & Technical Center, King William County Public Schools, West Point Public Schools, King William County Library System - West Point Branch Library, King William County Library System - Upper King William Branch Library.
+- **legal_aid:** Legal Aid Works - Tappahannock Office.
+- **transport:** Bay Transit, Bay Transit Express - West Point.
+- **jobs:** Virginia Career Works - Northern Neck American Job Center (Warsaw), Virginia DARS - DRS Greater Richmond Office.
+- **financial_help:** King William County Department of Social Services, Thrive Virginia.
+- **home_health:** Bay Aging - Home and Personal Care Services, Bay Aging - Veteran Directed Care, All About Personal Care.
+- **other:** King William County Department of Social Services - Adult Protective Services, Middle Peninsula Northern Neck Community Services Board - Developmental Disability Case Management, Bay Aging, Bay Aging - West Point Active Lifestyle Center, Virginia Department of Veterans Services - Virginia Veteran and Family Support, East Region.
