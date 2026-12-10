@@ -20,6 +20,9 @@
   {% if r.hours %}<p class="mb-1">Hours: {{ r.hours }} — <strong>{{ open_label(r, w) }}</strong></p>
   {% else %}<p class="mb-1"><strong>Hours not published — call.</strong></p>{% endif %}
   {% if r.last_intake %}<p class="mb-1">Last intake: {{ r.last_intake }}</p>{% endif %}
+  {% if r.category in ('mental_health', 'addiction') %}
+  <p class="mb-1"><strong>Check-in / intake:</strong> {{ r.intake_how or "Call to ask — walk-in or call first not published." }}{% if r.intake_hours %} Intake hours: {{ r.intake_hours }}.{% endif %}{% if r.what_to_bring %} Bring: {{ r.what_to_bring }}.{% endif %}{% if r.cost %} Cost / insurance: {{ r.cost }}.{% endif %}{% if r.waitlist %} Waitlist: {{ r.waitlist }}.{% endif %}</p>
+  {% endif %}
   {% if is_winter(r) or r.season_status or r.season_dates %}
   <p class="mb-1">
     {% if r.season_dates %}Season: {{ r.season_dates }}. {% endif %}

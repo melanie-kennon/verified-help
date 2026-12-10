@@ -5563,3 +5563,7 @@ Phone corroboration: Jonesville Baptist - https://www.scbaptist.org/page/110/?po
 - Bethel UMC food bank (Union): old denominational grant list only.
 - Out-of-state Union County (NC) results (e.g. Hope Center/Elijah's Closet) were excluded.
 - No verifiable diaper closet, school pantry with public intake, or ride ministry beyond seeded senior rides.
+
+## NC+VA in-depth first pass (Dec 10, 2026)
+
+10 closest counties deepened (Rockingham, Caswell, Stokes, Guilford, Forsyth NC; Danville, Pittsylvania, Henry, Martinsville, Patrick VA) plus NC/VA winter sweep: 291 patch updates, 78 new listings, 0 unmatched after normalizing nulls/referral text. Remaining rows per county and unverifiable leads are in the patch stats in the goal hidden_files. Police/EMS drop-off permission, couples/pets/sobriety shelter rules, and service ZIPs are rarely published — phone checks needed. Bethesda Center Forsyth paused Oct 26, 2026, flagged not open. Rockingham Home of Refuge 2026-27 not confirmed — call to confirm. Most rural VA counties, Eastern Shore, Southside beyond Halifax, SW VA beyond Galax still need winter checks; NC Balance-of-State blank counties need county-EM deep searches.

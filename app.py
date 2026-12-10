@@ -923,9 +923,16 @@ def county_gaps(db, state, county, local_rows):
 
 
 def is_winter(resource):
-    """Winter shelter or warming station, by help type."""
-    return bool(set(htmod.help_type_list(resource))
-                & {"winter_shelter", "warming_station"})
+    """Winter shelter or warming station, by help type or by a
+    researched season record (season_status / season_dates)."""
+    if set(htmod.help_type_list(resource)) & {"winter_shelter",
+                                               "warming_station"}:
+        return True
+    try:
+        return bool(resource["season_status"]
+                    or resource["season_dates"])
+    except (KeyError, IndexError, TypeError):
+        return False
 
 
 def referral_summary(resource):

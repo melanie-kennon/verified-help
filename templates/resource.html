@@ -74,6 +74,15 @@
   <li>Languages: {{ resource.languages if resource.languages else "Call to ask" }}</li>
   <li>Accessibility: {{ resource.accessibility if resource.accessibility else "Call to ask" }}</li>
 </ul>
+{% if resource.category in ('mental_health', 'addiction') %}
+<h2>Getting them into treatment on the spot</h2>
+<p>Every requirement this organization publishes is above. Before you go, confirm on the phone anything marked "Call to ask" — especially: walk-in or call first, assessment and last intake time, detox or level of care, medical clearance, TB test, ID and documents, insurance / Medicaid / uninsured, age, pregnancy, co-occurring mental health and substance use, referral needed (police, EMS, hospital, or self), transport, same-day admission, and waitlist. Nothing here is guessed.</p>
+<ul>
+  <li>Same-day help published: {{ "Yes" if resource.same_day == 'yes' else ("No" if resource.same_day == 'no' else "Call to ask") }}</li>
+  <li>Answers 24/7: {{ "Yes" if resource.answers_24_7 == 'yes' else ("No" if resource.answers_24_7 == 'no' else "Call to ask") }}</li>
+  <li>Last intake: {{ resource.last_intake or "Call to ask" }}</li>
+</ul>
+{% endif %}
 {% if resource.category == 'domestic_violence' %}
 <p><strong>To get help, use the phone number or website above.</strong> No street address is ever shown for domestic violence services, to keep people safe.</p>
 {% endif %}
