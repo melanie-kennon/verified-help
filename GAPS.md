@@ -1651,3 +1651,65 @@ Closed/moved: Colonial Heights Health Department physical site moved to Chesterf
 Existing-edit flag: none — seed_resources.json has 0 Colonial Heights rows; no key collisions. Note Prince George file contains Colonial Heights Food Pantry under Prince George county (correct, it serves 23875) — distinct key, no edit needed.
 
 Validation: schema keys match hopewell-va-deep.json exactly; categories/audiences vs config.py; DV address ""/hide 1/phone present; unique (name,category,county); no SAMHSA in mental_health; dates 2026-12-10; VA/verified; source URL every row.
+
+## Southampton (VA) deep pass (Dec 10, 2026) — 0 → 55 entries; what is still missing or flagged
+
+## Output and count
+- File: `seed_new/southampton-va-deep.json`
+- **55 listings**, county exactly `Southampton`, VA, verified 2026-12-10.
+- Category counts: addiction 2, childcare 4, clothing 1, domestic_violence 1, education 6, financial_help 3, food 10, home_health 2, jobs 3, legal_aid 2, medical 5, mental_health 2, other 7, shelter 3, transport 1, utility_help 3.
+- All 16 config categories are represented. Audience tags used: adults, children, disabled, everyone, families, home_health_patients, seniors, veterans, women_children. No Southampton-specific immigrant program was verified, so `immigrants` was not tagged merely to fill the code; general services carry `everyone` where appropriate.
+- No national hotlines were re-rowed. No SAMHSA row/source was used.
+- Existing-edit flag: **none**. A read-only check of `seed_resources.json` found zero existing rows with county `Southampton`; this is a new jurisdiction file. No seed_resources, docs, git, or Turso changes were made.
+
+## Sources summary
+Preferred official/government/211 and organization sources, with a tool-returned URL in every row: 211 Virginia; Virginia DSS/DHCD/DARS/DVS/DOE/DOC District 42 directory; NCES; Virginia Tech Extension; Virginia Adult Learning Resource Center; VirginiaNavigator/SeniorNavigator; Western Tidewater CSB; Virginia Sexual & Domestic Violence Action Alliance; Bon Secours; Foodbank of Southeastern Virginia and the Eastern Shore Food Finder; Franklin-Southampton Area United Way; Hampton Roads Workforce Council; Camp Community College; Habitat for Humanity; Endependence Center; BHG; Dominion EnergyShare agency list; Old Dominion University guide; and organizations' own pages where available.
+
+## Service-area decisions
+- Franklin is an independent city, so Franklin location alone was not treated as Southampton service.
+- Virginia Career Works Franklin: the 211 center listing named Franklin, but Hampton Roads Workforce Council sources state its service area includes Southampton County and that it operates a Virginia Career Works center in Franklin.
+- Franklin Community Health Center: VirginiaNavigator listed Franklin City as its service area. It was retained only because Southeastern Virginia Health System's FAQ says SEVHS has no current residential restrictions, sees patients from many Virginia communities, and has a Franklin office; both URLs are in the row. Flag for a live re-check if strict locality wording is preferred.
+- Virginia DVS: East Region includes Southampton County; the Chesapeake office page lists a Franklin service day on the third Wednesday at Camp Community College. The row tells users to call to confirm.
+- Food pantry phones: where the official Foodbank finder did not publish a site phone, the Foodbank line is shown and explicitly labeled as such.
+- Derrick Thompson Foundation diaper bank is verified by Franklin-Southampton United Way as distributions in partnership with Franklin Cooperative Ministry; the phone in the row is explicitly labeled as Cooperative Ministry's, not a direct foundation phone.
+- Boys & Girls Club Franklin is verified by United Way, including buses from Southampton schools, but no direct Franklin street address/phone was verified; address/ZIP are blank and the phone is labeled the organization line.
+- Family 4 Eternity's own site verifies Southampton service, but no public phone/street address was verified; those fields are blank.
+
+## Gaps
+- No verified year-round general homeless shelter in Southampton County was found. Shelter rows are the Regional Housing Crisis Hotline, STOP HOME housing assistance, and Southampton DSS-distributed United Way emergency rent/utility funding. Franklin Cooperative Ministry was not represented as a shelter. Genieve provides DV emergency shelter.
+- Clothing is thin: Franklin Cooperative Ministry's free clothing closet was the strongest verified clothing source. Habitat ReStore is `other`, not clothing, because its description says most everything besides clothes and mattresses. No verified Goodwill/clothing thrift store in Franklin/Southampton was captured.
+- Transport is thin: I-Ride senior/demand-response service only; no general public transit serving the county was verified.
+- Adult hospice current status/service area was not verified strongly enough; home health is covered by Southampton Memorial Home Health and Edmarc pediatric hospice/home health.
+- No immigrant-specific local program verified.
+
+## Conflicts logged
+- WIC: 211/local health department (757) 653-3040 vs VDH WIC district page (757) 514-4721. Row uses the local 211 number.
+- Western Tidewater Free Clinic: older sources said 200% FPL / ages 19-64; current Navigator/United Way material supports 18+ and at/below 300% FPL. Row says call to confirm.
+- BHG Franklin: own-page Saturday 6:00-8:00am vs another listing to 9:30am. Row uses own page.
+- STOP Inc.: current 211/county-supported 1400 Crossways Boulevard, Chesapeake, (757) 858-1360 vs older Virginia Beach address / (757) 858-1364. Row uses Crossways.
+- Franklin Cooperative Ministry: newer DOC 301 West 1st Avenue, (757) 516-6322 vs older Main Street addresses/phones. Row uses newer DOC/United Way-supported details.
+- Virginia Legal Aid Society: current 211/DOC 2480 Pruden Boulevard, Suffolk vs older 155 East Washington Street.
+- Children's Center Courtland hours conflicted between DOE and a place listing; hours left blank.
+- Adult education: VALRC (757) 393-8823 vs a local list's 757-653-9170. Row uses VALRC.
+- Southampton Memorial Home Health: VirginiaNavigator (757) 516-0095 vs a directory's (757) 569-6360. Row uses Navigator.
+- I-Ride fee wording conflicted (no fee/suggested donation); cost left blank.
+- DSS energy assistance application windows can change; row does not hard-code dates and says call/confirm current windows.
+
+## Closed / excluded / unverifiable
+- Franklin Redevelopment and Housing Authority excluded: current Navigator/211 evidence indicates Franklin City service despite older "Franklin and Southampton County" naming.
+- Zion Southampton AME Zion food listing was directory-only and absent from the official Foodbank finder; dropped.
+- Blakey Weaver Counseling Center Franklin dropped: Southampton service was not verified as strongly as WTCSB.
+- Southampton Memorial Hospice dropped: weak/conflicting current status, address and phone.
+- Franklin Southampton Charities excluded as private grantmaking, not direct client assistance.
+- No confirmed closure was rowed; items above are excluded/unverifiable rather than asserted closed.
+
+## 429s
+- None encountered.
+
+## Validation
+- JSON parses; 55 rows.
+- Exact field set matches `seed_new/russell-va-deep.json` for every row.
+- Categories and audience codes all come from `config.py`; no missing categories.
+- No duplicate name+category+county keys.
+- County/state/status/dates uniform; `is_national` 0; source URL present every row.
+- DV: Genieve Shelter address `""`, ZIP `""`, `hide_address: 1`, phone 1-800-969-4673, with office-hours (757) 925-4365 in intake/eligibility.

@@ -1231,3 +1231,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Chesterfield-Colonial Heights Department of Social Services, Chesterfield-Colonial Heights Department of Social Services - Assessment and Resource Team, Bon Secours Southside Medical Center - Health Care Financial Assistance, Chesterfield-Colonial Heights Alliance for Social Ministry (CCHASM) - Emergency Financial Assistance.
 - **home_health:** Crater Community Hospice, Enhabit Home Health - Richmond (serves Colonial Heights).
 - **other:** Crater District Area Agency on Aging, Colonial Heights Senior Citizen Center, Colonial Heights Public Schools - Family Resource Center, Colonial Heights Office on Youth and Human Services, Virginia Department of Veterans Services - Petersburg Office, Resources for Independent Living - Petersburg Satellite, Chesterfield-Colonial Heights Christmas Mother.
+
+## Dec 10, 2026 Southampton (VA) deep pass (seed_new/southampton-va-deep.json, 55 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Southampton County Health Department, Foodbank of Southeastern Virginia - Western Tidewater Branch, Courtland Farmer's Market Mobile Pantry, Ebenezer Baptist Church - Food Distribution, Emmanuel Christian Worship Center - Food Distribution, Advancing God's Kingdom Outreach - Food Pantry, Kingdom Impact / Hope Centers - Food Pantry, James L. Camp YMCA - Food Distribution, Family 4 Eternity - Food Distribution, Senior Services of Southeastern Virginia - Meals on Wheels.
+- **clothing:** Franklin Cooperative Ministry - Clothing Closet and Hygiene Pantry.
+- **shelter:** Southampton County Department of Social Services - United Way Emergency Housing and Utility Funding, STOP Inc. - HOME Housing Assistance, Regional Housing Crisis Hotline - Southeastern Virginia Homeless Coalition.
+- **domestic_violence:** The Genieve Shelter - Domestic Violence Services.
+- **mental_health:** Western Tidewater Community Services Board - Franklin Community Counseling Center, Western Tidewater Community Services Board - Crisis Receiving Center.
+- **addiction:** Western Tidewater Community Services Board - Substance Use Services, Franklin, BHG Franklin Treatment Center.
+- **medical:** Southampton County Health Department, Bon Secours Southampton Medical Center, Franklin Community Health Center, Western Tidewater Free Clinic, STOP Inc. - Mobile Telehealth Clinic, Franklin.
+- **utility_help:** Southampton County Department of Social Services - Energy Assistance Program (LIHEAP), project:HOMES - Virginia Weatherization Assistance Program, The Salvation Army - Suffolk Corps, EnergyShare and Utility Assistance.
+- **childcare:** Southampton County Department of Social Services - Child Care Assistance, The Children's Center - Courtland Head Start, The Children's Center - Franklin, Boys & Girls Club of Southeast Virginia - Franklin Club.
+- **education:** Blackwater Regional Library - Walter Cecil Rawls Library, Courtland, Blackwater Regional Library - Bookmobile, Southampton County Public Schools, Southampton County Public Schools - Adult Education, Southampton Technical Center, Paul D. Camp Community College - Franklin Campus, Virginia Cooperative Extension - Southampton County Office.
+- **legal_aid:** Virginia Legal Aid Society - Suffolk Office, Victim and Witness Assistance - Franklin and Southampton County.
+- **transport:** I-Ride Transit - Senior Services of Southeastern Virginia.
+- **jobs:** Virginia Career Works - Franklin Center, FastForward Out-of-School Youth Program - Camp Community College, Virginia DARS - Division of Rehabilitative Services, Portsmouth Office.
+- **financial_help:** Southampton County Department of Social Services, STOP Inc. (Supporting Transformational Opportunities for People), Franklin Cooperative Ministry - Emergency Assistance.
+- **home_health:** Southampton Memorial Home Health, Edmarc - Pediatric Hospice and Home Health.
+- **other:** Senior Services of Southeastern Virginia - Area Agency on Aging, James L. Camp Jr. Family YMCA, Habitat for Humanity ReStore - Southampton/Franklin, Endependence Center, Inc. - Center for Independent Living, Virginia Department of Veterans Services - East Region / Franklin Outreach, Franklin-Southampton Area United Way, Derrick Thompson Foundation - Diaper Bank.
