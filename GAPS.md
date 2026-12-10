@@ -3911,3 +3911,34 @@ Conflicts flagged / handled cautiously:
 - Boys & Girls Clubs and Kirk YMCA ZIPs not verified — left blank rather than invented.
 
 Gaps: overnight shelter beyond existing Rescue Mission + Family Promise/RAM day shelter/Central Intake is thin after excluding Red Shield and ARCH; addiction residential treatment unverified locally (Bethany Hall excluded); clothing beyond existing Rescue Mission vouchers is thrift-based.
+
+
+## Greenville (SC) deep pass (Dec 10, 2026) — 13 → 84 entries; what is still missing or flagged
+
+# Wave 21 Greenville County, SC notes
+New rows: 71 (13 existing = 84 total). Categories: food 20, shelter 8, mental_health 6, medical 6, other 5, clothing 4, jobs 4, education 3, addiction 2, utility_help 2, financial_help 2, childcare 2, legal_aid 2, transport 2, home_health 2, domestic_violence 1. All 16 covered.
+
+Anchor sources (URLs actually seen):
+- https://habitatgreenville.org/community-resources (crawled 2026-12-10; small local church pantries/closets, shelter, mental health, medical, legal, jobs rows with phones/addresses/hours)
+- https://www.salvationarmyusa.org/usa-southern-territory/north-and-south-carolina/greenville-sc-area-command/homelessness/
+- https://triunemercy.org/faq.html
+- https://sharesc.org/program-overview.php and https://sharesc.org/head-start.php
+- https://www.greenvillesc.gov/greenlink-transit and https://www.greenvillesc.gov/paratransit-service
+- https://scworks.org/about-us/statewide-centers/greenville
+- https://npin.cdc.gov/organization/new-horizon-family-health-services-incorporated-0
+- https://applepages.scjustice.org/services/
+- https://greerrelief.org/what-is-the-nic/
+- https://foothillsfamilyresources.org/partners/
+- https://getcare.sc.gov/provider/greer-community-ministries?service=s1
+- https://locations.amedisys.com/sc/greenville/home-health-2223/ and hospice-2233/
+- https://www.gvltec.edu/about_greenvilletech/contact-gtc.html
+
+Shared phones (distinct programs): Catholic Charities (864) 331-2629 pantry/clothing/Clean of Heart mobile; SHARE 864-269-0700 LIHEAP/Homeless/LADDER (formatting differs by source); St Anthony pantry vs rent/power are different published numbers.
+
+Conflicts: Piedmont Emergency Relief Habitat (864) 845-5535 vs SCIWAY 864-845-5355 — used current Habitat. Greer Relief official contact (864) 848-5356 vs older 848-5355 listings — used official. Greenville County Public Health 372-3270 (DPH entry) vs WIC 282-4100 in same Habitat page — used 372-3270. Greer Community Ministries ZIP 29650 GetCareSC vs 29651 elsewhere — used GetCareSC. Triune phone (864) 233-8020 official vs gvlhomes4all erroneously 335-2605 (Place of Hope). SC Works phone (864) 467-8080 official vs ope.sc.gov typo (803).
+
+Exclusions/gaps: Dream Center/Parenting Place (Easley, Pickens), Forrester/Butterfly (Spartanburg), Loaves & Fishes agency-only food rescue trimmed for target, Prisma Memorial/Shriners/Genesis etc trimmed to stay in 65-85 total though verified on Habitat page. DV: existing Safe Harbor plus Julie Valentine (hidden address per hard rule, though public office exists). St Clare's Home no address published in source — left blank. Lifelong Learning source is directory, phone/address corroborated in workforce directory search result.
+
+Existing-row conflicts: none edited; note existing United Ministries/Place of Hope, Miracle Hill rows not duplicated. Habitat lists Place of Hope phone as 232-6463 vs existing 335-2605 — flag for live recheck.
+
+Validation: JSON ok, 30 fields, categories/audiences valid, no internal or full-seed (name,phone,county) dups ignoring state, no exact-name collisions, DV hidden, no SAMHSA word, home_health tagged seniors,disabled.

@@ -2556,3 +2556,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** RAM House Day Shelter, Roanoke Homeless Assistance Team and Central Intake, Roanoke Redevelopment and Housing Authority, Community Housing Resource Center, Family Promise of Greater Roanoke, TAP Supportive Services for Veteran Families.
 - **transport:** Valley Metro Bus Service, Valley Metro STAR Paratransit, Local Office on Aging - Transportation.
 - **utility_help:** Roanoke City DSS - Energy Assistance, Presbyterian Community Center - Emergency Financial Assistance, Salvation Army Roanoke - Family Emergency Services, TAP Emergency Home Repair and Weatherization, Local Office on Aging - Dollar Energy Program.
+
+
+## Dec 10, 2026 Greenville (SC) deep pass (seed_new/greenville-sc-deep.json, 71 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** FAVOR Upstate, The Carolina Center for Behavioral Health.
+- **childcare:** SHARE Head Start and Early Head Start, A Child's Haven.
+- **clothing:** Berea First Baptist Church Reaching Center, Catholic Charities Clothing Closet - Greenville, Westside Crisis Center Clothing Closet, Safe Harbor Resale Shop.
+- **domestic_violence:** Julie Valentine Center.
+- **education:** Greenville Literacy Association, Greenville Technical College, Greenville County Schools Lifelong Learning.
+- **financial_help:** Greer Relief, St. Mary Magdalene Catholic Church Financial Help.
+- **food:** Samaritan House - Greenville SC, Allen Temple AME Church Food Service, Daily Bread Ministries Greer Soup Kitchen, Project Host Soup Kitchen, St. Anthony of Padua Catholic Church Food Pantry, Salem UMC Food Pantry - Greenville, Israel Metropolitan Church Food Boxes, Love Story Church Food Pantry, Our Lady of the Rosary Catholic Church Pantry, Triune Mercy Center, Catholic Charities Our Lady's Pantry - Greenville, Living Branch Ministries Food Bank, Piedmont Emergency Relief Center, Prince of Peace Catholic Church Pantry, Lutheran Church of Our Savior Pantry - Greenville, Center for Community Services - Simpsonville, North Greenville Food Crisis Ministry, Greer Community Ministries, Foothills Family Resources Food Pantry, Meals on Wheels of Greenville.
+- **home_health:** Amedisys Home Health Care - Greenville, Amedisys Hospice Care - Greenville.
+- **jobs:** SC Works Greenville McAlister Square Center, SHARE LADDER Program, South Carolina Vocational Rehabilitation - Greenville, Job Corps - Greenville SC.
+- **legal_aid:** South Carolina Legal Services - Greenville Office, Catholic Charities Immigration Legal Services - Greenville.
+- **medical:** New Horizon Family Health Services - West Faris, Greenville Free Medical Clinic, Unity Health on Main, AccessHealth Greenville, Greenville County Department of Public Health, Piedmont Women's Center.
+- **mental_health:** NAMI Greenville, Gateway House Greenville, Greater Greenville Mental Health Center, Mental Health America of Greenville County, Canterbury Counseling Center, Compass of Carolina.
+- **other:** Senior Action Greenville, Able SC - Greenville, Appalachian Council of Governments, United Veterans Association - Greenville, Catholic Charities Clean of Heart Mobile Ministry.
+- **shelter:** Salvation Army Greenville Emergency Shelter, Pendleton Place Youth Shelter, The Greenville Housing Authority, Greer Housing Authority, SHARE Homeless Services, Front Porch Housing, Soteria Community Development Corporation, St. Clare's Home.
+- **transport:** Greenlink Transit, Greenville Area Paratransit (GAP).
+- **utility_help:** SHARE LIHEAP - Greenville, St. Anthony of Padua Rent and Power Help.
