@@ -2451,3 +2451,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** CHIA - Coordinated Homeless Intake and Access, The Refuge on Memorial, The Salvation Army - Lynchburg Shelter, Miriam's House, Lynchburg Redevelopment and Housing Authority, Lynchburg Covenant Fellowship, Rush Homes, YWCA Central Virginia Residential Program.
 - **transport:** Greater Lynchburg Transit Company, Dial a Ride / New Freedom - Central Virginia Alliance for Community Living, HumanKind Ways to Work, The Lighthouse Free Rides to Work and School.
 - **utility_help:** Interfaith Outreach Association, Lynchburg Community Action Group (Lyn-CAG).
+
+
+## Dec 10, 2026 Richmond (VA) deep pass (seed_new/richmond-va-deep.json, 74 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** CARITAS The Healing Place for Men, CARITAS The Healing Place for Women, Richmond Behavioral Health Authority - North Campus Residential Substance Use Services, Daily Planet Health Services - Office Based Addiction Treatment.
+- **childcare:** Child Care Aware of Central Virginia (ChildSavers), Richmond Public Schools Preschool, Boys and Girls Clubs of Metro Richmond - Northside Club.
+- **clothing:** Dress for Success Central Virginia, Third Street Bethel AME Church - Social Action and Outreach.
+- **domestic_violence:** Safe Harbor.
+- **education:** Richmond Public Schools Adult and Continuing Education, The READ Center, Sacred Heart Center - Adult Education, Richmond Public Library - Main Library.
+- **financial_help:** Uplift Community Action - Rental Assistance, Southside Community Development and Housing Corporation - Eviction Diversion Program, Uplift Community Action - Knowing Money Financial Coaching.
+- **food:** Uplift Community Action - Food Pantry, Northside Outreach Center - Highland Park Food Pantry, Neighborhood Resource Center - Food Pantry, St. Mark's Episcopal Church - Food Pantry, First Baptist Church Ministry of Compassion - Food Pantry, Ebenezer Baptist Church - Food Pantry, Tabernacle Baptist Church Community Ministry - Food Pantry, Church Hill Christian Wellness Center - Food Pantry, St. Stephen's Episcopal Church - Food Pantry, Second Baptist Church - Food Pantry, Belmont Community Resource Services - Food Pantry, Grace and Holy Trinity - Red Door Ministries Soup Kitchen, Ginter Park United Methodist Church - Food Pantry, Peter Paul Development Center - Food Pantry, Shalom Farms - Mobile Markets, Richmond City Health District - Southside Plaza WIC Office, Saint Paul's Episcopal Church - Food Ministry.
+- **home_health:** Bon Secours Home Health - Richmond, Family Lifeline - Home Care Program.
+- **jobs:** CARITAS Works, Goodwill of Central and Coastal Virginia - Richmond, OAR of Richmond (Opportunity Alliance Reentry), The Span Center - Senior Employment Program.
+- **legal_aid:** Legal Aid Justice Center - Richmond Area, Virginia Poverty Law Center.
+- **medical:** Daily Planet Health Services - West Grace Health Centers, Daily Planet Health Services - Southside Health Center, Capital Area Health Network - Vernon J. Harris Medical and Dental Center, Capital Area Health Network - Northside Medical Center, CrossOver Healthcare Ministry - Cowardin Avenue, Bon Secours Care-A-Van and Community Health Clinic, Manchester, Richmond City Health District - Clinical Services (Cary Street), Hunter Holmes McGuire VA Medical Center.
+- **mental_health:** Richmond Behavioral Health Authority - Crisis Intervention, ChildSavers - Children's Mental Health Services, NAMI Central Virginia, Daily Planet Health Services - Behavioral Health Services.
+- **other:** The Span Center (Area Agency on Aging), Circle Center Adult Day Services, ReEstablish Richmond, CARITAS Furniture Bank, Commonwealth Catholic Charities - Refugee and Immigration Services.
+- **shelter:** Homeless Connection Line (Homeward), CARITAS Emergency Shelter, Salvation Army Chamberlayne Avenue Emergency and Inclement Weather Shelter, HomeAgain Richmond, Commonwealth Catholic Charities - Housing Resource Center, Commonwealth Catholic Charities - Youth Hub, City of Richmond Community Resource and Training Center, Housing Resource Line (Partnership for Housing Affordability), Daily Planet Health Services - Safe Haven.
+- **transport:** GRTC CARE Paratransit, The Span Center - Ride Connection.
+- **utility_help:** Uplift Community Action - Utility Assistance, Salvation Army of Central Virginia - Utility Assistance, Commonwealth Catholic Charities - HELP Program, project:HOMES - Weatherization.

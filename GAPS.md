@@ -3655,3 +3655,41 @@ Conflicts resolved/flagged:
 - Miriam's House 409 Magnolia per Apr 2026 guide; intake routed via CHIA. Boys & Girls Club 1101 Madison per Oct 2026 LCS guide (a places listing showed Langhorne Rd — recheck live).
 
 Gaps: home_health thin beyond existing Centra Home Health (Amedisys + Centra Hospice only verified cleanly); legal_aid beyond existing Virginia Legal Aid is victim/witness, court services, CPS/APS; no immigrant-specific local org verified (ESL via Adult Learning Center, Hispanic families group via Healthy Families). Shelter is strong: CHIA, Refuge on Memorial (low-barrier, extra winter beds to Mar 15 2027), Salvation Army, Miriam's House.
+
+
+## Richmond (VA) deep pass (Dec 10, 2026) — 5 → 79 entries; what is still missing or flagged
+
+# Richmond CITY, VA — Wave 20 research notes (2026-12-10)
+
+## Count
+- 74 new rows in `richmond-va-deep.json` + 5 existing = **79 total**. County exactly "Richmond" (independent city); Richmond County is separate and untouched.
+- No existing listing duplicated by name (CVLAS, City DSS, Feed More, YWCA DV, VCU/BAYADA home health). Distinct programs at other agencies are split where intake differs (Uplift pantry/utility/rent/financial coaching; CARITAS shelter/Healing Place men+women/Works/Furniture Bank; Daily Planet medical x2/behavioral/OBAT/Safe Haven; Span Center aging/senior jobs/Ride Connection). Several rows share an agency phone — flag if merge logic keys on phone alone.
+- No 429 / rate-limit errors.
+
+## Categories (new)
+food 17, shelter 9, medical 8, other 5, mental_health 4, addiction 4, education 4, jobs 4, utility_help 4, childcare 3, financial_help 3, clothing 2, legal_aid 2, transport 2, home_health 2, domestic_violence 1. All 16 covered.
+
+## Safety / format
+- DV: only new row is Safe Harbor — address/city/zip blank, hide_address 1, confidential phone intake (804) 500-2755, the current crisis line per Henrico County and the RHHD 2026 hotline brochure (older directories show 804-287-7877). Note in row that it is Henrico-based/regional and YWCA (existing) is Richmond's designated provider. No YWCA street address from any guide was used.
+- service_zips only where published: Neighborhood Resource Center 23231, Church Hill Christian Wellness 23223.
+- No national hotlines (988 etc. deliberately omitted). Dates all 2026-12-10. Source URL on every row; every row has a phone and intake_process.
+- Shelter intake phrasing follows the city: year-round beds only via Homeless Connection Line (804) 972-0813; inclement weather shelter is walk-up in season; Safe Haven referral-only (July 2026 brochure says homeless veterans — older directories said homeless adults generally; used current brochure).
+
+## Cautions / conflicts resolved
+- Northside Outreach July 2026 guide was useful but contains errors (RBHA address, a wrong Housing Crisis number, old OAR/CAPUP addresses) — used only where corroborated or as sole source for low-risk rows (RPS preschool, Child Care Aware phone, CCC HELP intake times, McGuire VA, Peter Paul, Third Street Bethel). OAR corrected from its own site: moved March 2026 to 809 West Broad Street. Uplift (formerly CAPUP) corrected from its own site: 710 Dawn Street, not 1021 Oliver Hill Way.
+- Church Hill Wellness phone: 211 (804) 329-1701 used over guide's 780-0053. Northside Outreach: 211 (804) 321-3182 over 3181.
+- Belmont and Peter Paul pantry end-times conflicted across lists — hours say call to confirm.
+- Salvation Army utility: 211 showed the Virginia Natural Gas EnergyShare stream "No Funds Available" while the official page still offers utility assistance — row kept with that warning in the description.
+- Some serving agencies have Richmond mailing addresses likely just over the Henrico line (CCC 1601 Rolling Hills, Dress for Success, READ Center) — all documented as serving Richmond City/region; kept, flagged here.
+- Goodwill 6301 Midlothian: main (804) 745-6300 used; outlet has a different number.
+- CrossOver Cowardin: Medicaid/uninsured only per health district flyer; children seen at Quioccasin (Henrico) site, not claimed here.
+
+## Excluded
+- Greater Richmond SCAN: phone conflicted across listings.
+- Virginia Career Works Cedar Fork (Henrico center) and Downtown 701 Franklin (no verified phone); Network2WorkRVA, Little Hands (partner-referral, no verified phone), Boaz and Ruth, VCU Medical Center general row, Planned Parenthood, St. Joseph's Villa — not verified to standard this wave.
+- CARITAS Surge Shelter / city warming center: activation-only, not walk-up; covered via city shelter row guidance rather than separate rows.
+- Feed More Meals on Wheels: already in existing Feed More description.
+
+## Gaps / follow-ups
+- clothing thin (2); childcare is referral/preschool/after-school, no subsidy row split from existing DSS; home_health 2 new + 1 existing.
+- Follow-ups: Virginia Career Works Richmond phone, SCAN phone, Little Hands, VCU Health financial assistance, Richmond Redevelopment and Housing Authority, more Feed More pantries (50+ exist), DSS program splits (SNAP/TANF/energy) if desired.
