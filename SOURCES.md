@@ -3208,3 +3208,22 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Eastern Carolina Housing Organization (ECHO), SC Housing Housing Choice Voucher Program, Holly Court Apartments, Manning Gardens, Mannington Place Apartments, Manning Lane Apartments, Independence Place.
 - **transport:** Santee Wateree Regional Transportation Authority.
 - **utility_help:** Wateree Community Actions - Clarendon County Office.
+
+## Dec 10, 2026 Williamsburg (SC) deep pass (seed_new/williamsburg-sc-deep.json, 57 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Williamsburg County Department on Alcohol and Drug Abuse.
+- **childcare:** Chavis Head Start and Early Head Start Center - Hemingway, Lane Head Start Center - Lane, SC, Williamsburg County First Steps.
+- **domestic_violence:** Pee Dee Coalition Against Domestic and Sexual Assault - Williamsburg County, SC.
+- **education:** Williamsburg County Adult Education, Williamsburg Technical College, Williamsburg County Library - Kingstree, SC, Williamsburg County Library - Hemingway, Williamsburg County Library - Dr. C.E. Murray, Greeleyville, Williamsburg County School District - Kingstree, SC, Clemson Extension - Williamsburg County.
+- **financial_help:** Williamsburg County DSS - Kingstree, SC, USDA Rural Development - Kingstree Area Office, Santee Electric Cooperative Operation Round Up Trust.
+- **food:** Felician Center - Kingstree, SC, Caring and Sharing Inc. - Hemingway, St. John Community Food Ministry CSFP - Greeleyville, Lowcountry Food Bank (serves Williamsburg County, SC).
+- **home_health:** Amedisys Home Health Care - Kingstree, SC, Amedisys Hospice Care - Conway (serves Williamsburg County, SC), Sharing Hope Healthcare - Kingstree.
+- **jobs:** SC Works Kingstree Center, SC Vocational Rehabilitation - Kingstree Area Office.
+- **legal_aid:** South Carolina Legal Services - Conway Office (Williamsburg County), Williamsburg County Public Defender - Kingstree, SC.
+- **medical:** Williamsburg County Public Health Department and WIC - Kingstree, HopeHealth in Kingstree, HopeHealth in Greeleyville, HopeHealth in Hemingway, MUSC Health Black River Medical Center - Cades, MUSC Health Outpatient Rehabilitation Services - Kingstree.
+- **mental_health:** Waccamaw Center for Mental Health - Kingstree Clinic, SC Statewide Mobile Crisis Response Line - Williamsburg County, SC.
+- **other:** Durant Children's Center - Williamsburg County, SC, Vital Aging of Williamsburg County, Waccamaw Area Agency on Aging (Georgetown), Williamsburg County Disabilities and Special Needs Board, Good Samaritan Adult Day Care - Kingstree, Ruth Louis Adult Day Health Care - Kingstree, Hopewell Senior Day Care - Salters, H. Alton Boyd Senior Center - Kingstree, Daily Living Adult Day Center - Kingstree, A Father's Place (serves Williamsburg County, SC), Williamsburg County Veterans Affairs - Kingstree, SC, SC Probation, Parole and Pardon Services - Williamsburg County, Williamsburg County Juvenile Justice, American Red Cross Lowcountry SC Chapter (serves Williamsburg County), Williamsburg County Emergency Management, Williamsburg County Animal Care and Control, Black River United Way / SC 211 - Williamsburg County, SC.
+- **shelter:** Housing Authority of Kingstree, Eastern Carolina Housing Organization (ECHO) - Williamsburg County Access, ECHO Supportive Services for Veteran Families - Williamsburg County, SC.
+- **transport:** Williamsburg County Transit System.
+- **utility_help:** Waccamaw Economic Opportunity Council - Williamsburg County Office, Waccamaw Economic Opportunity Council Weatherization (Conway).
