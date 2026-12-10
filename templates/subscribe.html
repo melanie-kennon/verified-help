@@ -1,37 +1,29 @@
 {% extends "base.html" %}
-{% block title %}For organizations — Verified Aid{% endblock %}
+{% block title %}Pricing — Verified Aid{% endblock %}
 {% block content %}
-<h1>Verified Aid for organizations</h1>
+<h1>Verified Aid pricing</h1>
 <p><strong>One verified directory of social services, for the professionals who find help for other people.</strong></p>
-<p>Verified Aid is a paid product for organizations — hospitals, county and state agencies, treatment centers, nonprofits, and practices whose staff connect people to help. There is no free access, and the directory is never open to the public.</p>
+<p>Verified Aid is a paid product for approved professionals and organizations — including hospitals, county and state agencies, treatment centers, nonprofits, and practices whose staff connect people to help. There is no free access, and the directory is never open to the public.</p>
 
-<h2>What your organization gets</h2>
+<h2>What you get</h2>
 <ul>
   <li><strong>Verified listings</strong> for every kind of help — food, clothing, shelters, domestic violence support, mental health, addiction services, medical care, home health, utility help, childcare, legal aid, transport, jobs help, and more — organized by state, county, and city.</li>
   <li><strong>Full intake details</strong> on each listing: who can use it, what to bring, how intake works, intake hours, cost, waitlist, languages, and accessibility — everything a professional needs to get a person through the door, all in one place. Where an organization does not publish a detail, the listing honestly says "Call to ask".</li>
-  <li><strong>Checked every day.</strong> Listings are re-checked daily. A place that closes or stops answering comes off the list, and new places are added as they are found — so your staff are never sent to a place that is no longer good.</li>
+  <li><strong>Checked every day.</strong> Listings are re-checked daily. A place that closes or stops answering comes off the list, and new places are added as they are found — so professionals are never sent to a place that is no longer good.</li>
   <li><strong>Safety built in.</strong> Domestic violence listings never show a street address — only the organization, the general area, and a real way to reach intake.</li>
 </ul>
 
 <h2>How subscribing works</h2>
 <ol>
-  <li>Your organization subscribes through Melanie, the owner.</li>
-  <li>Each staff member requests access with their name, organization, work email, and role.</li>
-  <li>Melanie reviews and approves every account by hand, and activates it under your organization's subscription. An account can use the directory only while the subscription is active.</li>
+  <li>Choose the individual plan for one approved professional, or the organization plan for 2 or more people. For an organization, the quantity is the number of people who will use Verified Aid.</li>
+  <li>Each person requests access with their own name, organization or practice, work email, and role. Every person needs their own approved account.</li>
+  <li>Melanie reviews and approves every account by hand, then marks paid accounts active by hand. Paying through Stripe does not turn an account on by itself.</li>
 </ol>
 
 <h2>Subscribe</h2>
-{% if price_label %}
-<p><strong>Price: {{ price_label }}</strong></p>
-{% endif %}
-<p>Major government agency? Contact Melanie for pricing.</p>
-{% if stripe_link %}
-<p><a class="btn btn-primary" href="{{ stripe_link }}">Subscribe now</a></p>
-<p><img src="{{ url_for('static', filename='qr-subscribe.png') }}" alt="QR code — scan to subscribe to Verified Aid" width="180" style="height:auto"></p>
-<p>After subscribing, have each staff member request access below — Melanie will approve their accounts and activate them under your subscription.</p>
-{% else %}
-<p>Subscription setup is in progress. To subscribe now, contact Melanie: send an access request below with your organization's name, and she will set your organization up directly.</p>
-{% endif %}
+{% include "_pricing.html" %}
+<p>Organization examples: 5 people = $60/month, 10 people = $120/month, 25 people = $300/month, and 50 people = $600/month.</p>
+<p>After subscribing, each person should request access below. Melanie will review every account and mark paid accounts active by hand.</p>
 <p>
   <a class="btn btn-outline-primary" href="{{ url_for('preview') }}">Preview the directory</a>
   <a class="btn btn-outline-primary" href="{{ url_for('pro_signup') }}">Request access</a>

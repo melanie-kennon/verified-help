@@ -4,7 +4,7 @@ python3 test_preview.py
 Uses a throwaway database file. Never touches the live site.
 
 The preview page is public on purpose: real coverage numbers and
-a small FIXED sample of listings, so an organization can see what
+a small FIXED sample of listings, so a professional or organization can see what
 the directory is before subscribing. It must never become a back
 door into the directory — no search, no browse, no filtering, and
 the domestic violence address rule applies to the sample exactly
@@ -64,8 +64,17 @@ check("preview says Built by Melanie Kennon",
 check("preview labels its sample section", b"Sample listings" in r.data)
 check("preview says what a paid account unlocks",
       b"What a paid account unlocks" in r.data)
-check("preview shows the set price",
-      b"$29/month per organization" in r.data)
+check("preview shows both new prices",
+      b"$15.00/month for one person" in r.data
+      and b"$12.00 per person/month" in r.data
+      and b"2 or more people" in r.data)
+check("preview keeps major government agency custom pricing",
+      b"Major government agency? Contact Melanie for pricing." in r.data)
+check("preview has no old price, checkout, or QR",
+      b"$29" not in r.data
+      and b"https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01" not in r.data
+      and b"qr-subscribe.png" not in r.data
+      and b"buy.stripe.com" not in r.data)
 check("preview links to the subscribe page", b'href="/subscribe"' in r.data)
 check("preview links to the access-request page",
       b'href="/signup"' in r.data)
@@ -141,7 +150,10 @@ check("subscribe page labels the preview button",
       b"Preview the directory" in r.data)
 
 r = client.get("/preview")
-check("preview page shows the scan-to-subscribe QR code",
-      b"qr-subscribe.png" in r.data)
+check("preview page shows no checkout or QR while links are empty",
+      b"Online subscription setup is being updated" in r.data
+      and b"Subscribe as an individual" not in r.data
+      and b"Subscribe as an organization" not in r.data
+      and b"QR code" not in r.data)
 
 print("\n%d checks passed" % PASSED)

@@ -886,67 +886,103 @@ check("how it works loads", r.status_code == 200)
 check("how it works states the DV rule",
       b"never show a street address" in r.data)
 
-# --- paid access: approved is not enough, the account must be paid -----
-# Verified Aid is a paid product. Organizations subscribe through
-# Melanie; an account sees the directory only when it is logged in
-# AND approved AND marked paid.
+# --- paid access: approved is not enough, the account must be paid ----
+# Verified Aid is a paid product. An account sees the directory
+# only when it is logged in AND approved AND marked paid.
+#
+# Melanie's Dec 10, 2026 prices are $15.00/month for one approved
+# professional and $12.00 per person/month for organizations with
+# 2 or more people. No new Stripe links exist yet, so the pages
+# must show those prices honestly without the old checkout or QR.
+OLD_STRIPE_LINK = b"https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01"
+OLD_QR = b"qr-subscribe.png"
 
-# The public pages explain the paid model. Melanie has set the
-# price — $29/month per organization — but not the Stripe link
-# yet, so the price shows while the page stays honest that
-# subscription setup is in progress: no payment button until the
-# link is set.
+
+def has_new_pricing(data):
+    return (b"$15.00/month for one person" in data
+            and b"$12.00 per person/month" in data
+            and b"2 or more people" in data)
+
+
+def has_no_old_checkout(data):
+    return (b"$29" not in data and OLD_STRIPE_LINK not in data
+            and OLD_QR not in data)
+
+
 r = client.get("/")
-check("landing page has a For organizations section",
-      b"For organizations" in r.data)
-check("landing page offers both ways to subscribe",
-      appmod.config.STRIPE_PAYMENT_LINK.encode() in r.data
-      and b"qr-subscribe.png" in r.data)
+check("landing page has a professionals and organizations section",
+      b"For professionals and organizations" in r.data)
+check("landing page shows both new prices", has_new_pricing(r.data))
+check("landing page has no old price, checkout, or QR",
+      has_no_old_checkout(r.data) and b"buy.stripe.com" not in r.data)
 check("landing page says access is a paid professional product",
       b"paid professional product" in r.data)
+r = client.get("/signup")
+check("signup shows both new prices", has_new_pricing(r.data))
+check("signup has no old price, checkout, or QR",
+      has_no_old_checkout(r.data))
 r = client.get("/subscribe")
 check("subscribe page loads for the public", r.status_code == 200)
-check("subscribe page says what an organization gets",
+check("subscribe page says what a subscription gets",
       b"Full intake details" in r.data)
-check("subscribe page shows the price Melanie set",
-      b"$29/month per organization" in r.data)
+check("subscribe page shows both prices Melanie set",
+      has_new_pricing(r.data))
+check("subscribe page shows organization examples",
+      all(example in r.data for example in (
+          b"5 people = $60/month", b"10 people = $120/month",
+          b"25 people = $300/month", b"50 people = $600/month")))
+check("subscribe page explains organization quantity and accounts",
+      b"quantity is the number of people" in r.data
+      and b"Every person needs their own approved account" in r.data)
+check("subscribe page says Melanie activates paid accounts by hand",
+      b"marks paid accounts active by hand" in r.data
+      and b"does not turn an account on by itself" in r.data)
 check("subscribe page offers custom pricing to major government agencies",
       b"Major government agency? Contact Melanie for pricing." in r.data)
-check("subscribe page shows the live Stripe button now the link is set",
-      appmod.config.STRIPE_PAYMENT_LINK.encode() in r.data)
-check("subscribe page shows the scan-to-subscribe QR code",
-      b"qr-subscribe.png" in r.data)
-check("subscribe page no longer says setup is in progress",
-      b"Subscription setup is in progress" not in r.data)
-check("price and Stripe link are both set in config",
-      appmod.config.SUBSCRIPTION_PRICE_LABEL
-      == "$29/month per organization"
-      and appmod.config.STRIPE_PAYMENT_LINK
-      == "https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01")
+check("subscribe page is honest while online setup is being updated",
+      b"Online subscription setup is being updated" in r.data
+      and b"contact Melanie" in r.data)
+check("empty Stripe links show no checkout buttons or QR codes",
+      b"buy.stripe.com" not in r.data
+      and b"Subscribe as an individual" not in r.data
+      and b"Subscribe as an organization" not in r.data
+      and b"QR code" not in r.data)
+check("subscribe page has no old price, checkout, or QR",
+      has_no_old_checkout(r.data))
+check("new prices are set and both Stripe links are empty in config",
+      appmod.config.INDIVIDUAL_PRICE_LABEL
+      == "$15.00/month for one person"
+      and appmod.config.ORGANIZATION_PRICE_LABEL
+      == "$12.00 per person/month for organizations with 2 or more people"
+      and appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK == ""
+      and appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK == ""
+      and appmod.config.STRIPE_INDIVIDUAL_QR_IMAGE == ""
+      and appmod.config.STRIPE_ORGANIZATION_QR_IMAGE == "")
 
-# If the link were ever cleared, the page goes back to the honest
-# setup-in-progress message with no payment button.
-real_link = appmod.config.STRIPE_PAYMENT_LINK
-appmod.config.STRIPE_PAYMENT_LINK = ""
+# When the two real links are pasted into config, each plan gets
+# its own correct button. QR images appear only when configured
+# with their matching link. Restore the empty real settings after.
+appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK = (
+    "https://buy.stripe.com/test-individual")
+appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK = (
+    "https://buy.stripe.com/test-organization")
+appmod.config.STRIPE_INDIVIDUAL_QR_IMAGE = "qr-test-individual.png"
+appmod.config.STRIPE_ORGANIZATION_QR_IMAGE = "qr-test-organization.png"
 r = client.get("/subscribe")
-check("subscribe page is honest while payment setup is in progress",
-      b"Subscription setup is in progress" in r.data)
-check("subscribe page shows no Stripe link while none is set",
-      b"buy.stripe.com" not in r.data)
-appmod.config.STRIPE_PAYMENT_LINK = real_link
-
-# When Melanie sets the Stripe link, the button appears too.
-appmod.config.STRIPE_PAYMENT_LINK = "https://buy.stripe.com/test-link"
-r = client.get("/subscribe")
-check("subscribe page shows the Stripe button once the link is set",
-      b"https://buy.stripe.com/test-link" in r.data)
-appmod.config.STRIPE_PAYMENT_LINK = ""
-appmod.config.SUBSCRIPTION_PRICE_LABEL = ""
-r = client.get("/subscribe")
-check("subscribe page hides price and button again when unset",
-      b"buy.stripe.com" not in r.data and b"$" not in r.data)
-appmod.config.STRIPE_PAYMENT_LINK = real_link
-appmod.config.SUBSCRIPTION_PRICE_LABEL = "$29/month per organization"
+check("configured links show the correct individual button and QR",
+      b'href="https://buy.stripe.com/test-individual"' in r.data
+      and b"Subscribe as an individual" in r.data
+      and b"qr-test-individual.png" in r.data)
+check("configured links show the correct organization button and QR",
+      b'href="https://buy.stripe.com/test-organization"' in r.data
+      and b"Subscribe as an organization" in r.data
+      and b"qr-test-organization.png" in r.data)
+check("configured links remove the setup-updated message",
+      b"Online subscription setup is being updated" not in r.data)
+appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK = ""
+appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK = ""
+appmod.config.STRIPE_INDIVIDUAL_QR_IMAGE = ""
+appmod.config.STRIPE_ORGANIZATION_QR_IMAGE = ""
 
 # A second professional signs up and is approved — but not paid.
 r = client.post("/signup", data={
@@ -974,9 +1010,9 @@ r = client.post("/login", data={
     "password": "unpaid-test-password"}, follow_redirects=True)
 check("approved unpaid account lands on the subscription page",
       b"subscription is not active" in r.data)
-check("unpaid account is offered both ways to subscribe",
-      appmod.config.STRIPE_PAYMENT_LINK.encode() in r.data
-      and b"qr-subscribe.png" in r.data)
+check("unpaid account sees both new prices and no old checkout",
+      has_new_pricing(r.data) and has_no_old_checkout(r.data)
+      and b"buy.stripe.com" not in r.data)
 check("unpaid account sees no resource names",
       b"988 Suicide" not in r.data
       and b"Eden Food Pantry" not in r.data)
@@ -1013,6 +1049,8 @@ r = client.post("/admin/login",
 check("owner logs in for the paid toggle", b"Admin" in r.data)
 check("admin list shows the approved account as Not paid",
       b"Helping Hands Org" in r.data and b"Not paid" in r.data)
+check("admin shows new pricing and no old price, checkout, or QR",
+      has_new_pricing(r.data) and has_no_old_checkout(r.data))
 r = client.post("/admin/professional/%d/paid" % unpaid_id,
                 follow_redirects=True)
 check("admin list shows Paid after the toggle",

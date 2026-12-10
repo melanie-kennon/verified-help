@@ -3,24 +3,20 @@
 <h1>Verified Aid</h1>
 <p><strong>One place for every social service — for the professionals who find help for other people.</strong></p>
 <p>Verified Aid is a directory of food banks, shelters, domestic violence support, mental health and addiction services, clothing, utility help, childcare, legal aid, transport, jobs help, and more — for every county and city, in every state. Every listing is checked before it goes in, and checked again every day. Each listing also shows what it takes to actually get help: who can use it, what to bring, how intake works, what it costs, and more.</p>
-<p>This directory is <strong>only for social work professionals, addiction counselors, and other professionals</strong> in these areas — people finding help <em>for</em> a person they are trying to help. It is not for individuals to pull up themselves.</p>
-<h2>For organizations</h2>
-<p>Verified Aid is a <strong>paid professional product</strong>. There is no free access. Organizations subscribe through the owner, and the subscription gives their staff accounts access to the full directory: verified listings for every kind of help, the full intake details on each listing (who can use it, what to bring, how intake works, what it costs), and data that is checked again every day so nobody is sent to a place that has closed or moved.</p>
-<p>Every staff account is still approved by hand, and an account can only use the directory while its organization's subscription is active.</p>
+<p>This directory is <strong>only for social work professionals, addiction counselors, and other professionals</strong> in these areas — people finding help <em>for</em> a person they are trying to help. It is not open to the general public.</p>
+<h2>For professionals and organizations</h2>
+<p>Verified Aid is a <strong>paid professional product</strong>. There is no free access. A subscription gives approved professional accounts access to the full directory: verified listings for every kind of help, the full intake details on each listing (who can use it, what to bring, how intake works, what it costs), and data that is checked again every day so nobody is sent to a place that has closed or moved.</p>
+<p>Every person still needs their own account, approved by hand. An account can only use the directory while it is marked paid.</p>
 <p>
   <a class="btn btn-primary" href="{{ url_for('preview') }}">Preview the directory</a>
-  <a class="btn btn-outline-primary" href="{{ url_for('subscribe') }}">How organizations subscribe</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('subscribe') }}">See pricing and subscribe</a>
 </p>
-{% if stripe_link %}
-<p>Two ways to subscribe — click, or scan:</p>
-<p><a class="btn btn-primary" href="{{ stripe_link }}">Subscribe now{% if price_label %} — {{ price_label }}{% endif %}</a></p>
-<p><img src="{{ url_for('static', filename='qr-subscribe.png') }}" alt="QR code — scan to subscribe to Verified Aid" width="180" style="height:auto"></p>
-{% endif %}
+{% include "_pricing.html" %}
 {% if waiting %}
 <div class="alert alert-info">Your request is still waiting for approval. The owner reviews every request by hand. Please check back later.</div>
 {% endif %}
 <h2>Request access</h2>
-<p>If you are a professional in social work, addiction counseling, or a related field, request access with your name, organization, work email, and role. The owner reviews every request and approves it by hand — no account can see the directory until it is approved, and access runs under your organization's subscription.</p>
+<p>If you are a professional in social work, addiction counseling, or a related field, request access with your name, organization, work email, and role. The owner reviews every request and approves it by hand — no account can see the directory until Melanie has approved it and marked it paid.</p>
 <p>
   <a class="btn btn-primary" href="{{ url_for('pro_signup') }}">Request access</a>
   <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">Log in</a>

@@ -1,0 +1,28 @@
+<div class="row">
+  <div class="col-md-6">
+    <h3>Individual</h3>
+    <p><strong>{{ individual_price_label }}</strong></p>
+    <p>For one approved professional.</p>
+    {% if individual_stripe_link %}
+    <p><a class="btn btn-primary" href="{{ individual_stripe_link }}">Subscribe as an individual</a></p>
+    {% if individual_qr_image %}
+    <p><img src="{{ url_for('static', filename=individual_qr_image) }}" alt="QR code — scan for the Verified Aid individual subscription" width="180" style="height:auto"></p>
+    {% endif %}
+    {% endif %}
+  </div>
+  <div class="col-md-6">
+    <h3>Organization</h3>
+    <p><strong>{{ organization_price_label }}</strong></p>
+    <p>The total is based on how many people will use Verified Aid.</p>
+    {% if organization_stripe_link %}
+    <p><a class="btn btn-primary" href="{{ organization_stripe_link }}">Subscribe as an organization</a></p>
+    {% if organization_qr_image %}
+    <p><img src="{{ url_for('static', filename=organization_qr_image) }}" alt="QR code — scan for the Verified Aid organization subscription" width="180" style="height:auto"></p>
+    {% endif %}
+    {% endif %}
+  </div>
+</div>
+{% if not individual_stripe_link or not organization_stripe_link %}
+<p>Online subscription setup is being updated. To subscribe now, contact Melanie by sending an access request and she will set you up directly.</p>
+{% endif %}
+<p>Major government agency? Contact Melanie for pricing.</p>

@@ -4,7 +4,7 @@ County -> City, every state, verified daily.
 Built by Melanie Kennon, Eden NC. For professionals only:
 social workers, addiction counselors, and other professionals
 who find help FOR a person they are trying to help. It is not
-for individuals to pull up themselves.
+for the general public.
 
 Professionals sign up with their name, organization, work email
 and role, and the owner (Melanie) approves each account before
@@ -12,16 +12,14 @@ it can see anything. The public side is only a landing page —
 no resources are shown to anyone who is not a logged-in,
 approved professional.
 
-Access is PAID. Verified Aid is a paid product: organizations
-subscribe through Melanie, and an account can use the directory
-only when it is logged in AND approved by Melanie AND marked
-paid. An approved account whose organization has not paid sees
-a page saying the subscription is not active — never a
+Access is PAID. Verified Aid is a paid product, and an account
+can use the directory only when it is logged in AND approved by
+Melanie AND marked paid. An approved account that is not paid
+sees a page saying the subscription is not active — never a
 resource. The owner marks accounts paid or unpaid in the admin
-page. The price is not hard-coded here: the price label
-($29/month per organization, set by Melanie) and the Stripe
-payment link live in config.py, and the subscribe page shows
-the price but no payment button until she sets the link.
+page. Melanie's prices and the separate individual and
+organization Stripe payment links live in config.py. A checkout
+button or QR code appears only for a real link that has been set.
 
 Safety rule, non-negotiable: domestic violence entries NEVER
 show a street address anywhere — not in lists, not on the detail
@@ -544,7 +542,7 @@ def approved_professional_required(view):
     see resources. Everyone else is sent away: logged-out
     visitors to log in, unapproved accounts back to log in with a
     waiting note, and approved-but-unpaid accounts to the page
-    that says their organization's subscription is not active."""
+    that says their subscription is not active."""
     @wraps(view)
     def wrapped(*args, **kwargs):
         pro = current_professional()
@@ -560,6 +558,22 @@ def approved_professional_required(view):
             return redirect(url_for("subscription"))
         return view(*args, **kwargs)
     return wrapped
+
+
+def subscription_context():
+    """Current prices and checkout settings, read from config on
+    every request so a newly pasted Stripe link needs no code
+    change. Empty links stay empty: templates must not invent a
+    checkout button or reuse an old QR code."""
+    return {
+        "individual_price_label": config.INDIVIDUAL_PRICE_LABEL,
+        "organization_price_label": config.ORGANIZATION_PRICE_LABEL,
+        "individual_stripe_link": config.STRIPE_INDIVIDUAL_PAYMENT_LINK,
+        "organization_stripe_link":
+            config.STRIPE_ORGANIZATION_PAYMENT_LINK,
+        "individual_qr_image": config.STRIPE_INDIVIDUAL_QR_IMAGE,
+        "organization_qr_image": config.STRIPE_ORGANIZATION_QR_IMAGE,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -585,35 +599,29 @@ def index():
             "index.html", national=national, states_with=states_with,
             total=total)
     if pro is not None and pro["approved"]:
-        # Approved, but the organization has not paid: the account
-        # sees the subscription page, never a resource.
+        # Approved, but not paid: the account sees the
+        # subscription page, never a resource.
         return render_template(
             "subscription_inactive.html", pro=pro,
-            stripe_link=config.STRIPE_PAYMENT_LINK,
-            price_label=config.SUBSCRIPTION_PRICE_LABEL)
+            **subscription_context())
     # Everyone else — including professionals still waiting for
     # approval — sees only the landing page. No resources, no
     # counts, no search results.
     waiting = pro is not None
     return render_template(
-        "landing.html", waiting=waiting,
-        stripe_link=config.STRIPE_PAYMENT_LINK,
-        price_label=config.SUBSCRIPTION_PRICE_LABEL)
+        "landing.html", waiting=waiting, **subscription_context())
 
 
 @app.route("/subscribe")
 def subscribe():
-    """Public page for organizations: what a subscription gets
-    them and how to start one. The price label comes from
-    config.py ($29/month per organization; major government
-    agencies are custom-priced). The Stripe payment button
-    appears only when Melanie has set the link in config.py —
-    until then the page honestly says subscription setup is in
-    progress and to contact her. No price is ever invented."""
-    return render_template(
-        "subscribe.html",
-        price_label=config.SUBSCRIPTION_PRICE_LABEL,
-        stripe_link=config.STRIPE_PAYMENT_LINK)
+    """Public pricing page: what a subscription gets a
+    professional or organization and how to start one. Prices
+    come from config.py; major government agencies are
+    custom-priced. A Stripe button appears only when that plan's
+    real link has been set — until then the page honestly says
+    online subscription setup is being updated and to contact
+    Melanie. No price or checkout is ever invented."""
+    return render_template("subscribe.html", **subscription_context())
 
 
 # A fixed, hand-picked sample for the public preview page: one
@@ -674,16 +682,14 @@ def preview():
     return render_template(
         "preview.html", total=total, state_rows=state_rows,
         county_count=county_count, category_counts=category_counts,
-        samples=samples,
-        price_label=config.SUBSCRIPTION_PRICE_LABEL,
-        stripe_link=config.STRIPE_PAYMENT_LINK)
+        samples=samples, **subscription_context())
 
 
 @app.route("/subscription")
 def subscription():
     """Where an approved-but-unpaid professional lands: their
-    account is approved, but their organization's subscription is
-    not active, so the directory stays closed to them."""
+    account is approved, but their subscription is not active,
+    so the directory stays closed to them."""
     pro = current_professional()
     if pro is None:
         return redirect(url_for("subscribe"))
@@ -693,8 +699,7 @@ def subscription():
         return redirect(url_for("index"))
     return render_template(
         "subscription_inactive.html", pro=pro,
-        stripe_link=config.STRIPE_PAYMENT_LINK,
-        price_label=config.SUBSCRIPTION_PRICE_LABEL)
+        **subscription_context())
 
 
 @app.route("/search")
@@ -1177,9 +1182,9 @@ def admin_pro_reject(pro_id):
 @app.route("/admin/professional/<int:pro_id>/paid", methods=["POST"])
 @admin_required
 def admin_pro_paid(pro_id):
-    """Owner marks an approved account paid — the organization's
-    subscription is active, so the account can use the
-    directory."""
+    """Owner marks an approved account paid, so the account can
+    use the directory. Payment alone never activates an account;
+    Melanie does this by hand."""
     db = get_db()
     db.execute("UPDATE professionals SET paid = 1 WHERE id = ?",
                (pro_id,))
@@ -1191,7 +1196,7 @@ def admin_pro_paid(pro_id):
 @admin_required
 def admin_pro_unpaid(pro_id):
     """Owner marks an account unpaid — for example when an
-    organization's subscription lapses. The account keeps its
+    subscription lapses. The account keeps its
     approval but can no longer see any resource."""
     db = get_db()
     db.execute("UPDATE professionals SET paid = 0 WHERE id = ?",
