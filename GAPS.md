@@ -4702,3 +4702,52 @@ No general homeless shelter inside the county (nearest verified: Salvation Army 
 
 ## Validation
 JSON parses; 54 rows, exactly Cherokee 30 keys + help_types; county/state/dates/verified/is_national correct; categories/audiences/help types valid against config.py; other_help alone; referral lines information_referral only; formatted phones present in intake_process; every source has a checked URL; DV hidden; home-health audiences seniors,adults,disabled; no duplicate keys within file or against full seed ignoring state; no semantic duplicates of the 2 existing SC rows. Errors: [].
+
+
+## Colleton (SC) deep pass (Dec 10, 2026, wave 23) — 3 → 49 entries; what is still missing or flagged
+
+# Colleton County, SC — Wave 23 deep pass (2026-12-10)
+
+## Count
+- New rows: **46** in `seed_new/colleton-sc-deep.json`
+- Existing seed rows county="Colleton": 3 (Colleton County Commission on Alcohol and Drug Abuse; Beaufort Memorial Home Health Care; Amedisys Home Health Care)
+- Total: **49** — just under the rough 50-65 target; not padded. Several real pantries/programs were excluded for lack of a verified published phone (below).
+- Categories: new rows cover 14; with existing addiction + home_health, all 16 categories are covered.
+
+## Geography checked
+Walterboro, Edisto Beach, Cottageville, Lodge, Smoaks, Williams, Islandton, Ruffin, Hendersonville, Green Pond, Round O, Canadys, Bells, plus regional Yemassee/North Charleston/statewide providers explicitly serving Colleton.
+Verified in-county coverage: Walterboro (most), Smoaks (Springtown UMC CSFP), Cottageville (library, Head Start), Edisto Beach (library), Green Pond (senior center), Lodge (Fetter site at East Coast Migrant Head Start). Zion AME Yemassee is listed under Colleton by Lowcountry Food Bank. No verified phone-bearing provider found in Williams, Ruffin, Hendersonville, Islandton (Higher Ground pantry has no published phone), Round O, Canadys or Bells.
+
+## Veterans / rental / power
+- Veterans: Colleton County Veterans Affairs Office 843-549-1412 (compensation, pension, survivor/burial, loans, education, records, VA enrollment); Veterans Victory House state nursing home 843-538-3000.
+- Rental: Salvation Army of the Lowcountry officially provides rent and utility assistance in Colleton (843-524-3727, SAHELP.ME, funding-dependent). No local public housing authority / verified voucher administrator found; subsidized-property listings were weak/conflicting and excluded.
+- Power: Lowcountry CAA LIHEAP/CSBG/weatherization 843-549-5576 (SC OEO); Dominion EnergyShare 800-251-7234 via local CAA. Edisto Electric serves Colleton but no verified bill-assistance program found, so not listed as a utility company alone.
+
+## 58-type checklist
+Found in new+existing (40): addiction_treatment, burial_funeral_help (veterans burial benefits only), childcare, clothing, crisis_suicide_help, disability_services, disaster_relief, domestic_violence, education_ged, emergency_financial_help, emergency_shelter, employment, family_support_case_management, food_benefits, food_pantry_groceries, furniture_household_goods (thrift), gas_heating_cooling_help, home_health, home_repair_weatherization, hospice, hot_meals, hygiene_showers_laundry, id_documents, job_training, legal_aid, medical_care, mental_health, other_help, pet_help (shelter/adoption only), power_bill_help, pregnancy_maternal (WIC/family planning), public_benefits, reentry, rental_assistance, seniors_aging_services, sexual_assault, transportation, veterans_services, vision_care (Commission for the Blind), youth_services.
+
+No verified provider found (18), each explicitly searched: transitional_housing, permanent_affordable_housing, mortgage_assistance, eviction_prevention, water_sewer_bill_help, phone_internet_help, dental_care, pharmacy_prescription_help, detox, recovery_housing_support, human_trafficking, diapers_baby_supplies, car_repair, tax_help (no VITA; commercial preparers only), immigrant_refugee_services (Lodge migrant health site tagged medical only), holiday_school_supplies, support_groups (no local NAMI affiliate found), information_referral (SC 211 exists but 211 is not a formatted phone; no separate row).
+
+## Exclusions / closures / conflicts
+- In His Name Community Thrift Store: permanently closed — excluded.
+- Agape Hospice Walterboro: possibly temporarily closed, no current official corroboration — excluded (Edisto Hospice used instead).
+- Mt. Olive Baptist Walterboro food pantry: Lowcountry Food Bank venue page (329 Savage St) shows 0 events and no phone; HelpByState says no phone listed, dial 2-1-1. A places/business listing phone was NOT corroborated by a source of required standing — excluded rather than listing an unverified contact.
+- No-phone pantries excluded: Light Ministries, New Beginning Outreach, The Special Gathering, Mt. Nebo Baptist II, Higher Ground Baptist Ministries (Islandton), St. Anthony's Catholic Church (weak directory only).
+- Palmetto Goodwill Walterboro: phone conflict 843-782-4010 vs 843-790-8546 across listings — excluded; Cancer Thrift covers clothing/furniture with official contact page.
+- Walterboro Senior Center: possibly temporarily closed in places result — excluded; Green Pond Senior Center and Council on Aging retained.
+- Affordable/subsidized apartments (Colleton Heights, Druid Hills II, Walterboro Village 501 vs 601 Greenpond Hwy, Lincoln Apartments): weak/conflicting directory data, no HUD/SC Housing/official management verification — excluded. Habitat Colleton: old record only.
+- In His Name phone conflict: official site shows no phone; places/HelpByState 843-782-3080; SC OEO 2024-25 ESG 843-217-5661; SC OEO 2026 ESG intent-to-award 843-599-0453. Used current 2026 government ESG phone 843-599-0453; flag for live re-check.
+- TCL Colleton: TCL page gave 500 Forest Circle / 843-470-6090; Sept 16, 2025 county release said campus will be at 1085 Thunderbolt Drive with no TCL phone. Address left blank, description says call for current location.
+- SC Works: current official 500 Forest Circle / 843-630-0257 used; older 1085 Thunderbolt / 843-538-1613 noted (that phone is now official Commission for the Blind Walterboro).
+- Genesis: 830 Robertson Blvd used; older 457 Spruce St directories ignored, no duplicate.
+- Safe Haven: current SC BHDD page confirms shelter/address; operator/intake via LCAA main line — eligibility/duration details from weak secondary sources omitted.
+- Edisto Island pantries (Presbyterian Church of Edisto, Allen AME) listed under Charleston, not explicitly Colleton — skipped.
+
+## Existing-row conflicts
+No decisive correction. Existing addiction row is also called Colleton Pillars4Hope (pillars4hope.org already its website) — naming clarification only, no semantic duplicate created. Home-health rows unchanged.
+
+## Gaps
+Thin rural geography outside Walterboro; no verified dental, pharmacy, diapers, detox, trafficking, transitional/permanent affordable housing, water/phone/car/tax help, support groups, or general burial charity. Shelter capacity/eligibility at Safe Haven needs live confirmation. Re-check In His Name phone and TCL address live.
+
+## Validation
+JSON parses; 46 rows; exact 30 Cherokee keys + help_types every row; valid categories/audiences/help_types; other_help alone only; phones match ###-###-#### and appear in intake_process; every source has a real checked URL; DV row hide_address=1 with blank address/city/ZIP; no duplicate (name,phone,county) within file or vs seed ignoring state; dates 2026-12-10, status verified, is_national 0. Errors: [].

@@ -3131,3 +3131,21 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Housing Authority of Cheraw, Eastern Carolina Housing Organization (ECHO) - Chesterfield County, Salvation Army Florence Emergency Shelter.
 - **transport:** Pee Dee Regional Transportation Authority - Chesterfield County, ModivCare Medicaid Transportation - Region 3.
 - **utility_help:** Chesterfield-Marlboro Economic Opportunity Council - Cheraw, Chesterfield-Marlboro Economic Opportunity Council - Pageland Satellite.
+
+## Dec 10, 2026 Colleton (SC) deep pass (seed_new/colleton-sc-deep.json, 46 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **childcare:** Colleton County First Steps, Lowcountry Community Action Agency Head Start - Cottageville.
+- **clothing:** Cancer Thrift Store - Walterboro.
+- **domestic_violence:** Hopeful Horizons.
+- **education:** Colleton County Memorial Library, Cottageville Library, Edisto Beach Library, Colleton Adult Learning Center, Technical College of the Lowcountry - Colleton, Thunderbolt Career and Technology Center, USC Salkehatchie East Campus - Walterboro, Clemson Extension Colleton County.
+- **financial_help:** Salvation Army of the Lowcountry - Rent and Utility Assistance, Colleton County Department of Social Services.
+- **food:** In His Name-Colleton Outreach Center, In His Name-Colleton Community Food Pantry, Edgewood Baptist Church CSFP - Walterboro, Springtown UMC CSFP - Smoaks, Zion AME Church CSFP - Yemassee, Lowcountry Community Action Agency CSFP at the Armory.
+- **jobs:** SC Works Colleton Center, SC Vocational Rehabilitation - Walterboro Area Office.
+- **legal_aid:** South Carolina Legal Services.
+- **medical:** Colleton County Health Department, Fetter Health Care Network - Walterboro Family Health Center, Fetter Health Care at East Coast Migrant Head Start - Lodge, Genesis Health Care - Walterboro Family Care and Pediatrics, Colleton Medical Center, Edisto Home Care and Hospice, Veterans Victory House.
+- **mental_health:** Coastal Empire Community Mental Health Center - Walterboro Clinic.
+- **other:** Colleton County Council on Aging, Green Pond Senior Center, Lowcountry Area Agency on Aging, SC Commission for the Blind - Walterboro, Colleton County Veterans Affairs Office, Colleton County Board of Disabilities and Special Needs, Walton Options for Independent Living - Walterboro, Colleton County Animal Shelter, American Red Cross Lowcountry SC Chapter, SC Department of Probation, Parole and Pardon Services - Colleton, USDA Rural Development - Walterboro Area Office.
+- **shelter:** Safe Haven Homeless Shelter - Walterboro.
+- **transport:** Palmetto Breeze Transit - Lowcountry Regional Transportation Authority.
+- **utility_help:** Lowcountry Community Action Agency - Colleton Office, Dominion Energy South Carolina EnergyShare.
