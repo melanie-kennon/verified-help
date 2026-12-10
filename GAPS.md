@@ -3157,3 +3157,89 @@ None. No provider line was stopped for rate limiting.
 
 ## Validation
 Exact keys and order vs galax-va-deep.json; allowed categories only; county="King and Queen", VA, dates 2026-12-10; every row phone/source URL/description/intake; service_zips blank throughout (none published); DV rows address='' city='' zip='' hide_address=1, published hotlines only; no internal duplicates; 0 pre-existing King and Queen rows and 0 (name, phone, county) collisions against seed_resources.json + seed_new/*.json. No shared edits, no commit, no Turso.
+
+
+## Surry (VA) deep pass (Dec 10, 2026) — 0 → 45 entries; what is still missing or flagged
+
+# Surry County, VIRGINIA — wave 19 notes (2026-12-10)
+
+45 rows, county="Surry", state="VA". All 15 categories covered:
+food 5, education 5, childcare 4, jobs 4, utility_help 3, other 3,
+mental_health 3, medical 3, home_health 3, financial_help 2, transport 2,
+addiction 2, domestic_violence 2, shelter 2, legal_aid 1, clothing 1.
+
+## CRITICAL NC collision result
+- Seed has 45 Surry NC rows; seed_new also has surry-deep.json (42 NC),
+  home-health.json (2 NC), nc-piedmont.json (1 NC).
+- Duplicate key (name, phone, county) checked against seed_resources.json
+  AND every seed_new/*.json (excluding this file): **zero collisions**.
+- No exact name overlap with the 45 NC seed names either: Virginia rows that
+  could be confused are explicitly suffixed (e.g. "Surry County Department of
+  Social Services - Surry, Virginia" (757) 294-5240 vs NC 336-401-8700;
+  "Surry Medical Center - Dendron, Virginia"; "Surry Elementary School Pre-K -
+  Dendron, Virginia"). No 336-area-code phones, no NC organizations imported
+  (YVEDDI, Daymark, Surry Community College, PTRC/Yadkin results that surfaced
+  in searches were rejected as NC).
+
+## Gaps
+- No verified general homeless shelter in Surry County, VA. Entry is St.
+  Joseph's Villa Housing Resource Center (Crater coordinated entry, explicitly
+  includes Surry; does not itself shelter) plus Improvement Association
+  homeless/emergency programs. CARES Petersburg was EXCLUDED: its published
+  service area is Chesterfield/Colonial Heights/Dinwiddie/Hopewell/Petersburg/
+  Prince George — not Surry.
+- Clothing thinnest (1): no in-county thrift/closet with a verifiable phone
+  found; nearest Goodwill (Petersburg) stated as such.
+- No public transit bus system found in-county; transport = free
+  Jamestown-Scotland Ferry + Crater AAA senior transportation (call to ask).
+- No in-county hospital; Bon Secours Southside explicitly lists Surry.
+- Legal aid 1 (CVLAS Petersburg, explicit Surry).
+
+## Conflicts / flags for live re-check
+- Surry Medical Center phone: HRSA-derived (804) 834-8871 used; local
+  directories also show (757) 294-3981.
+- Surry Elementary phone: VDOE VQB5 (757) 897-3063 used for Pre-K; NCES/DSS
+  show (757) 267-2558 (used for the Head Start row at the same address, per
+  the DSS child-care listing).
+- Head Start address: current DSS listing 1600 Hollybush Rd, Dendron used;
+  older directories show 11 Lebanon Rd, Spring Grove.
+- District 19 CSB has rebranded to Greater Reach Community Services Board;
+  Surry site address appears as Dendron 23839 (VDH) and Surry 23883 (older
+  CSB listings) for 474 Colonial Trail West — Dendron used.
+- It's A Start pantry has no published site phone; row carries the Virginia
+  Peninsula Foodbank number with that stated in the description.
+- Runneymede hours come from the foodbank map via a secondary listing —
+  "call to confirm" in hours.
+- Crater AAA senior transportation rests on a secondary summary + DARS AAA
+  listing — call to ask.
+
+## Closed / excluded / unverifiable
+- Salvation Army "Surry County VA Service Unit": only a (202) national number
+  and no address found — excluded as unverifiable; the verified EnergyShare
+  route (Salvation Army Suffolk, Dominion Oct 2026 list) is included instead.
+- Virginia Cooperative Extension Surry: official site says "Phone system not
+  currently working" and publishes no number — excluded (no real phone).
+- Family 4 Eternity (explicitly serves neighboring Surry): no phone published
+  on its site — excluded.
+- St. Paul Pentecostal Holiness Church holiday meal events (2023 news) — not a
+  verified current standing pantry, excluded.
+- Resources for Independent Living Crater satellite: published counties
+  (Dinwiddie/Prince George/cities) do not clearly include Surry — excluded.
+- CASA: no program clearly serving Surry VA found (Richmond CASA =
+  Richmond/Petersburg). United Way of Greater Richmond & Petersburg: Surry not
+  explicitly verified in sources checked — skipped rather than assumed.
+- Goodwill Suffolk 6540 Hampton Roads Pkwy permanently closed (not used).
+
+## DV
+James House (804) 458-2840 and The Genieve Shelter (800) 969-4673, both
+explicitly serving Surry County, VA; address='', zip='', hide_address=1,
+published hotlines only, no shelter locations.
+
+## 429
+None encountered. Paced searches throughout; no padding, no national hotlines.
+
+## Validation
+Exact Galax keys on all rows; categories within allowed set (all 15 present);
+county/state/date uniform (Surry/VA/2026-12-10); every row has phone, source
+URL, description, intake; no internal duplicates; zero collisions vs seed +
+all seed_new; DV rules verified.

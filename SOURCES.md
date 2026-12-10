@@ -2157,3 +2157,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Bay Aging - Housing Crisis.
 - **transport:** Bay Transit - Demand Response, Bay Transit Express - Paper Trail.
 - **utility_help:** King and Queen Department of Social Services - Energy Assistance, Thrive Virginia - Economic Empowerment.
+
+
+## Dec 10, 2026 Surry (VA) deep pass (seed_new/surry-va-deep.json, 45 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Greater Reach Community Services Board - Surry Substance Use Services, Crossroads Treatment Center of Petersburg.
+- **childcare:** Surry County DSS Virginia - Child Care and Family Services, Infant and Toddler Connection of Crater District, The Improvement Association - Surry Head Start, Virginia, Surry Elementary School Pre-K - Dendron, Virginia.
+- **clothing:** Goodwill Retail Store - Petersburg.
+- **domestic_violence:** James House, The Genieve Shelter.
+- **education:** Blackwater Regional Library - Surry Branch, Brightpoint Community College, Southside Programs for Adult Continuing Education (SPACE), Virginia State University Educational Opportunity Center, Richard Bland College.
+- **financial_help:** Surry County Department of Social Services - Surry, Virginia, The Improvement Association.
+- **food:** Runneymede Holiness Church Food Pantry, Virginia Peninsula Foodbank Mobile Food Pantry - Surry County Parks and Recreation, It's A Start Food Pantry - Spring Grove, WIC - Surry Health Department, Virginia, Crater District Area Agency on Aging - Home Delivered Meals.
+- **home_health:** Enhabit Home Health - Petersburg, Enhabit Hospice - North Chesterfield, Amedisys Home Health Care - Gloucester.
+- **jobs:** Surry County DSS Virginia - Employment Services, Surry County Resource and Employment Center - Virginia, Virginia Career Works - Prince George Center, Virginia DARS Division of Rehabilitative Services - Petersburg Office.
+- **legal_aid:** Central Virginia Legal Aid Society - Petersburg Office.
+- **medical:** Surry Health Department - Crater Health District, Surry Medical Center - Dendron, Virginia, Bon Secours Southside Medical Center.
+- **mental_health:** Greater Reach Community Services Board - Surry Counseling Services, Greater Reach Community Services Board - 24-Hour Crisis Line, Poplar Springs Hospital.
+- **other:** Crater District Area Agency on Aging, Surry County Parks and Recreation Center - Virginia, Virginia Department of Veterans Services - Petersburg Office.
+- **shelter:** The Improvement Association - Homeless and Emergency Programs, St. Joseph's Villa Housing Resource Center - Crater Area Coalition on Homelessness.
+- **transport:** Crater District Area Agency on Aging - Senior Transportation, Jamestown-Scotland Ferry.
+- **utility_help:** Surry County DSS Virginia - Energy Assistance Program, project:HOMES - Weatherization, Surry County Virginia, The Salvation Army Suffolk - EnergyShare for Surry, Virginia.
