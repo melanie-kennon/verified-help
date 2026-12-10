@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Handout — {{ r.name }}{% endblock %}
+{% block content %}
+{% include "_print_style.html" %}
+<h1>{{ r.name }}</h1>
+<p><strong>{{ category_name(r.category) }}</strong> · {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}</p>
+<p>Help offered: {{ help_type_names(r) | join(', ') }}</p>
+{% if r.description %}<p>{{ r.description }}</p>{% endif %}
+<ul>
+  {% if r.phone %}<li><strong>Phone: {{ r.phone }}</strong></li>{% endif %}
+  {% if r.after_hours_phone %}<li>After hours: {{ r.after_hours_phone }}</li>{% endif %}
+  {% if r.website %}<li>Website: {{ r.website }}</li>{% endif %}
+  {% if can_show_address(r) %}<li>Address: {{ r.address }}, {{ r.city }}, {{ r.state }} {{ r.zip }}</li>
+  {% elif r.category == 'domestic_violence' %}<li>No street address is shown for domestic violence services, to keep people safe. Call the hotline.</li>{% endif %}
+  <li>Hours: {{ r.hours if r.hours else "Hours not published — call." }}</li>
+  {% if r.last_intake %}<li>Last intake: {{ r.last_intake }}</li>{% endif %}
+  {% if r.season_dates %}<li>Season: {{ r.season_dates }}</li>{% endif %}
+  {% if r.temp_threshold %}<li>Temperature rule: {{ r.temp_threshold }}</li>{% endif %}
+  {% if r.check_in_time %}<li>Check-in: {{ r.check_in_time }}</li>{% endif %}
+  {% if r.pickup_points %}<li>Pickup points / transport: {{ r.pickup_points }}</li>{% endif %}
+  <li>Who can use it: {{ r.eligibility or "Call to ask" }}</li>
+  <li>What to bring: {{ r.what_to_bring or "Call to ask" }}</li>
+  <li>How intake works: {{ r.intake_how or "Call to ask" }}</li>
+  <li>Cost: {{ r.cost or "Call to ask" }}</li>
+</ul>
+{% if season_label(r) %}<p><strong>{{ season_label(r) }}</strong></p>{% endif %}
+<p>Call before you go — hours, beds, and funds change. In danger, call 911. For a mental health crisis, call or text 988. For local help by phone, call 211.</p>
+<p class="text-muted">Verified Aid · {{ trust_label(r) }} · Printed {{ printed.strftime('%Y-%m-%d %I:%M %p') }} Eastern time.</p>
+{% endblock %}

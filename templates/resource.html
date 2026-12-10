@@ -25,11 +25,43 @@
   <li>No street address is shown for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.</li>
   {% endif %}
   {% if resource.service_zips %}<li>ZIP codes served (from the organization's published service area): {{ resource.service_zips }}</li>{% endif %}
-  {% if resource.hours %}<li>Hours: {{ resource.hours }}</li>{% endif %}
+  <li>Hours: {{ resource.hours if resource.hours else "Hours not published — call." }}{% if resource.hours %} — <strong>{{ open_label(resource, when) }}</strong>{% endif %}</li>
+  {% if resource.after_hours_phone %}<li>After-hours phone: {{ resource.after_hours_phone }}</li>{% endif %}
+  {% if resource.last_intake %}<li>Last intake: {{ resource.last_intake }}</li>{% endif %}
+  {% if resource.answers_24_7 %}<li>Answers 24/7: {{ "Yes" if resource.answers_24_7 == 'yes' else "No" }}</li>{% endif %}
+  {% if resource.same_day %}<li>Same-day help: {{ "Yes" if resource.same_day == 'yes' else "No" }}</li>{% endif %}
+  {% if resource.funding_status %}<li>Funding status (dated note, not a live balance): {{ resource.funding_status }}</li>{% endif %}
+  {% if directions_url(resource) %}<li><a href="{{ directions_url(resource) }}" target="_blank" rel="noopener">Directions (external map)</a></li>{% endif %}
   {% if resource.verified_on %}<li>Verified on: {{ resource.verified_on }}</li>{% endif %}
   {% if resource.last_checked %}<li>Last checked: {{ resource.last_checked }}</li>{% endif %}
   {% if resource.source %}<li>Source: {{ resource.source }}</li>{% endif %}
+  {% if trust_label(resource) %}<li>Trust record: {{ trust_label(resource) }}{% if not resource.check_method %} (check method not recorded){% endif %}{% if stale_days(resource) is not none and stale_days(resource) > 90 %} — <strong>older than 90 days, call first</strong>{% endif %}</li>{% endif %}
+  {% if resource.status == 'flagged' %}<li><strong>Re-check pending — call first.</strong></li>{% endif %}
 </ul>
+{% if is_winter(resource) or resource.season_status or resource.season_dates %}
+<h2>Winter / warming</h2>
+<p><strong>{{ season_label(resource) or "Season not confirmed on this listing — call to confirm before sending anyone." }}</strong></p>
+<ul>
+  <li>Season dates: {{ resource.season_dates or "Call to ask" }}</li>
+  <li>Temperature rule: {{ resource.temp_threshold or "Call to ask" }}</li>
+  <li>Check-in: {{ resource.check_in_time or "Call to ask" }}</li>
+  <li>Last intake: {{ resource.last_intake or "Call to ask" }}</li>
+  <li>Pickup points / transport: {{ resource.pickup_points or "Call to ask" }}</li>
+</ul>
+{% endif %}
+<h2>Will they take this exact person?</h2>
+<p>Only what the organization publishes. "Call to ask" means nobody published the answer — it is never guessed.</p>
+<ul>
+  {% for key, label, value in barrier_rows(resource) %}<li>{{ label }}: <strong>{{ value }}</strong></li>{% endfor %}
+</ul>
+{% if referral_accepts_of(resource) or resource.drop_off or resource.referral_phone %}
+<h2>Professional referral and drop-off</h2>
+<ul>
+  {% if referral_accepts_of(resource) %}<li>Accepts referrals from: {% for code in referral_accepts_of(resource) %}{{ referral_sources[code] }}{% if not loop.last %}, {% endif %}{% endfor %}</li>{% endif %}
+  {% if resource.drop_off %}<li>A professional can bring the person (drop-off): {{ "Yes" if resource.drop_off == 'yes' else "No" }}</li>{% endif %}
+  {% if resource.referral_phone %}<li>Referral phone (published): {{ resource.referral_phone }}</li>{% endif %}
+</ul>
+{% endif %}
 <h2>How to get help</h2>
 <p>Everything below comes from what the organization itself publishes. Where it does not say, the page says "Call to ask" — nothing here is guessed.</p>
 <ul>
@@ -45,6 +77,21 @@
 {% if resource.category == 'domestic_violence' %}
 <p><strong>To get help, use the phone number or website above.</strong> No street address is ever shown for domestic violence services, to keep people safe.</p>
 {% endif %}
-<p><a class="btn btn-outline-secondary" href="{{ url_for('report_resource', resource_id=resource.id) }}">Report a problem with this listing</a></p>
+<h2>Hand it over</h2>
+<p>
+  <a class="btn btn-primary" href="{{ url_for('resource_handout', resource_id=resource.id) }}">Printable handout</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('resource_handout', resource_id=resource.id, large=1) }}">Large print</a>
+  <a class="btn btn-outline-primary" href="mailto:?subject={{ resource.name | urlencode }}&body={{ summary_quoted }}">Email it</a>
+  <a class="btn btn-outline-primary" href="sms:?&body={{ summary_quoted }}">Text it</a>
+</p>
+<p class="text-muted">Email and text open your own app — Verified Aid sends nothing and stores no client information. Check the recipient, and never add client details.{% if resource.category == 'domestic_violence' %} For domestic violence, only hand over paper or a text if the person says it is safe.{% endif %}</p>
+<label class="form-label" for="referral-summary">Referral summary to copy</label>
+<textarea class="form-control" id="referral-summary" rows="8" readonly>{{ summary }}</textarea>
+<p class="mt-2"><button class="btn btn-outline-primary" type="button" data-copy-target="referral-summary">Copy referral summary</button></p>
+<form method="post" action="{{ url_for('toggle_favorite', resource_id=resource.id) }}">
+  <input type="hidden" name="next" value="{{ request.path }}">
+  <button class="btn btn-outline-secondary" type="submit">{{ "Remove from saved" if is_favorite else "Save this listing" }}</button>
+</form>
+<p class="mt-3"><a class="btn btn-outline-secondary" href="{{ url_for('report_resource', resource_id=resource.id) }}">Report a problem with this listing</a></p>
 <p><a href="{{ url_for('index') }}">Back to search</a></p>
 {% endblock %}

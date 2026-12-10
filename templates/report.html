@@ -3,7 +3,7 @@
 {% block content %}
 <h1>Report a problem</h1>
 <p>Listing: <strong>{{ resource.name }}</strong></p>
-<p>Tell us what is wrong and we will look at it. You do not have to give your name.</p>
+<p>Tell us what is wrong and we will look at it. If you know what it should say, and when you called, put that in the note. <strong>Never include a client's name or information.</strong></p>
 <form method="post">
   <div class="mb-3">
     <label class="form-label" for="reason">What is wrong?</label>
@@ -12,6 +12,11 @@
       <option value="wrong_phone">The phone number is wrong</option>
       <option value="wrong_address">The address is wrong</option>
       <option value="closed">This place is closed</option>
+      <option value="wrong_hours">The hours or last intake are wrong</option>
+      <option value="wrong_barriers">The barrier rules are wrong (ID, pets, couples, record...)</option>
+      <option value="wrong_referral">The referral or drop-off rules are wrong</option>
+      <option value="winter_season">The winter season or temperature rule changed</option>
+      <option value="full_or_no_funds">They were full or out of funds when I called</option>
       <option value="wrong_info">Something else is wrong</option>
       <option value="other">Other</option>
     </select>

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Data quality — Verified Aid{% endblock %}
+{% block content %}
+<h1>Data quality, county by county</h1>
+<p><a href="{{ url_for('admin') }}">Admin</a> · <a href="{{ url_for('admin_data_quality', state='NC') }}">North Carolina</a> · <a href="{{ url_for('admin_data_quality', state='VA') }}">Virginia</a> · <a href="{{ url_for('admin_data_quality') }}">All</a></p>
+<p>Missing is the work list. Unknown hours and barriers are shown honestly to professionals; filling them from published information is the deep pass.</p>
+<div class="table-responsive"><table class="table table-sm">
+<thead><tr><th>County</th><th>Listings</th><th>No hours</th><th>Hours not readable</th><th>No barriers</th><th>No referral rules</th><th>No check method</th><th>No phone</th><th>Winter</th><th>Winter unconfirmed</th><th></th></tr></thead>
+<tbody>
+{% for (state, county), c in counties %}
+<tr><td>{{ county_label(county, state) }}</td><td>{{ c.total }}</td><td>{{ c.no_hours }}</td><td>{{ c.unreadable_hours }}</td><td>{{ c.no_barriers }}</td><td>{{ c.no_referral }}</td><td>{{ c.no_method }}</td><td>{{ c.no_phone }}</td><td>{{ c.winter }}</td><td>{{ c.winter_unconfirmed }}</td>
+<td><a href="{{ url_for('admin_export_county', state=state, county=county) }}">CSV</a></td></tr>
+{% endfor %}
+</tbody></table></div>
+<h2 class="mt-4">Provider correction requests</h2>
+{% for c in corrections %}
+<div class="card mb-2"><div class="card-body py-2">
+<strong>{{ c.organization }}</strong> · {{ c.county }}, {{ c.state }} · {{ c.created_at }} {% if c.reviewed %}<span class="badge bg-secondary">Reviewed</span>{% endif %}
+<p class="mb-1">{{ c.correction }}</p>
+<p class="mb-1 text-muted">{{ c.contact_email }} {% if c.source_url %}· {{ c.source_url }}{% endif %}</p>
+{% if not c.reviewed %}<form method="post" action="{{ url_for('admin_correction_reviewed', correction_id=c.id) }}"><button class="btn btn-sm btn-outline-primary" type="submit">Mark reviewed</button></form>{% endif %}
+</div></div>
+{% else %}<p>None.</p>{% endfor %}
+<h2 class="mt-4">Admin action log</h2>
+<ul>{% for a in actions %}<li>{{ a.created_at }} — {{ a.action }} {{ a.detail }}</li>{% else %}<li>Nothing logged yet.</li>{% endfor %}</ul>
+{% endblock %}

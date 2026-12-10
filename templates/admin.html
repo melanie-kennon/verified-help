@@ -2,6 +2,7 @@
 {% block title %}Admin — Verified Aid{% endblock %}
 {% block content %}
 <h1>Admin</h1>
+<p><a class="btn btn-outline-primary" href="{{ url_for('admin_data_quality') }}">Data quality, corrections, and action log</a></p>
 <p>Database: <strong>{{ "Turso (live database)" if using_turso else "Local SQLite file" }}</strong></p>
 <p>
   {% for status, n in counts.items() %}

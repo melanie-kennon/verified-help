@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Right Now — Verified Aid{% endblock %}
+{% block content %}
+<h1>{{ t("Real help right now") }}{% if label %} — {{ label }}{% endif %}</h1>
+<p>Judged at <strong>{{ when.strftime('%A %Y-%m-%d %I:%M %p') }} Eastern time</strong>. Open now comes only from published hours plain enough to read. Building open is not always intake open — check last intake and call first. This is not a live bed or funds board.</p>
+<form method="get" class="card p-3 mb-4 border-primary">
+  {% include "_location_fields.html" %}
+  <div class="row g-2 mt-1">
+    <div class="col-md-4"><label class="form-label" for="rn-help">Kind of help</label>
+      <select class="form-select" id="rn-help" name="help_type"><option value="">All kinds</option>
+      {% for code, name in help_types.items() %}<option value="{{ code }}" {% if help_type == code %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+    <div class="col-md-4"><label class="form-label" for="rn-cat">Broad kind</label>
+      <select class="form-select" id="rn-cat" name="category"><option value="">All</option>
+      {% for code, name in categories.items() %}<option value="{{ code }}" {% if category == code %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+    <div class="col-md-4"><label class="form-label" for="rn-nearby">Nearby counties</label>
+      <select class="form-select" id="rn-nearby" name="nearby"><option value="1">Include nearby</option><option value="0" {% if request.args.get('nearby') == '0' %}selected{% endif %}>This county only</option></select></div>
+  </div>
+  {% include "_filters.html" %}
+</form>
+{% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
+{% if not places and not problem %}
+<p>Pick a ZIP code or a county above. Or start from a situation:</p>
+<ul>{% for slug, sit in situations.items() %}<li><a href="{{ url_for('situation_detail', slug=slug) }}">{{ sit.title }}</a></li>{% endfor %}</ul>
+{% endif %}
+{% if places %}
+{% if nearby %}<p class="text-muted">Nearby counties are linked in the directory's own data by shared ZIP codes and published service areas: {% for c, s in nearby %}{{ county_label(c, s) }}{% if not loop.last %}, {% endif %}{% endfor %}. That is ZIP order, not a distance claim.</p>{% endif %}
+{% for county, state in places %}<p><a class="btn btn-outline-primary" href="{{ url_for('county_cheat_sheet', state=state, county=county) }}">Printable cheat sheet — {{ county_label(county, state) }}</a></p>{% endfor %}
+
+<h2 class="mt-4">Winter shelters and warming stations ({{ groups.winter|length }})</h2>
+{% if groups.winter %}{% for r in groups.winter %}{% include "_compact_card.html" %}{% endfor %}
+{% else %}<p><strong>No verified winter shelter or warming station listing for this place in Verified Aid.</strong> Call <a href="tel:211">211</a> — cold-weather plans change by the night.</p>{% endif %}
+
+<h2 class="mt-4">Open or answering 24/7 ({{ groups.always|length }})</h2>
+{% for r in groups.always %}{% include "_compact_card.html" %}{% else %}<p>None published as 24/7 here.</p>{% endfor %}
+
+<h2 class="mt-4">Open now, from published hours ({{ groups.open|length }})</h2>
+{% for r in groups.open %}{% include "_compact_card.html" %}{% else %}<p>Nothing reads as open at this time. The call list below may still answer.</p>{% endfor %}
+
+<h2 class="mt-4">Hours not published or not plain enough to read — call ({{ groups.unknown|length }})</h2>
+<p>These are shown on purpose. Unknown is not closed, and nobody guessed.</p>
+{% for r in groups.unknown %}{% include "_compact_card.html" %}{% endfor %}
+
+<details class="mt-4"><summary><strong>Closed now, from published hours ({{ groups.closed|length }})</strong></summary>
+{% for r in groups.closed %}{% include "_compact_card.html" %}{% endfor %}
+</details>
+
+{% if gaps %}
+<h2 class="mt-4">What is not here</h2>
+{% include "_gaps.html" %}
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Handout — {{ situation.title }}{% endblock %}
+{% block content %}
+{% include "_print_style.html" %}
+<h1>{{ situation.title }}{% if label %} — {{ label }}{% endif %}</h1>
+<p class="alert alert-warning">{{ disclaimer }}</p>
+{% if problem %}<p>{{ problem }}</p>{% endif %}
+<h2>Tonight</h2>
+<ol>{% for step in situation.tonight %}<li>{{ step }}</li>{% endfor %}</ol>
+{% if found %}
+{% set scope = found.scope %}
+<h2>First call</h2>
+{% for r in found.first %}{% include "_compact_card.html" %}{% else %}<p>No verified listing of this kind here in Verified Aid. Call 211.</p>{% endfor %}
+<h2>If the first place says no</h2>
+{% for r in found.backups %}{% include "_compact_card.html" %}{% else %}<p>Call 211.</p>{% endfor %}
+<h2>Tomorrow</h2>
+<ol>{% for step in situation.tomorrow %}<li>{{ step }}</li>{% endfor %}</ol>
+{% for r in found.tomorrow %}{% include "_compact_card.html" %}{% endfor %}
+{% endif %}
+<p class="text-muted">{{ situation.notes }}</p>
+<p class="text-muted">Verified Aid · Printed {{ printed.strftime('%Y-%m-%d %I:%M %p') }} Eastern time. Call before going anywhere.</p>
+{% endblock %}

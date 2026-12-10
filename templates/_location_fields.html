@@ -1,0 +1,19 @@
+<div class="row g-2 align-items-end">
+  <div class="col-md-3">
+    <label class="form-label" for="loc-zip">ZIP code</label>
+    <input class="form-control" id="loc-zip" name="zip" inputmode="numeric" placeholder="27288" value="{{ zip_code if zip_code is defined else '' }}">
+  </div>
+  <div class="col-md-1 text-center"><strong>or</strong></div>
+  <div class="col-md-3">
+    <label class="form-label" for="loc-county">County</label>
+    <input class="form-control" id="loc-county" name="county" list="county-list" placeholder="Rockingham" value="{{ county if county is defined else '' }}">
+    <datalist id="county-list">{% for c in county_options %}<option value="{{ c.county }}">{{ c.county }}, {{ c.state }}</option>{% endfor %}</datalist>
+  </div>
+  <div class="col-md-2">
+    <label class="form-label" for="loc-state">State</label>
+    <select class="form-select" id="loc-state" name="state">
+      {% for code in ['NC','VA','SC','TN','GA','WV'] %}<option value="{{ code }}" {% if (state if state is defined else 'NC') == code %}selected{% endif %}>{{ states[code] }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="col-md-3"><button class="btn btn-primary w-100" type="submit">{{ location_button or "Show real help right now" }}</button></div>
+</div>

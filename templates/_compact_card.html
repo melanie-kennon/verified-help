@@ -1,0 +1,34 @@
+{# One listing, right-now size: who to call, whether they answer,
+   last intake, winter honesty, trust. Address only through
+   can_show_address(), so domestic violence never shows one. #}
+{% set w = when if when is defined and when else eastern_now %}
+<div class="card mb-2"><div class="card-body py-2">
+  <h3 class="h6 mb-1"><a href="{{ url_for('resource_detail', resource_id=r.id) }}">{{ r.name }}</a>
+    <span class="badge verified-badge">Verified</span>
+    {% if r.status == 'flagged' %}<span class="badge bg-warning text-dark">Re-check pending — call first</span>{% endif %}
+    {% if is_24_7(r) %}<span class="badge bg-success">24/7</span>{% endif %}
+    {% if is_winter(r) %}<span class="badge bg-primary">Winter / warming</span>{% endif %}
+    {% if scope is defined and scope and scope.get(r.id) == 1 %}<span class="badge bg-info text-dark">Nearby — {{ county_label(r.county, r.state) }}</span>{% elif r.is_national %}<span class="badge bg-secondary">Nationwide</span>{% endif %}
+  </h3>
+  <p class="mb-1"><strong>{{ category_name(r.category) }}</strong> · {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }} · {{ help_type_names(r) | join(', ') }}</p>
+  <p class="mb-1">
+    {% if r.phone %}{% if tel_link(r.phone) %}<a href="tel:{{ tel_link(r.phone) }}"><strong>{{ r.phone }}</strong></a>{% else %}<strong>{{ r.phone }}</strong>{% endif %}{% endif %}
+    {% if r.after_hours_phone %} · After hours: <a href="tel:{{ tel_link(r.after_hours_phone) or r.after_hours_phone }}">{{ r.after_hours_phone }}</a>{% endif %}
+    {% if r.referral_phone %} · Referral: {{ r.referral_phone }}{% endif %}
+    {% if r.website %} · <a href="{{ r.website }}" target="_blank" rel="noopener">Website</a>{% endif %}
+  </p>
+  {% if r.hours %}<p class="mb-1">Hours: {{ r.hours }} — <strong>{{ open_label(r, w) }}</strong></p>
+  {% else %}<p class="mb-1"><strong>Hours not published — call.</strong></p>{% endif %}
+  {% if r.last_intake %}<p class="mb-1">Last intake: {{ r.last_intake }}</p>{% endif %}
+  {% if is_winter(r) or r.season_status or r.season_dates %}
+  <p class="mb-1">
+    {% if r.season_dates %}Season: {{ r.season_dates }}. {% endif %}
+    {% if r.temp_threshold %}Temperature rule: {{ r.temp_threshold }}. {% endif %}
+    {% if r.check_in_time %}Check-in: {{ r.check_in_time }}. {% endif %}
+    {% if r.pickup_points %}Pickup points / transport: {{ r.pickup_points }}. {% endif %}
+    <strong>{{ season_label(r) or "Season not confirmed on this listing — call to confirm before sending anyone." }}</strong>
+  </p>{% endif %}
+  {% if can_show_address(r) %}<p class="mb-1">{{ r.address }}{% if r.zip %}, {{ r.zip }}{% endif %} · <a href="{{ directions_url(r) }}" target="_blank" rel="noopener">Directions</a></p>
+  {% elif r.category == 'domestic_violence' %}<p class="mb-1 text-muted">No street address is shown for domestic violence services. Call the hotline.</p>{% endif %}
+  {% if trust_label(r) %}<p class="mb-0 text-muted">{{ trust_label(r) }}{% if stale_days(r) is not none and stale_days(r) > 90 %} — <strong>older than 90 days, call first</strong>{% endif %}</p>{% endif %}
+</div></div>

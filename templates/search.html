@@ -12,6 +12,13 @@
   {% if audience %} for {{ audiences[audience] }}{% endif %}
   {% if not q and not state and not city and not zip_code and not category and not audience and not help_type %}All listings{% endif %}
 </p>
+{% if unknown_hours_excluded %}<p class="alert alert-warning">The open-now filter set aside {{ unknown_hours_excluded }} listings whose hours are not published or not plain enough to read. Unknown is not closed — <a href="{{ url_for('right_now', zip=zip_code, state=state, county=county) }}">see them in Right Now</a> and call.</p>{% endif %}
+{% if nearby %}<p class="text-muted">Nearby counties linked by shared ZIP codes and published service areas are included after this county: {% for c, s in nearby %}{{ county_label(c, s) }}{% if not loop.last %}, {% endif %}{% endfor %}. ZIP order, not a distance claim.</p>{% endif %}
+<form method="post" action="{{ url_for('save_search') }}" class="card p-2 mb-3">
+  <input type="hidden" name="query_string" value="{{ request.query_string.decode() }}">
+  <div class="row g-2"><div class="col-md-6"><label class="form-label" for="save-name">Save this search (never a client's name)</label><input class="form-control" id="save-name" name="name" maxlength="80" placeholder="Eden shelter, no ID"></div>
+  <div class="col-md-3 d-flex align-items-end"><button class="btn btn-outline-primary" type="submit">Save search</button></div></div>
+</form>
 {% if results %}
   <p>{{ results|length }} {{ 'result' if results|length == 1 else 'results' }}.</p>
   {% for r in results %}

@@ -1,0 +1,45 @@
+{# Right-now and barrier filters. A barrier only matches an explicit
+   published yes (or explicit no for no-sobriety-rule / no-referral).
+   Unknown never matches. #}
+{% set f = filters if filters is defined and filters else {} %}
+<details class="mt-3" {% if f.get('barriers') or f.get('open_now') or f.get('answers_24_7') %}open{% endif %}>
+  <summary><strong>Right now and barrier rules</strong> — only what organizations publish; unknown never matches</summary>
+  <div class="row mt-2">
+    <div class="col-md-4">
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="f-open" name="open_now" value="1" {% if f.get('open_now') %}checked{% endif %}><label class="form-check-label" for="f-open">Open now (from published hours, Eastern time)</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="f-247" name="answers_24_7" value="1" {% if f.get('answers_24_7') %}checked{% endif %}><label class="form-check-label" for="f-247">Answers / open 24/7</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="f-same" name="same_day" value="1" {% if f.get('same_day') %}checked{% endif %}><label class="form-check-label" for="f-same">Same-day help published</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="f-drop" name="drop_off" value="1" {% if f.get('drop_off') %}checked{% endif %}><label class="form-check-label" for="f-drop">Professional can bring them (drop-off)</label></div>
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="f-free" name="free" value="1" {% if f.get('free') %}checked{% endif %}><label class="form-check-label" for="f-free">Listed as free / no fee</label></div>
+      <label class="form-label mt-2" for="f-at">Check another time (Eastern, optional)</label>
+      <input class="form-control" type="datetime-local" id="f-at" name="at" value="{{ request.args.get('at','') }}">
+    </div>
+    <div class="col-md-4">
+      <p class="mb-1"><strong>Will they take this exact person?</strong></p>
+      {% for key, defn in barrier_defs.items() %}
+      <div class="form-check"><input class="form-check-input" type="checkbox" id="f-b-{{ key }}" name="barrier" value="{{ key }}" {% if key in f.get('barriers', []) %}checked{% endif %}><label class="form-check-label" for="f-b-{{ key }}">{{ defn[1] }}</label></div>
+      {% endfor %}
+    </div>
+    <div class="col-md-4">
+      <label class="form-label" for="f-ref">Accepts a referral from</label>
+      <select class="form-select" id="f-ref" name="referral">
+        <option value="">Anyone / not stated</option>
+        {% for code, name in referral_sources.items() %}<option value="{{ code }}" {% if f.get('referral') == code %}selected{% endif %}>{{ name }}</option>{% endfor %}
+      </select>
+      <label class="form-label mt-2" for="f-lang">Language, as published</label>
+      <select class="form-select" id="f-lang" name="language">
+        <option value="">Any</option>
+        <option value="spanish" {% if f.get('language') == 'spanish' %}selected{% endif %}>Spanish listed</option>
+        <option value="interpreters" {% if f.get('language') == 'interpreters' %}selected{% endif %}>Interpreters / language help listed</option>
+      </select>
+      <label class="form-label mt-2" for="f-sort">Sort</label>
+      <select class="form-select" id="f-sort" name="sort">
+        <option value="">Best match / ZIP order (not distance)</option>
+        <option value="open_now" {% if f.get('sort') == 'open_now' %}selected{% endif %}>Open now first</option>
+        <option value="last_checked" {% if f.get('sort') == 'last_checked' %}selected{% endif %}>Last checked first</option>
+        <option value="name" {% if f.get('sort') == 'name' %}selected{% endif %}>Name</option>
+      </select>
+      <p class="text-muted mt-2">Hours not published or not plain enough to read are never guessed. Open-now uses Eastern time.</p>
+    </div>
+  </div>
+</details>
