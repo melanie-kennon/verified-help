@@ -2806,3 +2806,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Keys to Change - Anchor House Men's Center, Keys to Change - Light House Women's Center, Dorchester County Warming Center - Seacoast Church Summerville, Habitat for Humanity of Dorchester County, SC Housing Housing Choice Voucher Program - Dorchester County, Operation Home - Dorchester County.
 - **transport:** TriCounty Link - Dorchester County, Dorchester Seniors Transportation.
 - **utility_help:** Palmetto Community Action Partnership - Dorchester County LIHEAP, Society of St. Vincent de Paul - Summerville Assistance.
+
+## Dec 10, 2026 Lancaster (SC) deep pass (seed_new/lancaster-sc-deep.json, 56 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Counseling Services of Lancaster, House of Pearls.
+- **childcare:** Southside Early Childhood Center - Lancaster Head Start, Lancaster County First Steps, Indian Land YMCA.
+- **clothing:** The Exchange by KARE, Christian Services Family Thrift Store, Goodwill - Lancaster, SC, Goodwill - Indian Land.
+- **domestic_violence:** Safe Passage - Lancaster County, SC, Palmetto Citizens Against Sexual Assault - Lancaster.
+- **education:** Lancaster County Library - Main, SC, Kershaw Branch Library, Del Webb Library at Indian Land, Lancaster County Adult Education Program, USC Lancaster, USC Lancaster - Indian Land Location, Clemson Extension - Lancaster County, Lancaster County School District, SC.
+- **financial_help:** HOPE in Lancaster, Inc..
+- **food:** Kershaw Area Resource Exchange (KARE) Food Pantry, Greater New Hope Soup Kitchen, Belair United Methodist Church Food Pantry, Lancaster County Council on Aging - Home Delivered Meals, Town of Van Wyck Little Food Pantry.
+- **home_health:** Adoration Home Health - Lancaster, SC, Hospice of Lancaster and the Piedmont.
+- **jobs:** SC Works - Lancaster Center, SC Vocational Rehabilitation - Lancaster Area Office.
+- **legal_aid:** South Carolina Legal Services - Rock Hill (Lancaster County).
+- **medical:** Lancaster County Public Health Department (SC), Plexus Health - Lancaster, Plexus Health - Kershaw, MUSC Health Lancaster Medical Center, Women's Enrichment Center - Lancaster.
+- **mental_health:** Catawba Community Mental Health Center - Lancaster, NAMI Piedmont Tri-County - Lancaster, Rebound Behavioral Health - Lancaster.
+- **other:** United Way of Lancaster County, SC, Lancaster County Veterans Affairs, SC, Chester/Lancaster Disabilities and Special Needs Board, Catawba Area Agency on Aging - Lancaster County, Catawba Area Coalition for the Homeless - Lancaster County, Prime Time Senior Center, Osceola Senior Center - Indian Land, Heath Springs Senior Complex, Kershaw Senior Center at Marion Boan YMCA, Gregory Family YMCA, Marion Boan YMCA - Kershaw.
+- **shelter:** Housing Authority of Lancaster, SC, Habitat for Humanity of Lancaster County, SC, LACH Warming and Severe Weather Center, Lancaster Children's Home.
+- **transport:** Lancaster Area Ride Service (LARS).
+- **utility_help:** Carolina Community Actions - Lancaster LIHEAP, Carolina Community Actions Weatherization - Lancaster County.

@@ -4175,3 +4175,17 @@ No general adult homeless shelter physically in Lexington County verified (Trans
 ## Dorchester (SC) deep pass (Dec 10, 2026) — 4 → 55 entries; what is still missing or flagged
 
 51 new + 4 existing = 55, all 16 combined; addiction existing county commission. Regional Dorchester rows Seacoast Dream Center, Charleston Legal Access, Interim Charleston also represented Charleston—per-county pattern retained. SC Housing serves Dorchester, voucher waitlist closed. Lowcountry CoC excluded HUD list omitted county. Tri-County SPEAKS phone conflict 843-577-9882 used vs 745-0144. Gaps childcare/Head Start, addiction, HELP Summerville, First Steps, small pantries weak phones. Hands and Feet possibly temporarily closed, Origin paused—excluded.
+
+
+## Lancaster (SC) deep pass (Dec 10, 2026) — 5 → 61 entries; what is still missing or flagged
+
+# Lancaster County SC Wave 22
+New 56, existing SC 5, total 61. All 16 categories.
+Key source: Catawba Area Coalition for the Homeless Lancaster Pocket Guide updated 8/26, plus org/gov pages (SC OEO, DPH, SC Works, SCVRD, Plexus, MUSC, USC, library, YMCA, GetCareSC, Town of Van Wyck).
+Corrections: Carolina Community Actions Lancaster phone 803-285-2034 per SC OEO (pocket guide printed 803-286-7309, which OEO lists as fax). HOPE zip left blank (sources conflict).
+DV: Safe Passage 803-329-2800 and Palmetto CASA 803-286-5232, both hide_address=1, no city/address/zip.
+Lancaster VA collision check: no (name,phone,county) dupes vs full seed.
+Dropped: Alston Wilkes at SC Works (guide phone unverified), Rainbow Promise Heath Springs (only place-listing/FB), Lancaster Career Center (phone conflict), national hotlines.
+Gaps: pocket guide lists only a weather-based warming center under shelters, no year-round general shelter verified; Heath Springs has senior complex in file and KARE service zips include 29058; legal aid regional in Rock Hill.
+No 429s.
+
