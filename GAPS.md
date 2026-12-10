@@ -695,3 +695,10 @@ A county pass is NOT complete with only the major organizations and main numbers
 
 - **Resolved and added (4):** The Carter Clinic – Dunn (Harnett, mental health, 910-207-0830 — the local Dunn number, verified over the central 919-848-0132 listing); Fayetteville State University (Cumberland, education, 910-672-1111, 1200 Murchison Road, verified from uncfsu.edu); Open Arms Pregnancy Center (Henderson, medical, 828-676-4510, 4005 Asheville Highway — the current address; the older DHHS directory's N Washington St address is stale and was not used); Blue Ridge Health – Justice Street / Hendersonville Family Health Center (Henderson, medical, 828-696-1234, 709 North Justice Street — named to distinguish it from the existing Blue Ridge Health Henderson row).
 - **Still open (1):** Pembroke Church of God food pantry (Robeson) — could not be corroborated beyond a bare place listing in this pass, so it was not rowed. It stays a follow-up candidate for a later wave.
+
+## Edgecombe County deep pass (Dec 10, 2026) — 10 → 64 entries; what is still missing or flagged
+
+- **Easterseals PORT Health, 132 Foy Dr, Rocky Mount:** a Google Places entry marks it permanently closed, but the Nov 2025 Community Care Physician Network list and the Nash County 2026 Resources Brochure (rev. 11/2025) still list it active at 252-413-1916 — rowed on those sources; needs a live phone re-check.
+- **A Touch of the Father's Love** has relocated several times; the row uses its 2025 Charity Navigator address (5193 Momeyer Way, Nashville) and says to call first.
+- **Mental health / addiction in-county is thin** — most providers sit in Rocky Mount serving Edgecombe; no Tarboro-headquartered home health agency was verified (the 3 home-health rows are Wilson / Rocky Mount / Roanoke Rapids agencies documented as serving Edgecombe).
+- **DV:** My Sister's House (already listed) remains the only verified local DV program; no other local DV shelter was verifiable. The National DV Hotline was not re-rowed for the county — the national entry already covers it.

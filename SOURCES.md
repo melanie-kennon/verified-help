@@ -609,3 +609,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 ## Dec 10, 2026 Wave-7 follow-ups (seed_new/wave7-followups.json, 4 rows)
 
 - **Harnett:** The Carter Clinic – Dunn (local Dunn listing, 910-207-0830). **Cumberland:** Fayetteville State University (uncfsu.edu — main number and 1200 Murchison Road address). **Henderson:** Open Arms Pregnancy Center (own published listing — 4005 Asheville Hwy, Hendersonville, 828-676-4510); Blue Ridge Health second Hendersonville site via CDC NPIN (709 N Justice St, 828-696-1234).
+
+## Dec 10, 2026 Edgecombe County deep pass (seed_new/edgecombe-deep.json, 54 rows)
+
+- **Food / shelter / clothing / local layer:** Tarboro Community Outreach (food, shelter, clothing, financial help), N.E.W. Salvation Army (food, clothing, utility help), Conetoe Family Life Center, St. James Missionary Baptist pantry, Peacemakers, REACH Center, Meals on Wheels of Rocky Mount, Christian Fellowship Home, InJoy Thrift, Goodwill Rocky Mount, A Touch of the Father's Love (2025 Charity Navigator address).
+- **Children / transit / benefits:** NEW Community Action Head Start and CSBG programs, Down East Partnership for Children, Boys & Girls Clubs of the Tar River Region, Word Tabernacle after-school, Tar River Transit fixed-route and Rural General Public service.
+- **Health:** ECU Health hospitals and Behavioral Health (Tarboro), Easterseals PORT Health Rocky Mount, health department and clinic rows, plus home health and hospice agencies documented as serving Edgecombe; Edgecombe Community College, literacy, senior and veterans rows from the Nash County 2026 Resources Brochure and state lists.
