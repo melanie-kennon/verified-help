@@ -1737,3 +1737,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Northumberland County Department of Social Services, Lancaster-Northumberland Interfaith Service Council - Financial Assistance.
 - **home_health:** Bay Aging - Home and Personal Care, Riverside Home Health - Northern Neck.
 - **other:** Northumberland County DSS - Adult Protective Services, Northumberland County Children's Services Act, Bay Aging - Options Counseling and Intake, Bay Aging - VICAP Medicare Counseling, Bay Aging - Caregiver Support and GUIDE Dementia Program, Lancaster-Northumberland Interfaith Service Council - Furniture and Household Goods, Habitat for Humanity ReStore - Kilmarnock, Virginia Department of Veterans Services - Fredericksburg Office.
+
+
+## Dec 10, 2026 Charlotte (VA) deep pass (seed_new/charlotte-va-deep.json, 48 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Charlotte County, Healthy Food Boxes - Piedmont Health District (Charlotte), Charlotte County Food Bank, Mt. Zion Baptist Church Food Distribution, County Line FACES Food Distribution, St. Luke Church of God in Christ Food Distribution, Piedmont Senior Resources Friendship Cafe - Keysville, Piedmont Senior Resources Home-Delivered Meals.
+- **clothing:** Little Bits Of Everything Thrift Store.
+- **shelter:** Tri-County Community Action Agency - Virginia Homeless Solutions Program, Piedmont Habitat for Humanity, Drakes Branch Elderly Apartments, Autumnwood Heights, Keysville Manor, Farrar Square.
+- **domestic_violence:** Tri-County Community Action Agency - Mahalia's Place Domestic and Sexual Violence Program.
+- **mental_health:** Crossroads Community Services Board - Charlotte Clinic, Crossroads Community Services Board 24/7 Emergency and Crisis Intervention.
+- **addiction:** Crossroads Community Services Board - Charlotte Clinic Substance Use Services, CVHS Charlotte Medication-Based Substance Use Treatment.
+- **medical:** Charlotte County Health Department, CVHS Charlotte - Central Virginia Health Services, CVHS Charlotte Dental, Heart of Virginia Free Clinic.
+- **utility_help:** Charlotte County Department of Social Services - Energy Assistance, Tri-County Community Action Agency Weatherization, Tri-County Community Action Agency - Dominion Energy EnergyShare.
+- **childcare:** Charlotte County Public Schools Pre-Kindergarten, STEPS Head Start and Childcare - Charlotte.
+- **education:** Southside Virginia Community College - John H. Daniel Campus, SVCC Adult Education - Region 14, Charlotte Learning Center, Charlotte County Library - Main Library, Charlotte County Public Schools, Virginia Cooperative Extension - Charlotte County.
+- **legal_aid:** Virginia Legal Aid Society - Farmville.
+- **transport:** Piedmont Senior Resources Non-Emergency Medical Transportation.
+- **jobs:** Virginia Career Works - Keysville Center, Virginia DARS Division of Rehabilitative Services - South Boston Office.
+- **financial_help:** Charlotte County Department of Social Services, SVCC Single Stop - Daniel Campus.
+- **home_health:** Charlotte County Department of Social Services - Adult Services, Centra PACE - Farmville, 1st Care At Home - Hospice.
+- **other:** Piedmont Senior Resources Area Agency on Aging, Crossroads Community Services Board Developmental Disability and Case Management, Charlotte County Victim Witness Assistance Program, Virginia Veteran and Family Support - Central Region.

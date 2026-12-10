@@ -2605,3 +2605,12 @@ edits, no commit/push, no Turso.
 - DSS main/SNAP/energy/EnergyShare/child care/APS/CSA; VDH/WIC; Haven DV 1-800-224-2836 hidden; MPNN CSB and COPE 1-800-542-2673; free clinic medical/dental/behavioral; Bay Aging coordinated entry/vouchers/weatherization/meals/care/transit; Interfaith Service Council; Gleamers/Wicomico pantries, BackPack Buddies, church thrifts, Habitat, Legal Aid Works.
 ### Gaps / conflicts / excluded
 - No general shelter in-county (Bay Aging 804-286-9563 route); no CIL; no current Head Start/VPI, Salvation Army, Reedville Manor contact; FY21 pantry partners excluded. Hospital/Master Center/YMCA/Riverside Hospice excluded where sources did not explicitly name county. Clothing 2. Conflicts Gleamers, St Stephen's (phone blank), CSB/Riverside/health hours. None confirmed closed. No 429; zero collisions.
+
+
+## Charlotte (VA) deep pass (Dec 10, 2026) — 0 → 48 entries; what is still missing or flagged
+
+**Count:** 48; all 16 and 10 audiences: food 8, education/shelter 6 each, medical/other 4 each, home_health/utility 3 each, addiction/childcare/financial/jobs/mental_health 2 each, clothing/DV/legal/transport 1 each. Exact sources in JSON.
+### Key facts
+- Tri-County/Mahalia's Place DV (434) 572-1136 hidden; Tri-County weatherization/EnergyShare/Virginia Homeless Solutions; Crossroads, CVHS, Heart of Virginia, Piedmont Senior Resources, VLAS, Career Works Keysville, SVCC, Habitat, income-restricted apartments; church food layer and Learning Center.
+### Gaps / conflicts / excluded
+- STEPS Madeline's House/homeless excluded (Charlotte coverage not shown), local Head Start only. No in-county general shelter, hospital, nursing home, general transit, free closet; clothing one low-cost thrift with phone conflict. Piedmont Habitat ReStore and old preschool closed. Meals on Wheels, Centra Keysville, CVHS pharmacy, Home Recovery, APEX, weak childcare/library branches omitted pending primary confirmation. SVCC Single Stop phoneless. No 429; zero collisions incl Charlotte NC.
