@@ -2409,3 +2409,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Virginia Beach Housing Resource Center, Virginia Beach Winter Shelter - PiN Ministry, Regional Housing Crisis Hotline - Virginia Beach, Seton Youth Shelters, Virginia Beach Community Development Corporation - Affordable Housing.
 - **transport:** Hampton Roads Transit, Hampton Roads Transit Paratransit, Senior Services of Southeastern Virginia - Senior Transportation.
 - **utility_help:** Virginia Beach Human Services - Energy and PIPP Help, Potter's House - Utilities Help, Holy Spirit Catholic - Financial Help, Bayside Baptist - Utilities Help, Ascension Catholic - Utilities Help.
+
+
+## Dec 10, 2026 Henrico (VA) deep pass (seed_new/henrico-va-deep.json, 75 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Henrico Area MHDS - Substance Use Services, McShin Foundation, CARITAS - The Healing Place for Men, CARITAS - The Healing Place for Women.
+- **childcare:** Henrico County DSS - Child Care Subsidy Program, Henrico County Public Schools - Early Learning Preschool, Family Lifeline - Early Childhood Home Visiting.
+- **clothing:** Eastern Henrico FISH - Clothing Closet, Commonwealth Catholic Charities - Baby Diaper Closet, Dress for Success Central Virginia.
+- **domestic_violence:** YWCA Richmond - Greater Richmond Regional Hotline.
+- **education:** Reynolds Community College - Parham Road Campus, Henrico County Adult Education - Highland Springs Complex, Henrico County Adult Education - Regency / Western Henrico, Henrico County Public Library, Henrico County Public Schools.
+- **financial_help:** Henrico County DSS - TANF and Benefit Programs, Area Congregations Together in Service (ACTS), Commonwealth Catholic Charities - Housing and Financial Counseling, Housing Opportunities Made Equal of Virginia (HOME).
+- **food:** Henrico County DSS - SNAP, WIC - Henrico East, WIC - Shrader Road, Henrico, Three Chopt Presbyterian Church Food Pantry, Gayton Baptist Church Food Pantry, Glen Allen Church of Christ - Twelve Baskets, Islamic Center of Henrico Food Pantry, Lamb's Basket, Welborne Community Food Pantry, Discovery United Methodist Church Food Pantry, Antioch Baptist Church Food Pantry, New Bridge Baptist Church Food Pantry, Varina Episcopal Food Pantry, Living Hope Church Food Pantry, Down to Earth Ministries Food Pantry, Faith Community Baptist Church Food Pantry, Butterfly Babies Ministries, Commonwealth Catholic Charities - Dibert Food Pantry, Feed More - Meals on Wheels, The Span Center - Home Delivered Meals.
+- **home_health:** Bon Secours Home Health - Richmond, Family Lifeline - Home Care Program.
+- **jobs:** Virginia Career Works - Henrico Center, Virginia DARS - Greater Richmond Rehabilitative Services, Goodwill of Central and Coastal Virginia - Community Employment Center.
+- **legal_aid:** Central Virginia Legal Aid Society - Richmond Office, Legal Aid Justice Center - Richmond Office.
+- **medical:** Henrico Health Department - West Clinic, Henrico Health Department - East Clinic, Henrico Doctors' Hospital, Parham Doctors' Hospital, Bon Secours St. Mary's Hospital, CrossOver Healthcare Ministry - Henrico Clinic, Daily Planet Health Services - West Grace, Henrico County VA Clinic.
+- **mental_health:** Henrico Area MHDS - Emergency Services, Parham Doctors' Hospital - Mental Health and Wellness Center, St. Joseph's Villa - Youth Crisis Receiving Center, St. Joseph's Villa - Children's Crisis Stabilization Unit.
+- **other:** The Span Center - Area Agency on Aging, Resources for Independent Living, Commonwealth Catholic Charities - Immigrant and Refugee Services, ReEstablish Richmond.
+- **shelter:** CARITAS Emergency Shelter - Men, CARITAS Emergency Shelter - Women, HomeAgain Richmond - Family Shelter, HomeAgain Richmond - Permanent Supportive Housing, Commonwealth Catholic Charities - Housing Resource Center, Salvation Army - Inclement Weather Shelter, Salvation Army - Chamberlayne Men's Emergency Shelter.
+- **transport:** GRTC - Bus Service, GRTC CARE Paratransit, GRTC LINK Microtransit.
+- **utility_help:** Henrico County DSS - Energy Assistance, Eastern Henrico FISH - Rent and Utility Assistance.

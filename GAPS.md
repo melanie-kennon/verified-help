@@ -3582,3 +3582,51 @@ Gaps / flags:
 - No 429s encountered.
 
 Source-audit corrections (same day): TANF/benefits and SNAP re-cited to the official City Human Services Financial Assistance page (SNAP/TANF/Medicaid listed, Customer Call Center 757-385-4306) plus the December 2026 list for the 3432 address; unverified suite and broad program list (general relief/auxiliary grants etc.) and SNAP hours dropped. Public Health re-cited to the VDH Virginia Beach Health Department page showing 4452 Corporation Lane, 23462, 757.518.2700 (not the WIC page). Also: child-care subsidy street address dropped (not in cited city page), SSSEVA "I-Ride"/area-agency wording dropped to what the December list says, Princess Anne "southern" dropped, HRT bus row softened, Pathways/Child & Youth/Endependence given dual sources covering address+phone/hours.
+
+
+## Henrico (VA) deep pass (Dec 10, 2026) — 5 → 80 entries; what is still missing or flagged
+
+# Henrico County VA — wave 20 deep research notes (2026-12-10)
+
+75 new rows; with the 5 existing rows = 80 total. No 429s encountered.
+Existing rows (Henrico Area MHDS general, Henrico Community Food Bank, Henrico DSS general,
+Safe Harbor DV, VCU Health at Home by BAYADA) not duplicated; DSS/MHDS rows added are
+clearly distinct named programs (SNAP, TANF/benefits, Energy Assistance, Child Care Subsidy,
+MHDS Emergency Services, MHDS Substance Use Services).
+
+Sources: Henrico County official pages (DSS how-to-apply, health dept contact/services,
+MHDS resources, bulletin board, resource guide), ReEstablish Richmond local food list
+(updated September 2026 — call-ahead caution carried into pantry rows), 211 Virginia,
+CARITAS, HomeAgain, Commonwealth Catholic Charities, Salvation Army, Henrico Schools,
+Virginia DARS/DBHDS, VA, HCA Virginia, Bon Secours, GRTC, Daily Planet 2026 services
+sheet, Legal Aid Justice Center, CareerOneStop, St. Joseph's Villa / Region 4, Homeward.
+
+## Cautions / conflicts
+- No general homeless shelter physically in Henrico verified; regional Richmond shelters
+  serve Henrico via Homeless Connection Line (804) 972-0813 coordinated entry (not walk-in,
+  except seasonal inclement-weather shelter Nov 15–Apr 15, 5pm–8am, first-come).
+- Salvation Army inclement weather phone: Henrico bulletin (804) 653-5706 vs Salvation
+  Army/City 804.653.5707 — seeded 804.653.5707.
+- Henrico East WIC: 804-652-3180 (footer/current) vs appointments table 804-652-3182 — seeded -3180.
+- Parham mental health: location 804-672-4370 seeded, outpatient (804) 672-4380 in description.
+- CVLAS: current 211 address 115 South 15th St Suite 400 used (older sources: 101 W Broad).
+- DARS: official 5516 Falmouth St used (211 had older Maywill St).
+- New Bridge pantry source end time read "12:30am" (apparent typo) — end time omitted, call to confirm.
+- ACTS is referral-based through partner congregations/organizations, not direct walk-in.
+- Feed More Meals on Wheels row carries the Hunger Hotline (804-237-8617), labelled as such;
+  capacity/waitlist not claimed. Span home-delivered meals listed separately (AAA program).
+- Adult education details from Winter 2023 Henrico County resource guide — addresses/phones
+  as published there; call to confirm current class schedules.
+- Goodwill Community Employment Center from Goodwill Virginia page; call to confirm closest center.
+- DV: YWCA Richmond local 24/7 hotline (804) 612-6126 only, no address, hide_address=1;
+  a secondary source contained an erroneous national number — not used. No national hotlines seeded.
+- service_zips only where published (Gayton Baptist, Welborne).
+
+## Gaps / omitted
+- CAPUP/Uplift Community Action: Henrico eligibility unclear ("some areas") — omitted.
+- Henrico Community Revitalization homeowner repair details not verified — omitted.
+- Specific Henrico Head Start center not strongly verified (VPI preschool seeded instead).
+- Housing Resource Line and CARITAS Works standalone phone/address not freshly verified — omitted.
+- West End Presbyterian pantry had no published phone — omitted.
+- Clothing (3) and utility help (2) thinnest relative to county size; western Henrico has no
+  FISH-equivalent emergency-aid org verified (FISH is eastern Henrico only).
