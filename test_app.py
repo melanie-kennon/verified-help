@@ -892,10 +892,25 @@ check("how it works states the DV rule",
 #
 # Melanie's Dec 10, 2026 prices are $15.00/month for one approved
 # professional and $12.00 per person/month for organizations with
-# 2 or more people. No new Stripe links exist yet, so the pages
-# must show those prices honestly without the old checkout or QR.
+# 2 or more people. The two real Stripe links were verified live
+# Dec 10, 2026, so every page that offers a subscription must
+# show both buttons and both QR codes, never the old checkout.
 OLD_STRIPE_LINK = b"https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01"
-OLD_QR = b"qr-subscribe.png"
+OLD_QR = b"/static/qr-subscribe.png"
+INDIVIDUAL_LINK = b"https://buy.stripe.com/00w14m0GL7qaa5ofEt4Ni02"
+ORGANIZATION_LINK = b"https://buy.stripe.com/fZucN42OT5i24L44ZP4Ni03"
+
+
+def has_both_plans_checkout(data):
+    return (b'href="' + INDIVIDUAL_LINK + b'"' in data
+            and b"Subscribe as an individual" in data
+            and b"Individual QR code" in data
+            and b"qr-subscribe-individual.png" in data
+            and b'href="' + ORGANIZATION_LINK + b'"' in data
+            and b"Subscribe as an organization" in data
+            and b"Organization QR code" in data
+            and b"qr-subscribe-organization.png" in data
+            and b"Online subscription setup is being updated" not in data)
 
 
 def has_new_pricing(data):
@@ -914,7 +929,9 @@ check("landing page has a professionals and organizations section",
       b"For professionals and organizations" in r.data)
 check("landing page shows both new prices", has_new_pricing(r.data))
 check("landing page has no old price, checkout, or QR",
-      has_no_old_checkout(r.data) and b"buy.stripe.com" not in r.data)
+      has_no_old_checkout(r.data))
+check("landing page shows both plan buttons and QR codes",
+      has_both_plans_checkout(r.data))
 check("landing page says access is a paid professional product",
       b"paid professional product" in r.data)
 r = client.get("/signup")
@@ -939,50 +956,46 @@ check("subscribe page says Melanie activates paid accounts by hand",
       and b"does not turn an account on by itself" in r.data)
 check("subscribe page offers custom pricing to major government agencies",
       b"Major government agency? Contact Melanie for pricing." in r.data)
-check("subscribe page is honest while online setup is being updated",
-      b"Online subscription setup is being updated" in r.data
-      and b"contact Melanie" in r.data)
-check("empty Stripe links show no checkout buttons or QR codes",
-      b"buy.stripe.com" not in r.data
-      and b"Subscribe as an individual" not in r.data
-      and b"Subscribe as an organization" not in r.data
-      and b"QR code" not in r.data)
+check("subscribe page shows both real plan buttons and QR codes",
+      has_both_plans_checkout(r.data))
+check("both QR image files exist in static",
+      all(os.path.isfile(os.path.join(
+              os.path.dirname(os.path.abspath(__file__)),
+              "static", name))
+          for name in ("qr-subscribe-individual.png",
+                       "qr-subscribe-organization.png")))
 check("subscribe page has no old price, checkout, or QR",
       has_no_old_checkout(r.data))
-check("new prices are set and both Stripe links are empty in config",
+check("new prices and both real Stripe links are set in config",
       appmod.config.INDIVIDUAL_PRICE_LABEL
       == "$15.00/month for one person"
       and appmod.config.ORGANIZATION_PRICE_LABEL
       == "$12.00 per person/month for organizations with 2 or more people"
-      and appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK == ""
-      and appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK == ""
-      and appmod.config.STRIPE_INDIVIDUAL_QR_IMAGE == ""
-      and appmod.config.STRIPE_ORGANIZATION_QR_IMAGE == "")
+      and appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK
+      == INDIVIDUAL_LINK.decode()
+      and appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK
+      == ORGANIZATION_LINK.decode()
+      and appmod.config.STRIPE_INDIVIDUAL_QR_IMAGE
+      == "qr-subscribe-individual.png"
+      and appmod.config.STRIPE_ORGANIZATION_QR_IMAGE
+      == "qr-subscribe-organization.png")
 
-# When the two real links are pasted into config, each plan gets
-# its own correct button. QR images appear only when configured
-# with their matching link. Restore the empty real settings after.
-appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK = (
-    "https://buy.stripe.com/test-individual")
-appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK = (
-    "https://buy.stripe.com/test-organization")
-appmod.config.STRIPE_INDIVIDUAL_QR_IMAGE = "qr-test-individual.png"
-appmod.config.STRIPE_ORGANIZATION_QR_IMAGE = "qr-test-organization.png"
-r = client.get("/subscribe")
-check("configured links show the correct individual button and QR",
-      b'href="https://buy.stripe.com/test-individual"' in r.data
-      and b"Subscribe as an individual" in r.data
-      and b"qr-test-individual.png" in r.data)
-check("configured links show the correct organization button and QR",
-      b'href="https://buy.stripe.com/test-organization"' in r.data
-      and b"Subscribe as an organization" in r.data
-      and b"qr-test-organization.png" in r.data)
-check("configured links remove the setup-updated message",
-      b"Online subscription setup is being updated" not in r.data)
+# If the links are ever emptied, the pages must fall back to the
+# honest setup message with no checkout buttons or QR codes.
+# Restore the real settings after.
+_real_links = (appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK,
+               appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK)
 appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK = ""
 appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK = ""
-appmod.config.STRIPE_INDIVIDUAL_QR_IMAGE = ""
-appmod.config.STRIPE_ORGANIZATION_QR_IMAGE = ""
+r = client.get("/subscribe")
+check("empty Stripe links show no checkout buttons or QR codes",
+      b"buy.stripe.com" not in r.data
+      and b"Subscribe as an individual" not in r.data
+      and b"Subscribe as an organization" not in r.data
+      and b"QR code" not in r.data
+      and b"Online subscription setup is being updated" in r.data)
+(appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK,
+ appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK) = _real_links
 
 # A second professional signs up and is approved — but not paid.
 r = client.post("/signup", data={
@@ -1011,8 +1024,9 @@ r = client.post("/login", data={
 check("approved unpaid account lands on the subscription page",
       b"subscription is not active" in r.data)
 check("unpaid account sees both new prices and no old checkout",
-      has_new_pricing(r.data) and has_no_old_checkout(r.data)
-      and b"buy.stripe.com" not in r.data)
+      has_new_pricing(r.data) and has_no_old_checkout(r.data))
+check("unpaid account sees both plan buttons and QR codes",
+      has_both_plans_checkout(r.data))
 check("unpaid account sees no resource names",
       b"988 Suicide" not in r.data
       and b"Eden Food Pantry" not in r.data)

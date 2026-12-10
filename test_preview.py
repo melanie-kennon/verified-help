@@ -73,8 +73,16 @@ check("preview keeps major government agency custom pricing",
 check("preview has no old price, checkout, or QR",
       b"$29" not in r.data
       and b"https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01" not in r.data
-      and b"qr-subscribe.png" not in r.data
-      and b"buy.stripe.com" not in r.data)
+      and b"/static/qr-subscribe.png" not in r.data)
+check("preview shows both real plan buttons and QR codes",
+      b'href="https://buy.stripe.com/00w14m0GL7qaa5ofEt4Ni02"' in r.data
+      and b"Subscribe as an individual" in r.data
+      and b"Individual QR code" in r.data
+      and b"qr-subscribe-individual.png" in r.data
+      and b'href="https://buy.stripe.com/fZucN42OT5i24L44ZP4Ni03"' in r.data
+      and b"Subscribe as an organization" in r.data
+      and b"Organization QR code" in r.data
+      and b"qr-subscribe-organization.png" in r.data)
 check("preview links to the subscribe page", b'href="/subscribe"' in r.data)
 check("preview links to the access-request page",
       b'href="/signup"' in r.data)
@@ -150,10 +158,9 @@ check("subscribe page labels the preview button",
       b"Preview the directory" in r.data)
 
 r = client.get("/preview")
-check("preview page shows no checkout or QR while links are empty",
-      b"Online subscription setup is being updated" in r.data
-      and b"Subscribe as an individual" not in r.data
-      and b"Subscribe as an organization" not in r.data
-      and b"QR code" not in r.data)
+check("preview page has no setup-updated copy now links exist",
+      b"Online subscription setup is being updated" not in r.data
+      and b"Subscribe as an individual" in r.data
+      and b"Subscribe as an organization" in r.data)
 
 print("\n%d checks passed" % PASSED)

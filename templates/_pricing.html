@@ -6,7 +6,7 @@
     {% if individual_stripe_link %}
     <p><a class="btn btn-primary" href="{{ individual_stripe_link }}">Subscribe as an individual</a></p>
     {% if individual_qr_image %}
-    <p><img src="{{ url_for('static', filename=individual_qr_image) }}" alt="QR code — scan for the Verified Aid individual subscription" width="180" style="height:auto"></p>
+    <p><strong>Individual QR code</strong><br><img src="{{ url_for('static', filename=individual_qr_image) }}" alt="QR code — scan for the Verified Aid individual subscription" width="180" style="height:auto"><br>Scan to subscribe as an individual — $15.00/month.</p>
     {% endif %}
     {% endif %}
   </div>
@@ -17,7 +17,7 @@
     {% if organization_stripe_link %}
     <p><a class="btn btn-primary" href="{{ organization_stripe_link }}">Subscribe as an organization</a></p>
     {% if organization_qr_image %}
-    <p><img src="{{ url_for('static', filename=organization_qr_image) }}" alt="QR code — scan for the Verified Aid organization subscription" width="180" style="height:auto"></p>
+    <p><strong>Organization QR code</strong><br><img src="{{ url_for('static', filename=organization_qr_image) }}" alt="QR code — scan for the Verified Aid organization subscription" width="180" style="height:auto"><br>Scan to subscribe as an organization — $12.00 per person/month, 2 or more people.</p>
     {% endif %}
     {% endif %}
   </div>
