@@ -55,7 +55,7 @@ Every category now has verified entries, but several are thin and uneven by stat
 
 ## Other states — partial coverage (after the Dec 9, 2026 expansion)
 
-- **Virginia: 1,478 entries, 39 of 133 counties + independent cities** (after wave 11, Dec 10, 2026 — the 12 largest previously uncovered jurisdictions were deep-passed: Stafford, Spotsylvania, Montgomery, Roanoke County, Suffolk, Frederick, Rockingham, Bedford, James City, Fauquier, York, Campbell). Still not covered: 94 jurisdictions, including the NC-border counties (Grayson, Carroll, Mecklenburg, Brunswick, Greensville, Southampton), most of Southside and Southwest Virginia, and most independent cities.
+- **Virginia: 2,091 entries, 51 of 133 counties + independent cities** (after wave 12, Dec 10, 2026 — the 12 largest previously uncovered jurisdictions were deep-passed: Franklin County, Washington, Culpeper, Harrisonburg (city), Shenandoah, Prince George, Manassas (city), Warren, Tazewell, Gloucester, Isle of Wight, Louisa). Still not covered: 82 jurisdictions, including the NC-border counties (Grayson, Carroll, Mecklenburg, Brunswick, Greensville, Southampton), most of Southside and Southwest Virginia, and most independent cities. Next largest uncovered (wave 13 candidates): Orange (~36,254) and Wise (~36,130).
 - **South Carolina: 122 entries, 29 of 46 counties.** 17 counties have no standalone entry. No verified clothing, childcare, or transport entry in SC yet.
 - **Tennessee: 127 entries, 24 of 95 counties.** 71 counties not covered. Only 1 addiction entry, 1 jobs entry, 1 clothing entry, and no transport entry.
 - **Georgia: 106 entries, 21 of 159 counties.** 138 counties uncovered. No verified addiction, childcare, or transport entry in GA yet.
