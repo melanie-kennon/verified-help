@@ -2846,3 +2846,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Courtney McGinnis Graham Community Shelter, Pee Dee Community Action Agency Shelter - Florence, The Naomi Project, Housing Authority of Florence, Housing Authority of Lake City, Greater Florence Habitat for Humanity.
 - **transport:** Pee Dee Regional Transportation Authority - Florence County, Senior Citizens Association Transportation - Florence County.
 - **utility_help:** Pee Dee Community Action Partnership - Florence County LIHEAP, Pee Dee Community Action Partnership - Lake City LIHEAP.
+
+## Dec 10, 2026 Pickens (SC) deep pass (seed_new/pickens-sc-deep.json, 65 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Behavioral Health Services of Pickens County, Home With a Heart, Easley Comprehensive Treatment Center.
+- **childcare:** Clemson Head Start Center, Reece Mill Road Head Start/Early Head Start Center, Pickens Head Start Center, Simpson Head Start Center, Pickens County First Steps, Easley YMCA After School Program.
+- **clothing:** Goodwill Store - Easley, The Dream Center - Easley.
+- **domestic_violence:** Safe Harbor - Pickens County, MARYS House - Pickens County, Pickens County Advocacy Center, The Hiding Place - Pickens County.
+- **education:** Pickens County Adult Education, Tri-County Technical College - Easley Campus, Hampton Memorial Library - Easley, Central-Clemson Library, Sarlin Library - Liberty, Village Library - Pickens, Clemson Extension Pickens County Office.
+- **financial_help:** Salvation Army Pickens County Service Center.
+- **food:** United Christian Ministries - Easley, Clemson Community Care, SHINE Soup Kitchen, Gleaning House Ministries, Pickens Adventist Community Center Food Pantry, Six Mile Baptist Church Food Pantry, The Storehouse - Easley, The Storehouse Pickens Drive-Thru at Holly Springs Baptist, New Hope Baptist Church Food Pantry - Liberty, Catholic Outreach at Holy Cross Catholic Church, Lawrence Chapel UMC Goodness Groceries, Pickens County Meals on Wheels, Feed A Hungry Child Pickens County.
+- **home_health:** Amedisys Home Health Care - Pickens County.
+- **jobs:** SC Works Clemson Center, SC Works Easley Center, Goodwill Career and Training Center - Easley, SC Vocational Rehabilitation Oconee/Pickens Area Office.
+- **legal_aid:** South Carolina Legal Services - Pickens County, 13th Circuit Public Defender - Pickens County, Pickens County Guardian ad Litem.
+- **medical:** Samaritan Health Clinic of Pickens County, Pickens County Health Department, Foothills Community Health Care - Easley, Foothills Community Health Care - Clemson, Prisma Health Baptist Easley Hospital, AnMed Cannon, Hope Women's Center - Easley.
+- **mental_health:** Pickens Mental Health Center, The Parenting Place.
+- **other:** United Way of Pickens County and SC 211, Pickens County Veterans Affairs, Pickens County Board of Disabilities and Special Needs, SC Department of Health and Human Services - Pickens.
+- **shelter:** Dream Center Opportunity Village, Family Promise of Pickens County, Pickens County Shelter of Hope, Housing Authority of Easley.
+- **transport:** CATbus Clemson Area Transit.
+- **utility_help:** SHARE LIHEAP - Pickens County, Pickens Presbyterian Church Utility and Kerosene Help, Blue Ridge Electric Watts of Love.

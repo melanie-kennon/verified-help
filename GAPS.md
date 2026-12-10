@@ -4224,3 +4224,42 @@ No verified services physically in Scranton or Quinby; home_health thin (1 new +
 ## Shared phones
 843-678-3400 PDCAP LIHEAP+CSBG; 843-669-6761 SCA meals+transport; 843-678-3414 Head Start enrollment (R.N. Beck, Lake City, Johnsonville).
 
+
+
+## Pickens (SC) deep pass (Dec 10, 2026) — 3 → 68 entries; what is still missing or flagged
+
+# Wave 22 Pickens County, SC — notes (2026-12-10)
+
+New 65 + existing 3 = 68 total. All 16 categories covered.
+New counts: food 13, medical 7, education 7, childcare 6, shelter 4, domestic_violence 4, jobs 4, other 4, addiction 3, utility_help 3, legal_aid 3, mental_health 2, clothing 2, transport 1, financial_help 1, home_health 1.
+Total counts (existing DSS other + AnMed/Prisma home_health): food 13, medical 7, education 7, childcare 6, other 5, shelter 4, DV 4, jobs 4, addiction 3, utility 3, legal 3, home_health 3, mental 2, clothing 2, transport 1, financial 1.
+
+Validation: JSON parses; exactly 30 Dorchester fields/row; no internal or full-seed duplicate (name,phone,county) ignoring state (no other Pickens county rows in seed); DV audit 4/4 hide_address=1, blank address/zip/city, no location details, real hotline phones; all phones, SC/Pickens/verified/2026-12-10. No 429.
+
+Sources: organization sites (SHARE, Storehouse, Shelter of Hope, Samaritan, Safe Harbor, Hiding Place, Parenting Place, Goodwill, Amedisys, Blue Ridge Electric, Salvation Army, churches), government (SC DSS, CDC NPIN, BHDD, SAMHSA, SC Works, SCVRD, Clemson Extension, City of Clemson, Pickens County, childadvocate.sc.gov, HUD/Easley Housing), Second Harvest 4-21-26 Pickens pantry list, Pickens County Resource Guide, United Way toolkit, SCHA, GetCareSC. Full name+URL in each row.
+
+Conflicts/closures (resolved as noted / omitted):
+- Habitat Pickens ReStore permanently closed; Habitat office Clemson vs Pickens address conflict — omitted.
+- Samaritan Six Mile mobile paused/ended Oct 2026; main Easley clinic used.
+- Shelter of Hope moved 141 City View Cir -> 404 Hampton Ave by Oct 31 2026.
+- SHINE moved from Dream Center to 103 West C Avenue Ext; older phone/hours rejected for current org posts.
+- UCM Mon/Wed/Fri current vs Second Harvest Mon/Wed/Thu.
+- Six Mile Baptist church 4th Wed 5:30 vs older 4th Thu 7.
+- Storehouse Powdersville site/schedule internally conflicted — omitted.
+- Foothills Care Center Clemson conflicting addresses/possible closure — omitted.
+- Veterans 864-898-5243 (SCDVA) vs 864-898-5926 (county, used).
+- Adult Ed 864-397-3800 vs DEW 864-850-8116 / 864-397-3825.
+- Home With a Heart 220 vs 240 James Mattison Rd — address left blank.
+- DSN 864-859-5416 official vs NPI 864-869-5416. Meals 864-855-3770 vs toolkit 3370.
+- SHARE LIHEAP zip 29640/29641 — blank. Clemson Community Care zip 29631 used vs 29633.
+- Baptist Easley 864-442-7200 SCHA vs CMS-derived 7606.
+- Pickens Seniors Unlimited: ACOG lists provider but place record permanently closed — omitted. Cancer Association of Pickens no current direct evidence — omitted. Miracle Hill Easley thrift aggregator-only — omitted. FoodShare Pickens no strong current pickup source — omitted.
+- Easley Housing admin 101 Wallace (HUD/org apply page) vs footer 103.
+- Goodwill career 864-644-0244 vs store 864-644-0195, both official, kept distinct.
+- Head Start: SHARE official corrects 1813 Gentry as Pickens (not Easley); Simpson is Easley center.
+- Sarlin Library zip in SC Works looked wrong (29658) — blank.
+
+Gaps: transport only CATbus (Clemson/Central; no verified county-wide public/senior transport — Seniors Unlimited status conflict); financial_help single dedicated row (UCM/CCC aid noted in food rows to avoid duplicate-program padding); no verified Norris-specific or Sunset/Dacusville site (Sunset covered by Pickens Presbyterian; Six Mile, Central, Liberty, Clemson, Easley, Pickens covered); clothing thin; no seasonal-only shelter verified beyond Shelter of Hope/Family Promise/Opportunity Village.
+
+Existing rows not edited: Pickens County DSS (TANF-directory source, not re-verified here), AnMed Home Health, Prisma Health Home Health-Upstate — no conflicts found with new rows.
+
