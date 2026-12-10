@@ -201,6 +201,7 @@ def init_db():
             languages TEXT,
             accessibility TEXT,
             consecutive_failures INTEGER DEFAULT 0,
+            last_failure_date TEXT,
             audience TEXT,
             service_zips TEXT
         );
@@ -218,6 +219,22 @@ def init_db():
             total INTEGER,
             flagged INTEGER,
             notes TEXT
+        );
+        CREATE TABLE IF NOT EXISTS resource_check_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            status TEXT NOT NULL DEFAULT 'idle',
+            run_token TEXT,
+            check_date TEXT,
+            started_at TEXT,
+            heartbeat_at TEXT,
+            finished_at TEXT,
+            max_resource_id INTEGER DEFAULT 0,
+            total INTEGER DEFAULT 0,
+            checked INTEGER DEFAULT 0,
+            flagged INTEGER DEFAULT 0,
+            removed INTEGER DEFAULT 0,
+            restored INTEGER DEFAULT 0,
+            last_error TEXT
         );
         CREATE TABLE IF NOT EXISTS removed_log (
             id INTEGER PRIMARY KEY,
@@ -268,6 +285,15 @@ def init_db():
             else:
                 db.execute("ALTER TABLE resources ADD COLUMN %s TEXT"
                            % column)
+    if "last_failure_date" not in existing:
+        db.execute("ALTER TABLE resources ADD COLUMN"
+                   " last_failure_date TEXT")
+        # Under the old checker, a listing carrying failures was
+        # last checked on its failure date. This keeps a same-day
+        # rerun after the upgrade from counting as a second day.
+        db.execute(
+            "UPDATE resources SET last_failure_date = last_checked"
+            " WHERE COALESCE(consecutive_failures, 0) > 0")
     db.commit()
     # Migration for databases created before paid access existed:
     # professional accounts gain a paid flag, defaulting to unpaid.
@@ -1015,6 +1041,8 @@ def admin_logout():
 @admin_required
 def admin():
     db = get_db()
+    import check_resources
+    check_state = check_resources.check_status(db=db)
     resources = db.execute(
         "SELECT * FROM resources ORDER BY state, county, city, name"
         ).fetchall()
@@ -1048,7 +1076,7 @@ def admin():
         checks=checks, counts={row["status"]: row["n"] for row in counts},
         pending=pending, approved_pros=approved_pros,
         removed=removed, removed_log=removed_log,
-        candidates=candidates,
+        candidates=candidates, check_state=check_state,
         using_turso=dbmod.using_turso())
 
 
@@ -1190,9 +1218,22 @@ def admin_run_check():
     except ImportError:
         flash("Checker not installed yet.")
         return redirect(url_for("admin"))
-    result = check_resources.run_check()
-    flash("Daily check done: %(checked)d checked, %(flagged)d flagged,"
-          " %(removed)d removed, %(restored)d restored." % result)
+    try:
+        result = check_resources.start_check()
+    except Exception:
+        # A checker problem must never take the admin page down.
+        flash("The daily check could not start. Nothing was changed; "
+              "please try again in a minute.")
+        return redirect(url_for("admin"))
+    if not result["started"]:
+        flash("A daily check is already running: %(checked)d of "
+              "%(total)d listings checked so far." % result)
+    elif result["status"] == "failed":
+        flash("The daily check could not start. The Admin page shows "
+              "what happened.")
+    else:
+        flash("Daily check started in the background. You can keep "
+              "using Verified Aid; refresh Admin to see the progress.")
     return redirect(url_for("admin"))
 
 

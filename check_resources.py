@@ -7,7 +7,8 @@ removed resource and keeps the directory honest:
   HEAD request, with a GET try if the site refuses HEAD).
 - one failed day: the resource is flagged, but it stays on the
   public list — a one-day network blip never hides a good
-  listing.
+  listing. Running the check again on the same day never counts
+  as another failed day.
 - two failed days in a row: the listing comes OFF the public
   list (status "removed"). The row is never deleted: the removal
   is written to the removed log with the reason and date, so the
@@ -29,9 +30,28 @@ removed resource and keeps the directory honest:
   new_candidates table for the owner to review — see
   add_candidate() and the README.
 
+The directory is far too large to check inside one web request,
+and a check must never hold the database locked while it waits
+for thousands of websites. A run therefore works in small
+batches: read a batch, close the database connection, check the
+websites (a few at a time, each exact URL only once per run),
+then save that batch and the progress in one short transaction.
+
+One row in resource_check_state is the shared run lock and
+progress record. Claiming it is a single conditional UPDATE, so
+two clicks, two web workers, or a click plus the command line
+cannot start two checks at once. The running check refreshes a
+heartbeat after every batch. If a process dies or the host
+restarts mid-check, the run is treated as interrupted after
+STALE_AFTER and a new check may claim the row; the run token
+stops an old process that wakes up later from writing over the
+new run.
+
 Run it by hand with:  python3 check_resources.py
 Run it every day with cron (see the README), or press the
-"Run daily check now" button on the admin page in the app.
+"Run daily check now" button on the admin page in the app. The
+button only starts a background thread and returns at once; the
+command line waits for the check to finish.
 
 The tests in test_app.py use a fake website check, so they never
 touch the live internet.
@@ -39,6 +59,10 @@ touch the live internet.
 
 import datetime
 import os
+import threading
+import time
+import uuid
+from concurrent.futures import ThreadPoolExecutor
 
 import db as dbmod
 
@@ -46,11 +70,79 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "verifiedhelp.db")
 LOG_PATH = os.path.join(BASE_DIR, "resource_check.log")
 
+BATCH_SIZE = 50
+MAX_WORKERS = 8
+# A batch of website checks is bounded by the fetch timeouts and
+# normally heartbeats in well under a minute. Fifteen minutes is
+# generous room for a slow network or database, while still
+# letting Melanie restart a check that a host restart killed.
+STALE_AFTER = datetime.timedelta(minutes=15)
+_WRITE_RETRY_DELAYS = (0.1, 0.25, 0.5, 1.0)
+_MAX_NOTES = 20
+
+
+class _RunLost(Exception):
+    """This process no longer owns the shared check run."""
+
 
 def _log(line):
     stamp = datetime.datetime.now().isoformat(timespec="seconds")
     with open(LOG_PATH, "a") as f:
         f.write(stamp + " " + line + "\n")
+
+
+def _now():
+    return datetime.datetime.now(datetime.timezone.utc).replace(
+        microsecond=0)
+
+
+def _stamp(moment=None):
+    return (moment or _now()).isoformat(timespec="seconds")
+
+
+def _parse_stamp(value):
+    if not value:
+        return None
+    try:
+        parsed = datetime.datetime.fromisoformat(str(value))
+    except ValueError:
+        return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=datetime.timezone.utc)
+    return parsed
+
+
+def _is_locked_error(exc):
+    message = str(exc).lower()
+    return "database is locked" in message or "database table is locked" in message \
+        or "database is busy" in message or "sqlite_busy" in message
+
+
+def _write_with_retry(db_path, operation):
+    """Run one short write transaction, retrying only lock errors.
+
+    A fresh connection is used for every attempt. WAL and the busy
+    timeout in db.py handle ordinary overlap; this is the second
+    line of defence for a brief lock on SQLite or Turso. Network
+    fetching never happens inside operation().
+    """
+    for attempt in range(len(_WRITE_RETRY_DELAYS) + 1):
+        db = dbmod.connect(db_path)
+        try:
+            result = operation(db)
+            db.commit()
+            return result
+        except Exception as exc:
+            try:
+                db.rollback()
+            except Exception:
+                pass
+            if not _is_locked_error(exc) \
+                    or attempt >= len(_WRITE_RETRY_DELAYS):
+                raise
+            time.sleep(_WRITE_RETRY_DELAYS[attempt])
+        finally:
+            db.close()
 
 
 def _default_fetch(url):
@@ -118,6 +210,31 @@ def _ensure_tables(db):
     these tables existed.
     """
     db.execute("""
+        CREATE TABLE IF NOT EXISTS resource_checks (
+            id INTEGER PRIMARY KEY,
+            checked_at TEXT,
+            total INTEGER,
+            flagged INTEGER,
+            notes TEXT
+        )""")
+    db.execute("""
+        CREATE TABLE IF NOT EXISTS resource_check_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            status TEXT NOT NULL DEFAULT 'idle',
+            run_token TEXT,
+            check_date TEXT,
+            started_at TEXT,
+            heartbeat_at TEXT,
+            finished_at TEXT,
+            max_resource_id INTEGER DEFAULT 0,
+            total INTEGER DEFAULT 0,
+            checked INTEGER DEFAULT 0,
+            flagged INTEGER DEFAULT 0,
+            removed INTEGER DEFAULT 0,
+            restored INTEGER DEFAULT 0,
+            last_error TEXT
+        )""")
+    db.execute("""
         CREATE TABLE IF NOT EXISTS removed_log (
             id INTEGER PRIMARY KEY,
             resource_id INTEGER,
@@ -139,11 +256,20 @@ def _ensure_tables(db):
             created_at TEXT,
             reviewed INTEGER DEFAULT 0
         )""")
-    try:
-        db.execute("SELECT consecutive_failures FROM resources LIMIT 1")
-    except Exception:
+    columns = {row[1] for row in db.execute(
+        "PRAGMA table_info(resources)").fetchall()}
+    if "consecutive_failures" not in columns:
         db.execute("ALTER TABLE resources ADD COLUMN"
                    " consecutive_failures INTEGER DEFAULT 0")
+    if "last_failure_date" not in columns:
+        db.execute("ALTER TABLE resources ADD COLUMN"
+                   " last_failure_date TEXT")
+        # A listing already carrying failures was last checked on
+        # its failure date under the old checker. Backfilling keeps
+        # a same-day rerun after this upgrade from removing it.
+        db.execute(
+            "UPDATE resources SET last_failure_date = last_checked"
+            " WHERE COALESCE(consecutive_failures, 0) > 0")
     db.commit()
 
 
@@ -167,86 +293,214 @@ def add_candidate(db, name, category, city, county, state,
     db.commit()
 
 
-def run_check(db_path=None, fetch=None):
-    """Check every verified, flagged, or removed resource once.
+def _state_dict(row):
+    state = {
+        "status": "idle", "run_token": None, "check_date": None,
+        "started_at": None, "heartbeat_at": None,
+        "finished_at": None, "max_resource_id": 0, "total": 0,
+        "checked": 0, "flagged": 0, "removed": 0, "restored": 0,
+        "last_error": None,
+    }
+    if row is not None:
+        for key in state:
+            state[key] = row[key]
+    for key in ("max_resource_id", "total", "checked", "flagged",
+                "removed", "restored"):
+        state[key] = int(state[key] or 0)
+    heartbeat = _parse_stamp(state["heartbeat_at"])
+    state["is_stale"] = bool(
+        state["status"] == "running"
+        and (heartbeat is None or _now() - heartbeat > STALE_AFTER))
+    state["is_running"] = bool(
+        state["status"] == "running" and not state["is_stale"])
+    return state
 
-    Returns a dict of counts: checked, flagged, removed,
-    restored, note.
 
-    db_path is the local SQLite file to check. Leave it out to
-    check the same database the app uses (Turso when configured).
-    fetch is a function taking a URL and returning True/False;
-    it defaults to a real HEAD request.
-    """
-    fetch = fetch or _default_fetch
-    _ensure_db(db_path)
-    db = dbmod.connect(_resolve_db_path(db_path))
-    _ensure_tables(db)
-    today = datetime.date.today().isoformat()
-    checked = 0
-    flagged = 0
-    removed = 0
-    restored = 0
-    notes = []
-
-    rows = db.execute(
-        "SELECT id, name, website, status,"
-        " COALESCE(consecutive_failures, 0) AS failures FROM resources"
-        " WHERE status IN ('verified', 'flagged', 'removed')").fetchall()
-    for row in rows:
-        checked += 1
-        website = (row["website"] or "").strip()
-        if not website:
-            db.execute(
-                "UPDATE resources SET last_checked = ? WHERE id = ?",
-                (today, row["id"]))
-            continue
+def _read_state(db):
+    try:
+        return db.execute(
+            "SELECT * FROM resource_check_state WHERE id = 1").fetchone()
+    except Exception as exc:
+        if "no such table" not in str(exc).lower():
+            raise
         try:
-            ok = fetch(website)
-        except Exception as exc:  # network trouble: change nothing
-            ok = None
-            notes.append("Could not reach %s for %s (%s)"
-                         % (website, row["name"], exc))
-            _log("SKIP %s (%s): check failed (%s)"
-                 % (row["name"], website, exc))
-        if ok is None:
-            # The check itself could not run. Never count this as
-            # a failure — a network blip must not hide a listing.
-            db.execute(
-                "UPDATE resources SET last_checked = ? WHERE id = ?",
-                (today, row["id"]))
-            continue
-        if ok:
-            if row["status"] == "flagged":
-                # The site loads again — the flag clears itself.
+            db.rollback()
+        except Exception:
+            pass
+        _ensure_tables(db)
+        return db.execute(
+            "SELECT * FROM resource_check_state WHERE id = 1").fetchone()
+
+
+def check_status(db_path=None, db=None):
+    """The persisted daily-check progress, for the admin page."""
+    if db is not None:
+        return _state_dict(_read_state(db))
+    resolved = _resolve_db_path(db_path)
+    _ensure_db(resolved)
+    connection = dbmod.connect(resolved)
+    try:
+        return _state_dict(_read_state(connection))
+    finally:
+        connection.close()
+
+def _claim_run(db_path, check_date):
+    """Atomically claim the one shared run, or return (None, state)."""
+    _ensure_db(db_path)
+    _write_with_retry(db_path, _ensure_tables)
+
+    connection = dbmod.connect(db_path)
+    try:
+        snapshot = connection.execute(
+            "SELECT COUNT(*) AS total, COALESCE(MAX(id), 0) AS max_id"
+            " FROM resources"
+            " WHERE status IN ('verified', 'flagged', 'removed')"
+        ).fetchone()
+    finally:
+        connection.close()
+
+    token = uuid.uuid4().hex
+    now = _now()
+    started = _stamp(now)
+    stale_before = _stamp(now - STALE_AFTER)
+
+    def claim(db):
+        db.execute(
+            "INSERT OR IGNORE INTO resource_check_state (id, status)"
+            " VALUES (1, 'idle')")
+        cursor = db.execute(
+            "UPDATE resource_check_state SET status = 'running',"
+            " run_token = ?, check_date = ?, started_at = ?,"
+            " heartbeat_at = ?, finished_at = NULL,"
+            " max_resource_id = ?, total = ?, checked = 0,"
+            " flagged = 0, removed = 0, restored = 0,"
+            " last_error = NULL"
+            " WHERE id = 1 AND (status != 'running'"
+            " OR heartbeat_at IS NULL OR heartbeat_at < ?"
+            " OR run_token = ?)",
+            (token, check_date, started, started,
+             int(snapshot["max_id"] or 0), int(snapshot["total"] or 0),
+             stale_before, token))
+        row = db.execute(
+            "SELECT * FROM resource_check_state WHERE id = 1").fetchone()
+        return cursor.rowcount == 1, _state_dict(row)
+
+    claimed, state = _write_with_retry(db_path, claim)
+    return (state if claimed else None), state
+
+
+def _read_batch(db_path, max_resource_id, last_id, batch_size):
+    connection = dbmod.connect(db_path)
+    try:
+        rows = connection.execute(
+            "SELECT id, name, website, status,"
+            " COALESCE(consecutive_failures, 0) AS failures,"
+            " last_failure_date FROM resources"
+            " WHERE status IN ('verified', 'flagged', 'removed')"
+            " AND id > ? AND id <= ? ORDER BY id LIMIT ?",
+            (last_id, max_resource_id, batch_size)).fetchall()
+        return [{key: row[key] for key in row.keys()} for row in rows]
+    finally:
+        connection.close()
+
+
+def _fetch_url(fetch, url):
+    try:
+        ok = fetch(url)
+    except Exception as exc:  # network trouble: change nothing
+        return url, None, str(exc)
+    return url, (None if ok is None else bool(ok)), None
+
+
+def _fetch_batch(rows, fetch, cache, max_workers):
+    """Check a batch's websites with no database connection open."""
+    urls = []
+    seen = set()
+    for row in rows:
+        url = (row["website"] or "").strip()
+        if url and url not in cache and url not in seen:
+            seen.add(url)
+            urls.append(url)
+    if urls:
+        if max_workers <= 1 or len(urls) == 1:
+            fetched = [_fetch_url(fetch, url) for url in urls]
+        else:
+            with ThreadPoolExecutor(
+                    max_workers=min(max_workers, len(urls))) as pool:
+                fetched = list(pool.map(
+                    lambda url: _fetch_url(fetch, url), urls))
+        for url, ok, error in fetched:
+            cache[url] = (ok, error)
+    return cache
+
+
+def _apply_batch(db_path, token, rows, cache, today, counts):
+    """Save one fetched batch plus progress in a short transaction."""
+
+    def apply(db):
+        # Fencing first: if this run was declared stale and another
+        # run claimed the row, this process must not write anything.
+        cursor = db.execute(
+            "UPDATE resource_check_state SET heartbeat_at = ?"
+            " WHERE id = 1 AND status = 'running' AND run_token = ?",
+            (_stamp(), token))
+        if cursor.rowcount != 1:
+            raise _RunLost()
+
+        delta = {"checked": len(rows), "flagged": 0,
+                 "removed": 0, "restored": 0}
+        logs = []
+        notes = []
+        for row in rows:
+            website = (row["website"] or "").strip()
+            if not website:
+                db.execute(
+                    "UPDATE resources SET last_checked = ? WHERE id = ?",
+                    (today, row["id"]))
+                continue
+            ok, error = cache[website]
+            if error is not None:
+                notes.append("Could not reach %s for %s (%s)"
+                             % (website, row["name"], error))
+                logs.append("SKIP %s (%s): check failed (%s)"
+                            % (row["name"], website, error))
+            if ok is None:
+                # The check itself could not run. Never count this
+                # as a failure — a network blip must not hide a
+                # listing.
+                db.execute(
+                    "UPDATE resources SET last_checked = ? WHERE id = ?",
+                    (today, row["id"]))
+                continue
+            if ok:
+                if row["status"] == "flagged":
+                    logs.append(
+                        "OK AGAIN %s: website loads again, flag cleared"
+                        % row["name"])
+                elif row["status"] == "removed":
+                    db.execute(
+                        "UPDATE removed_log SET restored_at = ?"
+                        " WHERE resource_id = ?"
+                        " AND restored_at IS NULL",
+                        (today, row["id"]))
+                    delta["restored"] += 1
+                    logs.append(
+                        "BACK %s: website loads again, listing restored"
+                        % row["name"])
                 db.execute(
                     "UPDATE resources SET status = 'verified',"
-                    " consecutive_failures = 0, last_checked = ?"
-                    " WHERE id = ?",
-                    (today, row["id"]))
-                _log("OK AGAIN %s: website loads again, flag cleared"
-                     % row["name"])
-            elif row["status"] == "removed":
-                # The place is back — restore it to the public list
-                # and record when it came back.
-                db.execute(
-                    "UPDATE resources SET status = 'verified',"
-                    " consecutive_failures = 0, last_checked = ?"
-                    " WHERE id = ?",
-                    (today, row["id"]))
-                db.execute(
-                    "UPDATE removed_log SET restored_at = ?"
-                    " WHERE resource_id = ? AND restored_at IS NULL",
-                    (today, row["id"]))
-                restored += 1
-                _log("BACK %s: website loads again, listing restored"
-                     % row["name"])
-            else:
-                db.execute(
-                    "UPDATE resources SET consecutive_failures = 0,"
+                    " consecutive_failures = 0, last_failure_date = NULL,"
                     " last_checked = ? WHERE id = ?",
                     (today, row["id"]))
-        else:
+                continue
+
+            if row["last_failure_date"] == today:
+                # Already counted today. A second click, a retry,
+                # or a restarted check is not a second failed day.
+                db.execute(
+                    "UPDATE resources SET last_checked = ? WHERE id = ?",
+                    (today, row["id"]))
+                continue
             failures = (row["failures"] or 0) + 1
             if failures >= 2:
                 # Second failed day in a row: off the public list.
@@ -254,9 +508,9 @@ def run_check(db_path=None, fetch=None):
                 # can come back if the place reopens.
                 db.execute(
                     "UPDATE resources SET status = 'removed',"
-                    " consecutive_failures = ?, last_checked = ?"
-                    " WHERE id = ?",
-                    (failures, today, row["id"]))
+                    " consecutive_failures = ?, last_failure_date = ?,"
+                    " last_checked = ? WHERE id = ?",
+                    (failures, today, today, row["id"]))
                 existing = db.execute(
                     "SELECT id FROM removed_log WHERE resource_id = ?"
                     " AND restored_at IS NULL",
@@ -268,36 +522,215 @@ def run_check(db_path=None, fetch=None):
                         (row["id"], row["name"],
                          "Website did not answer on two daily checks",
                          today))
-                removed += 1
-                _log("REMOVE %s: website %s did not answer twice"
-                     % (row["name"], website))
+                delta["removed"] += 1
+                logs.append("REMOVE %s: website %s did not answer twice"
+                            % (row["name"], website))
             else:
                 db.execute(
                     "UPDATE resources SET status = 'flagged',"
-                    " consecutive_failures = ?, last_checked = ?"
-                    " WHERE id = ?",
-                    (failures, today, row["id"]))
-                flagged += 1
-                _log("FLAG %s: website %s did not answer"
-                     % (row["name"], website))
+                    " consecutive_failures = ?, last_failure_date = ?,"
+                    " last_checked = ? WHERE id = ?",
+                    (failures, today, today, row["id"]))
+                delta["flagged"] += 1
+                logs.append("FLAG %s: website %s did not answer"
+                            % (row["name"], website))
 
-    note = "; ".join(notes) if notes else ""
-    db.execute(
-        "INSERT INTO resource_checks (checked_at, total, flagged, notes)"
-        " VALUES (datetime('now'), ?, ?, ?)",
-        (checked, flagged, note))
-    db.commit()
-    db.close()
-    _log("CHECK done: %d checked, %d flagged, %d removed, %d restored%s"
-         % (checked, flagged, removed, restored,
-            (" — " + note) if note else ""))
-    return {"checked": checked, "flagged": flagged,
-            "removed": removed, "restored": restored, "note": note}
+        db.execute(
+            "UPDATE resource_check_state SET heartbeat_at = ?,"
+            " checked = ?, flagged = ?, removed = ?, restored = ?"
+            " WHERE id = 1 AND status = 'running' AND run_token = ?",
+            (_stamp(),
+             counts["checked"] + delta["checked"],
+             counts["flagged"] + delta["flagged"],
+             counts["removed"] + delta["removed"],
+             counts["restored"] + delta["restored"], token))
+        return delta, logs, notes
+
+    return _write_with_retry(db_path, apply)
+
+
+def _finish_run(db_path, token, counts, note):
+    finished = _now()
+
+    def finish(db):
+        row = db.execute(
+            "SELECT * FROM resource_check_state WHERE id = 1").fetchone()
+        state = _state_dict(row)
+        if state["run_token"] != token:
+            raise _RunLost()
+        if state["status"] == "finished":
+            return state
+        if state["status"] != "running":
+            raise _RunLost()
+        db.execute(
+            "INSERT INTO resource_checks"
+            " (checked_at, total, flagged, notes) VALUES (?, ?, ?, ?)",
+            (finished.strftime("%Y-%m-%d %H:%M:%S"),
+             counts["checked"], counts["flagged"], note))
+        db.execute(
+            "UPDATE resource_check_state SET status = 'finished',"
+            " heartbeat_at = ?, finished_at = ?, checked = ?,"
+            " flagged = ?, removed = ?, restored = ?,"
+            " last_error = NULL WHERE id = 1 AND run_token = ?",
+            (_stamp(finished), _stamp(finished), counts["checked"],
+             counts["flagged"], counts["removed"], counts["restored"],
+             token))
+        row = db.execute(
+            "SELECT * FROM resource_check_state WHERE id = 1").fetchone()
+        return _state_dict(row)
+
+    return _write_with_retry(db_path, finish)
+
+
+def _fail_run(db_path, token, exc):
+    message = ("%s: %s" % (type(exc).__name__, exc))[:500]
+    finished = _stamp()
+
+    def fail(db):
+        db.execute(
+            "UPDATE resource_check_state SET status = 'failed',"
+            " heartbeat_at = ?, finished_at = ?, last_error = ?"
+            " WHERE id = 1 AND status = 'running' AND run_token = ?",
+            (finished, finished, message, token))
+        row = db.execute(
+            "SELECT * FROM resource_check_state WHERE id = 1").fetchone()
+        return _state_dict(row)
+
+    return _write_with_retry(db_path, fail)
+
+
+def _result(state, started, note=""):
+    return {
+        "checked": state["checked"], "flagged": state["flagged"],
+        "removed": state["removed"], "restored": state["restored"],
+        "total": state["total"], "note": note, "started": started,
+        "status": state["status"], "error": state["last_error"],
+        "state": state,
+    }
+
+
+def _execute_claimed(db_path, state, fetch, batch_size, max_workers):
+    token = state["run_token"]
+    today = state["check_date"]
+    counts = {"checked": 0, "flagged": 0, "removed": 0, "restored": 0}
+    notes = []
+    extra_notes = 0
+    cache = {}
+    last_id = 0
+    try:
+        while True:
+            rows = _read_batch(db_path, state["max_resource_id"],
+                               last_id, batch_size)
+            if not rows:
+                break
+            last_id = rows[-1]["id"]
+            # _read_batch has closed its connection, so no database
+            # transaction or lock is held during this network work.
+            _fetch_batch(rows, fetch, cache, max_workers)
+            delta, logs, batch_notes = _apply_batch(
+                db_path, token, rows, cache, today, counts)
+            for key in counts:
+                counts[key] += delta[key]
+            for line in logs:
+                _log(line)
+            for note in batch_notes:
+                if len(notes) < _MAX_NOTES:
+                    notes.append(note)
+                else:
+                    extra_notes += 1
+        note = "; ".join(notes)
+        if extra_notes:
+            note += "; and %d more check problems (see the log)" \
+                % extra_notes
+        finished = _finish_run(db_path, token, counts, note)
+        _log("CHECK done: %d checked, %d flagged, %d removed,"
+             " %d restored%s"
+             % (counts["checked"], counts["flagged"],
+                counts["removed"], counts["restored"],
+                (" — " + note) if note else ""))
+        return _result(finished, True, note)
+    except _RunLost:
+        _log("CHECK stopped: a newer check owns the run")
+        return _result(check_status(db_path=db_path), True)
+    except Exception as exc:
+        _log("CHECK failed: %s: %s" % (type(exc).__name__, exc))
+        try:
+            failed = _fail_run(db_path, token, exc)
+        except Exception as fail_exc:
+            # The stale-heartbeat rule is the final backstop if the
+            # database cannot even record the failure right now.
+            _log("CHECK failure could not be recorded: %s" % fail_exc)
+            failed = dict(state, status="failed", last_error=str(exc),
+                          is_running=False, is_stale=False, **counts)
+        return _result(failed, True)
+
+
+def _prepare(db_path, fetch, check_date, batch_size, max_workers):
+    resolved = _resolve_db_path(db_path)
+    today = check_date or datetime.date.today().isoformat()
+    state, current = _claim_run(resolved, today)
+    return (resolved, fetch or _default_fetch, state, current,
+            max(1, int(batch_size)), max(1, int(max_workers)))
+
+
+def run_check(db_path=None, fetch=None, check_date=None,
+              batch_size=BATCH_SIZE, max_workers=MAX_WORKERS):
+    """Check every verified, flagged, or removed resource once.
+
+    This synchronous form is for the command line and tests. It
+    still claims the shared run and commits batch by batch; if a
+    check is already running it returns that run's state with
+    started=False instead of starting another.
+
+    db_path is the local SQLite file to check. Leave it out to
+    check the same database the app uses (Turso when configured).
+    fetch is a function taking a URL and returning True/False/None;
+    it defaults to a real HEAD request. check_date exists so tests
+    can prove one-day/two-day behaviour without waiting a day.
+    """
+    resolved, fetch, state, current, batch_size, max_workers = _prepare(
+        db_path, fetch, check_date, batch_size, max_workers)
+    if state is None:
+        return _result(current, False)
+    return _execute_claimed(resolved, state, fetch,
+                            batch_size, max_workers)
+
+
+def start_check(db_path=None, fetch=None, check_date=None,
+                batch_size=BATCH_SIZE, max_workers=MAX_WORKERS):
+    """Claim the shared run and check in a background thread.
+
+    Returns as soon as the run is claimed (or refused because one
+    is already running), so the admin button never waits for
+    thousands of websites.
+    """
+    resolved, fetch, state, current, batch_size, max_workers = _prepare(
+        db_path, fetch, check_date, batch_size, max_workers)
+    if state is None:
+        return _result(current, False)
+    thread = threading.Thread(
+        target=_execute_claimed,
+        args=(resolved, state, fetch, batch_size, max_workers),
+        name="verified-aid-daily-check", daemon=True)
+    try:
+        thread.start()
+    except Exception as exc:
+        _log("CHECK could not start: %s: %s"
+             % (type(exc).__name__, exc))
+        return _result(_fail_run(resolved, state["run_token"], exc), True)
+    return _result(state, True)
 
 
 if __name__ == "__main__":
     result = run_check()
-    print("Checked %(checked)d resources, flagged %(flagged)d,"
-          " removed %(removed)d, restored %(restored)d." % result)
-    if result["note"]:
-        print("Note:", result["note"])
+    if not result["started"]:
+        print("A daily check is already running: %d of %d listings"
+              " checked so far." % (result["checked"], result["total"]))
+    elif result["status"] == "failed":
+        print("Daily check stopped: %s" % result["error"])
+        raise SystemExit(1)
+    else:
+        print("Checked %(checked)d resources, flagged %(flagged)d,"
+              " removed %(removed)d, restored %(restored)d." % result)
+        if result["note"]:
+            print("Note:", result["note"])
