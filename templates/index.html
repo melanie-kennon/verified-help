@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>Find help near you</h1>
-<p>One place for every social service: food, clothing, shelters, domestic violence support, mental health, addiction services, and more. Every listing is checked and verified.</p>
+<p>One place for every social service: food, clothing, shelters, rental assistance, power bill help, veterans services, domestic violence support, mental health, addiction services, and every other kind of help. Every listing is checked and verified.</p>
 
 <form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
   <div class="row g-2">
@@ -31,6 +31,15 @@
       <select class="form-select" id="category" name="category">
         <option value="">All kinds</option>
         {% for code, name in categories.items() %}
+        <option value="{{ code }}">{{ name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="col-md-3">
+      <label class="form-label" for="help-type">Type of help</label>
+      <select class="form-select" id="help-type" name="help_type">
+        <option value="">All types of help</option>
+        {% for code, name in help_types.items() %}
         <option value="{{ code }}">{{ name }}</option>
         {% endfor %}
       </select>

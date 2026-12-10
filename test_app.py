@@ -21,6 +21,7 @@ import app as appmod  # noqa: E402
 import db as dbmod  # noqa: E402
 import seed as seedmod  # noqa: E402
 import check_resources  # noqa: E402
+import help_types as htmod  # noqa: E402
 
 # The seed file is the source of truth for how many resources the
 # directory holds; counts below are computed from it so the suite
@@ -1210,6 +1211,132 @@ r = client.get("/zip/27262")
 body = r.get_data(as_text=True)
 check("Open Door Ministries" in body and "High Point Transit" in body,
       "browse-by-ZIP page for 27262 lists the High Point layer")
+
+# --- every type of help: multi-tag help types -------------------------
+# Melanie, Dec 10, 2026: veterans services in the type of help,
+# and all help listed — rental assistance, power bill help, any
+# and everything. One listing can carry many types at once.
+
+check("taxonomy covers every kind of help",
+      len(appmod.HELP_TYPES) >= 55
+      and appmod.HELP_TYPES["veterans_services"] == "Veterans Services"
+      and appmod.HELP_TYPES["rental_assistance"] == "Rental Assistance"
+      and appmod.HELP_TYPES["power_bill_help"] == "Power Bill Help"
+      and all(code in appmod.HELP_TYPES for code in (
+          "food_pantry_groceries", "hot_meals", "food_benefits",
+          "emergency_shelter", "mortgage_assistance",
+          "eviction_prevention", "water_sewer_bill_help",
+          "phone_internet_help", "dental_care", "detox",
+          "sexual_assault", "human_trafficking",
+          "diapers_baby_supplies", "education_ged",
+          "furniture_household_goods", "hygiene_showers_laundry",
+          "home_repair_weatherization", "car_repair",
+          "id_documents", "tax_help", "reentry", "disaster_relief",
+          "pet_help", "burial_funeral_help", "support_groups",
+          "other_help")))
+_multi = htmod.derive_help_types({
+    "name": "Test Community Action", "category": "financial_help",
+    "description": "Emergency rental assistance and help with"
+                   " electric bills and a food pantry.",
+    "audience": "everyone"})
+check("a multi-service agency gets every tag it really offers",
+      {"rental_assistance", "power_bill_help",
+       "food_pantry_groceries"} <= set(_multi))
+check("a veterans office is tagged veterans services",
+      "veterans_services" in htmod.derive_help_types({
+          "name": "Test Veterans Office", "category": "other",
+          "description": "Free help for veterans with VA claims.",
+          "audience": "veterans"}))
+check("an explicit no is never tagged as that help",
+      "rental_assistance" not in htmod.derive_help_types({
+          "name": "Utility Help Only", "category": "utility_help",
+          "description": "Utilities only, no rental assistance.",
+          "audience": "everyone"}))
+check("211 is a referral line, not every service it names",
+      htmod.derive_help_types({
+          "name": "211", "category": "other",
+          "description": "Dial 2-1-1 to connect to food, housing,"
+                         " utility help and health care.",
+          "audience": "everyone"}) == ["information_referral"])
+check("stored verified codes win and bad codes are dropped",
+      htmod.help_type_list({
+          "name": "X", "category": "food", "description": "pantry",
+          "help_types": "veterans_services,not_a_code"})
+      == ["veterans_services"])
+check("plain search words map to help types",
+      htmod.search_help_types("lights") == {"power_bill_help"}
+      and htmod.search_help_types("veterans") == {"veterans_services"}
+      and "rental_assistance" in htmod.search_help_types("rent help"))
+
+# Existing-database migration + backfill: an old table with no
+# help_types column gains it, blank rows fill in, re-running
+# changes nothing, and stored tags are kept.
+_old_db = "/tmp/test_verifiedhelp_help_types.db"
+if os.path.exists(_old_db):
+    os.remove(_old_db)
+_conn = sqlite3.connect(_old_db)
+_conn.row_factory = sqlite3.Row
+_conn.execute("CREATE TABLE resources (id INTEGER PRIMARY KEY,"
+              " name TEXT, category TEXT, description TEXT,"
+              " audience TEXT, eligibility TEXT)")
+_conn.execute("INSERT INTO resources VALUES (1, 'County Veterans"
+              " Office', 'other', 'Help for veterans with VA"
+              " claims.', 'veterans', '')")
+_conn.execute("INSERT INTO resources VALUES (2, 'Community"
+              " Action', 'utility_help', 'Rental assistance and"
+              " electric bill help.', 'everyone', '')")
+_conn.commit()
+seedmod._ensure_schema(_conn)
+check("migration adds the help_types column",
+      "help_types" in {r[1] for r in _conn.execute(
+          "PRAGMA table_info(resources)")})
+check("backfill fills existing listings",
+      htmod.backfill_help_types(_conn, batch_size=1) == 2
+      and "veterans_services" in _conn.execute(
+          "SELECT help_types FROM resources WHERE id = 1"
+          ).fetchone()[0]
+      and "power_bill_help" in _conn.execute(
+          "SELECT help_types FROM resources WHERE id = 2"
+          ).fetchone()[0])
+check("backfill is idempotent", htmod.backfill_help_types(_conn) == 0)
+_conn.close()
+os.remove(_old_db)
+
+# The filters themselves, on test listings whose column is blank
+# (so this also proves older listings work before backfill).
+login_as_pro()
+add_resource(name="ZZ Test Veterans Service Office", category="other",
+             description="Free help for veterans with VA claims.",
+             city="Eden", county="Rockingham", state="NC",
+             phone="336-555-0101")
+add_resource(name="ZZ Test Community Action", category="financial_help",
+             description="Emergency rental assistance and help with"
+                         " electric bills and a food pantry.",
+             city="Eden", county="Rockingham", state="NC",
+             phone="336-555-0102")
+r = client.get("/search?help_type=veterans_services&county=Rockingham")
+check("veterans services filter finds the veterans office",
+      b"ZZ Test Veterans Service Office" in r.data
+      and b"ZZ Test Community Action" not in r.data)
+r = client.get("/search?help_type=rental_assistance&county=Rockingham")
+check("rental assistance filter finds the multi-service agency",
+      b"ZZ Test Community Action" in r.data)
+r = client.get("/search?help_type=power_bill_help&county=Rockingham")
+check("power bill filter finds the same multi-service agency",
+      b"ZZ Test Community Action" in r.data
+      and b"Help offered:" in r.data
+      and b"Power Bill Help" in r.data)
+r = client.get("/search?q=lights&county=Rockingham")
+check("searching lights finds power bill help",
+      b"ZZ Test Community Action" in r.data)
+r = client.get("/browse/NC/Rockingham?help_type=veterans_services")
+check("browse pages filter by type of help too",
+      b"ZZ Test Veterans Service Office" in r.data
+      and b"ZZ Test Community Action" not in r.data)
+r = client.get("/")
+check("search form offers every type of help",
+      b"Type of help" in r.data and b"Veterans Services" in r.data
+      and b"Power Bill Help" in r.data)
 
 # --- Regression: batched daily check, shared lock, same-day safety -----
 # A tiny separate database makes the batch boundaries exact. The

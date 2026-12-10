@@ -3,6 +3,7 @@
 {% block content %}
 <h1>{{ city }}, {{ state_name(state) }}</h1>
 <p><a href="{{ url_for('browse_county', state=state, county=county) }}">{{ county }}</a> &middot; <a href="{{ url_for('browse_state', state=state) }}">{{ state_name(state) }}</a></p>
+{% include "_help_type_filter.html" %}
 {% if resources %}
   {% for r in resources %}
     {% include "_resource_card.html" %}

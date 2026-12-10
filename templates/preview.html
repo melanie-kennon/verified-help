@@ -25,6 +25,15 @@
     </ul>
   </div>
 </div>
+<p>Listings are also tagged with <strong>every type of help they offer</strong> — one place can do rent, power bills, and food together. That includes <strong>Veterans Services: {{ help_type_counts['veterans_services'] }}</strong>, <strong>Rental Assistance: {{ help_type_counts['rental_assistance'] }}</strong>, and <strong>Power Bill Help: {{ help_type_counts['power_bill_help'] }}</strong>.</p>
+<details class="mb-4">
+  <summary>See all {{ help_types | length }} types of help</summary>
+  <div class="row mt-2">
+    {% for code, label in help_types.items() %}
+    <div class="col-md-4">{{ label }}: {{ help_type_counts[code] }}</div>
+    {% endfor %}
+  </div>
+</details>
 
 <h2>Sample listings</h2>
 <p>These are {{ samples | length }} real listings out of {{ total }}, picked to show the range of help and the detail on every listing — who can use it, what to bring, how intake works, what it costs. Domestic violence listings never show a street address, here or anywhere on Verified Aid.</p>
@@ -34,7 +43,7 @@
 
 <h2>What a paid account unlocks</h2>
 <ul>
-  <li><strong>Search the full directory</strong> — all {{ total }} listings — by ZIP code (results ranked: places that serve the ZIP first, then the ZIP's county, then nationwide), by county and city, by kind of help, and by who the help is for: children, seniors, families, veterans, women and children, and more.</li>
+  <li><strong>Search the full directory</strong> — all {{ total }} listings — by ZIP code (results ranked: places that serve the ZIP first, then the ZIP's county, then nationwide), by county and city, by every type of help — veterans services, rental assistance, power bill help, food, shelter, and more — and by who the help is for: children, seniors, families, veterans, women and children, and more.</li>
   <li><strong>Full intake details on every listing</strong>, so a professional can get a person through the door on the first try.</li>
   <li><strong>Checked every day.</strong> Listings are re-checked daily; a place that closes or stops answering comes off the list, and new places are added as they are found.</li>
   <li><strong>Safety built in.</strong> Domestic violence listings never show a street address — only the organization, the general area, and a real way to reach intake.</li>

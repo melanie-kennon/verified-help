@@ -12,6 +12,7 @@
 </ul>
 {% endif %}
 <h2>Help in {{ county }}</h2>
+{% include "_help_type_filter.html" %}
 {% if resources %}
   {% for r in resources %}
     {% include "_resource_card.html" %}
