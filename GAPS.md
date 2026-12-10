@@ -2632,3 +2632,49 @@ edits, no commit/push, no Turso.
 - DSS/EnergyShare, health department, free clinic, Rappahannock General, church pantries, Healthy Harvest, Interfaith, The Link, Bay Aging meals/transit/weatherization/housing crisis 804-286-9563, Holly Court, New Horizons, Habitat/ReStore, thrifts, Haven DV 800-224-2836 hidden, MPNN/COPE, Master Center, Legal Aid Works, CASA, education/childcare/jobs/home care.
 ### Gaps / conflicts / excluded
 - No general year-round shelter or in-county veterans office verified. Holy Tabernacle excluded (2025 list vs permanently closed/conflicts); old-list pantries excluded; Kilmarnock CIT closed 2019. Seconds Unlimited/Wiley CDC conflicts. No 429; zero collisions.
+
+
+## Sussex (VA) deep pass (Dec 10, 2026) — 0 → 44 entries; what is still missing or flagged
+
+# Wave 18 — Sussex County, VA notes (2026-12-10)
+
+44 rows in `seed_new/sussex-va-deep.json`. Very small rural county (~10k), no in-county hospital, no public transit; regional Petersburg/Emporia rows carry several categories. No padding with unverifiable church listings.
+
+## Category counts
+education 6, food 5, medical 5, other 5, financial_help 4, utility_help 3, mental_health 3, jobs 3, domestic_violence 2, childcare 2, addiction 1, transport 1, shelter 1, legal_aid 1, home_health 1, clothing 1. All 16 categories have ≥1.
+
+## Gaps
+- **General homeless shelter: none verified.** Only shelter row is Sussex Housing Dept (vouchers, not emergency beds). James House covers DV/sexual-violence emergency shelter via hotline. CARES Petersburg does NOT serve Sussex (Chesterfield/Colonial Heights/Dinwiddie/Hopewell/Petersburg/Prince George) and 211 showed shelter temporarily closed for renovations — excluded.
+- **Clothing:** no verified in-county closet; nearest Goodwill Petersburg rowed and labelled as such.
+- **Transport:** only Crater AAA senior/limited medical transport; no general public transit found.
+- **Addiction:** only District 19 CSB Sussex; no verified residential/MAT provider serving Sussex directly.
+- **Home health:** only Amedisys (own page lists Sussex in areas served).
+- **Dental:** Horizon operates Ivor Dental Center, but only weak social/secondary listings found for phone/hours — not rowed; live re-check worthwhile. Horizon Pharmacy details conflict (328 vs 344 W Main, two phones) — not rowed.
+- **Childcare:** only the two DOE-verified Head Start sites; commercial-directory daycares (Empowerment Temple etc.) unverifiable.
+- **Disability/CIL:** Crater District appears to lack a full Center for Independent Living with clear Sussex intake — not rowed.
+- Food pantries thin: Mission Ministries (call for dates; a directory's exact 1st/3rd Sat hours were explicitly unconfirmed, not used), DSS emergency pantry, WIC, Meals on Wheels, Feed More call-to-find.
+
+## Closed / excluded
+- CARES Petersburg — wrong service area + temporary shelter closure.
+- Old VEC Emporia Greensville County Circle location — superseded; 321 Halifax St used.
+- VLAS Suffolk former 155 E Washington St — 211/2026 Suffolk guide give 2480 Pruden Blvd. FLAG: one SeniorNavigator service-area list for Suffolk omitted Sussex, while LSC-based directories and earlier VLAS evidence assign Sussex to VLAS; row routes intake through LawLine screening, but confirm Sussex assignment on live re-check.
+- Central Virginia Legal Aid Society does not list Sussex — not used.
+- Commonwealth Catholic Charities EFSP rent/utility lists do not include Sussex — not rowed.
+
+## Unverifiable leads
+- **The Push Faith House** (local shelter/clothing): conflicting Wakefield addresses/phones (202 E Main Ste 3 (757) 758-4778 in DOC vs 304 N County Dr A (757) 758-0254 place listing vs Jarratt Ave associations); exact overnight location unresolved. Major lead for live phone re-check.
+- Salvation Army Sussex County (Waverly) Service Unit — address "Unspecified", no reliable local phone.
+- Wakefield United Methodist food distribution/childcare — directory said unconfirmed; old inspection only.
+- True Vine Church, Saint Luke COGIC food-bank place listings — no program verification.
+- Pathways-VA Petersburg — Sussex coverage unclear.
+- Jarratt Senior Center (CDAAA, two days/week per Dec 2025 board packet) and independent Wakefield senior center — no published site phone/hours found; CDAAA main row covers intake.
+- District 19 crisis: (804) 862-8000 corroborated by VDH, VSU, Dinwiddie and Navigator.
+- James House: own site includes Sussex in Greater Tri-Cities area (DOC directory's shorter list differs); own site trusted. DV rows have blank address/zip, hide_address=1.
+- Sussex DSS (Stony Creek 23882) vs Health Dept (Sussex 23884) same street address — each source's city/zip preserved.
+- Stony Creek CHC 12454 (CDC) vs 12456 (DOC) Hartley St — CDC used.
+
+## 429s
+None encountered.
+
+## Validation
+JSON parses; keys exactly match lancaster-va-deep.json; categories/audiences from allowed tokens; county Sussex/state VA/verified/dates 2026-12-10; DV safety checked; no (name,phone,county) duplicates within file or against seed_resources.json (0 prior Sussex rows); service_zips all blank (none published); every row has published phone and own source URL.

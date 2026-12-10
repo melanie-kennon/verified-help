@@ -1800,3 +1800,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Lancaster County Department of Social Services, The Link - Linking Hope and Help, Lancaster-Northumberland Interfaith Service Council.
 - **home_health:** Visiting Angels Northern Neck-Middle Peninsula, Love and Loyalty Home Care.
 - **other:** Bay Aging - Area Agency on Aging, Bay Aging VICAP Medicare Counseling, Habitat for Humanity ReStore - Kilmarnock, Animal Welfare League of the Northern Neck - Spay/Neuter Assistance, Northern Neck CASA, Lancaster-Northumberland Interfaith Service Council - Household Warehouse, Northern Neck Family YMCA.
+
+
+## Dec 10, 2026 Sussex (VA) deep pass (seed_new/sussex-va-deep.json, 44 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** District 19 CSB - Sussex Substance Use Services.
+- **childcare:** The Improvement Association - Early Childhood Learning & Workforce Center, The Improvement Association - Sussex Child Development Center.
+- **clothing:** Goodwill - Petersburg Retail Store.
+- **domestic_violence:** The James House, Family Violence & Sexual Assault Unit (6th District Court Services).
+- **education:** Sussex County Public Schools, Southside Programs for Adult Continuing Education, Brightpoint Community College - Chester Campus, Virginia Cooperative Extension - Sussex County, Agnes Taylor Gray Library (Blackwater Regional Library - Waverly), Troxler Memorial Library (Blackwater Regional Library - Wakefield).
+- **financial_help:** Sussex County Department of Social Services, The Improvement Association, Social Security Administration - Petersburg Office, Virginia Division of Child Support Enforcement - Central Virginia District.
+- **food:** Sussex County Department of Social Services - Emergency Food Pantry, Mission Ministries, Feed More (call to find a pantry near you), Sussex County Health Department - WIC, Crater District Area Agency on Aging - Southside Meals on Wheels.
+- **home_health:** Amedisys Home Health Care.
+- **jobs:** Virginia Career Works - Crater Region (Prince George Center), Virginia Career Works / Virginia Works - Emporia, Virginia DARS - Division of Rehabilitative Services, Petersburg Office.
+- **legal_aid:** Virginia Legal Aid Society - Suffolk Office (LawLine intake).
+- **medical:** Sussex Health Department, Stony Creek Community Health Center, Waverly Medical Center (Horizon Health Services), Bon Secours Southside Medical Center, Bon Secours Southern Virginia Medical Center.
+- **mental_health:** Waverly Medical Center - Mental Health Support Services, District 19 CSB - Sussex Counseling Services, District 19 Community Services Board - Crisis Services.
+- **other:** Infant & Toddler Connection of Crater District, Crater District Area Agency on Aging, Virginia Department of Veterans Services - Petersburg Office, Sussex County Victim Witness Assistance Program, American Red Cross Virginia Region - Petersburg.
+- **shelter:** Sussex County Housing Department - Housing Choice Voucher Program.
+- **transport:** Crater District Area Agency on Aging - Senior Transportation.
+- **utility_help:** Sussex County Department of Social Services - Energy Assistance, The Improvement Association - Dominion EnergyShare, project:HOMES - Virginia Weatherization Assistance Program.
