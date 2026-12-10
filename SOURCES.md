@@ -2905,3 +2905,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Samaritan House of Orangeburg County, South Carolina Regional Housing Authority No. 3 - Orangeburg County, Edisto Habitat for Humanity.
 - **transport:** Cross County Connection - Orangeburg County Transit.
 - **utility_help:** OCAB Community Action Agency - Orangeburg LIHEAP/CSBG, OCAB Community Action Agency - Bowman Satellite, OCAB Community Action Agency - Neeses Satellite, Orangeburg DPU Project Good Neighbor.
+
+## Dec 10, 2026 Oconee (SC) deep pass (seed_new/oconee-sc-deep.json, 61 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Anderson-Oconee Behavioral Health - Seneca, Christ Central Oconee - OARS Men's Recovery, Christ Central Oconee - Magnolia House, Starlight at Tamassee.
+- **childcare:** SHARE Seneca Head Start, Tamassee DAR School Early Childhood Learning, Agape Center After School - Fair Play, Oconee County First Steps.
+- **clothing:** 'SON' Flower Closet - Walhalla, Grace's Closet - Oconee County Schools.
+- **domestic_violence:** Safe Harbor - Oconee County, First Light - Oconee County.
+- **education:** Oconee County Adult Education, Tri-County Technical College - Oconee Campus, Oconee County Public Library - Walhalla, Oconee County Public Library - Salem, Clemson Cooperative Extension - Oconee County.
+- **financial_help:** Ripple of One, United Way of Oconee County.
+- **food:** Golden Corner Food Pantry, College Street Baptist Church Food Pantry, St. Luke United Methodist Church Food Pantry - Walhalla, Calvary Church of God Food Pantry - Westminster, Mount Nebo Grace Food Pantry, Our Daily Bread - Seneca, Dot's Kitchen - Westminster, Ann Hope United Methodist Church Wednesday Supper.
+- **home_health:** Prisma Health Hospice of the Foothills, Medical Services of America Home Health - Seneca, Right at Home - Seneca.
+- **jobs:** SC Works Seneca, Goodwill Career and Training Center - Seneca, SC Vocational Rehabilitation - Seneca, Palmetto Youth Connections - Oconee County, The Tribble Center.
+- **legal_aid:** South Carolina Legal Services - Oconee County, Oconee County Public Defender's Office.
+- **medical:** Oconee County Health Department, Rosa Clark Medical Clinic - Seneca, Rosa Clark Medical Center - Westminster, Clemson Health Clinic at Walhalla, Mountain Lakes AccessHealth, Prisma Health Oconee Memorial Hospital, Foothills Care Center - Seneca.
+- **mental_health:** Oconee Mental Health Center, NAMI Anderson-Oconee-Pickens.
+- **other:** Oconee County Veterans Affairs Office, Upstate Warrior Solution - Oconee County, SC DHHS Medicaid - Oconee County.
+- **shelter:** Our Daily Rest, The Hub Ministries - West Union, Collins Family Ministries, SC Regional Housing Authority - Seneca, Oconee County Habitat for Humanity.
+- **transport:** Seneca Transit, Senior Solutions - Oconee County, SC Medicaid Medical Transportation - Oconee County.
+- **utility_help:** SHARE - Oconee County Community Services, Oconee United Ministries, The Salvation Army - Oconee County, GLEAMNS Weatherization - Oconee County.

@@ -4295,3 +4295,14 @@ Skipped weak/aggregator-only/unconfirmed: Cooperative Ministry of North (conflic
 
 Gaps: no authoritatively verified pantry/shelter in Branchville, Eutawville, Livingston, Woodford, Cope, Cordova; library bookmobile covers Branchville/Eutawville. Only one general shelter (Samaritan House, tri-county) and one DV provider (existing CASA, not duplicated). Legal aid and transport single providers. Rural food layer thin — church pantries exist in listings but phones conflict/aggregator-only.
 
+
+
+## Oconee (SC) deep pass (Dec 10, 2026) — 3 → 64 entries; what is still missing or flagged
+
+# Oconee County SC Wave22
+Existing 3 (Oconee DSS, AnMed Home Health, Prisma Home Health-Upstate). New file 61, total 64.
+All 16 categories. Sources: Oconee County Law Where To Turn For Help current pages, Golden Corner Pantry, SC DPH/BHDD/OEO, Safe Harbor, Clemson, TCTC, SHARE, Goodwill, SC Works, First Steps, Prisma, NAMI, etc.
+DV: Safe Harbor 800-291-2139 (option 1 phone intake) and First Light 855-810-4882, both hide=1, no address/city/zip.
+Gaps/notes: Dot's Kitchen phone conflicts across guides (864-647-5509 TCTC library used vs 864-903-1791 older guide) - flagged. Oconee United Ministries address 114 vs 115 W S 1st conflicting, address left blank. Ripple of One address conflicting, blank. No verified Mountain Rest/Long Creek standalone site with phone (Golden Corner mobile covers outlying towns; Calvary Long Creek Hwy Westminster included). Ride To Work Ministry has online application but no verified phone found, excluded. Community Tree 1 phone not confirmed on current county page, excluded. Salem covered by library; West Union by Hub Ministries; Fair Play by Agape; Tamassee by DAR/Starlight.
+Trimmed to target range, no padding.
+
