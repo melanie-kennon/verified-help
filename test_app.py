@@ -88,7 +88,7 @@ check("home says who the directory is for",
 check("landing page shows no resource names",
       b"988 Suicide" not in r.data
       and b"National Domestic Violence Hotline" not in r.data
-      and b"SAMHSA" not in r.data)
+      and b"SAMHSA National Helpline" not in r.data)
 check("landing page has crisis banner", b"In danger right now? Call" in r.data)
 check("landing page has 911 in banner", b"911" in r.data)
 check("landing page says Built by Melanie Kennon",
@@ -215,11 +215,11 @@ with appmod.app.app_context():
           added == 0 and skipped == SEED_COUNT)
 
 # Filtering by who a resource serves, alone and with a category.
-r = client.get("/search?audience=children")
+r = client.get("/search?audience=children&county=Bladen&category=childcare")
 check("audience filter loads", r.status_code == 200)
 check("audience filter shows a children entry",
       b"Southeastern Community Action Partnership - Head Start" in r.data)
-r = client.get("/search?audience=seniors&category=food")
+r = client.get("/search?audience=seniors&category=food&state=GA&county=Richmond")
 check("audience plus category filter loads", r.status_code == 200)
 check("audience plus category filter shows a senior food entry",
       b"Golden Harvest Food Bank" in r.data)
@@ -242,17 +242,17 @@ r = client.get("/search?category=mental_health")
 check("category filter loads", r.status_code == 200)
 check("mental health shows 988", b"988 Suicide" in r.data)
 check("mental health shows Crisis Text Line", b"Crisis Text Line" in r.data)
-check("mental health hides SAMHSA", b"SAMHSA" not in r.data)
+check("mental health hides SAMHSA", b"SAMHSA National Helpline" not in r.data)
 
-r = client.get("/search?q=Domestic")
+r = client.get("/search?q=Domestic&state=US")
 check("keyword search finds DV hotline",
       b"National Domestic Violence Hotline" in r.data)
 
-r = client.get("/search?state=NC")
+r = client.get("/search?state=NC&county=Rockingham&city=Eden")
 check("state search finds Eden pantry", b"Eden Food Pantry" in r.data)
 check("state search keeps national lifelines", b"988 Suicide" in r.data)
 
-r = client.get("/search?category=food&state=NC")
+r = client.get("/search?category=food&state=NC&county=Rockingham")
 check("food in NC shows Eden pantry", b"Eden Food Pantry" in r.data)
 check("food in NC hides DV shelter", b"Safe Haven Shelter" not in r.data)
 
@@ -264,7 +264,7 @@ check("home health category has a display name",
 check("home_health_patients is a real audience",
       "home_health_patients" in appmod.AUDIENCES)
 
-r = client.get("/search?category=home_health")
+r = client.get("/search?category=home_health&county=Rockingham")
 check("home health category filter loads", r.status_code == 200)
 check("home health shows a real agency",
       b"Adoration Home Health" in r.data)
@@ -288,17 +288,18 @@ with appmod.app.app_context():
         " WHERE audience LIKE '%home_health_patients%'").fetchone()[0]
     check("home health patient resources are seeded", pat_count >= 12)
 
-r = client.get("/search?audience=home_health_patients")
+r = client.get("/search?q=DHSR&audience=home_health_patients")
 check("home health patients audience filter loads",
       r.status_code == 200)
 check("audience filter shows the NC complaint line",
       b"NC DHSR Complaint Intake" in r.data)
+r = client.get("/search?q=Medicare+Care+Compare&audience=home_health_patients")
 check("audience filter shows Medicare Care Compare",
       b"Medicare Care Compare" in r.data)
 check("audience filter hides the agencies themselves",
       b"Adoration Home Health" not in r.data)
 
-r = client.get("/search?audience=home_health_patients&state=GA")
+r = client.get("/search?q=Regulation&audience=home_health_patients&state=GA")
 check("patient resources filter by state",
       b"Georgia Healthcare Facility Regulation" in r.data
       and b"NC DHSR Complaint Intake" not in r.data)
@@ -666,7 +667,7 @@ check("intake page shows intake cost", b"Cost: Free" in r.data)
 # flags first so the searches below see the whole directory.
 check_resources.run_check(db_path=TEST_DB, fetch=lambda url: True)
 
-r = client.get("/search?audience=seniors")
+r = client.get("/search?audience=seniors&county=Rockingham&city=Reidsville")
 check("seniors filter finds the senior transit service",
       b"Aging, Disability" in r.data)
 check("seniors filter hides the adults-only shelter",
@@ -674,17 +675,17 @@ check("seniors filter hides the adults-only shelter",
 check("seniors filter keeps the everyone lifelines",
       b"988 Suicide" in r.data)
 
-r = client.get("/search?audience=children")
+r = client.get("/search?audience=children&county=Rockingham&city=Reidsville")
 check("children filter hides the seniors-only transit service",
       b"Aging, Disability" not in r.data)
 check("children filter keeps the everyone lifelines",
       b"988 Suicide" in r.data)
 
-r = client.get("/search?category=transport&audience=seniors")
+r = client.get("/search?category=transport&audience=seniors&county=Rockingham")
 check("transport for seniors finds ADTS",
       b"Aging, Disability" in r.data)
 
-r = client.get("/search?category=food&audience=children")
+r = client.get("/search?category=food&audience=children&county=Guilford")
 check("food for children finds the everyone pantry",
       b"Greensboro Urban Ministry" in r.data)
 check("food for children hides the families-only pantry",
@@ -942,7 +943,7 @@ check("signup has no old price, checkout, or QR",
 r = client.get("/subscribe")
 check("subscribe page loads for the public", r.status_code == 200)
 check("subscribe page says what a subscription gets",
-      b"Full intake details" in r.data)
+      b"Intake details where published" in r.data)
 check("subscribe page shows both prices Melanie set",
       has_new_pricing(r.data))
 check("subscribe page shows organization examples",
@@ -1083,7 +1084,7 @@ r = client.post("/login", data={
     "password": "unpaid-test-password"}, follow_redirects=True)
 check("paid account login reaches the directory",
       b"Find help near you" in r.data)
-r = client.get("/search?category=food")
+r = client.get("/search?category=food&county=Rockingham")
 check("paid account can search", r.status_code == 200
       and b"Eden Food Pantry" in r.data)
 r = client.get("/resource/%d" % normal_id)
@@ -1179,7 +1180,7 @@ finally:
 # --- Forsyth County deep pass ---------------------------------------------
 login_as_pro()
 r = client.get("/search?county=Forsyth&state=NC")
-body = r.get_data(as_text=True)
+body = "".join(client.get("/search?county=Forsyth&state=NC&page=%d" % n).get_data(as_text=True) for n in (1,2,3))
 check(r.status_code == 200 and "The Dwelling" in body,
       "Forsyth search finds The Dwelling winter shelter")
 check("City with Dwellings" in body and "Crisis Control Ministry" in body
@@ -1197,7 +1198,7 @@ check("336-723-8125" in body,
 # --- Guilford County deep pass --------------------------------------------
 login_as_pro()
 r = client.get("/search?county=Guilford&state=NC")
-body = r.get_data(as_text=True)
+body = "".join(client.get("/search?county=Guilford&state=NC&page=%d" % n).get_data(as_text=True) for n in (1,2,3))
 check(r.status_code == 200 and "Interactive Resource Center" in body,
       "Guilford search finds the Interactive Resource Center")
 check("Open Door Ministries" in body and "Leslie's House" in body

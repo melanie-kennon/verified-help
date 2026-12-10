@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}What changed — Verified Aid{% endblock %}{% block content %}
+<h1>{% if show_all %}What changed{% else %}What changed this week{% endif %}</h1>
+<p>Listing changes Verified Aid detected. No client information, no email alerts yet.</p>
+<form method="get" class="card p-3 mb-3"><div class="row g-2 align-items-end">
+<div class="col-md-3"><label class="form-label" for="c-state">State</label><input class="form-control" id="c-state" name="state" maxlength="2" value="{{ state }}" placeholder="NC"></div>
+<div class="col-md-4"><label class="form-label" for="c-county">County</label><input class="form-control" id="c-county" name="county" value="{{ county }}"></div>
+<div class="col-md-2"><label class="form-label" for="c-days">Days</label><input class="form-control" id="c-days" name="days" inputmode="numeric" value="{{ days }}"></div>
+<div class="col-md-3"><button class="btn btn-primary w-100">Show changes</button></div></div></form>
+{% for r in rows %}<div class="card mb-2"><div class="card-body py-2"><span class="badge bg-secondary">{{ r.kind }}</span> {{ r.summary }}<br><span class="text-muted">Detected {{ r.detected_at }}</span></div></div>
+{% else %}<p><strong>No changes recorded for this choice.</strong> A baseline may still need to be saved by the owner.</p>{% endfor %}
+<p><a href="{{ url_for('changes', all=1, state=state, county=county) }}">See all recorded changes</a></p>
+{% endblock %}

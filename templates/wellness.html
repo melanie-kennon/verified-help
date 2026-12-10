@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block title %}For you — Verified Aid{% endblock %}{% block content %}
+<h1>For you</h1><p class="lead">A quiet page for police, fire, EMS, dispatch, corrections, chaplains, retirees, and families.</p>
+<p>Not mixed into client results. Verified Aid does not track use of this page by person or agency. Ask what must be reported before you talk.</p>
+{% for c in cards %}{% include "_guide_card.html" %}{% endfor %}
+{% endblock %}

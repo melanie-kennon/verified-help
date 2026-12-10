@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block title %}For your job — Verified Aid{% endblock %}{% block content %}
+<h1>For your job</h1><p class="lead">Pick one. Sixty seconds, plain steps.</p>
+<div class="row g-2">{% for slug,m in modes.items() %}<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('mode_detail', slug=slug) }}">{{ m.title }}<br><small>{{ m.who }}</small></a></div>{% endfor %}</div>
+{% endblock %}

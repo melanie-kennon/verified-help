@@ -16,8 +16,8 @@
     {% endif %}
   </li>
   {% endif %}
-  {% if resource.website %}
-  <li>Website: <a href="{{ resource.website }}" target="_blank" rel="noopener">{{ resource.website }}</a></li>
+  {% if safe_url(resource.website) %}
+  <li>Website: <a href="{{ safe_url(resource.website) }}" target="_blank" rel="noopener">{{ safe_url(resource.website) }}</a></li>
   {% endif %}
   {% if can_show_address(resource) %}
   <li>Address: {{ resource.address }}{% if resource.city %}, {{ resource.city }}{% endif %}{% if resource.state %}, {{ resource.state }}{% endif %}{% if resource.zip %} {{ resource.zip }}{% endif %}</li>
@@ -35,7 +35,7 @@
   {% if resource.verified_on %}<li>Verified on: {{ resource.verified_on }}</li>{% endif %}
   {% if resource.last_checked %}<li>Last checked: {{ resource.last_checked }}</li>{% endif %}
   {% if resource.source %}<li>Source: {{ resource.source }}</li>{% endif %}
-  {% if trust_label(resource) %}<li>Trust record: {{ trust_label(resource) }}{% if not resource.check_method %} (check method not recorded){% endif %}{% if stale_days(resource) is not none and stale_days(resource) > 90 %} — <strong>older than 90 days, call first</strong>{% endif %}</li>{% endif %}
+  <li>Trust record: {{ source_date_label(resource) }}</li>
   {% if resource.status == 'flagged' %}<li><strong>Re-check pending — call first.</strong></li>{% endif %}
 </ul>
 {% if is_winter(resource) or resource.season_status or resource.season_dates %}
@@ -86,6 +86,7 @@
 {% if resource.category == 'domestic_violence' %}
 <p><strong>To get help, use the phone number or website above.</strong> No street address is ever shown for domestic violence services, to keep people safe.</p>
 {% endif %}
+<details class="card p-3 mb-3 no-print"><summary><strong>What to say when you call</strong></summary><ol>{% for line in call_script(resource) %}<li>{{ line }}</li>{% endfor %}</ol><p class="text-muted">No client information is stored.</p></details>
 <h2>Hand it over</h2>
 <p>
   <a class="btn btn-primary" href="{{ url_for('resource_handout', resource_id=resource.id) }}">Printable handout</a>

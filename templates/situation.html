@@ -14,6 +14,7 @@
   </div></div>
 </form>
 {% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
+{% include "_ce.html" %}
 <h2>Tonight</h2>
 <ol>{% for step in situation.tonight %}<li>{{ step }}</li>{% endfor %}</ol>
 {% if found %}
@@ -21,7 +22,7 @@
   <h2 class="mt-4">First call — {{ label }}</h2>
   {% if found.nothing %}<p><strong>No verified listing of this kind in this county or its linked counties in Verified Aid.</strong> Call <a href="tel:211">211</a> for a live specialist{% if slug in ('suicidal-teen',) %}, or 988 for a mental health crisis{% endif %}.</p>
   {% else %}
-    {% if found.no_local_first %}<p class="alert alert-warning"><strong>No verified listing of this kind in this county itself.</strong> These are the nearest real options in linked counties, or nationwide lines.</p>{% endif %}
+    {% if found.no_local_first %}<p class="alert alert-warning"><strong>No verified listing of this kind in this county itself.</strong> These are real options in linked counties, or nationwide lines.</p>{% endif %}
     {% for r in found.first %}{% include "_compact_card.html" %}{% endfor %}
   {% endif %}
   <h2 class="mt-4">If the first place says no</h2>
@@ -38,5 +39,6 @@
   <ol>{% for step in situation.tomorrow %}<li>{{ step }}</li>{% endfor %}</ol>
   <p>Pick a ZIP or county above to see the real listings, in order.</p>
 {% endif %}
+<details class="no-print"><summary><strong>What to say when you call</strong></summary><ol>{% for line in script %}<li>{{ line }}</li>{% endfor %}</ol><p>No client information is stored.</p></details>
 <p class="text-muted">{{ situation.notes }}</p>
 {% endblock %}

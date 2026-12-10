@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% block title %}Tonight's plan — Verified Aid{% endblock %}{% block content %}
+{% if plan %}{% include "_print_style.html" %}{% endif %}
+<h1>{{ t("Tonight plan") }}{% if label %} — {{ label }}{% endif %}</h1>
+<form method="get" class="card p-3 mb-3 border-primary no-print">
+{% set location_button = "Make tonight's plan" %}{% include "_location_fields.html" %}</form>
+{% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
+{% if not plan %}<p class="lead">Pick a ZIP or county. One page will show a warm place, a hot meal, crisis help, who to call first, and the weather.</p>
+{% else %}
+<p><strong>Call first.</strong> This is a plan, not a live bed, meal, or funds board. Printed {{ printed.strftime('%Y-%m-%d %I:%M %p') }} Eastern. <strong>Do not use after {{ expires.strftime('%Y-%m-%d') }}.</strong> verifiedaid.org</p>
+<p class="no-print"><a class="btn btn-outline-primary" href="{{ url_for('tonight', zip=zip_code, state=state, county=county, large=1) }}">{{ t("Large print") }}</a>
+<a class="btn btn-outline-primary" href="{{ url_for('right_now', zip=zip_code, state=state, county=county) }}">See everything in Right Now</a></p>
+{% set weather = plan.weather %}{% include "_weather.html" %}
+{% set ce_banners = plan.ce_banners %}{% include "_ce.html" %}
+{% set scope = plan.scope %}
+<h2>1. Warm place</h2>
+{% for r in plan.warm %}{% include "_compact_card.html" %}<p><strong>{{ plan.thresholds[r.id].label }}</strong></p>
+{% else %}<p><strong>No verified warm place in Verified Aid for this place.</strong> Call <a href="tel:211">211</a> now.</p>{% endfor %}
+<h2>2. Hot meal or food</h2>
+{% for r in plan.meal %}{% include "_compact_card.html" %}{% else %}<p>No verified meal listing here. Call 211.</p>{% endfor %}
+<h2>3. Crisis help</h2>
+<p><a class="btn btn-danger" href="tel:911">911 — danger</a> <a class="btn btn-primary" href="tel:988">988 — crisis</a></p>
+{% for r in plan.crisis %}{% include "_compact_card.html" %}{% endfor %}
+<details class="mb-3"><summary><strong>What to bring and documents</strong></summary>
+{% if plan.bring %}<ul>{% for name, text in plan.bring %}<li><strong>{{ name }}:</strong> {{ text }}</li>{% endfor %}</ul>
+{% else %}<p>These listings do not publish what to bring. Ask on the call — and ask what happens if the person has nothing.</p>{% endif %}
+{% for c in plan.docs %}{% include "_guide_card.html" %}{% endfor %}</details>
+<p class="text-muted">Information only. Follow agency policy, clinical judgment, and mandated reporting. No client information is stored.</p>
+{% endif %}{% endblock %}

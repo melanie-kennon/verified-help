@@ -1,0 +1,16 @@
+{% if weather and weather.states %}
+<section class="card mb-3"><div class="card-body">
+<h2 class="h5">Weather tonight</h2>
+{% set f = weather.forecast %}
+{% if f and f.status == 'ok' and f.tonight %}
+<p class="fs-5 mb-1"><strong>Forecast low {{ f.tonight.low_f }}°F</strong>{% if f.place %} near {{ f.place }}{% endif %} — {{ f.tonight.short_forecast }}</p>
+<p class="text-muted">{{ f.updated_label }}. A cold forecast never means a shelter is open. Call to confirm.</p>
+{% elif f %}<p><strong>{{ f.message }}</strong></p>{% endif %}
+{% for feed in weather.alerts %}
+{% if feed.status != 'ok' %}<p><strong>{{ feed.message }}</strong> <a href="{{ feed.official_url }}">Official NWS link</a></p>
+{% elif feed.alerts %}<details><summary><strong>{{ feed.area }} weather alerts ({{ feed.alerts|length }})</strong> — {{ feed.updated_label }}</summary>
+{% for a in feed.alerts %}<div class="border-top py-2"><strong>{{ a.event }}</strong> — {{ a.headline }}<br>{{ a.areas }}<br><span class="text-muted">Issued {{ a.issued }} · Expires {{ a.expires }} · {{ a.severity }}</span>{% if a.instruction %}<p>{{ a.instruction }}</p>{% endif %}</div>{% endfor %}</details>
+{% else %}<p class="text-muted">{{ feed.message }}</p>{% endif %}
+{% endfor %}
+</div></section>
+{% endif %}

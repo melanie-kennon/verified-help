@@ -3,8 +3,9 @@
 {% block content %}
 {% include "_print_style.html" %}
 <h1>{{ label }} — real help cheat sheet</h1>
-<p>Printed {{ printed.strftime('%Y-%m-%d %I:%M %p') }} Eastern time. Call before sending or bringing anyone: hours, beds, and funds change, and this is not a live board. In danger call 911; mental health crisis 988; local help by phone 211.</p>
+<p>Printed {{ printed.strftime('%Y-%m-%d %I:%M %p') }} Eastern time. <strong>Do not use after {{ expires.strftime('%Y-%m-%d') }}.</strong> verifiedaid.org Call before sending or bringing anyone: hours, beds, and funds change, and this is not a live board. In danger call 911; mental health crisis 988; local help by phone 211.</p>
 <p class="no-print"><a href="{{ url_for('county_cheat_sheet', state=state, county=county, large=1) }}">Large print</a> · <a href="{{ url_for('right_now', state=state, county=county) }}">Right Now for this county</a></p>
+{% include "_ce.html" %}
 <h2>Winter shelters and warming stations</h2>
 {% for r in winter %}{% include "_compact_card.html" %}{% else %}<p><strong>No verified winter shelter or warming station listing for this county or its linked counties in Verified Aid.</strong> Call 211.</p>{% endfor %}
 <h2>Open or answering 24/7</h2>

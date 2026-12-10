@@ -13,7 +13,7 @@
       &middot; {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}</p>
     <p class="mb-1 text-muted">For: {{ audience_names(r) | join(', ') }}</p>
     <p class="mb-1">Help offered: {{ help_type_names(r) | join(', ') }}</p>
-    {% if r.description %}<p class="mb-1">{{ r.description }}</p>{% endif %}
+    {% if r.description %}<details><summary>More about this place</summary><p>{{ r.description }}</p></details>{% endif %}
     <p class="mb-1">
       {% if r.phone %}
         {% if tel_link(r.phone) %}
@@ -22,8 +22,8 @@
           {{ r.phone }}
         {% endif %}
       {% endif %}
-      {% if r.website %}
-        &middot; <a href="{{ r.website }}" target="_blank" rel="noopener">Website</a>
+      {% if safe_url(r.website) %}
+        &middot; <a href="{{ safe_url(r.website) }}" target="_blank" rel="noopener">Website</a>
       {% endif %}
     </p>
     {% if can_show_address(r) %}
@@ -36,6 +36,9 @@
     {% if r.last_intake %}<p class="mb-1">Last intake: {{ r.last_intake }}</p>{% endif %}
     {% if r.after_hours_phone %}<p class="mb-1">After hours: {{ r.after_hours_phone }}</p>{% endif %}
     {% if is_winter(r) or r.season_status %}<p class="mb-1"><strong>{{ season_label(r) or "Season not confirmed on this listing — call to confirm before sending anyone." }}</strong>{% if r.temp_threshold %} Temperature rule: {{ r.temp_threshold }}.{% endif %}</p>{% endif %}
-    {% if trust_label(r) %}<p class="mb-0 text-muted">{{ trust_label(r) }}{% if stale_days(r) is not none and stale_days(r) > 90 %} — <strong>older than 90 days, call first</strong>{% endif %}</p>{% endif %}
+    {% if origin_zip is defined and origin_zip and distance_text(r, origin_zip) %}<p class="mb-1"><strong>{{ distance_text(r, origin_zip) }}</strong></p>{% endif %}
+  {% if is_homeless_result(r) %}<p class="mb-1">{{ routing_label(r) }}</p>{% endif %}
+  <p class="mb-0 text-muted">{{ source_date_label(r) }}</p>
+  <details class="no-print"><summary>What to say when you call</summary><ol>{% for line in call_script(r) %}<li>{{ line }}</li>{% endfor %}</ol><p class="text-muted">No client information is stored.</p></details>
   </div>
 </div>

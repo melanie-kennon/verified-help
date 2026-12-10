@@ -25,4 +25,4 @@
 {% if not individual_stripe_link or not organization_stripe_link %}
 <p>Online subscription setup is being updated. To subscribe now, contact Melanie by sending an access request and she will set you up directly.</p>
 {% endif %}
-<p>Major government agency? Contact Melanie for pricing.</p>
+<p>Major government agency? Contact Melanie for pricing.{% if contact_email %} <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% else %} Send an access request and say so in your organization name.{% endif %}</p>

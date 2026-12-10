@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}County sheet — {{ label }}{% endblock %}{% block content %}
+{% include "_print_style.html" %}
+<h1>{{ label }} — county sheet</h1>
+<p><strong>verifiedaid.org</strong> · Printed {{ printed.strftime('%Y-%m-%d %I:%M %p') }} Eastern · <strong>Do not use after {{ expires.strftime('%Y-%m-%d') }}.</strong></p>
+<p>Call first. Not a live bed or funds board. Danger 911 · Crisis 988 · Local help 211.</p>
+<p class="no-print"><a class="btn btn-outline-primary" href="{{ url_for('patrol_sheet', state=state, county=county, large=1) }}">Large print</a>
+<a class="btn btn-outline-primary" href="{{ url_for('county_cheat_sheet', state=state, county=county) }}">Every local listing</a></p>
+{% include "_ce.html" %}
+{% for title, rows in sections %}<h2>{{ title }}</h2>
+{% for r in rows %}{% include "_compact_card.html" %}{% else %}<p>No verified listing here in Verified Aid. Call 211.</p>{% endfor %}{% endfor %}
+<p class="text-muted">{{ disclaimer }} Print this page or save it as a PDF from the print box.</p>
+{% endblock %}

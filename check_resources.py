@@ -17,11 +17,13 @@ removed resource and keeps the directory honest:
   answers again, it comes back as verified and the removed log
   records when it was restored.
 - a flagged listing whose site loads again clears its flag.
-- resources with no website are marked as checked on the date,
-  so the owner can see they were looked at. They cannot be
-  checked this way — if a professional reports one closed, or a
-  phone number disconnected, the owner removes it by hand from
-  the admin page and it goes into the same removed log.
+- resources with no website are NOT marked checked: nothing was
+  checked, so last_checked keeps the date the listing was really
+  verified and the stale badge can fire for exactly the listings
+  most likely to be dead. They belong on the admin phone-check
+  queue; if a professional reports one closed, the owner removes
+  it by hand and it goes into the same removed log. The same rule
+  covers a check that could not run at all (network trouble).
 - if the network cannot be reached, nothing is flagged for that
   reason — the problem is written to the log instead, and the
   check tries again tomorrow.
@@ -454,9 +456,9 @@ def _apply_batch(db_path, token, rows, cache, today, counts):
         for row in rows:
             website = (row["website"] or "").strip()
             if not website:
-                db.execute(
-                    "UPDATE resources SET last_checked = ? WHERE id = ?",
-                    (today, row["id"]))
+                # Nothing was checked, so nothing is stamped. The
+                # run still counts the row as visited for progress,
+                # but last_checked stays the real verification date.
                 continue
             ok, error = cache[website]
             if error is not None:
@@ -467,10 +469,7 @@ def _apply_batch(db_path, token, rows, cache, today, counts):
             if ok is None:
                 # The check itself could not run. Never count this
                 # as a failure — a network blip must not hide a
-                # listing.
-                db.execute(
-                    "UPDATE resources SET last_checked = ? WHERE id = ?",
-                    (today, row["id"]))
+                # listing — and never stamp it checked either.
                 continue
             if ok:
                 if row["status"] == "flagged":

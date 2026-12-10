@@ -1,6 +1,6 @@
 {# One sample listing on the public preview page. Same detail a
    paid account sees on a listing — name, kind of help, place,
-   phone, website, hours, and the full intake details — rendered
+   phone, website, hours, and intake details where published — rendered
    without a link into the gated directory. The address rule is
    the directory's own: can_show_address() decides, so a domestic
    violence listing never shows a street address here either. #}
@@ -24,8 +24,8 @@
           {{ r.phone }}
         {% endif %}
       {% endif %}
-      {% if r.website %}
-        &middot; <a href="{{ r.website }}" target="_blank" rel="noopener">Website</a>
+      {% if safe_url(r.website) %}
+        &middot; <a href="{{ safe_url(r.website) }}" target="_blank" rel="noopener">Website</a>
       {% endif %}
     </p>
     {% if can_show_address(r) %}
@@ -44,6 +44,6 @@
       <li>Waitlist: {{ r.waitlist if r.waitlist else "Call to ask" }}</li>
       <li>Languages: {{ r.languages if r.languages else "Call to ask" }}</li>
       <li>Accessibility: {{ r.accessibility if r.accessibility else "Call to ask" }}</li>
-    </ul>
+    </ul><p class="text-muted mt-2 mb-0">{{ source_date_label(r) }}</p>
   </div>
 </div>

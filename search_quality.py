@@ -1,0 +1,632 @@
+"""Conservative plain-language search expansion for Verified Aid.
+
+Pure standard library, no database, no Flask, no I/O.  This module
+answers one question: what did the professional probably mean by
+this short query?  It never decides that a listing offers a kind
+of help -- the listing's own verified ``help_types`` tags do that.
+
+Interface for ``app.py``
+------------------------
+>>> expand_query("lights cut off tonight")["codes"]
+['power_bill_help']
+
+``expand_query(q)`` always returns a dict with:
+
+``tokens``
+    Residual content words, in order, after stop words, intent
+    words, a 5-digit ZIP, and words consumed by a recognised help
+    phrase are removed.  These are the words worth matching
+    against a listing's name or place ("Salvation Army", "Eden").
+    A recognised phrase is carried by ``codes`` instead, so
+    "food stamps" does not also text-match every food pantry.
+``codes``
+    Help-type codes from ``config.HELP_TYPES``, in the order the
+    query mentioned them, de-duplicated.  Topics, not an AND
+    filter: "veteran needs rent" returns both topics and the
+    caller should rank listings matching both first.
+``intents``
+    Any of ``"tonight"``, ``"open_now"``, ``"24_7"``,
+    ``"same_day"``, ``"winter"``, ``"after_hours"``.  Hints for
+    ranking and for offering the Right Now filters; they must
+    never silently hide listings whose hours are unpublished.
+``suggestion``
+    A "did you mean" query string when a typo was corrected,
+    else ``None``.  Show it; do not pretend the user typed it.
+``corrections``  ``{typed: corrected}`` for the same purpose.
+``phrases``      Recognised help phrases, for "showing: ..." UI.
+``zip``          A 5-digit ZIP found in the query, else ``""``.
+``original``     The query as given (stringified, stripped).
+
+Suggested integration (parent owns app.py): use ``codes`` when
+non-empty and only fall back to ``help_types.search_help_types``
+when this module found nothing.  Unioning the two re-introduces
+the broadening this module exists to avoid (the regex rules map
+the "food" in "food stamps" to pantries and the "shelter" in
+"domestic violence shelter" to general emergency shelter).
+When ``codes`` is non-empty, a listing should need a code match
+or a name match on ``tokens`` -- a description substring alone
+should not keep it in the results.
+
+Safety / no dangerous broadening
+--------------------------------
+- Longest phrase wins and consumes its words: "domestic violence
+  shelter" is domestic violence only, never general shelter;
+  "food stamps" is benefits only; "gas bill" is heating while
+  "gas voucher" is transportation; bare "gas" and bare "housing"
+  map to nothing, because guessing would mislead.
+- The one deliberate umbrella is an explicit "utility bill/help",
+  which really can mean power, heating, or water.
+- Typos: only words of 5+ letters, same first letter, edit
+  distance 1 (2 only for 7+ letters), and only when exactly one
+  vocabulary word is closest.  Names and places are therefore
+  almost never rewritten, and an ambiguous typo is left alone.
+- Nothing here knows or returns an address, and no intent turns
+  unknown hours into open or closed.
+"""
+
+import re
+import unicodedata
+
+__all__ = ["expand_query", "did_you_mean", "edit_distance",
+           "KNOWN_CODES", "INTENTS"]
+
+# Verified against config.HELP_TYPES on 2026-12-10 (60 codes).
+# Embedded rather than imported so this module stays pure and
+# testable alone; test_search_quality.py re-checks the subset
+# against config.py's text when that file is beside it.
+KNOWN_CODES = frozenset({
+    "food_pantry_groceries", "hot_meals", "food_benefits",
+    "clothing", "emergency_shelter", "winter_shelter",
+    "warming_station", "transitional_housing",
+    "permanent_affordable_housing", "rental_assistance",
+    "mortgage_assistance", "eviction_prevention",
+    "power_bill_help", "gas_heating_cooling_help",
+    "water_sewer_bill_help", "phone_internet_help",
+    "emergency_financial_help", "public_benefits",
+    "veterans_services", "seniors_aging_services",
+    "disability_services", "medical_care", "dental_care",
+    "vision_care", "pharmacy_prescription_help",
+    "pregnancy_maternal", "home_health", "hospice",
+    "mental_health", "crisis_suicide_help", "addiction_treatment",
+    "detox", "recovery_housing_support", "domestic_violence",
+    "sexual_assault", "human_trafficking", "legal_aid",
+    "childcare", "diapers_baby_supplies", "education_ged",
+    "job_training", "employment", "transportation",
+    "furniture_household_goods", "hygiene_showers_laundry",
+    "home_repair_weatherization", "car_repair", "id_documents",
+    "tax_help", "reentry", "immigrant_refugee_services",
+    "youth_services", "family_support_case_management",
+    "disaster_relief", "holiday_school_supplies", "pet_help",
+    "burial_funeral_help", "support_groups",
+    "information_referral", "other_help",
+})
+
+INTENTS = ("tonight", "open_now", "24_7", "same_day", "winter",
+           "after_hours")
+
+# Phrase (normalised, space-joined) -> codes.  What professionals
+# and the people in front of them actually say, not directory
+# labels alone.  Keep entries specific: a phrase that could mean
+# two different doors should usually be left unmapped.
+_PHRASES = {
+    # Shelter / tonight / cold
+    "sleep tonight": ("emergency_shelter",),
+    "place to sleep": ("emergency_shelter",),
+    "nowhere to sleep": ("emergency_shelter",),
+    "nowhere to stay": ("emergency_shelter",),
+    "nowhere to go": ("emergency_shelter",),
+    "living in car": ("emergency_shelter",),
+    "living in a car": ("emergency_shelter",),
+    "sleeping in car": ("emergency_shelter",),
+    "sleeping in a car": ("emergency_shelter",),
+    "sleeping outside": ("emergency_shelter",),
+    "couch surfing": ("emergency_shelter",),
+    "emergency shelter": ("emergency_shelter",),
+    "homeless shelter": ("emergency_shelter",),
+    "winter shelter": ("winter_shelter",),
+    "cold weather shelter": ("winter_shelter",),
+    "white flag": ("winter_shelter", "warming_station"),
+    "code blue": ("winter_shelter", "warming_station"),
+    "warming station": ("warming_station",),
+    "warming center": ("warming_station",),
+    "warming centre": ("warming_station",),
+    "get warm": ("warming_station",),
+    "out of the cold": ("warming_station",),
+    "transitional housing": ("transitional_housing",),
+    "bridge housing": ("transitional_housing",),
+    "affordable housing": ("permanent_affordable_housing",),
+    "public housing": ("permanent_affordable_housing",),
+    "housing authority": ("permanent_affordable_housing",),
+    "section 8": ("permanent_affordable_housing",),
+    "housing voucher": ("permanent_affordable_housing",),
+    # Rent, eviction, bills
+    "behind on rent": ("rental_assistance",),
+    "rent is due": ("rental_assistance",),
+    "rent due": ("rental_assistance",),
+    "rent help": ("rental_assistance",),
+    "rental assistance": ("rental_assistance",),
+    "security deposit": ("rental_assistance",),
+    "deposit help": ("rental_assistance",),
+    "first month rent": ("rental_assistance",),
+    "eviction notice": ("eviction_prevention",),
+    "being evicted": ("eviction_prevention",),
+    "kicked out": ("eviction_prevention",),
+    "lights cut off": ("power_bill_help",),
+    "lights shut off": ("power_bill_help",),
+    "power cut off": ("power_bill_help",),
+    "power shut off": ("power_bill_help",),
+    "power disconnected": ("power_bill_help",),
+    "electricity cut off": ("power_bill_help",),
+    "disconnect notice": ("power_bill_help",),
+    "shutoff notice": ("power_bill_help",),
+    "power bill": ("power_bill_help",),
+    "electric bill": ("power_bill_help",),
+    "electricity bill": ("power_bill_help",),
+    "light bill": ("power_bill_help",),
+    "energy bill": ("power_bill_help",),
+    "no heat": ("gas_heating_cooling_help",),
+    "heat is out": ("gas_heating_cooling_help",),
+    "heating bill": ("gas_heating_cooling_help",),
+    "gas bill": ("gas_heating_cooling_help",),
+    "fuel oil": ("gas_heating_cooling_help",),
+    "heating oil": ("gas_heating_cooling_help",),
+    "air conditioning": ("gas_heating_cooling_help",),
+    "water bill": ("water_sewer_bill_help",),
+    "water cut off": ("water_sewer_bill_help",),
+    "water shut off": ("water_sewer_bill_help",),
+    "sewer bill": ("water_sewer_bill_help",),
+    # Explicit umbrella only.
+    "utility bill": ("power_bill_help", "gas_heating_cooling_help",
+                     "water_sewer_bill_help"),
+    "utility help": ("power_bill_help", "gas_heating_cooling_help",
+                     "water_sewer_bill_help"),
+    "utilities help": ("power_bill_help",
+                       "gas_heating_cooling_help",
+                       "water_sewer_bill_help"),
+    "house payment": ("mortgage_assistance",),
+    "phone bill": ("phone_internet_help",),
+    "cell phone": ("phone_internet_help",),
+    "internet bill": ("phone_internet_help",),
+    "emergency money": ("emergency_financial_help",),
+    "emergency funds": ("emergency_financial_help",),
+    "help paying bills": ("emergency_financial_help",),
+    # Food and basics
+    "food stamps": ("food_benefits",),
+    "food stamp": ("food_benefits",),
+    "ebt card": ("food_benefits",),
+    "food pantry": ("food_pantry_groceries",),
+    "food bank": ("food_pantry_groceries",),
+    "hot meal": ("hot_meals",),
+    "hot meals": ("hot_meals",),
+    "soup kitchen": ("hot_meals",),
+    "meals on wheels": ("hot_meals",),
+    "baby formula": ("diapers_baby_supplies",),
+    "baby supplies": ("diapers_baby_supplies",),
+    "car seat": ("diapers_baby_supplies",),
+    "school supplies": ("holiday_school_supplies",),
+    "christmas toys": ("holiday_school_supplies",),
+    "toys for tots": ("holiday_school_supplies",),
+    "household goods": ("furniture_household_goods",),
+    "cleaning supplies": ("hygiene_showers_laundry",),
+    "dog food": ("pet_help",),
+    "cat food": ("pet_help",),
+    "pet food": ("pet_help",),
+    # Safety and crisis.  DV phrases consume "shelter" on purpose.
+    "domestic violence shelter": ("domestic_violence",),
+    "domestic violence": ("domestic_violence",),
+    "domestic abuse": ("domestic_violence",),
+    "dv shelter": ("domestic_violence",),
+    "abusive boyfriend": ("domestic_violence",),
+    "abusive husband": ("domestic_violence",),
+    "abusive partner": ("domestic_violence",),
+    "partner violence": ("domestic_violence",),
+    "family violence": ("domestic_violence",),
+    "sexual assault": ("sexual_assault",),
+    "human trafficking": ("human_trafficking",),
+    "sex trafficking": ("human_trafficking",),
+    "wants to die": ("crisis_suicide_help",),
+    "want to die": ("crisis_suicide_help",),
+    "self harm": ("crisis_suicide_help",),
+    "suicide hotline": ("crisis_suicide_help",),
+    "crisis line": ("crisis_suicide_help",),
+    "mobile crisis": ("crisis_suicide_help",),
+    # Health
+    "mental health": ("mental_health",),
+    "behavioral health": ("mental_health",),
+    "substance use": ("addiction_treatment",),
+    "substance abuse": ("addiction_treatment",),
+    "drug treatment": ("addiction_treatment",),
+    "alcohol treatment": ("addiction_treatment",),
+    "drug rehab": ("addiction_treatment",),
+    "sober living": ("recovery_housing_support",),
+    "recovery housing": ("recovery_housing_support",),
+    "halfway house": ("recovery_housing_support",),
+    "harm reduction": ("recovery_housing_support",),
+    "peer support": ("recovery_housing_support",),
+    "tooth pain": ("dental_care",),
+    "teeth hurt": ("dental_care",),
+    "eye exam": ("vision_care",),
+    "eye glasses": ("vision_care",),
+    "prescription help": ("pharmacy_prescription_help",),
+    "cant afford medication": ("pharmacy_prescription_help",),
+    "cant afford medicine": ("pharmacy_prescription_help",),
+    "home health": ("home_health",),
+    "home care": ("home_health",),
+    "end of life": ("hospice",),
+    "support group": ("support_groups",),
+    "support groups": ("support_groups",),
+    "grief group": ("support_groups",),
+    # People, benefits, documents
+    "va benefits": ("veterans_services",),
+    "va clinic": ("veterans_services",),
+    "va hospital": ("veterans_services",),
+    "social security card": ("id_documents",),
+    "birth certificate": ("id_documents",),
+    "drivers license": ("id_documents",),
+    "driver license": ("id_documents",),
+    "id stolen": ("id_documents",),
+    "lost id": ("id_documents",),
+    "no id": ("id_documents",),
+    "vital records": ("id_documents",),
+    "social services": ("public_benefits",),
+    "work first": ("public_benefits",),
+    "senior center": ("seniors_aging_services",),
+    "older adult": ("seniors_aging_services",),
+    "older adults": ("seniors_aging_services",),
+    "independent living": ("disability_services",),
+    "special needs": ("disability_services",),
+    "case management": ("family_support_case_management",),
+    "case manager": ("family_support_case_management",),
+    "family support": ("family_support_case_management",),
+    "head start": ("childcare",),
+    "day care": ("childcare",),
+    "child care": ("childcare",),
+    "after school": ("youth_services",),
+    "english classes": ("education_ged",),
+    "community college": ("education_ged",),
+    "job training": ("job_training",),
+    "vocational training": ("job_training",),
+    "career center": ("employment",),
+    "immigration lawyer": ("immigrant_refugee_services",
+                           "legal_aid"),
+    "protective order": ("legal_aid",),
+    "court help": ("legal_aid",),
+    "just got out of jail": ("reentry",),
+    "got out of jail": ("reentry",),
+    "released from prison": ("reentry",),
+    "released from jail": ("reentry",),
+    "jail release": ("reentry",),
+    "formerly incarcerated": ("reentry",),
+    # Getting there / house / car
+    "bus ticket": ("transportation",),
+    "bus tickets": ("transportation",),
+    "bus pass": ("transportation",),
+    "gas voucher": ("transportation",),
+    "gas card": ("transportation",),
+    "ride to": ("transportation",),
+    "getting around": ("transportation",),
+    "car repair": ("car_repair",),
+    "auto repair": ("car_repair",),
+    "vehicle repair": ("car_repair",),
+    "home repair": ("home_repair_weatherization",),
+    "roof repair": ("home_repair_weatherization",),
+    "wheelchair ramp": ("home_repair_weatherization",),
+    "house fire": ("disaster_relief",),
+    "home fire": ("disaster_relief",),
+    "red cross": ("disaster_relief",),
+    "tax return": ("tax_help",),
+    "information and referral": ("information_referral",),
+    "referral line": ("information_referral",),
+}
+
+# Single words specific enough to carry a code alone.  Deliberately
+# absent: gas, housing, help, home, care, support, services, bill,
+# money, cold (an intent), shelter is present because alone it
+# plainly means emergency shelter.
+_WORDS = {
+    "shelter": "emergency_shelter", "shelters": "emergency_shelter",
+    "homeless": "emergency_shelter",
+    "warming": "warming_station",
+    "rent": "rental_assistance", "rental": "rental_assistance",
+    "eviction": "eviction_prevention",
+    "evicted": "eviction_prevention",
+    "landlord": "eviction_prevention",
+    "mortgage": "mortgage_assistance",
+    "foreclosure": "mortgage_assistance",
+    "lights": "power_bill_help", "lieap": "power_bill_help",
+    "liheap": "power_bill_help", "energyshare": "power_bill_help",
+    "propane": "gas_heating_cooling_help",
+    "kerosene": "gas_heating_cooling_help",
+    "sewer": "water_sewer_bill_help",
+    "internet": "phone_internet_help",
+    "broadband": "phone_internet_help", "wifi": "phone_internet_help",
+    "food": "food_pantry_groceries",
+    "groceries": "food_pantry_groceries",
+    "pantry": "food_pantry_groceries",
+    "hungry": "food_pantry_groceries",
+    "snap": "food_benefits", "wic": "food_benefits",
+    "ebt": "food_benefits",
+    "clothing": "clothing", "clothes": "clothing",
+    "shoes": "clothing", "coat": "clothing", "coats": "clothing",
+    "thrift": "clothing", "uniform": "clothing",
+    "uniforms": "clothing",
+    "diaper": "diapers_baby_supplies",
+    "diapers": "diapers_baby_supplies",
+    "formula": "diapers_baby_supplies",
+    "wipes": "diapers_baby_supplies",
+    "furniture": "furniture_household_goods",
+    "mattress": "furniture_household_goods",
+    "appliances": "furniture_household_goods",
+    "shower": "hygiene_showers_laundry",
+    "showers": "hygiene_showers_laundry",
+    "laundry": "hygiene_showers_laundry",
+    "hygiene": "hygiene_showers_laundry",
+    "toiletries": "hygiene_showers_laundry",
+    "abuse": "domestic_violence", "abused": "domestic_violence",
+    "rape": "sexual_assault", "trafficking": "human_trafficking",
+    "suicidal": "crisis_suicide_help",
+    "suicide": "crisis_suicide_help", "988": "crisis_suicide_help",
+    "counseling": "mental_health", "counselling": "mental_health",
+    "therapy": "mental_health", "depression": "mental_health",
+    "anxiety": "mental_health", "psychiatry": "mental_health",
+    "addiction": "addiction_treatment", "rehab": "addiction_treatment",
+    "opioid": "addiction_treatment", "overdose": "addiction_treatment",
+    "detox": "detox", "withdrawal": "detox",
+    "recovery": "recovery_housing_support",
+    "narcan": "recovery_housing_support",
+    "naloxone": "recovery_housing_support",
+    "clinic": "medical_care", "doctor": "medical_care",
+    "medical": "medical_care", "hospital": "medical_care",
+    "dental": "dental_care", "dentist": "dental_care",
+    "dentures": "dental_care", "teeth": "dental_care",
+    "vision": "vision_care", "glasses": "vision_care",
+    "eyeglasses": "vision_care",
+    "pharmacy": "pharmacy_prescription_help",
+    "prescription": "pharmacy_prescription_help",
+    "prescriptions": "pharmacy_prescription_help",
+    "medication": "pharmacy_prescription_help",
+    "medications": "pharmacy_prescription_help",
+    "insulin": "pharmacy_prescription_help",
+    "pregnant": "pregnancy_maternal",
+    "pregnancy": "pregnancy_maternal",
+    "prenatal": "pregnancy_maternal", "doula": "pregnancy_maternal",
+    "hospice": "hospice", "palliative": "hospice",
+    "caregiver": "home_health", "homebound": "home_health",
+    "veteran": "veterans_services", "veterans": "veterans_services",
+    "ssvf": "veterans_services", "military": "veterans_services",
+    "senior": "seniors_aging_services",
+    "seniors": "seniors_aging_services",
+    "elderly": "seniors_aging_services", "aging": "seniors_aging_services",
+    "disability": "disability_services",
+    "disabled": "disability_services",
+    "wheelchair": "disability_services", "autism": "disability_services",
+    "medicaid": "public_benefits", "medicare": "public_benefits",
+    "tanf": "public_benefits", "ssi": "public_benefits",
+    "ssdi": "public_benefits", "dss": "public_benefits",
+    "unemployment": "public_benefits", "benefits": "public_benefits",
+    "legal": "legal_aid", "lawyer": "legal_aid",
+    "attorney": "legal_aid", "expungement": "legal_aid",
+    "custody": "legal_aid",
+    "childcare": "childcare", "daycare": "childcare",
+    "preschool": "childcare", "babysitter": "childcare",
+    "ged": "education_ged", "diploma": "education_ged",
+    "literacy": "education_ged", "esl": "education_ged",
+    "tutoring": "education_ged", "education": "education_ged",
+    "apprenticeship": "job_training",
+    "job": "employment", "jobs": "employment",
+    "employment": "employment", "resume": "employment",
+    "ncworks": "employment",
+    "transportation": "transportation", "transit": "transportation",
+    "bus": "transportation", "paratransit": "transportation",
+    "greyhound": "transportation", "stranded": "transportation",
+    "weatherization": "home_repair_weatherization",
+    "insulation": "home_repair_weatherization",
+    "identification": "id_documents", "id": "id_documents",
+    "tax": "tax_help", "taxes": "tax_help", "vita": "tax_help",
+    "reentry": "reentry", "incarcerated": "reentry",
+    "immigrant": "immigrant_refugee_services",
+    "immigrants": "immigrant_refugee_services",
+    "refugee": "immigrant_refugee_services",
+    "refugees": "immigrant_refugee_services",
+    "immigration": "immigrant_refugee_services",
+    "asylum": "immigrant_refugee_services",
+    "youth": "youth_services", "teen": "youth_services",
+    "teens": "youth_services", "teenager": "youth_services",
+    "mentoring": "youth_services", "parenting": "family_support_case_management",
+    "disaster": "disaster_relief", "hurricane": "disaster_relief",
+    "flood": "disaster_relief", "fema": "disaster_relief",
+    "christmas": "holiday_school_supplies",
+    "backpack": "holiday_school_supplies",
+    "backpacks": "holiday_school_supplies",
+    "pet": "pet_help", "pets": "pet_help", "spay": "pet_help",
+    "neuter": "pet_help", "veterinary": "pet_help",
+    "funeral": "burial_funeral_help", "burial": "burial_funeral_help",
+    "cremation": "burial_funeral_help",
+    "211": "information_referral",
+}
+
+_STOP = frozenset("""
+a an and are as at be been but by can could do does find for from
+get getting has have help her here him his how i in into is it its
+looking me my near need needs of on or our out please she some
+that the their them they this to up us was we what where who will
+with would you your about any all am
+""".split())
+# Note: no / not / off are NOT stop words here -- "no heat",
+# "lights cut off" and "no id" carry the meaning.  Unconsumed,
+# they are dropped only at the residual-token stage below.
+_DROP_RESIDUAL = _STOP | {"no", "not", "off", "now", "open",
+                          "right", "same", "day", "hours", "hour"}
+
+_INTENT_PATTERNS = (
+    ("tonight", re.compile(
+        r"\b(tonight|this evening|overnight|all night|"
+        r"after midnight|2 ?a\.?m\.?|3 ?a\.?m\.?|midnight)\b")),
+    ("open_now", re.compile(
+        r"\b(right now|open now|asap|urgent|urgently|"
+        r"immediately|emergency tonight)\b")),
+    ("24_7", re.compile(
+        r"(24\s*[/-]\s*7|24\s*hours?|around the clock|"
+        r"\b24 7\b|\b247\b)")),
+    ("same_day", re.compile(
+        r"\b(today|same day|same-day|this morning|"
+        r"this afternoon)\b")),
+    ("winter", re.compile(
+        r"\b(winter|cold|freezing|frost|hypothermia|snow|"
+        r"warming|white flag|code blue|below freezing)\b")),
+    ("after_hours", re.compile(
+        r"\b(after hours|after-hours|late night|overnight|"
+        r"tonight|midnight)\b")),
+)
+_INTENT_WORDS = frozenset(
+    "tonight overnight midnight urgent urgently immediately asap "
+    "today winter cold freezing frost snow".split())
+
+# Vocabulary a typo may be corrected TO: help words and the words
+# inside help phrases, plus a few label words.  Never place or
+# organisation names -- this module does not know them.
+_VOCAB = frozenset(
+    set(_WORDS)
+    | {w for phrase in _PHRASES for w in phrase.split()}
+    | {"assistance", "counselor", "disconnected", "electric",
+       "groceries", "housing", "shelter", "veterans", "warming",
+       "weatherization", "prescription", "transportation",
+       "childcare", "diapers", "eviction", "funeral", "hospice",
+       "medicaid", "pregnant", "recovery", "suicidal", "utility",
+       "utilities", "violence", "domestic", "certificate",
+       "groceries", "medication", "rehab", "detox"})
+# Words never rewritten, however close: common words, audiences,
+# and the states this directory serves first.
+_PROTECTED = _DROP_RESIDUAL | _INTENT_WORDS | frozenset("""
+women woman men man children child family families mother father
+county north south carolina virginia tennessee georgia state
+city town street road church center centre house home care
+support services service office department program programs
+free walk walks walking first last other more most only also
+""".split())
+
+_MAX_QUERY = 300
+_MAX_TOKENS = 40
+
+
+def edit_distance(a, b):
+    """Levenshtein distance, with an adjacent transposition as one
+    edit (the commonest real typo: 'shelter' typed 'shleter')."""
+    a, b = str(a), str(b)
+    if a == b:
+        return 0
+    la, lb = len(a), len(b)
+    if not la or not lb:
+        return max(la, lb)
+    prev2 = None
+    prev = list(range(lb + 1))
+    for i in range(1, la + 1):
+        row = [i] + [0] * lb
+        for j in range(1, lb + 1):
+            cost = 0 if a[i - 1] == b[j - 1] else 1
+            row[j] = min(prev[j] + 1, row[j - 1] + 1,
+                         prev[j - 1] + cost)
+            if (prev2 is not None and j > 1
+                    and a[i - 1] == b[j - 2]
+                    and a[i - 2] == b[j - 1]):
+                row[j] = min(row[j], prev2[j - 2] + 1)
+        prev2, prev = prev, row
+    return prev[lb]
+
+
+def _normalise(text):
+    text = unicodedata.normalize("NFKD", str(text or ""))
+    text = "".join(c for c in text if not unicodedata.combining(c))
+    text = text.lower().replace("’", "'").replace("'", "")
+    text = re.sub(r"24\s*[/-]\s*7", " 24 7 ", text)
+    return re.findall(r"[a-z0-9]+", text)
+
+
+def _correct(word):
+    """One unambiguous correction, or the word unchanged."""
+    if (len(word) < 5 or not word.isalpha() or word in _VOCAB
+            or word in _PROTECTED):
+        return word
+    limit = 2 if len(word) >= 7 else 1
+    best, best_d, ties = None, limit + 1, 0
+    for cand in _VOCAB:
+        if (cand[0] != word[0] or not cand.isalpha()
+                or abs(len(cand) - len(word)) > limit):
+            continue
+        d = edit_distance(word, cand)
+        if d < best_d:
+            best, best_d, ties = cand, d, 1
+        elif d == best_d:
+            ties += 1
+    if best is not None and best_d <= limit and ties == 1:
+        return best
+    return word
+
+
+def expand_query(q):
+    """Expand one free-text query.  See the module docstring."""
+    original = str(q or "").strip()[:_MAX_QUERY]
+    raw = _normalise(original)[:_MAX_TOKENS]
+    joined = " ".join(raw)
+    intents = [name for name, pat in _INTENT_PATTERNS
+               if pat.search(original.lower())
+               or pat.search(joined)]
+    zip_code = ""
+    words, corrections = [], {}
+    for word in raw:
+        if len(word) == 5 and word.isdigit() and not zip_code:
+            zip_code = word
+            continue
+        fixed = _correct(word)
+        if fixed != word:
+            corrections[word] = fixed
+        words.append(fixed)
+
+    codes, phrases, consumed = [], [], [False] * len(words)
+    longest = max(len(p.split()) for p in _PHRASES)
+    i = 0
+    while i < len(words):
+        hit = None
+        for size in range(min(longest, len(words) - i), 1, -1):
+            phrase = " ".join(words[i:i + size])
+            if phrase in _PHRASES:
+                hit = (size, phrase, _PHRASES[phrase])
+                break
+        if hit is None and words[i] in _WORDS:
+            hit = (1, words[i], (_WORDS[words[i]],))
+        if hit is None:
+            i += 1
+            continue
+        size, phrase, found = hit
+        phrases.append(phrase)
+        for code in found:
+            if code in KNOWN_CODES and code not in codes:
+                codes.append(code)
+        for j in range(i, i + size):
+            consumed[j] = True
+        i += size
+
+    tokens = []
+    for word, used in zip(words, consumed):
+        if (used or word in _DROP_RESIDUAL or word in _INTENT_WORDS
+                or word in ("24", "7", "247")
+                or re.fullmatch(r"\d{1,2}(am|pm)", word)
+                or (len(word) < 2 and not word.isdigit())):
+            continue
+        if word not in tokens:
+            tokens.append(word)
+
+    suggestion = None
+    if corrections:
+        suggestion = " ".join(
+            corrections.get(w, w) for w in raw) or None
+    return {"tokens": tokens, "codes": codes, "intents": intents,
+            "suggestion": suggestion, "corrections": corrections,
+            "phrases": phrases, "zip": zip_code,
+            "original": original}
+
+
+def did_you_mean(q):
+    """The corrected query string, or ``None`` when nothing was
+    confidently corrected.  Never invents a different need."""
+    return expand_query(q)["suggestion"]

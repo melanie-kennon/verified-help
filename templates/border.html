@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block title %}NC/VA border — Verified Aid{% endblock %}{% block content %}
+<h1>NC/VA border</h1><p class="lead">The state line is not a filter.</p>
+<form method="get" class="card p-3 mb-3"><div class="row g-2 align-items-end">
+<div class="col-md-5"><label class="form-label" for="b-zip">ZIP code</label><input class="form-control" id="b-zip" name="zip" inputmode="numeric" value="{{ zip_code }}" placeholder="27288"></div>
+<div class="col-md-4"><label class="form-label" for="b-help">Kind of help</label><select class="form-select" id="b-help" name="help_type"><option value="">All kinds</option>{% for code,name in help_types.items() %}<option value="{{ code }}" {% if help_type==code %}selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><button class="btn btn-primary w-100">Show nearest</button></div></div></form>
+{% if zip_code %}<p class="text-muted">{{ distance_note }} Hidden-address listings first, with no distance. Showing up to 50.</p>
+{% for r in rows %}{% include "_compact_card.html" %}{% else %}<p>No verified listings matched. Call 211.</p>{% endfor %}{% endif %}
+{% endblock %}
