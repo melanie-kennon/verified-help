@@ -454,3 +454,10 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Food / help:** Plymouth Food Pantry (own listing), Food Bank of the Albemarle (Mt. Herman UMC Creswell mobile pantry), Washington County Senior Center (NC Senior Centers Directory), MTW District Health (CDC/NPI listings + WIC).
 - **Health:** Washington Regional Medical Center (own site — Plymouth Primary Care), Roanoke-Chowan Community Health Center (Creswell Primary Care), O'Neal's Family Practice (Roanoke Clinics' own closure/move notice), Ruth's House (own site — Washington County in its published service area), SAMHSA facility list (Spring Life Behavioral Care).
 - **Orgs / state:** Beaufort County Community College (Washington County Center page), Pettigrew Regional Library, Riverlight Transit (washconc.org), EIC Section 8 (own handbooks), Albemarle Commission (NC DEQ weatherization plan + AAA), CenterWell and ECU Health Home Health (NC DHSR list), Legal Aid of North Carolina.
+
+## Dec 10, 2026 Yancey County deep pass (seed_new/yancey-deep.json, 43 rows)
+
+- **County backbone:** Yancey County Health Department Health & Wellness Resource Guide 2025 (edited Oct 15, 2025); Liberty Chapel Yancey Community Resource List; MY Community Resources Mitchell-Yancey tables.
+- **Food / help:** Reconciliation House (own site), Dig In! Yancey Community Garden, MANNA FoodBank partner listings, Yancey Long-Term Recovery Group, WAMY Community Action.
+- **Health:** Mountain Community Health Partnership (own site + HRSA — Celo, Burnsville, dental), Yancey County Health Department, NC DHHS WIC and Safety Net lists, Toe River Child Advocacy Center.
+- **Orgs / state:** habitat.org (Mitchell-Yancey Habitat), Northwestern Regional Housing Authority, NC DEQ weatherization provider list, Mayland Community College, NCWorks / CareerOneStop, NC State Extension (Yancey Center), Yancey County government pages.
