@@ -2765,3 +2765,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Family Promise of Beaufort County, Beaufort Housing Authority - SC, Habitat for Humanity of the Lowcountry - Homeownership.
 - **transport:** Palmetto Breeze - Lowcountry Regional Transportation Authority, Lowcountry Outreach - Angel Rides.
 - **utility_help:** Beaufort-Jasper EOC - LIHEAP, Deep Well Project - Rent and Utility Help.
+
+
+## Dec 10, 2026 Aiken (SC) deep pass (seed_new/aiken-sc-deep.json, 62 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Behavioral Health Group Aiken Treatment Center.
+- **childcare:** Aiken County First Steps, Aiken Head Start, Gloverville Head Start.
+- **clothing:** ACTS Resale Store, Goodwill Thrift Store - Aiken, Salvation Army Thrift Store - Richland Ave.
+- **domestic_violence:** Cumbee Center - Sexual Assault Services.
+- **education:** Aiken County Adult Education Center, Aiken Technical College, Aiken County Public Library (Main Branch), Nancy Carson Library - North Augusta.
+- **financial_help:** Can Hope Cancer Foundation, USDA Rural Development - Aiken.
+- **food:** Community Ministry of North Augusta, Christ Central of Aiken - Food, Community Hope Center (Oasis Church), Hope Ministries of the Valley, Our Lady of the Valley Catholic Center, Aiken Senior Life Services - Meals, St. Vincent de Paul Society of St. Mary Help of Christians, Salvation Army of Aiken - Food Pantry, Central Baptist Church - Food Pantry, St. John Baptist Church - Food Pantry (Warrenville), Aiken Seventh Day Adventist Church - Food Pantry.
+- **home_health:** Amedisys Home Health Care - Aiken, Encompass Health Home Health - Aiken, Trinity Home Health of Aiken.
+- **jobs:** Goodwill Job Connection - Aiken, SC Vocational Rehabilitation - Aiken, Christ Central Hope Center - Graniteville.
+- **legal_aid:** Aiken County Public Defender Office, South Carolina Legal Services - Aiken County Intake, Victim-Witness Assistance Program - Aiken County.
+- **medical:** Aiken County Health Department, Margaret J. Weston WIC Office, Clyburn Center for Primary Care, Community Medical Clinic of Aiken County, Aiken Regional Medical Center, Aiken VA Clinic.
+- **mental_health:** Aiken-Barnwell Mental Health Center, Mental Health America of Aiken County, Aurora Pavilion Behavioral Health, Children's Place, Inc..
+- **other:** City of Aiken Victim Services, Child Advocacy Center of Aiken, Tri-Development Center of Aiken, Aiken County Veteran's Affairs, Area Agency on Aging (Lower Savannah COG), SC Commission for the Blind - Aiken.
+- **shelter:** Salvation Army Shelter - Aiken, Aiken Housing Authority, Habitat for Humanity - Aiken, Stand at the Crossroads Ministries, Helping Hands, Inc. - Aiken, Nurture Home.
+- **transport:** Best Friends Express, Dial-A-Ride / Pony Express - Aiken.
+- **utility_help:** Aiken/Barnwell Counties Community Action Agency - LIHEAP, United Way of Aiken County - Utility Assistance, American Red Cross - Aiken, Telamon Corporation - Aiken (Migrant Services).

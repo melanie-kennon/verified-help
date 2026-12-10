@@ -4165,3 +4165,8 @@ No general adult homeless shelter physically in Lexington County verified (Trans
 ## Beaufort (SC) deep pass (Dec 10, 2026) — 8 → 60 entries; what is still missing or flagged
 
 52 new + 8 existing = 60, all 16. Beaufort NC collisions avoided by SC disambiguation. No verified general year-round single-adult shelter; Family Promise families-only. Lighthouse Mission possibly temporarily closed and Streets of America excluded. Existing HELP of Beaufort likely stale (not edited): Second Helpings 1600 Ribaut Rd Port Royal 29935 vs seed 502 Charles. Habitat application closed Mar 2026 stated. Conflicts documented in research; omitted Hilton Head hospital conflicts, NHC, Literacy Center, Port Royal Boys & Girls Club apparent closure.
+
+
+## Aiken (SC) deep pass (Dec 10, 2026) — 7 → 69 entries; what is still missing or flagged
+
+62 new + 7 existing = 69, all 16. Small layer mainly City of Aiken directory updated 7/18/2024, call-confirm. Phone/ZIP conflicts Our Lady of Valley, Margaret Weston, Adult Education, Community Hope. Head Start directory-sourced ZIPs blank. Excluded HopeHealth/YMCA childcare conflicts, Christ Central Wagener/New Ellenton and Family Promise no reliable phone. Rural eastern county thin; no closures verified in sources seen.
