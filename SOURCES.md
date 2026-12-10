@@ -727,3 +727,8 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 
 - **Basic needs:** Anson County Schools Child Nutrition – CEP free school meals, Backpack Buddies – Anson County 4-H weekend food bags, Union-Anson County Habitat for Humanity, Habitat for Humanity ReStore – Wadesboro, Duke Energy Progress Share the Light Fund – Anson County (via Anson DSS).
 - **Health / services:** HOPE Pregnancy Resource Center, Cornerstone Treatment Facility (DHSR-licensed PRTF), Anson Community Hospice, CenterWell Home Health – Monroe (serves Anson), Atrium Health at Home Union, N.C. Cooperative Extension – Anson County Center, South Piedmont Community College – L.L. Polk Campus (Polkton), Open Doors Center for Children.
+
+## Dec 10, 2026 Caswell County top-up pass (seed_new/caswell-deep.json, 12 rows)
+
+- **Basic needs:** Piedmont Community College – Pacer Pantry (Caswell Campus), Concord Christian Church Food Pantry (Cherry Grove), Locust Hill Missionary Baptist Church Food Pantry, Caswell County Schools – School Nutrition free meals (CEP), Piedmont Electric Cooperative – Helping Hand Foundation Energy Assistance.
+- **Health / services:** Telamon – Yanceyville Early Learning Center (Early Head Start), Rainbow Educational Childcare Center, A Step Forward Early Learning Academy, Gunn Memorial Public Library, AuthoraCare Collective hospice (serves Caswell), ADTS – CAP/DA Case Management for Caswell County, NC Independent Living Program – Burlington Office (serves Caswell).
