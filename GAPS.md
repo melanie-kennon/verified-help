@@ -758,3 +758,8 @@ A county pass is NOT complete with only the major organizations and main numbers
 
 - **No standalone Johnston County Literacy Council exists** — county commissioners' minutes (May 2, 2016) record it partnering into Triangle South Literacy Works, which was rowed instead. **Daymark Recovery Services has no Johnston County site** (nearest is Lillington, Harnett County) — not rowed; in-county coverage comes from the providers above.
 - **DV:** Harbor Inc / Harbor Shelter (already listed) is the only Johnston County DV provider found — no new DV row. Shelter and financial help remain thin beyond the White Flag, Oxford House, housing authority and church emergency-aid rows.
+
+## Onslow County deep pass (Dec 10, 2026) — 12 → 67 entries; what is still missing or flagged
+
+- **RHA Health Services, 1300 Gum Branch Rd, Jacksonville, is listed permanently closed** — excluded. **Onslow Literacy Council:** place listings say permanently closed, conflicting with a 2024 grant and an Oct 2026 volunteer-agency list still carrying its phone — left out as not safely verifiable; literacy is covered via CCCC adult basic education/ESL and the public library.
+- **Second Chance Mission of Hope** is marked 'Possibly Temporarily Closed' by the Homeless Shelter Directory with only a 2014 county guide otherwise — excluded rather than listed as open. Share the Table's pantry is physically in Hampstead (Pender County) though it serves Onslow residents — not rowed under Onslow. DV beyond the already-listed Onslow Victims Center: one new row (True Justice International, trafficking survivor services).
