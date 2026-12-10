@@ -272,3 +272,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Food:** Food Bank of the Albemarle food locator (GEMS, Gates; Gateway Community Health Centers, Gatesville); Albemarle Observer, Sept 2, 2026 (GEMS moving to Buckland school cafeteria).
 - **Childcare / state:** Albemarle Observer, June 29, 2026 (EIC Head Start lease at T.S. Cooper School, Gates County, through June 30, 2027); NC DMVA county offices list (milvets.nc.gov) and gatescountync.gov/veterans — Gates Veteran Services (931 Main St, 252-357-1780, Thu 1–3 PM).
 - **State / federal:** NC DHHS DSS directory and LIEAP/CIP program info (DSS energy-assistance rows); HelpByState town/county pages (Gateway Community Health Centers, Gatesville, Oct 2026 check).
+
+## Dec 10, 2026 Rockingham County deep pass (seed_new/rockingham-deep.json, 36 rows)
+
+- **County backbone:** Cone Health Care Connect Resource Guide, Rockingham County 2025 (May 2025, conehealth.com PDF) — the main Rockingham source; Rockingham County municipal resource guide (files.municipalone.com) — health dept/WIC/VA numbers; Rockingham Community College Student Resource Directory (rockinghamcc.edu PDF) — Home of Refuge shelter confirmation.
+- **Shelter:** YES!Weekly, "Home of Refuge Outreach Launches Capital Campaign" (July 2020); Rockingham Community College Student Resource Directory.
+- **County / state:** N.C. Cooperative Extension county center pages (rockingham.ces.ncsu.edu); Rockingham County Public Library branch listings (rcpl.libguides.com); Legal Aid of North Carolina offices page (legalaidnc.org) — Greensboro serves Rockingham.
