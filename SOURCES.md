@@ -1408,3 +1408,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Brunswick County Department of Social Services, The Improvement Association - Brunswick Office, Lake Country Area Agency on Aging - VICAP Health Insurance Counseling, Southside Virginia Community College - Single Stop.
 - **home_health:** Lake Country Area Agency on Aging - In-Home Care, Amedisys Home Health Care - Crewe, Amedisys Hospice Care - Blackstone.
 - **other:** Southside Behavioral Health - Developmental Disabilities and Early Intervention, Lake Country Area Agency on Aging - Information and Assistance, Virginia Veteran and Family Support - Central Region, Brunswick Health Ambassadors.
+
+## Dec 10, 2026 Nottoway (VA) deep pass (seed_new/nottoway-va-deep.json, 48 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Nottoway County Department of Social Services - SNAP, Nottoway County Health Department - WIC, Total Life Center of Southside Virginia, Crenshaw United Methodist Church - Blessing Box, Crewe Cares, Piedmont Senior Resources Friendship Cafe - Crewe, Piedmont Health District Healthy Food Boxes - Nottoway, Helping Every Life Prosper - Blackstone, The Alms House, Piedmont Senior Resources Home-Delivered Meals.
+- **clothing:** Spring Hill Community Empowerment Center of Virginia - Emergency Food and Clothing.
+- **shelter:** STEPS, Inc. - Emergency Homeless Housing Line, STEPS, Inc. - Homeless Prevention.
+- **domestic_violence:** Madeline's House (STEPS, Inc.).
+- **mental_health:** Crossroads Community Services Board - Mental Health, Crossroads Community Services Board - Emergency Crisis Intervention.
+- **addiction:** Crossroads Community Services Board - Substance Use Services.
+- **medical:** Nottoway County Health Department, Centra Southside Community Hospital, Heart of Virginia Free Clinic, Heritage Hall - Blackstone.
+- **utility_help:** Nottoway County Department of Social Services - Energy Assistance, project:HOMES - Weatherization Assistance.
+- **childcare:** Nottoway County Department of Social Services - Child Care Assistance, STEPS Head Start - Nottoway, Nottoway County Public Schools - PreK Program.
+- **education:** Nottoway County Public Schools, Southside Virginia Community College Occupational Technical Center - Blackstone, Southside Virginia Community College Adult Education - Region 14, Virginia Cooperative Extension - Nottoway County Office, Crewe Library, Blackstone Library, Burkeville Library, Nottoway County Literacy Program.
+- **legal_aid:** Virginia Legal Aid Society - Farmville Office, Nottoway County Victim Witness Program.
+- **transport:** Blackstone Area Bus System (BABS).
+- **jobs:** Spring Hill Community Empowerment Center of Virginia - Employment Readiness, Virginia DARS Division of Rehabilitative Services - Farmville Office, Virginia Workforce Center - Farmville.
+- **financial_help:** Nottoway County Department of Social Services, Piedmont Senior Resources - VICAP Medicare Counseling.
+- **home_health:** Amedisys Home Health Care - Crewe, Amedisys Hospice Care - Blackstone.
+- **other:** Crossroads Community Services Board - Developmental Disability Services, Piedmont Senior Resources - Long-Term Care Ombudsman, Infant and Toddler Connection of the Heartland, Virginia Veteran and Family Support - Central Region.
