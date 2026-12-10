@@ -684,3 +684,9 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **DV:** no new DV row — OASIS (already listed) remains the published DV intake serving Avery County.
 - **Food stays on the thin side:** three food rows verified (WAMY's Little Free Food Pantry, Hunger and Health Coalition serving Avery, Volunteer Avery County). No additional church pantry with published Avery details was verified in this pass.
 - **Coordinator dedupe:** three programs were filed twice under the same name and phone — Habitat for Humanity (kept once, as the shelter row), WAMY Housing and Weatherization (kept as both a shelter row and a renamed Weatherization and Energy Assistance utility row), and Volunteer Avery County (kept as both a food row and a renamed Emergency Assistance utility row). Four new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
+
+## Columbus County deep pass (Dec 10, 2026) — 10 → 57 entries; what is still missing or flagged
+
+- **Shelter:** the only emergency-shelter row is Families First's emergency shelter (910-642-5996) — the same organization's confidential DV program stays on its crisis line (910-641-0444, already listed). The other housing rows are Columbus County Public Housing, Southeastern Community & Family Services housing vouchers and the Whiteville Housing Authority. No separate general walk-in shelter was verified.
+- **DV:** no new DV row — Families First, Inc. (already listed) remains the published DV intake for Columbus County.
+- **Coordinator dedupe:** Columbus County Public Housing was filed twice under two name forms (shelter and other, same 910-640-6618) — kept once, as the shelter row. Two new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
