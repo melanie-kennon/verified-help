@@ -1698,7 +1698,7 @@
   {
     "accessibility": "",
     "address": "317 N. Main Street Suite B",
-    "audience": "seniors,disabled",
+    "audience": "home_health_patients,seniors,disabled",
     "category": "home_health",
     "city": "Emporia",
     "cost": "",
