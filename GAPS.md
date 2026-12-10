@@ -3882,3 +3882,32 @@ county/state/status/dates/is_national correct; categories/audiences valid;
 every row has phone, description, intake and source URL; ZIPs five digits
 where present; DV row hidden with no location; no duplicate names; no name
 collisions with existing nine.
+
+
+## Roanoke (VA) deep pass (Dec 10, 2026) — 9 → 103 entries; what is still missing or flagged
+
+# Roanoke CITY, VA — wave 20 research notes (2026-12-10)
+
+94 new rows in `roanoke-va-deep.json`, county "Roanoke" (Roanoke County is a separate file). Existing 9 not duplicated (Legal Aid Society, Rescue Mission x2, City + County DSS, SARA, Turning Point, TAP DV, Carilion Home Care). Total with existing: 103. All 16 categories covered in new rows: food 20, other 11, childcare 8, medical 8, jobs 6, shelter 6, mental_health 6, utility_help 5, education 5, financial_help 4, home_health 4, addiction 3, transport 3, legal_aid 2, clothing 2, domestic_violence 1.
+
+Primary sources: City of Roanoke (DSS application/benefits, library, community list), VDH WIC, 211 Virginia, Smart2Start, Roanoke Community Resources pantry guide, Virginia DOC District 15 directory (newer version), Virginia DOE early-childhood profiles, LOA, Valley Metro/RADAR, Carilion, Rescue Mission, Planned Parenthood, BrightView, Amedisys, Interim, DARS, HUD PHA report, Children's Trust, Family Service, Habitat, Renovation Alliance, TAP, Family Promise. URL in every row's source. Regional orgs also appearing in the Roanoke County file follow the established per-jurisdiction pattern.
+
+DV safety: only new DV row is Blue Ridge Counseling Domestic Violence Alternatives Program — no address/city/ZIP, hide_address=1, phone intake. Note: directory detail is limited and it may be an alternatives/counseling program rather than survivor shelter; existing SARA/Turning Point/TAP rows remain the survivor coverage. No national/state hotlines.
+
+Exclusions: Salvation Army Red Shield Lodge (men's shelter closed 2018, building now apartments/retail, though VWCC guide still lists it); ARCH Services/Trust House and Bethany Hall (places data says permanently closed, directories still list — excluded pending fresh verification); Blue Ridge Legal Services as separate row (same (540) 344-2080 as existing Legal Aid Society); Smart2Start "Legal Aid Justice Center" Roanoke (likely mislabeled local legal aid); national rows; Salem/County-only pantries; Bonsack/Melrose Baptist (location/phone conflicts).
+
+Conflicts flagged / handled cautiously:
+- RAM House: city Jan 2026 warming notice supports 824 Campbell Ave SW, closed Sun/Mon; other sources claim 365 days or an Elm Ave move. Row uses city address, call-to-confirm.
+- St. Francis House: 211 says 820 Campbell / (540) 268-0044; local guide says 836. Used 211.
+- Council of Community Services moved to 325 Campbell Ave SW (Aug 2026 open house); Community Housing Resource Center still listed at 502 Campbell in older guides — may have moved, call. Drop-In Center street address conflicts (356/365/502/325) — address omitted, phone only.
+- Roanoke Financial Empowerment Center: 211 (5002 Cross Rd, (540) 378-8928) vs VADOC/VirginiaNavigator variants. Used 211.
+- Commonwealth Catholic Charities: immigration legal at 2131 Valley View / (540) 342-0411 (Immigration Advocates) vs 820 Campbell / (540) 342-7561 (navigator, used for refugee resettlement row). Call to confirm location.
+- Samaritan Inn: newer VADOC phone (540) 315-6887 used; places data said possibly temporarily closed — re-check live.
+- RRHA phones: HUD (540) 983-9283 used; 211 voucher line (540) 983-9254.
+- TAP Head Start phones vary; main (540) 777-4673 used, plus two DOE-verified centers. TAP ZIP 24011 (county file has 24001).
+- VWCC phone (540) 857-6272 from VADOC; a second number also appears.
+- Pantry hours come largely from the Roanoke Community Resources guide — call-ahead language included where schedules were shaky; conflicting pantries (High Street, First Church of God times) omitted or generalized.
+- Children's Trust (24018) and Amedisys/Enhabit (24019) have Roanoke mailing addresses possibly just outside city limits but explicitly serve Roanoke City; Interim HealthCare and FREE Foundation are Salem offices serving Roanoke City, labeled as such.
+- Boys & Girls Clubs and Kirk YMCA ZIPs not verified — left blank rather than invented.
+
+Gaps: overnight shelter beyond existing Rescue Mission + Family Promise/RAM day shelter/Central Intake is thin after excluding Red Shield and ARCH; addiction residential treatment unverified locally (Bethany Hall excluded); clothing beyond existing Rescue Mission vouchers is thrift-based.

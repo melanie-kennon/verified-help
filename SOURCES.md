@@ -2535,3 +2535,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** David's Place Drop-In Day Program, Alexandria Winter Shelter, ALIVE! House, Community Lodgings - Transitional and Affordable Housing, Friends of Guest House, Alexandria Redevelopment and Housing Authority (ARHA), City of Alexandria Office of Housing.
 - **transport:** DASH Bus - Alexandria Transit Company, Alexandria DOT Paratransit, Alexandria Senior Taxi.
 - **utility_help:** Salvation Army Alexandria - Utility Assistance, Alexandria DCHS - Energy Assistance and Homeless Prevention.
+
+
+## Dec 10, 2026 Roanoke (VA) deep pass (seed_new/roanoke-va-deep.json, 94 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Blue Ridge Behavioral Healthcare - Crisis Stabilization and Detox Center, BrightView Roanoke Addiction Treatment Center, SaVida Health - Roanoke.
+- **childcare:** Roanoke City DSS - Child Care Assistance, TAP Head Start and Early Head Start, Jefferson Street Head Start Child Development Center, Raleigh Court Head Start Child Development Center, CHIP of Roanoke Valley, Boys and Girls Clubs of Southwest Virginia - Roanoke, Kirk YMCA Early Learning Center, Kids SOAR.
+- **clothing:** Samaritan Inn Thrift Store, Goodwill Store - Melrose.
+- **domestic_violence:** Blue Ridge Counseling - Domestic Violence Alternatives Program.
+- **education:** Blue Ridge Literacy, Virginia Western Community College, Roanoke Public Library - Main Library, Roanoke City Public Schools - English as a Second Language, Region V Adult Education.
+- **financial_help:** Roanoke Area Ministries - Emergency Financial Aid, Roanoke Financial Empowerment Center, TAP Financial Programs, St. John's Episcopal Church - TRUE Emergency Outreach.
+- **food:** Roanoke City DSS - SNAP, Roanoke City Health Department - WIC Main Clinic, Belmont WIC Clinic, Melrose Plaza WIC Clinic, Agape Center - Roanoke, Casa Latina, Oakland Baptist Church Food Pantry, Christian Soldiers Food Pantry, Keystone Community Center, Presbyterian Community Center - Food Pantry, Salvation Army Roanoke - Food Pantry, St. Mark's Lutheran Church Food Pantry, Sweet Union Baptist Church Food Pantry, Rosalind Hills Baptist Church Food Pantry, God's House Baptist Ministry Food Pantry, Mt. Zion AME Church Food Pantry, Perfecting Unity Church Food Pantry, Feeding Southwest Virginia Community Solutions Center, St. Francis House Food Pantry, Local Office on Aging - Meals on Wheels.
+- **home_health:** Amedisys Home Health Care - Roanoke, Amedisys Hospice Care - Roanoke, Enhabit Home Health - Roanoke, Interim HealthCare of Salem (Roanoke).
+- **jobs:** Roanoke City DSS - Employment Services, Virginia Career Works - Roanoke Center, Goodwill Industries of the Valleys - Employment and Career Services, Virginia DARS - Roanoke Rehabilitative Services Office, TAP Reentry Program, Virginia CARES.
+- **legal_aid:** Roanoke City Victim Witness Program, Commonwealth Catholic Charities - Immigration Legal Services.
+- **medical:** Bradley Free Clinic, New Horizons Healthcare, Roanoke City Health Department, Carilion Roanoke Memorial Hospital, Fralin Free Clinic, Planned Parenthood - Roanoke Health Center, Blue Ridge Women's Center, Council of Community Services Drop-In Center.
+- **mental_health:** Blue Ridge Behavioral Healthcare - Burrell Center, Blue Ridge Behavioral Healthcare - 24-Hour Crisis, Blue Ridge Behavioral Healthcare - Child and Family Crisis Intervention, Family Service of Roanoke Valley, Carilion CONNECT, Roanoke Mental Health Navigation Line.
+- **other:** Roanoke City DSS - Abuse Hotline, Children's Trust Roanoke Valley, Blue Ridge Independent Living Center, Council of Community Services, Habitat for Humanity in the Roanoke Valley, Habitat for Humanity ReStore - Roanoke, Renovation Alliance, Commonwealth Catholic Charities - Refugee Resettlement, FREE Foundation for Rehabilitation Equipment, Brain Injury Solutions, Local Office on Aging.
+- **shelter:** RAM House Day Shelter, Roanoke Homeless Assistance Team and Central Intake, Roanoke Redevelopment and Housing Authority, Community Housing Resource Center, Family Promise of Greater Roanoke, TAP Supportive Services for Veteran Families.
+- **transport:** Valley Metro Bus Service, Valley Metro STAR Paratransit, Local Office on Aging - Transportation.
+- **utility_help:** Roanoke City DSS - Energy Assistance, Presbyterian Community Center - Emergency Financial Assistance, Salvation Army Roanoke - Family Emergency Services, TAP Emergency Home Repair and Weatherization, Local Office on Aging - Dollar Energy Program.
