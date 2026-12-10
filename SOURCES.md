@@ -329,3 +329,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **County backbone:** Catawba County Partnership for Children **Family Helpbook 2026** (printed 2026); Catawba County United Way **2025 Food Resources list** (updated Nov 3, 2025) — church pantries, soup kitchens; Habitat for Humanity of Catawba Valley **Community Resource Guide** — cross-check for most Hickory orgs.
 - **Orgs' own sites opened:** thecornertable.org, hickorysoupkitchen.org, safeharbornc.org, familycare-center.org, exodushomes.org, stronglifenc.org, ashureministry.org, ccmhickory.org, vayapartners.org, mygreenway.org, bayada.com, interimhealthcare.com, icare-inc.org.
 - **County / state:** catawbacountync.gov (Veteran Services guide, Public Health, WIC directory via NC DHHS), CareerOneStop (NCWorks), NC DHHS (CABHA list, Vocational Rehabilitation office list, WIC directory), SAMHSA-derived directories (ICGH, New Season), CDC GetTested (Kintegra), Lenoir-Rhyne VAWA guide (Frye, FGC lines).
+
+## Dec 10, 2026 Caldwell County deep pass (seed_new/caldwell-deep.json, 49 rows)
+
+- **County backbone:** FSN/HOPE Caldwell County Resource Directory (Feb 2019, opened in full); WPCOG Western Piedmont Reentry Resource Guide (Dec 2019); WPCOG caregiver service list (2024); United Way of Caldwell County site + Mar 2026 newsletter.
+- **Orgs' own sites:** Yokefellow (yokefellow.org); UNC Health Caldwell (caldwellmemorial.org); Visiting Angels Caldwell resources page; Novant Health MyCommunity food locator (Apr 2023); LawHelpNC.org.
+- **State / federal:** NC DHHS WIC Directory (Oct 22, 2026) and Safety Net Sites (Mar 2026); NCWorks.gov contact list; NC DHHS EIPD office listing; NC DMVA veterans offices list; SAMHSA-derived records (StartYourRecovery/Hearth Record, Mar 2026) for ICGH and Bethel Colony; NC State Extension directory.
