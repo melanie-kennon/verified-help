@@ -715,3 +715,9 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **CommunityWorx (the former PTA Thrift Shop), 125 W Main St, Carrboro, closed Dec. 31, 2025** — excluded; its replacement at the same address, Extraordinary Thrift Store (opened Feb. 27, 2026), is rowed instead.
 - **Orange County has no DV emergency shelter** (Compass Center's own site confirms this); the new DV row is the Orange County Rape Crisis Center 24/7 helpline, address blank. The National DV Hotline was not re-rowed (national entry covers it). Shelter beyond the already-listed IFC programs is thin (Housing Helpline and SOHRAD rows).
 - **Unverified after a 429 cutoff (follow-up candidates):** EmPOWERment Inc. MOM Utility Fund, Orange County Head Start sites, Club Nova; Visiting Angels / Home Instead home care, NAMI Orange County, Planned Parenthood Chapel Hill, Dispute Settlement Center. Legal aid: nothing verifiable beyond the already-listed Legal Aid of NC Carrboro office.
+
+## Pasquotank County deep pass (Dec 10, 2026) — 10 → 59 entries; what is still missing or flagged
+
+- **SOULS Ministry's coordinator phone (252-267-0298)** comes from a Feb 2021 Elizabeth City council statement — published, but flagged for a live re-check.
+- **Home health is thin:** only Amedisys Hospice Care (Plymouth; published service area includes Pasquotank, no phone published on its locations page) could be added beyond the two agencies already listed; other CMS-suggested agencies remain unverified after a 429 cutoff.
+- **Children & Parenting Services / a Pasquotank Smart Start referral office** could not be verified as currently operating (not confirmed closed) — no referral row; childcare is covered by Head Start and licensed centers. Goodwill / Habitat ReStore thrift and a Catholic Charities Elizabeth City office were left unverified (429). DV: no new provider beyond the already-listed Albemarle Hopeline.
