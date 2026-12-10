@@ -143,3 +143,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 
 - **County backbone:** Davie County Community Resource Guide (daviecountync.gov) — Storehouse for Jesus, Family Promise, Just Hope, the Advocacy Center, Daymark, Kintegra, YVEDDI, Head Start, veterans services, Legal Aid; Davie County Community Resource Guide for Older Adults (2024) — Storehouse medical-ministries eligibility (uninsured, at or under 200% FPL), Senior Services meals, CareNet, Family Services Mocksville.
 - **Orgs / state pages:** Davie Center for Violence Prevention (daviecountync.gov + Davie County Blog spotlight — crisis line, bilingual/free/confidential, office hours); Davidson-Davie Community College contact page; Legal Aid of NC offices page (the Winston-Salem office serves Davie); state NCWorks career-center list; findhelp.org Storehouse listing (reviewed Dec 4, 2026).
+
+## Dec 10, 2026 Person County deep pass (seed_new/person-deep.json, 35 rows)
+
+- **County backbone:** Person County Health Department "Person County Resources" guide, July 2025 (personcountyedc.com) — Safe Haven of Person County, Generations, the Partnership for Children, the library, Person Memorial Hospital, the health department; Person County DSS Food Pantries / Emergency Food flyer, Oct 2025 — Oak Grove UMC, Zion Christian Center, Christian Help Center hours, NC 211.
+- **Orgs opened directly:** Christian Help Center (christianhelpcenter.net), Person Family Medical Center (personfamilymedical.com), Freedom House Recovery Center (freedomhouserecovery.org), Safe Haven of Person County (personcountysafehaven.org; numbers cross-checked on WomensLaw).
+- **Transport / state:** PATS Passenger Handbook, rev. March 2025 (cityofroxboro.com) — fares, hours, accessibility; NC DHHS directories (meal providers FY24, Vocational Rehabilitation local office list, WIC) and Person County Schools resource lists (pcsnc.org).
