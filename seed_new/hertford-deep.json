@@ -1271,7 +1271,7 @@
  {
   "accessibility": "",
   "address": "613 E Memorial Dr",
-  "audience": "home_health_patients,seniors,disabled,adults",
+  "audience": "seniors,disabled,adults",
   "category": "home_health",
   "city": "Ahoskie",
   "cost": "",
@@ -1298,7 +1298,7 @@
  {
   "accessibility": "",
   "address": "613 E Memorial Dr",
-  "audience": "home_health_patients,seniors,disabled,adults",
+  "audience": "seniors,disabled,adults",
   "category": "home_health",
   "city": "Ahoskie",
   "cost": "",
@@ -1325,7 +1325,7 @@
  {
   "accessibility": "",
   "address": "400 Peacock St",
-  "audience": "home_health_patients,seniors,disabled,adults",
+  "audience": "seniors,disabled,adults",
   "category": "home_health",
   "city": "Ahoskie",
   "cost": "",

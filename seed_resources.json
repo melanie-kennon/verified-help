@@ -129954,7 +129954,7 @@
  {
   "name": "3HC Home Health and Hospice Care - Wilson",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,disabled",
+  "audience": "seniors,adults,disabled",
   "description": "Licensed home health and hospice agency with a Wilson office serving Edgecombe County, providing skilled nursing, physical, occupational and speech therapy, medical social services and home health aide care in the home.",
   "phone": "252-291-4400",
   "website": "https://www.3hc.org/",
@@ -129981,7 +129981,7 @@
  {
   "name": "Hospice and Palliative Care of Nash General Hospital",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,families",
+  "audience": "seniors,adults,families",
   "description": "Hospice and palliative care program based in Rocky Mount, licensed by NC DHHS Division of Health Service Regulation as a home care agency, serving patients in the Nash-Edgecombe area including Edgecombe County hospice patients.",
   "phone": "252-962-8777",
   "website": "",
@@ -130008,7 +130008,7 @@
  {
   "name": "Gentiva Hospice - Roanoke Rapids",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,families",
+  "audience": "seniors,adults,families",
   "description": "Medicare-certified hospice based in Roanoke Rapids serving Edgecombe County residents (6 Edgecombe ZIP codes in Medicare data) with hospice care in the home.",
   "phone": "252-535-1605",
   "website": "https://www.gentiva.com/",
@@ -131466,7 +131466,7 @@
  {
   "accessibility": "",
   "address": "613 E Memorial Dr",
-  "audience": "home_health_patients,seniors,disabled,adults",
+  "audience": "seniors,disabled,adults",
   "category": "home_health",
   "city": "Ahoskie",
   "cost": "",
@@ -131493,7 +131493,7 @@
  {
   "accessibility": "",
   "address": "613 E Memorial Dr",
-  "audience": "home_health_patients,seniors,disabled,adults",
+  "audience": "seniors,disabled,adults",
   "category": "home_health",
   "city": "Ahoskie",
   "cost": "",
@@ -131520,7 +131520,7 @@
  {
   "accessibility": "",
   "address": "400 Peacock St",
-  "audience": "home_health_patients,seniors,disabled,adults",
+  "audience": "seniors,disabled,adults",
   "category": "home_health",
   "city": "Ahoskie",
   "cost": "",
@@ -132843,7 +132843,7 @@
  {
   "name": "UNC Hospice",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,families,adults",
+  "audience": "seniors,families,adults",
   "description": "UNC Health hospice program providing hospice care for patients in the Chapel Hill / Orange County area.",
   "phone": "984-215-2650",
   "website": "https://www.unchealth.org/care-services/locations/unc-hospice",
@@ -132870,7 +132870,7 @@
  {
   "name": "Amedisys Home Health Care - Chapel Hill",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,disabled",
+  "audience": "seniors,adults,disabled",
   "description": "Home health agency providing in-home nursing, home health aides, social work, physical, speech and occupational therapy for people recovering from surgery or illness or living with a chronic condition; the team is on call 24/7 for urgent needs and serves Orange County among other counties.",
   "phone": "919-401-3000",
   "website": "https://locations.amedisys.com/nc/chapel-hill/home-health-3208/",
@@ -134193,7 +134193,7 @@
  {
   "name": "Amedisys Hospice Care - Plymouth",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,families",
+  "audience": "seniors,families",
   "description": "Medicare-certified hospice provider whose published service area includes Pasquotank County: hospice nursing, pain and symptom management, hospice aides, and emotional and spiritual support at home.",
   "phone": "",
   "website": "https://locations.amedisys.com/nc/plymouth/hospice-3230/",
@@ -136839,7 +136839,7 @@
  {
   "name": "Community Home Care & Hospice - Siler City",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,families",
+  "audience": "seniors,families",
   "description": "Home care and hospice agency in Siler City providing in-home care and hospice services for patients in the Chatham County area.",
   "phone": "919-663-1244",
   "website": "http://www.communityhch.com",
@@ -136866,7 +136866,7 @@
  {
   "name": "First Choice Home Care - Siler City",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,disabled",
+  "audience": "seniors,disabled",
   "description": "Home care agency in Siler City providing in-home care services for clients in the Chatham County area.",
   "phone": "877-223-3662",
   "website": "http://www.firstchoicehomecare.com/",
@@ -136893,7 +136893,7 @@
  {
   "name": "SECU Jim and Betsy Bryan Hospice Home of UNC Health - Pittsboro",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,families",
+  "audience": "seniors,families",
   "description": "UNC Health inpatient hospice home in Pittsboro providing end-of-life hospice care for patients and support for their families.",
   "phone": "984-215-2675",
   "website": "https://www.unchealth.org/care-services/locations/state-employees-credit-union-secu-jim-and-betsy-bryan-hospice-home-of-unc-health-pittsboro",
@@ -139404,7 +139404,7 @@
  {
   "name": "Lower Cape Fear Hospice (LifeCare)",
   "category": "home_health",
-  "audience": "seniors,adults,families,home_health_patients",
+  "audience": "seniors,adults,families",
   "description": "Nonprofit hospice (now LifeCare) providing hospice care, comfort care for people with advanced illness, family support and counseling, and community education in Pender County among its service counties; inpatient care at the Dr. Robert M. Fales Hospice Pavilion in Wilmington.",
   "phone": "910-762-9422",
   "website": "https://lifecare.org/",
@@ -139431,7 +139431,7 @@
  {
   "name": "Myriad Homecare",
   "category": "home_health",
-  "audience": "seniors,adults,disabled,home_health_patients",
+  "audience": "seniors,adults,disabled",
   "description": "Home care agency on South Wright Street in Burgaw providing in-home care services for Pender County clients.",
   "phone": "910-600-4033",
   "website": "http://www.mhahomecare.com/",
@@ -139458,7 +139458,7 @@
  {
   "name": "1st Trust HomeCare",
   "category": "home_health",
-  "audience": "seniors,adults,disabled,home_health_patients",
+  "audience": "seniors,adults,disabled",
   "description": "Home health care service on South Wright Street in Burgaw providing in-home care for Pender County clients.",
   "phone": "910-352-3980",
   "website": "",
@@ -140727,7 +140727,7 @@
  {
   "name": "CenterWell Home Health - Washington",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,disabled",
+  "audience": "seniors,adults,disabled",
   "description": "State-licensed, Medicare-certified home health agency with its office in Washington (NC license HC0329): skilled nursing and therapy visits in patients' homes across the Beaufort County area.",
   "phone": "252-946-7145",
   "website": "",
@@ -140754,7 +140754,7 @@
  {
   "name": "Amedisys Home Health - Snow Hill (serves Beaufort County)",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,disabled",
+  "audience": "seniors,adults,disabled",
   "description": "Home health agency in Snow Hill whose own site lists Beaufort County among the counties it serves: skilled nursing, therapy and other home health visits in the patient's home.",
   "phone": "252-747-8141",
   "website": "https://locations.amedisys.com/nc/snow-hill/home-health-3236/",
@@ -140781,7 +140781,7 @@
  {
   "name": "BAYADA Personal and Companion Care - Pitt County (serves Beaufort County)",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,disabled",
+  "audience": "seniors,adults,disabled",
   "description": "BAYADA home care office in Greenville providing personal and companion care - help with everyday activities, personal care and companionship in the home. BAYADA's own site lists Beaufort among the counties this office serves.",
   "phone": "252-917-5430",
   "website": "https://www.bayada.com/office/nc/greenville/personal-and-companion-care/pitt-county-40273",

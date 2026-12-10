@@ -1244,7 +1244,7 @@
  {
   "name": "CenterWell Home Health - Washington",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,disabled",
+  "audience": "seniors,adults,disabled",
   "description": "State-licensed, Medicare-certified home health agency with its office in Washington (NC license HC0329): skilled nursing and therapy visits in patients' homes across the Beaufort County area.",
   "phone": "252-946-7145",
   "website": "",
@@ -1271,7 +1271,7 @@
  {
   "name": "Amedisys Home Health - Snow Hill (serves Beaufort County)",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,disabled",
+  "audience": "seniors,adults,disabled",
   "description": "Home health agency in Snow Hill whose own site lists Beaufort County among the counties it serves: skilled nursing, therapy and other home health visits in the patient's home.",
   "phone": "252-747-8141",
   "website": "https://locations.amedisys.com/nc/snow-hill/home-health-3236/",
@@ -1298,7 +1298,7 @@
  {
   "name": "BAYADA Personal and Companion Care - Pitt County (serves Beaufort County)",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,disabled",
+  "audience": "seniors,adults,disabled",
   "description": "BAYADA home care office in Greenville providing personal and companion care - help with everyday activities, personal care and companionship in the home. BAYADA's own site lists Beaufort among the counties this office serves.",
   "phone": "252-917-5430",
   "website": "https://www.bayada.com/office/nc/greenville/personal-and-companion-care/pitt-county-40273",

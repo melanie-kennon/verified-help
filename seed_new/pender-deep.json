@@ -1190,7 +1190,7 @@
  {
   "name": "Lower Cape Fear Hospice (LifeCare)",
   "category": "home_health",
-  "audience": "seniors,adults,families,home_health_patients",
+  "audience": "seniors,adults,families",
   "description": "Nonprofit hospice (now LifeCare) providing hospice care, comfort care for people with advanced illness, family support and counseling, and community education in Pender County among its service counties; inpatient care at the Dr. Robert M. Fales Hospice Pavilion in Wilmington.",
   "phone": "910-762-9422",
   "website": "https://lifecare.org/",
@@ -1217,7 +1217,7 @@
  {
   "name": "Myriad Homecare",
   "category": "home_health",
-  "audience": "seniors,adults,disabled,home_health_patients",
+  "audience": "seniors,adults,disabled",
   "description": "Home care agency on South Wright Street in Burgaw providing in-home care services for Pender County clients.",
   "phone": "910-600-4033",
   "website": "http://www.mhahomecare.com/",
@@ -1244,7 +1244,7 @@
  {
   "name": "1st Trust HomeCare",
   "category": "home_health",
-  "audience": "seniors,adults,disabled,home_health_patients",
+  "audience": "seniors,adults,disabled",
   "description": "Home health care service on South Wright Street in Burgaw providing in-home care for Pender County clients.",
   "phone": "910-352-3980",
   "website": "",

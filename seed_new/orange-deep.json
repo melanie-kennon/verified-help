@@ -1271,7 +1271,7 @@
  {
   "name": "UNC Hospice",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,families,adults",
+  "audience": "seniors,families,adults",
   "description": "UNC Health hospice program providing hospice care for patients in the Chapel Hill / Orange County area.",
   "phone": "984-215-2650",
   "website": "https://www.unchealth.org/care-services/locations/unc-hospice",
@@ -1298,7 +1298,7 @@
  {
   "name": "Amedisys Home Health Care - Chapel Hill",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,disabled",
+  "audience": "seniors,adults,disabled",
   "description": "Home health agency providing in-home nursing, home health aides, social work, physical, speech and occupational therapy for people recovering from surgery or illness or living with a chronic condition; the team is on call 24/7 for urgent needs and serves Orange County among other counties.",
   "phone": "919-401-3000",
   "website": "https://locations.amedisys.com/nc/chapel-hill/home-health-3208/",

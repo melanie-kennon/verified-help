@@ -1217,7 +1217,7 @@
  {
   "name": "3HC Home Health and Hospice Care - Wilson",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,disabled",
+  "audience": "seniors,adults,disabled",
   "description": "Licensed home health and hospice agency with a Wilson office serving Edgecombe County, providing skilled nursing, physical, occupational and speech therapy, medical social services and home health aide care in the home.",
   "phone": "252-291-4400",
   "website": "https://www.3hc.org/",
@@ -1244,7 +1244,7 @@
  {
   "name": "Hospice and Palliative Care of Nash General Hospital",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,families",
+  "audience": "seniors,adults,families",
   "description": "Hospice and palliative care program based in Rocky Mount, licensed by NC DHHS Division of Health Service Regulation as a home care agency, serving patients in the Nash-Edgecombe area including Edgecombe County hospice patients.",
   "phone": "252-962-8777",
   "website": "",
@@ -1271,7 +1271,7 @@
  {
   "name": "Gentiva Hospice - Roanoke Rapids",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,adults,families",
+  "audience": "seniors,adults,families",
   "description": "Medicare-certified hospice based in Roanoke Rapids serving Edgecombe County residents (6 Edgecombe ZIP codes in Medicare data) with hospice care in the home.",
   "phone": "252-535-1605",
   "website": "https://www.gentiva.com/",

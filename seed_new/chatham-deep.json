@@ -1244,7 +1244,7 @@
  {
   "name": "Community Home Care & Hospice - Siler City",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,families",
+  "audience": "seniors,families",
   "description": "Home care and hospice agency in Siler City providing in-home care and hospice services for patients in the Chatham County area.",
   "phone": "919-663-1244",
   "website": "http://www.communityhch.com",
@@ -1271,7 +1271,7 @@
  {
   "name": "First Choice Home Care - Siler City",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,disabled",
+  "audience": "seniors,disabled",
   "description": "Home care agency in Siler City providing in-home care services for clients in the Chatham County area.",
   "phone": "877-223-3662",
   "website": "http://www.firstchoicehomecare.com/",
@@ -1298,7 +1298,7 @@
  {
   "name": "SECU Jim and Betsy Bryan Hospice Home of UNC Health - Pittsboro",
   "category": "home_health",
-  "audience": "home_health_patients,seniors,families",
+  "audience": "seniors,families",
   "description": "UNC Health inpatient hospice home in Pittsboro providing end-of-life hospice care for patients and support for their families.",
   "phone": "984-215-2675",
   "website": "https://www.unchealth.org/care-services/locations/state-employees-credit-union-secu-jim-and-betsy-bryan-hospice-home-of-unc-health-pittsboro",
