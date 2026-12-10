@@ -79,4 +79,4 @@ STATES = {
 # setup is in progress and to contact Melanie to subscribe.
 # Nothing is faked.
 SUBSCRIPTION_PRICE_LABEL = "$29/month per organization"
-STRIPE_PAYMENT_LINK = ""
+STRIPE_PAYMENT_LINK = "https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01"
