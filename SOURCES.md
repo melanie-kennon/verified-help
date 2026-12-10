@@ -243,3 +243,8 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 
 - **Orgs' own sites / county sources:** Grace of God Rescue Mission (Forest City), Yokefellow Service Center, Chase Corner Ministries, BASICS Christian Ministries, Washburn Community Outreach, Hickory Nut Gorge Outreach, Grace Coop Food Bank (Lake Lure), the Jericho Road / New Beginnings / Harvest House soup kitchens, Rutherford County Transit's own application (July 2026 — 60+/disabled free-trip rule), Vaya Partners (crisis 1-800-849-6127; its walk-in list confirms no walk-in center in Rutherford).
 - **State/federal:** CareerOneStop (NCWorks Rutherford 828-286-3042, updated Oct 31, 2026), HRSA/CMS data (Blue Ridge Health – Rutherford Health Center, Spindale 828-288-2881; Medicare home-health agencies serving Rutherford ZIPs), NC DMVA guide (Veterans Services).
+
+## Dec 10, 2026 Stanly County deep pass (seed_new/stanly-deep.json, 39 rows)
+
+- **Orgs' own sites:** Homes of Hope / The Community Inn (704-982-3634), Esther House (estherhousecares.org — crisis 704-961-7500, office 704-961-7502), Stanly County Community Ministries (Albemarle and Norwood pantries, Community Tables, financial assistance, clothing vouchers, mobile pantry circuit), John P. Murray Community Care Clinic (published eligibility: Stanly/Anson/Montgomery residents 18–64, uninsured, ≤250% FPL), SCUSA Transit.
+- **State/federal:** CareerOneStop (NCWorks Stanly 704-982-2183, updated Oct 31, 2026), Vaya Partners' county list (Stanly walk-in center: Daymark Albemarle), Atrium Health's own site (Stanly main 980-323-4000), Medicare Care Compare (home-health agencies serving Stanly ZIPs).
