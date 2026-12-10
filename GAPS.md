@@ -5147,3 +5147,111 @@ Unverifiable leads logged, NOT seeded: no blessing box/little free pantry with a
 
 ## Validation
 Programmatic check 2026-12-10: 63 rows; exact 31-key pattern and key order matching williamsburg-sc-deep.json; all category/audience/help-type codes valid against config.py; every phone matches NNN-NNN-NNNN and appears in intake_process; county=Barnwell, state=SC, status=verified, is_national=0, all dates 2026-12-10; every source is 'Name - URL'; no duplicate (name, phone, county) within file or against seed_resources.json (0 existing Barnwell SC rows); other_help never combined (unused); both DV rows hide_address=1 with blank city/address/ZIP. Errors: none. No seed/README/GAPS/SOURCES edits, no commit.
+
+# Saluda County, SC — Wave 24 notes
+
+Row count: 56 new rows (0 existing SC Saluda rows in seed_resources.json, 15,063 rows checked).
+
+Towns covered: Saluda (most), Ridge Spring (Ridge Spring Family Practice, Ridge Spring Branch Library), Ward (Reedy Branch Baptist Church Food Pantry). Regional/statewide rows in Greenwood, Newberry, Columbia, Lexington, Aiken, Edgefield where source supports Saluda.
+No-service towns: Monetta area, Chappells area, Hollywood (Saluda County) — explicit searches found no verified in-county service; Hollywood results were Charleston County, Chappells results Newberry County.
+
+## GAPS
+- No verified general emergency shelter or transitional housing in Saluda County. Greenwood Pathway House current own page says it serves only Greenwood/Abbeville residents — excluded, do not list for Saluda.
+- No verified: mortgage, eviction-prevention program (rental help exists), water/sewer, phone/internet, detox, human trafficking, diapers, hygiene/showers/laundry, car repair, tax help, immigrant/refugee-specific, pet help, burial/funeral, local dental (regional GGUM mobile only), local pregnancy center, VA clinic in county.
+- Saluda Crossing (LIHTC) — no real published phone found, excluded.
+- Coordinated entry: older UCH list named Meg's House for Saluda but SC DSS core DV counties exclude Saluda — not listed; flag for live re-check.
+
+## Back-door / super-small sweep
+Swept church lunch/meal programs, blessing boxes/little pantries, clothes closets, ride ministries, school closets, tiny local funds.
+Verified and included: Christ Central Saluda (food + thrift clothing/home goods), New Salem CME pantry, Reedy Branch Baptist pantry (Ward), Riverside CDC after-school/summer, Cheryl's Kitchen summer meals, EmmanuWheel wheelchair ramps serving Saluda.
+Unverifiable leads (NOT rows):
+- Mount Pleasant Baptist Church, Ridge Spring — own ministries page lists a Blessing Box and support for Christian Ministry Center, phone 803-685-7183 / 164 Mt Pleasant Rd in place listing, but TopoQuest places church in Aiken County and page does not state Saluda service or box location/access. Flag.
+- Christian Ministry Center of Batesburg-Leesville (1408 Summerland Ave, 803-532-0033, food/clothing/financial) and Calvary Chapel Leesville pantry (9268 Columbia Highway, 803-413-2663) — Batesburg-Leesville/Leesville area, Saluda eligibility not established.
+- Spann UMC Kangaroo Kids Backpack Ministry, Ward — only a 2022-era SC Advocate hunger-ministries list, no current phone/program confirmation.
+- Saluda Elementary clothing closet — DonorsChoose project only, no public intake/phone; internal school closet.
+- Ridge Spring-Monetta backpack food ministry / Laces for Love / Angel Tree — old school report card only.
+- "Once a Month Volunteer Prepared Meal Delivery" Saluda — 7Cups directory only, no sponsor/phone.
+- Saluda Pantry / Community Table results are Saluda, NC, not SC. No ride ministry or tiny local benevolence fund verified.
+
+## Closures
+- Physical SC Works Saluda center closed effective June 30, 2026; library Connection Points + Greenwood comprehensive center instead. GLEAMNS remains at 407 West Butler Avenue.
+- Greenwood Pathway House eligibility restriction above (not a closure, exclusion).
+
+## Conflicts/flags
+- Christ Central phones: own 870-365-9340 used; Harvest Hope-derived 803-364-2267, directory 864-910-2683. Food days conflict (Tue-Sat vs 1st/3rd/4th Tuesdays) — call first in row. Old shelter/rental claims not tagged.
+- GLEAMNS: own 864-445-0085 used; OEO 864-445-2035, place 864-445-2971.
+- Reedy Branch: church phone/ZIP used; HelpByState ZIP 29832 / 301-653-1985 rejected.
+- Mental health: current BHDD Newberry-serving-Saluda used; older Saluda clinic listings 864-445-8122 not listed.
+- Saluda Terrace address conflict (209 S Bouknight Ferry Rd vs manager 601 Juniper Dr lead); Saluda Commons 100 vs 1000 Birath St.
+- Dickerson Saluda satellite address conflicts (100 S Main St vs 305 Travis Ave) — primary Lexington address used.
+- Library move discussion (307 West Butler) vs current 101 S Main St listings; Ridge Spring branch alternate 636 W Main St lead.
+- SAFE Home older hotline 866-598-5932 vs DSS 864-682-7270 used. Burton Saluda 201 Pencreek Rd place listing vs older 110 R L Sawyer MD Dr.
+- CrossRoads Women's Center Greenwood — Saluda not in county list, excluded. SC Vocational Rehabilitation Greenwood Saluda coverage not explicit current, excluded.
+
+## Key finds
+- veterans_services: Saluda County Veteran Affairs; Alston Wilkes statewide.
+- rental_assistance + power_bill_help: GLEAMNS Saluda (explicit 2026 energy and rental appointments) and Salvation Army Greenwood serving Saluda.
+- GGUM monthly mobile free medical clinic to Saluda (dental extractions, eye exams, pharmacy); Upper Savannah Care Ryan White for Saluda; EmmanuWheel ramps; DJJ tri-county official.
+
+## 58-type checklist
+- food_pantry_groceries: Christ Central Ministries - Saluda Mission Station; New Salem CME Church Food Pantry; Reedy Branch Baptist Church Food Pantry - Ward; Harvest Hope Food Bank Midlands - serving Saluda; The Salvation Army of Greenwood - serving Saluda
+- hot_meals: Cheryl's Kitchen Summer Food Program - Saluda County; Saluda County Council on Aging; Piedmont Agency on Aging - serving Saluda
+- food_benefits: Saluda County DSS; Saluda County Public Health Department - WIC
+- clothing: Christ Central Ministries - Saluda Mission Station; The Salvation Army of Greenwood - serving Saluda
+- emergency_shelter: no verified provider found
+- transitional_housing: no verified provider found
+- permanent_affordable_housing: South Carolina Regional Housing Authority No. 1 - Saluda County; Saluda Terrace Apartments; Willow Creek Apartments - Saluda; Saluda Commons
+- rental_assistance: GLEAMNS Human Resources Commission - Saluda CSBG/LIHEAP; The Salvation Army of Greenwood - serving Saluda
+- mortgage_assistance: no verified provider found
+- eviction_prevention: no verified provider found
+- power_bill_help: GLEAMNS Human Resources Commission - Saluda CSBG/LIHEAP; The Salvation Army of Greenwood - serving Saluda
+- gas_heating_cooling_help: GLEAMNS Human Resources Commission - Saluda CSBG/LIHEAP
+- water_sewer_bill_help: no verified provider found
+- phone_internet_help: no verified provider found
+- emergency_financial_help: GLEAMNS Human Resources Commission - Saluda CSBG/LIHEAP; The Salvation Army of Greenwood - serving Saluda
+- public_benefits: Saluda County DSS; SC Thrive - Saluda County
+- veterans_services: Saluda County Veteran Affairs; Alston Wilkes Society - veterans and reentry, South Carolina
+- seniors_aging_services: Saluda Nursing Center; Saluda Commons; Saluda County Council on Aging; Piedmont Agency on Aging - serving Saluda; Upper Savannah Area Agency on Aging - serving Saluda
+- disability_services: Burton Center for Disabilities and Special Needs - Saluda; SC Commission for the Blind - Greenwood, serving Saluda; EmmanuWheel Wheelchair Ramps - serving Saluda
+- medical_care: Saluda County Public Health Department - WIC; Saluda Family Practice - Carolina Health Centers; Ridge Spring Family Practice - Carolina Health Centers; La Clinica Gratis - Community Initiatives, serving Saluda; Greater Greenwood United Ministry Free Medical Clinic - Saluda mobile clinic; Upper Savannah Care Services - serving Saluda; Saluda Nursing Center
+- dental_care: Greater Greenwood United Ministry Free Medical Clinic - Saluda mobile clinic
+- vision_care: Greater Greenwood United Ministry Free Medical Clinic - Saluda mobile clinic; SC Commission for the Blind - Greenwood, serving Saluda
+- pharmacy_prescription_help: Greater Greenwood United Ministry Free Medical Clinic - Saluda mobile clinic; Welvista Medication Assistance Pharmacy - Saluda County
+- pregnancy_maternal: Saluda County Public Health Department - WIC
+- home_health: Amedisys Home Health Care - Newberry, serving Saluda
+- hospice: Amedisys Hospice Care - Aiken, serving Saluda
+- mental_health: Beckman Center - Newberry Mental Health Clinic serving Saluda County; SC Mobile Crisis - Saluda County; Westview Behavioral Health Services - Saluda; Dickerson Children's Advocacy Center - serving Saluda
+- crisis_suicide_help: SC Mobile Crisis - Saluda County
+- addiction_treatment: Westview Behavioral Health Services - Saluda
+- detox: no verified provider found
+- recovery_housing_support: Christ Central Ministries - Saluda Mission Station
+- domestic_violence: Laurens County SAFE Home - serving Saluda
+- sexual_assault: Cumbee Center Sexual Assault Services - serving Saluda
+- human_trafficking: no verified provider found
+- legal_aid: South Carolina Legal Services - Saluda County intake; Eleventh Circuit Public Defender - Saluda County
+- childcare: Riverside Community Development Corporation; GLEAMNS Saluda Head Start Center; Saluda County First Steps
+- diapers_baby_supplies: no verified provider found
+- education_ged: Christ Central Ministries - Saluda Mission Station; Saluda County Adult Education; Piedmont Technical College - Saluda County Center; Clemson Cooperative Extension - Saluda County
+- job_training: Piedmont Technical College - Saluda County Center; SC Works Greenwood Comprehensive Center - serving Saluda
+- employment: Christ Central Ministries - Saluda Mission Station; Burton Center for Disabilities and Special Needs - Saluda; Saluda County Library; Ridge Spring Branch Library; SC Works Greenwood Comprehensive Center - serving Saluda; Midlands Fatherhood Coalition - serving Saluda
+- transportation: Saluda County Council on Aging; Piedmont Agency on Aging - serving Saluda; Upper Savannah Area Agency on Aging - serving Saluda; Burton Center for Disabilities and Special Needs - Saluda; SC Medicaid Non-Emergency Transportation - ModivCare Region 1
+- furniture_household_goods: Christ Central Ministries - Saluda Mission Station
+- hygiene_showers_laundry: no verified provider found
+- home_repair_weatherization: Upper Savannah Area Agency on Aging - serving Saluda; EmmanuWheel Wheelchair Ramps - serving Saluda
+- car_repair: no verified provider found
+- id_documents: South Carolina DMV - Saluda
+- tax_help: no verified provider found
+- reentry: Alston Wilkes Society - veterans and reentry, South Carolina; SC Probation, Parole and Pardon Services - Saluda County; SC Department of Juvenile Justice Tri-County - Edgefield, McCormick, Saluda
+- immigrant_refugee_services: no verified provider found
+- youth_services: Cheryl's Kitchen Summer Food Program - Saluda County; Riverside Community Development Corporation; Dickerson Children's Advocacy Center - serving Saluda; GLEAMNS Saluda Head Start Center; Saluda County First Steps; Clemson Cooperative Extension - Saluda County; SC Department of Juvenile Justice Tri-County - Edgefield, McCormick, Saluda
+- family_support_case_management: Saluda County DSS; Upper Savannah Care Services - serving Saluda; Christ Central Ministries - Saluda Mission Station; Dickerson Children's Advocacy Center - serving Saluda; Saluda County First Steps; Midlands Fatherhood Coalition - serving Saluda; Alston Wilkes Society - veterans and reentry, South Carolina
+- disaster_relief: The Salvation Army of Greenwood - serving Saluda; Saluda County Emergency Management; American Red Cross of Central South Carolina - serving Saluda
+- holiday_school_supplies: The Salvation Army of Greenwood - serving Saluda
+- pet_help: no verified provider found
+- burial_funeral_help: no verified provider found
+- support_groups: Upper Savannah Care Services - serving Saluda; Midlands Fatherhood Coalition - serving Saluda
+- information_referral: Upper Savannah Area Agency on Aging - serving Saluda; Saluda County Library; Ridge Spring Branch Library; Saluda County Emergency Management; United Way of the Lakelands Resource HUB - serving Saluda; SC Thrive - Saluda County
+- other_help: no verified provider found
+
+## Validation
+Programmatic: rows 56, errors [], seed_dups set(). Checked exact 31 keys vs williamsburg example, category/audience/help-type codes from config.py, phone regex, phone in intake_process, dates/status/state/county/is_national, DV/sexual-assault hide_address=1 with blank address/city/ZIP, internal and seed duplicates, source "Name - URL", other_help alone (unused).

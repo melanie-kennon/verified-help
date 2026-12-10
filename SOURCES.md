@@ -3406,3 +3406,23 @@ Each entry's own `source` field in `seed_new/barnwell-sc-deep.json` names its ex
 - **other:** United Way of Allendale, Bamberg and Barnwell - Barnwell, SC 211 - Barnwell County, Child Advocacy Center of Aiken County - Barnwell County, Lower Savannah Area Agency on Aging / Aging, Disability and Transportation Resource Center, Allendale/Barnwell Disabilities and Special Needs Board, Walton Options - Aiken Office (serves Barnwell County), SC Department of Juvenile Justice - Barnwell, SC Probation, Parole and Pardon Services - Barnwell County, Barnwell County Veterans Affairs, Vietnam Veterans Chapter #828 - Barnwell County, Barnwell County Emergency Management, American Red Cross Central South Carolina - Barnwell County, Barnwell County Animal Shelter, The Animal Advocates - Barnwell, For Treasures in Heaven - Barnwell County.
 - **shelter:** South Carolina Regional Housing Authority No. 3 - Barnwell, Midlands Area Consortium for the Homeless - Barnwell County, Transitions Homeless Center - Columbia (serves Barnwell County), USDA Rural Development - Aiken Area Office (serves Barnwell County).
 - **utility_help:** Aiken/Barnwell Counties Community Action Agency - Barnwell Office.
+
+## Saluda County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/saluda-sc-deep.json` names its exact checked URL.
+
+- **addiction:** Westview Behavioral Health Services - Saluda.
+- **childcare:** GLEAMNS Saluda Head Start Center, Saluda County First Steps.
+- **domestic_violence:** Laurens County SAFE Home - serving Saluda, Cumbee Center Sexual Assault Services - serving Saluda.
+- **education:** Riverside Community Development Corporation, Saluda County Adult Education, Piedmont Technical College - Saluda County Center, Saluda County Library, Ridge Spring Branch Library, Clemson Cooperative Extension - Saluda County.
+- **financial_help:** Saluda County DSS, The Salvation Army of Greenwood - serving Saluda, SC Thrive - Saluda County.
+- **food:** Christ Central Ministries - Saluda Mission Station, New Salem CME Church Food Pantry, Reedy Branch Baptist Church Food Pantry - Ward, Harvest Hope Food Bank Midlands - serving Saluda, Cheryl's Kitchen Summer Food Program - Saluda County.
+- **home_health:** Saluda Nursing Center, Amedisys Home Health Care - Newberry, serving Saluda, Amedisys Hospice Care - Aiken, serving Saluda.
+- **jobs:** SC Works Greenwood Comprehensive Center - serving Saluda.
+- **legal_aid:** South Carolina Legal Services - Saluda County intake, Eleventh Circuit Public Defender - Saluda County.
+- **medical:** Saluda County Public Health Department - WIC, Saluda Family Practice - Carolina Health Centers, Ridge Spring Family Practice - Carolina Health Centers, La Clinica Gratis - Community Initiatives, serving Saluda, Greater Greenwood United Ministry Free Medical Clinic - Saluda mobile clinic, Upper Savannah Care Services - serving Saluda, Welvista Medication Assistance Pharmacy - Saluda County.
+- **mental_health:** Beckman Center - Newberry Mental Health Clinic serving Saluda County, SC Mobile Crisis - Saluda County, Dickerson Children's Advocacy Center - serving Saluda.
+- **other:** Saluda County Council on Aging, Piedmont Agency on Aging - serving Saluda, Upper Savannah Area Agency on Aging - serving Saluda, Burton Center for Disabilities and Special Needs - Saluda, SC Commission for the Blind - Greenwood, serving Saluda, EmmanuWheel Wheelchair Ramps - serving Saluda, Midlands Fatherhood Coalition - serving Saluda, Saluda County Veteran Affairs, Alston Wilkes Society - veterans and reentry, South Carolina, SC Probation, Parole and Pardon Services - Saluda County, SC Department of Juvenile Justice Tri-County - Edgefield, McCormick, Saluda, Saluda County Emergency Management, American Red Cross of Central South Carolina - serving Saluda, United Way of the Lakelands Resource HUB - serving Saluda, South Carolina DMV - Saluda.
+- **shelter:** South Carolina Regional Housing Authority No. 1 - Saluda County, Saluda Terrace Apartments, Willow Creek Apartments - Saluda, Saluda Commons.
+- **transport:** SC Medicaid Non-Emergency Transportation - ModivCare Region 1.
+- **utility_help:** GLEAMNS Human Resources Commission - Saluda CSBG/LIHEAP.
