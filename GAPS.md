@@ -2546,3 +2546,15 @@ Blank phones (3, deliberate): Beth Car, Foothills Express, Madison Boys & Girls 
 ### Scope compliance
 Only `seed_new/madison-va-deep.json` and this notes file were written. No seed/docs/code
 edits, no commit/push, no Turso.
+
+
+## Martinsville (VA) deep pass (Dec 10, 2026) — 0 → 53 entries; what is still missing or flagged
+
+**Count:** 53; all 16 categories: food 8, other 6, financial_help 4, clothing 4, shelter 4, medical 4, education 4, utility_help 3, home_health 3, childcare 3, mental_health 2, addiction 2, transport 2, jobs 2, domestic_violence 1, legal_aid 1. Exact sources are in each JSON row.
+### Key facts
+- Joint city-county core explicitly serves Martinsville: Henry/Martinsville Social Services, health department, Grace Network, Community Storehouse, Warming Center, United Way, SPCA, Pregnancy Care Center. Regional rows only where Martinsville City named (Piedmont Community Services, Southside Survivor Response Center, Virginia Legal Aid Danville, PCCA, Amedisys, VA DVS, Danville RHA vouchers).
+- DV Southside Survivor Response Center, 24-hour (877) 934-3576, emergency shelter, no address/city/zip, hide_address 1. Small layer: four church meals, Christ Church/FUMC closets, Greater Love, Peer Recovery Connection, All Vets.
+### Gaps / conflicts / excluded
+- No verified year-round general homeless shelter in city; Warming Center Oct-Mar nights at/below 38F, Community Dream Center transitional, Anchor youth, HCV waitlist closed per source.
+- Conflicts: Christ Church closet schedule (hours blank), Community Storehouse thrift hours (primary Tue-Sat 10-4), Grace Network site, VA DVS address (blank). PATHS/some church meals rest on Feb 2025 VDH guide; live re-check.
+- Henry-only/out-of-city excluded; Habitat Martinsville & Henry unverified; no definitively closed org confirmed. No 429. Zero duplicate-key collisions; validation passed.

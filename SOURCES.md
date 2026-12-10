@@ -1611,3 +1611,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Madison County Department of Social Services, Madison Emergency Services Association (MESA) Emergency Assistance.
 - **home_health:** Encompass In-Home Help and Caregiver Support, Hospice of the Piedmont.
 - **other:** Skyline CAP Healthy Families, Skyline CAP Indoor Plumbing Assistance, Encompass Community Supports Developmental Disability Services, Encompass Area Agency on Aging, Madison Senior Center, Virginia Cooperative Extension - Madison County, Foothills Child Advocacy Center, Infant Toddler Connection - Madison, Madison Day, Aging Together.
+
+
+## Dec 10, 2026 Martinsville (VA) deep pass (seed_new/martinsville-va-deep.json, 53 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Grace Network of Martinsville-Henry County, Community Storehouse - Food Pantry, Salvation Army Martinsville Corps - Meals and Food Boxes, Christ Episcopal Church Community Meal, First Presbyterian Church Breakfast, First United Methodist Church Food Bank, Pilgrim Missionary Baptist Church Community Meal, Starling Avenue Baptist Church Meal.
+- **clothing:** Community Storehouse Marketplace Thrift Store, First United Methodist Church Clothes Closet, Christ Church Clothes Closet, Greater Love Ministries.
+- **shelter:** Community Dream Center, Warming Center of Martinsville and Henry County, Martinsville Housing Choice Voucher Program, Anchor Commission.
+- **domestic_violence:** Southside Survivor Response Center.
+- **mental_health:** Piedmont Community Services - Martinsville Clinic, Sovah Health Martinsville - Behavioral Health.
+- **addiction:** Piedmont Community Services - Substance Use Services, Peer Recovery Connection.
+- **medical:** Sovah Health - Martinsville, Connect Health and Wellness, PATHS Community Medical Center - Martinsville, Henry County/Martinsville Health Department.
+- **utility_help:** Henry/Martinsville Social Services - Fuel Assistance, Grace Network - Rent and Utility Assistance, Pittsylvania County Community Action - Weatherization.
+- **childcare:** PCCA Head Start - Refuge Temple 1a and 1b, Boys and Girls Club of the Blue Ridge - Martinsville, Martinsville-Henry County Family YMCA.
+- **education:** Patrick and Henry Community College, New College Institute, Martinsville City Adult Education and Career Services, Blue Ridge Regional Library - Martinsville Branch.
+- **legal_aid:** Virginia Legal Aid Society - Danville Office.
+- **transport:** PART Public Transportation, Martinsville Parks and Recreation Senior Center Transportation.
+- **jobs:** Virginia Career Works - West Piedmont Martinsville Center, Virginia Department for Aging and Rehabilitative Services - Martinsville.
+- **financial_help:** Henry/Martinsville Social Services, Salvation Army Martinsville - Emergency Assistance, All Vets, United Way of Henry County and Martinsville.
+- **home_health:** Commonwealth Healthcare at Home - Martinsville, Commonwealth Hospice - Martinsville, Amedisys Home Health Care.
+- **other:** Southern Area Agency on Aging, Disability Rights and Resource Center, FOCUS on Youth/CASA, Martinsville-Henry County SPCA, Pregnancy Care Center of Martinsville and Henry County, Virginia Department of Veterans Services - Benefits Assistance.
