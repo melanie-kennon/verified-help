@@ -3445,3 +3445,41 @@ Excluded / cautions:
 Gaps: clothing thin (2 new); home_health thin in new file (Edmarc pediatric + existing Sentara); legal_aid single regional provider; no verified free clinic separate from FQHC/health department; youth recreation limited to YMCA.
 
 No 429s encountered. No other files edited, no commit/push/Turso.
+
+
+## Arlington (VA) deep pass (Dec 10, 2026) — 4 → 75 entries; what is still missing or flagged
+
+# Arlington County, VA — wave 20 notes (2026-12-10)
+
+New rows: 71. Existing seed rows: 4. Total if merged: 75.
+
+Category counts (new): food 12, shelter 9, medical 8, other 5, mental_health 4, addiction 4, childcare 4, education 4, legal_aid 4, clothing 3, jobs 3, financial_help 3, domestic_violence 2, transport 2, utility_help 2, home_health 2.
+
+## Sources / method
+County official pages were the spine, including the February 2026 free-food flyer (small church pantries, Mission: NOVA, Arlington Bridge Builders, free meals), DHS public assistance / homelessness / behavioral health / aging pages, and the county free-and-low-cost healthcare table. Nonprofits verified on their own or county/211/VADOC/VQB5 listings. No national hotlines. Unknown ZIPs, hours, documents and costs left blank rather than inferred; several pantry addresses therefore have no ZIP because the county flyer did not publish one.
+
+## Gaps / cautions
+- Housing Grant waitlist is currently closed and the county says new applications are not being accepted at this time; row kept with that warning because it is a major ongoing program.
+- Child Care Subsidy currently has a waitlist (TANF exemptions noted).
+- Emergency Financial Assistance has limited monthly funds; portal can close until the next month.
+- Shelter access is centralized: CAB 703-228-1300, after hours 703-228-1010. Sullivan House row uses the Bridges office address, not a shelter walk-in address, and says so.
+- No-phone county-flyer items were not seeded as standalone rows (CAFB mobile/community market sites, Food Not Bombs NOVA, little free food pantries) because a real published intake phone was not in the flyer.
+- Home health is thin beyond existing Inova: county in-home services plus one verified local home-care office. Capital Caring Halquist Center was excluded — search result said possibly temporarily closed.
+- Residential Program Center (1554 Columbia Pike) operator/description differed between PathForward contact block and older county mental-health resources (New Hope), so it was not seeded separately.
+- Doorways HomeStart and Borromeo Housing appear in the county community guide but current intake was not independently confirmed in this pass.
+
+## Conflicts
+- Legal Services of Northern Virginia: county A-Z still lists 3401 Columbia Pike Suite 301; August 2025 Arlington Free Clinic legal list gives 2200 Wilson Blvd, Suite 210 — used the newer address. Intake phone 703-778-6800 consistent.
+- OAR: county A-Z lists 703-228-7030; 211 Virginia lists 703-745-5441 — used 211, flag for live re-check.
+- Veterans benefits office: 211 lists 571-317-6680; a 2024 resource guide listed 703-399-9590 — used 211, flag for live re-check.
+- AFAC (existing row) phone differs from the 2026 flyer (571-384-1448 there); existing row not edited per task.
+- SEEC old county A-Z address is 2701 S Nelson St; SEEC's own site says it relocated to Arlington Mill in 2020 and the pavilion closed Dec 31, 2020 — used current address.
+
+## Closures / exclusions
+- SEEC Shirlington pavilion closed 2020 (program continues at Arlington Mill).
+- Capital Caring Halquist Center possibly temporarily closed — excluded.
+- Legal Services Columbia Pike location shown permanently closed in a place result — not used.
+- No 429s encountered.
+
+## DV
+Both Doorways rows have address "" and hide_address 1, with published hotline/court-advocacy intake.

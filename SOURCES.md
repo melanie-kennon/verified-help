@@ -2325,3 +2325,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Portsmouth Volunteers for the Homeless - Homeless Service Center, H.E.R. - Restore Family Shelter, Portsmouth Area Resources Coalition (PARC) - Supportive Housing, Portsmouth Redevelopment & Housing Authority, ForKids - Housing Crisis Hotline.
 - **transport:** Hampton Roads Transit - Bus Service, Hampton Roads Transit - Paratransit.
 - **utility_help:** Portsmouth DSS - Energy Assistance, Salvation Army Portsmouth Corps - EnergyShare, Community Housing Partners - Weatherization, Portsmouth.
+
+
+## Dec 10, 2026 Arlington (VA) deep pass (seed_new/arlington-va-deep.json, 71 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Arlington County Adult Substance Use Services, Arlington County Withdrawal Management Screening, National Capital Treatment and Recovery - Demeter House, National Capital Treatment and Recovery - Men's Residential Program.
+- **childcare:** Arlington County Child Care Subsidy, NVFS Arlington Head Start Child Development Center, NVFS Early Head Start CDC at Arlington Mill, Arlington Parent-Infant Education Program (PIE).
+- **clothing:** Clothesline for Arlington Kids, Our Lady Queen of Peace - Clothing and Baby Supplies, Mission: NOVA - Clothing.
+- **domestic_violence:** Doorways - 24-Hour Domestic and Sexual Violence Hotline, Doorways - Court Advocacy.
+- **education:** Arlington Public Schools, Arlington Education and Employment Program (REEP), Arlington Public Library - Central Library, Aspire Afterschool Learning.
+- **financial_help:** Arlington County Emergency Financial Assistance, Arlington County DHS - TANF, Arlington Thrive.
+- **food:** Arlington County DHS - SNAP, Arlington County WIC Clinic, Our Lady Queen of Peace - Food Pantry, Mission: NOVA - Food Pantry, Arlington Bridge Builders - Food Pantry, St. George's Episcopal Church - Food Pantry, St. Charles Catholic Church - Food Pantry, Salvation Army Arlington - Food Pantry, Arlington Assembly of God - Free Meals and Groceries, Central United Methodist Church - Free Meals, Meals on Wheels of Arlington, SHARE Food Network - Macedonia Baptist Church.
+- **home_health:** Arlington County Personal Care / In-Home Services, ComForCare Home Care - Arlington.
+- **jobs:** Shirlington Employment and Education Center (SEEC), Virginia DARS - Alexandria Rehabilitative Services Office, Kitchen of Purpose (La Cocina VA).
+- **legal_aid:** Legal Services of Northern Virginia - Arlington, Just Neighbors, Legal Aid Justice Center - Northern Virginia, Hogar Immigrant Services - Legal.
+- **medical:** Arlington County DHS - Medicaid and Medical Assistance, Arlington Free Clinic, Neighborhood Health - Arlington Site, Neighborhood Health - Arlington Pediatrics Site, VHC Outpatient Clinic, VHC Health - Main Hospital, Arlington County Immunization Clinic, Arlington County Public Health - Community Health Clinic.
+- **mental_health:** Arlington County Adult Behavioral Health - Same Day Access, Arlington County Crisis Intervention Center, Arlington County Children's Behavioral Health Bureau, Regional Crisis Call Center (CR2 and REACH).
+- **other:** Arlington Aging and Disability Resource Center, ENDependence Center of Northern Virginia, Virginia Department of Veterans Services - Arlington Benefits Office, Animal Welfare League of Arlington - Pet Support Pantry, OAR of Arlington, Alexandria, and Falls Church - Reentry Programs.
+- **shelter:** Arlington County Centralized Access System (Community Assistance Bureau), PathForward - Homeless Services Center, PathForward - Housing Programs, Bridges to Independence - Sullivan House Family Shelter, Arlington County Housing Grant Program, Arlington County Housing Choice Voucher Program, Arlington Partnership for Affordable Housing (APAH), Affordable Homes & Communities (AHC), Susan's Place Safe Haven - New Hope Housing.
+- **transport:** Arlington Transit (ART), STAR Paratransit.
+- **utility_help:** Arlington County DHS - Energy Assistance, Community Housing Partners - Weatherization.
