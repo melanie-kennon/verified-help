@@ -3986,3 +3986,72 @@ Shared phones: OLM Johns/Neighborhood 843-805-8064; Palmetto CAP LIHEAP/Outreach
 Existing conflicts/overlap: Fetter One80 is clinic at existing One80 Place address, different phone/org; Adult Education at existing SC Works site, different phone; no phone overlap with existing 7; existing My Sister's House 1-800-273-4673 (state list shows 843-747-4069 - not changed).
 Gaps: clothing only 1 dedicated (food rows also offer clothing), rural Edisto/Ravenel/Meggett/Awendaw thin, church pantries with published phones scarce in official sources, transport only CARTA.
 Validation: JSON ok, 30 fields exact order vs roanoke sample, categories/audiences ok, DV hidden, dates/SC/Charleston/verified/is_national0, no forbidden word, home_health not home_health_patients, no internal/seed (name,phone,county) or exact-name duplicates.
+
+
+## Horry (SC) deep pass (Dec 10, 2026) — 12 → 77 entries; what is still missing or flagged
+
+# Wave 21 - Horry County, SC - notes (2026-12-10)
+
+## Counts
+- Existing SC Horry rows in seed_resources.json: 12 (rechecked at build; full seed 13,121 rows)
+- New rows in seed_new/horry-sc-deep.json: 65
+- Total after merge: 77 (target 60-80)
+- New by category: food 13, clothing 3, shelter 5, domestic_violence 1, mental_health 4, addiction 3, medical 9, utility_help 2, childcare 5, education 3, legal_aid 1, transport 2, jobs 3, financial_help 2, home_health 2, other 7
+- Total by category: food 16, clothing 3, shelter 8, domestic_violence 2, mental_health 4, addiction 4, medical 9, utility_help 2, childcare 5, education 3, legal_aid 2, transport 2, jobs 4, financial_help 2, home_health 3, other 8. All 16 categories covered, in the new file and combined.
+
+## Anchors
+Sea Haven Youth Crisis Center (Little River, 12-17, crisis hotline 844-394-6414); Housing Authorities of Conway and Myrtle Beach (HUD); Eastern Carolina Housing Organization; Habitat for Humanity of Horry County; Rape Crisis Center of Horry and Georgetown Counties (hidden DV row, 24h 843-448-7273); Waccamaw Center for Mental Health Conway + South Strand (SC BHDD); SC DPH Conway and Stephen's Crossroads clinics; Little River Medical Center; Careteam Plus; Friendship Medical Clinic; Conway / Grand Strand / McLeod Loris hospitals; WEOC LIHEAP + Weatherization; Horry County First Steps and four WEOC Head Start centers (Longs, Green Sea, Conway, Myrtle Beach); HGTC Conway; HCS Adult Education; Horry County Memorial Library; Fifteenth Circuit Public Defender; Coast RTA fixed route + paratransit (official site); SC Vocational Rehabilitation Conway; Council on Aging; Waccamaw AAA; Disabilities & Special Needs; County Veterans Affairs; Amedisys and CenterWell home health.
+
+## Small local layer
+Main source: HGTC community resources guide (https://www.hgtc.edu/documents/currentstudents/community-resources-guide.pdf). Church/tiny-nonprofit food rows across Conway, Longs, Loris, Green Sea, North Myrtle Beach, Surfside Beach: Buck Creek Baptist, Catholic Charities Our Lady's Pantry, Cedar Grove Baptist, Dogwood Hill Baptist, Father's Cup Overflow Ministries, Fellowship Food Bank, Green Sea Baptist, Hope's Kitchen (Ocean Drive Presbyterian, Tuesday dinner confirmed on church site 2026-11), Project Restoring Hope, St. Paul Missionary Baptist, The Shepherd's Table of Conway, North Strand Helping Hand, South Strand Helping Hand. Plus First Methodist Myrtle Beach clothing, Fostering Hope Inc. (foster children), Family Outreach, A Father's Place. HGTC-only descriptions are kept conservative (listed under that heading; call to ask) - no invented hours/costs/eligibility.
+
+## Conflicts and resolution
+- Salvation Army of Horry County: phone consistently 843-488-2769, addresses conflict (several Conway and Myrtle Beach sites) - address/city/ZIP left blank, call to confirm.
+- WEOC: secondary Conway walk-in 843-234-4130 NOT used; LIHEAP uses main 843-234-4100, Weatherization 843-234-4140 (SC OEO, Suite C1).
+- Housing Authority of Myrtle Beach: directories vary (605 10th Ave N, Oak St variants); used HUD 1204 Oak Street, 843-918-1525.
+- ECHO: older 407 Broadway St vs SC BHDD Feb 2026 4033 Belle Terre Blvd - used BHDD.
+- Sea Haven: HGTC outdated phone/highway; used official 280 Hwy 57 South, hotline 844-394-6414.
+- Friendship Medical Clinic: 843-347-7199 (HGTC/official) vs 843-347-7178 (BHDD/patient listings) - used 7199, flag for live recheck.
+- Conway Medical Center: 843-347-7111 (BHDD 2026) vs 843-347-8037 CMS-derived - used BHDD.
+- Palmetto Goodwill Career Opportunity Center Carolina Forest: COC-specific 843-790-9461 (Oct 28, 2026 hiring event at 2164 Oakheart Rd) vs store 843-790-9469 - used 9461.
+- Fostering Hope: current place listing 843-488-3593, 308 Elm St Conway (active); older 843-254-8168 in 2013-era pages - used current.
+- Hope's Kitchen: HGTC typo "Soth"; church site confirms 410 6th Avenue South, North Myrtle Beach 29582.
+- North Strand Helping Hand ZIP: HGTC typo 9586; 29568 supported elsewhere.
+- HGTC Conway ZIP 29526 vs mailing 29528 - used 29526.
+- HCS Adult Education: recent 1808 Rhue Street vs older 1620 Sherwood Drive - used recent.
+- Council on Aging ZIP 29527 (official) vs 29526 (GetCareSC) - used official.
+- Family Outreach ZIP 29526 (BHDD) vs mailing 29528 - used BHDD.
+- Commission for the Blind Conway: recent 205 Beaty Street vs HGTC 2300 Church Street - used recent.
+- Coast RTA fares conflict across pages - no fare in rows.
+
+## Closures / exclusions
+- Socastee Pantry - possibly temporarily closed, excluded.
+- Catholic Charities pregnancy case management - secondary results said suspended (COVID), not created.
+- Habitat old 1519 Executive Ave - permanently closed; current 165 Co-Op Road used.
+- Horry County Education Center 2694 SC-905 - permanently closed (distinct from Adult Education).
+- Mobile Meals of the Grand Strand - unresolved phone conflict (843-520-6109 / 843-999-2587 / 843-280-9066 / 571-239-2527), excluded.
+- Mt. Vernon Missionary Baptist (Nichols), Murrells Inlet entries grouped under Georgetown (Greater Gordon Inlet, Shepherd of the Sea, St. Michael Baptist), SOS Care Murrells Inlet - county placement not safely Horry, excluded.
+- The Compass Community - phone only, no usable location, excluded.
+- National hotlines in HGTC guide - none added. Lowcountry Food Bank Myrtle Beach warehouse, HGTC student pantry, Coastal Carolina University, Myrtle Beach VA Clinic, WEOC CSBG split, Beacon @ Lighthouse - left out to avoid padding/over-splitting, available if depth wanted.
+
+## Gaps
+- Clothing free-closet coverage thin (1 church listing + Fostering Hope + Goodwill store); North Strand Helping Hand clothing noted inside its food row.
+- Financial help beyond Salvation Army/United Way/WEOC is thin; no verified rent-deposit fund with current phone found.
+- Addiction rows HGTC-sourced only (plus existing Shoreline); no verified detox/residential details, costs left blank.
+- Rural west (Aynor/Galivants Ferry) and Loris medical/childcare thinner than Conway/Strand.
+- DV: existing Family Justice Center + Rape Crisis Center; no separate Horry DV shelter hotline verified beyond those.
+
+## Shared phones
+- (843) 488-0865: Coast RTA and Coast RTA Paratransit - distinct programs (fixed route vs certified paratransit), both on official Coast RTA site.
+- No new phone matches any phone in the full seed.
+
+## Existing-row conflicts (not edited; for main agent)
+- Churches Assisting People: existing has no street; HGTC gives 307 Wright Boulevard, Conway, SC 29526, same phone 843-488-2277.
+- Coastal Rescue Mission: existing 568 George Bishop Parkway; HGTC Loaves & Fishes 204 George Bishop Parkway; BHDD 2404 George Bishop Pkwy, Myrtle Beach 29579; same phone 843-448-1352. Flag address.
+- New Directions: existing 1005 Osceola St; HGTC 732 8th Avenue North, same main phone; New Directions for Women 843-232-7055 already inside existing row - not duplicated.
+- Family Justice Center: existing hotline 844-208-0161 kept; directories also show office 843-546-3926.
+- Horry County DSS existing row already covers Conway/Loris/Myrtle Beach/South Strand - not split.
+- SC Works Conway: existing source URL pointed to Trident page; 200-A Victory Lane / 843-234-9675 corroborated elsewhere.
+
+## Validation
+JSON parses; 65 rows; exactly the Roanoke 30-key set every row; categories/audiences valid per config.py; phones present; SC/Horry/verified/is_national=0/dates 2026-12-10; DV row blank address/city/ZIP hide_address=1; no forbidden federal-agency word; home health agencies do not use home_health_patients; no (name,phone,county) duplicates vs full seed ignoring state; no exact-name duplicates vs full seed (Shepherd's Table renamed "The Shepherd's Table of Conway" after a collision elsewhere); no internal duplicates; every source contains a real URL seen in tool results. No shared files edited, no commit.

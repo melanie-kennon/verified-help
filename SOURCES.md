@@ -2619,3 +2619,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Star Gospel Mission, Housing Authority of the City of Charleston, Housing Authority of North Charleston, Charleston Habitat for Humanity, Sea Island Habitat for Humanity, Landmarks for Families, The Navigation Center, VA Charleston Community Resource and Referral Center.
 - **transport:** CARTA Customer Service Center, CARTA Tel-A-Ride.
 - **utility_help:** Palmetto Community Action Partnership - LIHEAP, Charleston Water System Good Neighbor Program.
+
+
+## Dec 10, 2026 Horry (SC) deep pass (seed_new/horry-sc-deep.json, 65 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Access Favor, Coastal Recovery Center, Myrtle Beach Recovery.
+- **childcare:** Horry County First Steps, Longs Head Start Center, Green Sea Head Start Center, Waccamaw Head Start Center, Myrtle Beach Head Start.
+- **clothing:** First Methodist Church Myrtle Beach, Fostering Hope Inc., Palmetto Goodwill - North Myrtle Beach.
+- **domestic_violence:** Rape Crisis Center of Horry and Georgetown Counties.
+- **education:** Horry-Georgetown Technical College - Conway Campus, HCS Adult Education Program - Rivertown Complex, Horry County Memorial Library - Conway.
+- **financial_help:** The Salvation Army of Horry County, United Way of Horry County.
+- **food:** Buck Creek Baptist Church, Catholic Charities of Pee Dee - Our Lady's Pantry, Cedar Grove Baptist Church, Dogwood Hill Baptist Church, Father's Cup Overflow Ministries, Fellowship Food Bank, Green Sea Baptist Church, Hope's Kitchen, Project Restoring Hope, St. Paul Missionary Baptist Church, The Shepherd's Table of Conway, North Strand Helping Hand, South Strand Helping Hand.
+- **home_health:** Amedisys Home Health Care - Myrtle Beach, CenterWell Home Health - Myrtle Beach.
+- **jobs:** SC Vocational Rehabilitation Department - Conway, Palmetto Goodwill Career Opportunity Center - Carolina Forest, A Father's Place.
+- **legal_aid:** Fifteenth Circuit Public Defender - Horry County.
+- **medical:** Conway Health Department, Stephen's Crossroads Clinic, Little River Medical Center, Careteam Plus, Health Care Partners of South Carolina - Conway, Friendship Medical Clinic and Pharmacy, Conway Medical Center, Grand Strand Medical Center, McLeod Health Loris.
+- **mental_health:** Waccamaw Center for Mental Health - Conway Clinic, Waccamaw Center for Mental Health - South Strand Clinic, Coastal Samaritan Counseling Center, Lighthouse Behavioral Health.
+- **other:** Horry County Council on Aging, Waccamaw Area Agency on Aging, Horry County Disabilities and Special Needs, Horry County Veterans Affairs, Family Outreach of Horry County, Children's Recovery Center, South Carolina Commission for the Blind - Conway.
+- **shelter:** Sea Haven Youth Crisis Center, Housing Authority of Conway, Housing Authority of Myrtle Beach, Eastern Carolina Housing Organization, Habitat for Humanity of Horry County.
+- **transport:** Coast RTA, Coast RTA Paratransit.
+- **utility_help:** Waccamaw Economic Opportunity Council - LIHEAP, Waccamaw Economic Opportunity Council - Weatherization.
