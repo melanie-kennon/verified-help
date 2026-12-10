@@ -30,7 +30,7 @@ The gate has three parts, and all three must hold before an account can see a si
 
 An approved account that is not marked paid can log in, but it lands on a page saying its organization's subscription is not active. Search, browse, resource pages, and reports all stay closed to it. If a subscription lapses, Melanie marks the account unpaid and the directory closes again — the account keeps its approval, so it opens back up the moment she marks it paid.
 
-The public landing page has a **For organizations** section, and `/subscribe` explains what an organization gets (verified listings, full intake details, data checked every day) and how subscribing works. The price is **not set yet**: `config.py` holds `SUBSCRIPTION_PRICE_LABEL` and `STRIPE_PAYMENT_LINK`, both empty. Until Melanie sets them, the subscribe page shows no price and no payment button — it honestly says subscription setup is in progress and to contact her to subscribe. Nothing is faked. When she is ready to charge, she picks the price, creates a Stripe payment link, and puts both in `config.py`; the price and the subscribe button then appear on the page.
+The public landing page has a **For organizations** section, and `/subscribe` explains what an organization gets (verified listings, full intake details, data checked every day) and how subscribing works. The price is **$29/month per organization**, set in `config.py` as `SUBSCRIPTION_PRICE_LABEL`. **Major government agencies pay more** — custom pricing arranged with Melanie directly, and the subscribe page tells them to contact her for pricing. The Stripe payment link (`STRIPE_PAYMENT_LINK`) is still empty: until Melanie creates it, the subscribe page shows the price but no payment button — it honestly says subscription setup is in progress and to contact her to subscribe. Nothing is faked. When she creates the Stripe payment link and puts it in `config.py`, the subscribe button appears on the page.
 
 ## How it works
 
@@ -104,7 +104,7 @@ This repo is deploy-ready but **not deployed**. To go live:
 1. Create the Turso database and set `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` in the Render dashboard.
 2. Set `ADMIN_PASSWORD` and `SECRET_KEY` in the Render dashboard (both `sync: false` in `render.yaml`, so Render never overwrites them).
 3. Deploy the `verified-aid` service from `render.yaml` (free plan).
-4. To start charging: pick the subscription price, create a Stripe payment link, and set `SUBSCRIPTION_PRICE_LABEL` + `STRIPE_PAYMENT_LINK` in `config.py`, then redeploy. Until then the subscribe page says setup is in progress and organizations contact Melanie directly — see "Paid access" above.
+4. To start charging: the price is set ($29/month per organization — major government agencies are custom-priced). Create a Stripe payment link and set `STRIPE_PAYMENT_LINK` in `config.py`, then redeploy. Until then the subscribe page shows the price, says setup is in progress, and organizations contact Melanie directly — see "Paid access" above.
 
 ## Tests
 
@@ -116,7 +116,7 @@ python3 test_turso_path.py
 ## Files
 
 - `app.py` — the Flask app: pages, search, browse, reports, admin, robots/sitemap.
-- `config.py` — brand name, the 12 categories, the 50 states + DC, and the subscription settings (`SUBSCRIPTION_PRICE_LABEL`, `STRIPE_PAYMENT_LINK` — both empty until Melanie sets a price and creates the Stripe link).
+- `config.py` — brand name, the 12 categories, the 50 states + DC, and the subscription settings (`SUBSCRIPTION_PRICE_LABEL` is set to "$29/month per organization"; `STRIPE_PAYMENT_LINK` stays empty until Melanie creates the Stripe link).
 - `db.py` — database connection: Turso when `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` are set, local SQLite otherwise. Lazy — nothing connects at import time.
 - `seed.py` + `seed_resources.json` — the seed loader and the seed: 6 national lifelines + 1,049 local resources across NC, VA, SC, TN, and GA (see "Coverage" above). `SOURCES.md` lists every source family; `GAPS.md` lists what could not be verified yet. The loader is idempotent on name + phone + county, so a regional org keeps one row per county it serves.
 - `check_resources.py` — the daily checker.

@@ -706,8 +706,11 @@ check("how it works states the DV rule",
 # Melanie; an account sees the directory only when it is logged in
 # AND approved AND marked paid.
 
-# The public pages explain the paid model, honestly: no price and
-# no payment button until Melanie sets them in config.py.
+# The public pages explain the paid model. Melanie has set the
+# price — $29/month per organization — but not the Stripe link
+# yet, so the price shows while the page stays honest that
+# subscription setup is in progress: no payment button until the
+# link is set.
 r = client.get("/")
 check("landing page has a For organizations section",
       b"For organizations" in r.data)
@@ -717,29 +720,30 @@ r = client.get("/subscribe")
 check("subscribe page loads for the public", r.status_code == 200)
 check("subscribe page says what an organization gets",
       b"Full intake details" in r.data)
-check("subscribe page is honest while setup is in progress",
+check("subscribe page shows the price Melanie set",
+      b"$29/month per organization" in r.data)
+check("subscribe page offers custom pricing to major government agencies",
+      b"Major government agency? Contact Melanie for pricing." in r.data)
+check("subscribe page is honest while payment setup is in progress",
       b"Subscription setup is in progress" in r.data)
-check("subscribe page shows no price before one is set",
-      b"$" not in r.data)
 check("subscribe page shows no Stripe link before one is set",
       b"buy.stripe.com" not in r.data)
-check("no price or Stripe link is set in config yet",
-      appmod.config.SUBSCRIPTION_PRICE_LABEL == ""
+check("price is set in config and the Stripe link is not yet",
+      appmod.config.SUBSCRIPTION_PRICE_LABEL
+      == "$29/month per organization"
       and appmod.config.STRIPE_PAYMENT_LINK == "")
 
-# When Melanie sets a price label and a Stripe link, both appear.
-appmod.config.SUBSCRIPTION_PRICE_LABEL = "$25/month per organization"
+# When Melanie sets the Stripe link, the button appears too.
 appmod.config.STRIPE_PAYMENT_LINK = "https://buy.stripe.com/test-link"
 r = client.get("/subscribe")
-check("subscribe page shows the price Melanie set",
-      b"$25/month per organization" in r.data)
 check("subscribe page shows the Stripe button once the link is set",
       b"https://buy.stripe.com/test-link" in r.data)
-appmod.config.SUBSCRIPTION_PRICE_LABEL = ""
 appmod.config.STRIPE_PAYMENT_LINK = ""
+appmod.config.SUBSCRIPTION_PRICE_LABEL = ""
 r = client.get("/subscribe")
 check("subscribe page hides price and button again when unset",
       b"buy.stripe.com" not in r.data and b"$" not in r.data)
+appmod.config.SUBSCRIPTION_PRICE_LABEL = "$29/month per organization"
 
 # A second professional signs up and is approved — but not paid.
 r = client.post("/signup", data={

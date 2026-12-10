@@ -18,10 +18,10 @@ only when it is logged in AND approved by Melanie AND marked
 paid. An approved account whose organization has not paid sees
 a page saying the subscription is not active — never a
 resource. The owner marks accounts paid or unpaid in the admin
-page. No price is written anywhere in the code: the price label
-and the Stripe payment link live in config.py, empty until
-Melanie sets them, and the subscribe page shows neither until
-she does.
+page. The price is not hard-coded here: the price label
+($29/month per organization, set by Melanie) and the Stripe
+payment link live in config.py, and the subscribe page shows
+the price but no payment button until she sets the link.
 
 Safety rule, non-negotiable: domestic violence entries NEVER
 show a street address anywhere — not in lists, not on the detail
@@ -442,8 +442,10 @@ def index():
 @app.route("/subscribe")
 def subscribe():
     """Public page for organizations: what a subscription gets
-    them and how to start one. The price and the Stripe payment
-    button appear only when Melanie has set them in config.py —
+    them and how to start one. The price label comes from
+    config.py ($29/month per organization; major government
+    agencies are custom-priced). The Stripe payment button
+    appears only when Melanie has set the link in config.py —
     until then the page honestly says subscription setup is in
     progress and to contact her. No price is ever invented."""
     return render_template(

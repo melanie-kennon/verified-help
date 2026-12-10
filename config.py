@@ -68,12 +68,13 @@ STATES = {
 # account she has approved AND marked paid can see the directory.
 # There is no free access.
 #
-# No price is invented here. When Melanie sets the price, she
-# writes its label below (for example "$25/month per
-# organization") and creates the Stripe payment link herself; its
-# URL goes in STRIPE_PAYMENT_LINK. Until both are set, the
-# subscribe page shows no price and no payment button — it tells
-# organizations that subscription setup is in progress and to
-# contact Melanie to subscribe. Nothing is faked.
-SUBSCRIPTION_PRICE_LABEL = ""
+# Melanie has set the price: $29/month per organization. Major
+# government agencies pay more, at custom pricing arranged with
+# her directly — the subscribe page says so. She creates the
+# Stripe payment link herself; its URL goes in STRIPE_PAYMENT_LINK.
+# Until the link is set, the subscribe page shows the price but
+# no payment button — it tells organizations that subscription
+# setup is in progress and to contact Melanie to subscribe.
+# Nothing is faked.
+SUBSCRIPTION_PRICE_LABEL = "$29/month per organization"
 STRIPE_PAYMENT_LINK = ""
