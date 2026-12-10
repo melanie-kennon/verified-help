@@ -64,7 +64,9 @@ def _ensure_schema(db):
         " answers_24_7 TEXT, last_intake TEXT, after_hours_phone TEXT,"
         " same_day TEXT, barriers TEXT, referral_accepts TEXT,"
         " drop_off TEXT, referral_phone TEXT, check_method TEXT,"
-        " funding_status TEXT)")
+        " funding_status TEXT, season_dates TEXT,"
+        " temp_threshold TEXT, check_in_time TEXT,"
+        " pickup_points TEXT, season_status TEXT)")
     existing = {row[1] for row in db.execute(
         "PRAGMA table_info(resources)").fetchall()}
     for column in ("eligibility", "what_to_bring", "intake_how",

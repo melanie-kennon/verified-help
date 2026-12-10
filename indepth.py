@@ -24,6 +24,16 @@ contract:
 - ``funding_status``: optional plain text, dated in the text
   itself (e.g. "Rent funds open as of 2026-12-10, per website").
   It is never presented as a live balance.
+- Winter / warming fields, all optional plain text:
+  ``season_dates`` (e.g. "Dec 1, 2026 - Mar 31, 2027"),
+  ``temp_threshold`` (e.g. "Opens below 32F"), ``check_in_time``
+  (check-in window; ``last_intake`` still holds the last intake),
+  ``pickup_points`` (pickup points and transport, in the
+  organization's published words), and ``season_status`` (e.g.
+  "2026-27 confirmed" or "Last season - call to confirm"). A
+  winter listing is only ever called confirmed when
+  ``season_status`` plainly says so; anything else is labeled
+  call to confirm. Stale is never presented as current.
 
 Every field is optional and backward compatible: a listing that
 predates these fields reads as unknown / call to ask.
@@ -59,11 +69,16 @@ INDEPTH_FIELDS = [
     "answers_24_7", "last_intake", "after_hours_phone", "same_day",
     "barriers", "referral_accepts", "drop_off", "referral_phone",
     "check_method", "funding_status",
+    "season_dates", "temp_threshold", "check_in_time",
+    "pickup_points", "season_status",
 ]
+
+SEASON_FIELDS = ("season_dates", "temp_threshold", "check_in_time",
+                 "pickup_points", "season_status")
 
 YES_NO_FIELDS = ("answers_24_7", "same_day", "drop_off")
 TEXT_FIELDS = ("last_intake", "after_hours_phone", "referral_phone",
-               "funding_status")
+               "funding_status") + SEASON_FIELDS
 
 # Barrier key -> (plain question, filter label, value the filter
 # needs). Most filters need an explicit "yes". Two need an
@@ -219,6 +234,40 @@ def matches_barriers(resource, keys):
     known = barriers_of(resource)
     return all(key in BARRIERS
                and known.get(key) == BARRIERS[key][2] for key in keys)
+
+
+def season_confirmed(resource):
+    """True only when season_status plainly confirms this season.
+
+    "2026-27 confirmed" counts. "Last season - call to confirm",
+    "not confirmed", and a blank field never do.
+    """
+    text = str(field(resource, "season_status") or "").strip().lower()
+    if "confirmed" not in text:
+        return False
+    return not any(w in text for w in (
+        "last season", "not confirmed", "unconfirmed",
+        "previous", "call to confirm"))
+
+
+def season_label(resource):
+    """The winter honesty line, or "" with no season information.
+
+    Always ends in a call: even a confirmed winter shelter opens
+    on weather and capacity, and this site holds no live beds.
+    """
+    status = str(field(resource, "season_status") or "").strip()
+    if season_confirmed(resource):
+        return ("This season confirmed (%s) — still call to confirm "
+                "tonight." % status)
+    if status:
+        return ("Not confirmed for this season: %s — call to "
+                "confirm before sending anyone." % status)
+    if any(str(field(resource, f) or "").strip()
+           for f in SEASON_FIELDS):
+        return ("Season not confirmed on this listing — call to "
+                "confirm before sending anyone.")
+    return ""
 
 
 def trust_label(resource):

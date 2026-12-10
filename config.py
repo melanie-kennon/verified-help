@@ -84,6 +84,14 @@ HELP_TYPES = {
     "food_benefits": "SNAP / WIC / Food Benefits",
     "clothing": "Clothing",
     "emergency_shelter": "Emergency Shelter",
+    # Added Dec 10, 2026 (Melanie: "it is cold and getting
+    # colder"). Seasonal help is its own type so it can be found
+    # fast and labeled honestly: season dates, temperature rule,
+    # and whether this season is confirmed live on the listing
+    # (see indepth.py). A last-season listing is never shown as
+    # current.
+    "winter_shelter": "Winter / Cold-Weather Shelter",
+    "warming_station": "Warming Station / Center",
     "transitional_housing": "Transitional Housing",
     "permanent_affordable_housing": "Permanent / Affordable Housing",
     "rental_assistance": "Rental Assistance",

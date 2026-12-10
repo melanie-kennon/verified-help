@@ -132,6 +132,20 @@ def help_type_list(resource):
     """
     stored = valid_help_types(_field(resource, "help_types"))
     if stored:
+        # Winter shelter and warming station codes are newer than
+        # many stored tags. A stored row whose own words plainly
+        # say winter / warming / white flag / code blue gains
+        # those two codes on read, so cold-weather help is findable
+        # before any re-tag runs. No other stored tag is changed.
+        text = " ".join(str(_field(resource, f) or "") for f in
+                        ("name", "description", "eligibility")).lower()
+        if any(w in text for w in (
+                "winter", "warming", "white flag", "code blue",
+                "overflow", "cold", "hypothermia", "seasonal")):
+            extra = [c for c in derive_help_types(resource)
+                     if c in ("winter_shelter", "warming_station")]
+            if extra:
+                return _ordered(set(stored) | set(extra))
         return stored
     return derive_help_types(resource)
 
@@ -303,12 +317,31 @@ _RULES = {
     "emergency_shelter": (
         r"\bshelter\b",
         r"\bemergency\s+housing\b|\bcrisis\s+housing\b",
-        r"\bwarming\s+(?:center|station)\b|\bwhite\s+flag\b",
+        r"\bwhite\s+flag\b",
         r"\bovernight\s+(?:beds|stay|housing)\b|"
         r"\bcold[- ]weather\s+(?:beds|housing)\b",
         r"\bcoordinated\s+entry\b",
         r"\b(?:drop[- ]in|day|resource)\s+center\s+for\s+people\s+"
         r"experiencing\s+homelessness\b",
+    ),
+    "winter_shelter": (
+        r"\bwinter\s+(?:shelter|beds|housing|overflow|season)\b|"
+        r"\bcold[- ]weather\s+(?:shelter|beds|housing|overflow|"
+        r"program|plan)\b",
+        r"\bwhite\s+flag\b|\bcode\s+blue\b|"
+        r"\boverflow\s+(?:shelter|beds|housing)\b",
+        r"\bseasonal\s+(?:shelter|beds|housing|overflow)\b|"
+        r"\bhypothermia\s+(?:shelter|beds|housing|program|plan)\b",
+        r"\bshelter\b[^.;]{0,40}\b(?:below|under)\s+\d{2}\s*"
+        r"(?:degrees|f\b|°)",
+        r"\b(?:freezing|cold)\s+(?:nights?|weather)\b[^.;]{0,40}"
+        r"\b(?:shelter|beds|sleep)\b",
+    ),
+    "warming_station": (
+        r"\bwarming\s+(?:center|centre|station|room|site|shelter|"
+        r"space|bus)\b",
+        r"\bwarm[- ]up\s+(?:center|centre|station|room|site)\b|"
+        r"\bday\s+warming\b",
     ),
     "transitional_housing": (
         r"\btransitional\s+(?:housing|homes?|living|program|"
@@ -1012,6 +1045,7 @@ _CATEGORY_DEFAULTS = {
                  "permanent_affordable_housing", "rental_assistance",
                  "mortgage_assistance", "eviction_prevention",
                  "recovery_housing_support", "domestic_violence",
+                 "winter_shelter", "warming_station",
                  "home_repair_weatherization"}),
     "domestic_violence": ("domestic_violence", {"domestic_violence"}),
     "mental_health": ("mental_health", {"mental_health"}),
@@ -1140,6 +1174,8 @@ _SEARCH_RULES = {
     "food_benefits": r"\bsnap\b|\bwic\b|\bfood\s+stamps\b|\bebt\b",
     "clothing": r"\bcloth\w*\b|\bshoes\b|\bcoats?\b|\bthrift\b|\buniforms?\b",
     "emergency_shelter": r"\bshelter\b|\bhomeless\w*\b|\bnowhere\s+to\s+(?:sleep|stay|go)\b|\bplace\s+to\s+sleep\b|\bwarming\b",
+    "winter_shelter": r"\bwinter\s+shelter\b|\bwhite\s+flag\b|\bcode\s+blue\b|\bcold[- ]weather\b|\boverflow\b|\bhypothermia\b|\bseasonal\s+shelter\b|\bfreezing\b|\bcold\s+tonight\b",
+    "warming_station": r"\bwarming\b|\bwarm[- ]up\b|\bwhite\s+flag\b|\bcode\s+blue\b|\bget\s+warm\b|\bout\s+of\s+the\s+cold\b",
     "transitional_housing": r"\btransitional\b|\bbridge\s+housing\b",
     "permanent_affordable_housing": r"\baffordable\s+housing\b|\bpublic\s+housing\b|\bhousing\s+authority\b|\bsection\s+8\b|\bapartments?\b|\bpermanent\s+housing\b|\bsubsidized\b",
     "rental_assistance": r"\brent\w*\b|\bsecurity\s+deposit\b|\bdeposit\s+help\b|\bhousing\s+choice\b|\bsection\s+8\b",
@@ -1278,7 +1314,7 @@ def backfill_help_types(db, batch_size=1000):
             "WHERE help_types IS NULL OR help_types = '' "
             "LIMIT ?", (batch_size,)).fetchall()
         if not rows:
-            return updated
+            return updated + _retag_winter(db)
         by_tags = {}
         for row in rows:
             tags = ",".join(derive_help_types(row))
@@ -1293,3 +1329,38 @@ def backfill_help_types(db, batch_size=1000):
                     tuple([tags] + chunk))
         db.commit()
         updated += len(rows)
+
+
+def _retag_winter(db):
+    """Add the newer winter / warming codes to stored rows whose
+    own words plainly carry them. Only candidate rows are read,
+    only those two codes are ever added, and a second run changes
+    nothing."""
+    rows = db.execute(
+        "SELECT id, name, category, description, audience,"
+        " eligibility, help_types FROM resources"
+        " WHERE help_types IS NOT NULL AND help_types != ''"
+        " AND help_types NOT LIKE '%winter_shelter%'"
+        " AND (lower(COALESCE(name, '') || ' ' ||"
+        " COALESCE(description, '') || ' ' ||"
+        " COALESCE(eligibility, '')) LIKE '%winter%'"
+        " OR lower(COALESCE(name, '') || ' ' ||"
+        " COALESCE(description, '')) LIKE '%warming%'"
+        " OR lower(COALESCE(name, '') || ' ' ||"
+        " COALESCE(description, '')) LIKE '%white flag%'"
+        " OR lower(COALESCE(name, '') || ' ' ||"
+        " COALESCE(description, '')) LIKE '%code blue%'"
+        " OR lower(COALESCE(name, '') || ' ' ||"
+        " COALESCE(description, '')) LIKE '%overflow%'"
+        " OR lower(COALESCE(name, '') || ' ' ||"
+        " COALESCE(description, '')) LIKE '%cold%')").fetchall()
+    changed = 0
+    for row in rows:
+        tags = help_type_list(row)
+        if tags != valid_help_types(row["help_types"]):
+            db.execute("UPDATE resources SET help_types = ?"
+                       " WHERE id = ?", (",".join(tags), row["id"]))
+            changed += 1
+    if changed:
+        db.commit()
+    return changed
