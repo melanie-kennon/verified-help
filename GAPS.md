@@ -2133,3 +2133,90 @@ Closed: none verified permanently closed in this pass; no closed org seeded. HOP
 429: none.
 Existing-edit: none (0 Grayson VA seed rows).
 Validation: 50 rows, exact 30 fields matching manassas-park-va-deep.json, config category/audience codes valid, county/state/status/is_national/dates fixed, DV blank address/city/zip + hide_address 1, source URL on every row, no duplicate (name,phone,county) in file or seed_resources.json, seed Grayson VA = 0.
+
+## Alleghany (VA) deep pass (Dec 10, 2026) — 0 → 50 entries; what is still missing or flagged
+
+## Count / categories
+50 new rows in `seed_new/alleghany-va-deep.json` (0 existing VA rows; population given 15,223).
+food 6, clothing 3, shelter 3, domestic_violence 1, mental_health 2, addiction 2, medical 3,
+utility_help 2, childcare 3, education 7, legal_aid 2, transport 2, jobs 3, financial_help 2,
+home_health 3, other 6. All 16 categories covered.
+
+## Jurisdiction correction
+Covington is the independent city. Clifton Forge and Iron Gate are towns in Alleghany County
+(Local Office on Aging, RADAR, Victim/Witness program all state this) — the brief's "Clifton Forge
+independent city" is not correct. Covington-based rows say so plainly; regional rows (Roanoke,
+Lexington) state actual location and were included only where Alleghany County service is explicit.
+
+## Sources
+Virginia DSS local agency list; Live Well Alleghany Highlands guide (2023, program names only);
+VDH district directory and WIC page; AHCS site and 2026 PSH brochure; 211 Virginia; Safehome via
+211; AH Victim/Witness site; McAllister Memorial church site; Food-Banks.org (verified 2026-10-01);
+MGCC; Salvation Army; TAP and Give Local Alleghany Highlands; Virginia DHCD weatherization and
+crisis directories; Alleghany County housing page; Local Office on Aging; HCA Virginia;
+ConnectionsPlus; Virginia DOC District 40 directory; Senior Navigator (Blue Ridge Legal);
+Virginia Career Works; DARS (rehab + CIL list); Virginia DOE adult ed and VPI slots; DVS West
+Region; Library of Virginia; AH Regional Library; Cooperative Extension; Boys Home; DRPT RADAR
+plan. Every row's `source` carries the exact tool-returned URL.
+
+## Key facts
+- DSS 110 Rosedale Ave Ste B, Covington, current VDSS phone (540) 444-7100; split into main,
+  energy assistance, child care subsidy (distinct programs named in guide).
+- AHCS crisis (540) 965-6537, after 5 p.m. 1-800-446-0128; Guinan Center MH + SUD; PSH with
+  published eligibility; Lawler Children's Center and Infant & Toddler Connection in Clifton Forge.
+- Safehome Systems DV: 24h (540) 965-3237 / (877) 393-3672, address/city/zip blank, hide_address 1,
+  no location detail anywhere in JSON or these notes.
+- Food: COPE, Clifton Forge Area, South Covington Care, MGCC Gateway Market (enrolled students
+  only), WIC Clifton Forge, LOA Meals on Wheels.
+- TAP is designated community action agency for Alleghany; DHCD weatherization provider
+  (540) 283-4899 (no address published, left blank); county page IPR contact (540) 977-8209.
+- Coordinated entry is Roanoke Central Intake (540) 853-1163 per DHCD.
+- LOA main office Roanoke, Alleghany Highlands line (540) 962-0465; Meals + Vital Transportation.
+- RADAR Mountain Express deviated fixed route in-county/Covington/Clifton Forge/Iron Gate.
+
+## Gaps
+- No verified year-round general homeless shelter in Alleghany County (Safehome is DV-specific,
+  AHCS PSH restricted, Roanoke Central Intake regional).
+- No verified FQHC or free clinic in-county.
+- County Emergency Home Repair currently has no provider (county page) — excluded as active.
+- TAP Head Start current service list excludes Alleghany/Covington despite older local sites — not listed.
+- TAP Second Chances Clothing Closet removed on audit: only 2020-21 TAP material found, no current confirmation.
+- Guide-only leads not currently confirmed and left out: First Assembly Clifton Forge pantry,
+  HOPE clothing closet, Eastern Alleghany Christian Ministerial Association, Good News heat/wood,
+  Highlands Christmas Mother intake details, AHCS New Beginnings transitional housing intake,
+  Edgemont Nursery (weak source), YMCA specific assistance, subsidized apartment complexes.
+- Childcare thin beyond DSS subsidy, VPI, early intervention.
+
+## Conflicts
+- DSS phone: current VDSS (540) 444-7100 used vs older (540) 965-1780.
+- Clifton Forge health dept: VDH directory (540) 862-4131; WIC appointments (540) 962-2173 — kept separate.
+- AHCS Clifton Forge: 534 Church St (2023 guide) vs 543 Church St (current 211 program rows, used).
+- Clifton Forge pantry hours conflict across guide/place/Food-Banks — hours omitted, call first.
+- South Covington pantry phone: church/guide (540) 962-6377 used vs place result alternate.
+- Boys Home ages: primary 6-17 used vs 211 6-18.
+- Covington Redevelopment & Housing Authority county access conflicts; current 211 appears
+  city-only — excluded.
+- Recover Virginia: DOC directory gives address/hours, no phone in that source — phone left blank
+  rather than carrying the 2023 guide number unverified.
+
+## Closed / excluded
+- Carilion Clinic Family Medicine–Clifton Forge: permanently closed per place result.
+- Emergency Home Repair (no provider), TAP Head Start local (see gaps), Covington housing authority
+  (conflict), Disability Services of the Highlands (private claims, weak source).
+
+## 429s
+None.
+
+## Existing-row edits
+None (0 VA rows; NC rows untouched).
+
+## Duplicate-key collisions
+Checked all 50 (name, phone, county) keys against full seed (10,046 rows at validation, including
+48 Alleghany NC rows): zero collisions, zero name overlaps with Alleghany NC, zero internal duplicates.
+
+## Validation
+Valid JSON; exactly 30 fields/row matching manassas-park-va-deep.json field set; county Alleghany,
+state VA, dates 2026-12-10, status verified, is_national 0; category/audience codes from config.py;
+intake_how phone/walk_in only; every source has name + exact URL; DV address/city/zip blank and
+hide_address 1; cost/documents/waitlist/languages/accessibility/service_zips left blank throughout
+(none published in sources used); hours/eligibility only where published.

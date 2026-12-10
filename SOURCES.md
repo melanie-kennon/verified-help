@@ -1488,3 +1488,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Grayson County Department of Social Services, Rooftop of Virginia CAP - Community and Family Support Services, Rooftop of Virginia CAP - Volunteer Income Tax Assistance (VITA).
 - **home_health:** District Three Senior Services - Homemaker Services, Mountain Valley Hospice - Galax Office.
 - **other:** District Three Senior Services - Care Management, Appalachian Independence Center, Virginia Department of Veterans Services - Wytheville Benefits Office.
+
+## Dec 10, 2026 Alleghany (VA) deep pass (seed_new/alleghany-va-deep.json, 50 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Clifton Forge Clinic, COPE Food Pantry - McAllister Memorial Presbyterian Church, Clifton Forge Area Food Pantry, South Covington Care Pantry, Mountain Gateway Community College Gateway Market, Local Office on Aging - Meals on Wheels Alleghany County.
+- **clothing:** McAllister Memorial Presbyterian Church Clothes Closet, Salvation Army Covington - Clothing, Salvation Army Covington Thrift Store.
+- **shelter:** Alleghany Highlands Community Services - Permanent Supportive Housing, TAP Indoor Plumbing and Rehabilitation Loan Program, Roanoke Central Intake - Coordinated Entry.
+- **domestic_violence:** Safehome Systems.
+- **mental_health:** Alleghany Highlands Community Services - Crisis Intervention, Alleghany Highlands Community Services Guinan Center - Mental Health.
+- **addiction:** Alleghany Highlands Community Services Guinan Center - Substance Use Treatment, Recover Virginia.
+- **medical:** Alleghany/Covington Health Department, Clifton Forge Health Department, LewisGale Hospital Alleghany.
+- **utility_help:** Alleghany-Covington Department of Social Services - Energy Assistance, TAP Weatherization Assistance Program.
+- **childcare:** Alleghany-Covington Department of Social Services - Child Care Subsidy, Infant & Toddler Connection of the Alleghany Highlands, Alleghany Highlands Public Schools - Virginia Preschool Initiative.
+- **education:** Roanoke Valley-Alleghany Adult Education, Alleghany Highlands Public Schools, Jackson River Technical Center, Mountain Gateway Community College, Alleghany Highlands Regional Library, Clifton Forge Public Library, Boys Home of Virginia.
+- **legal_aid:** Alleghany Highlands Victim/Witness Assistance Program, Blue Ridge Legal Services - Lexington Office.
+- **transport:** Local Office on Aging - Vital Transportation, RADAR Mountain Express.
+- **jobs:** Virginia Career Works Covington Center, Virginia DARS Division of Rehabilitative Services - Roanoke, Goodwill Industries of the Valleys - Employee Development and Training.
+- **financial_help:** Alleghany-Covington Department of Social Services, Total Action for Progress - TAP Covington.
+- **home_health:** ConnectionsPlus Healthcare + Hospice - Clifton Forge, ConnectionsPlus Advanced Illness Care, AmeriCare Plus - Alleghany.
+- **other:** Hazel E. Lawler Children's Center, Salvation Army Covington - Angel Tree Holiday Assistance, Local Office on Aging - Alleghany Highlands, Virginia Veteran and Family Support - West Region, Blue Ridge Independent Living Center, Virginia Cooperative Extension - Alleghany County.
