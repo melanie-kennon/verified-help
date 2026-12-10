@@ -23,6 +23,7 @@
   {% elif resource.category == 'domestic_violence' %}
   <li>No street address is shown for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.</li>
   {% endif %}
+  {% if resource.service_zips %}<li>ZIP codes served (from the organization's published service area): {{ resource.service_zips }}</li>{% endif %}
   {% if resource.hours %}<li>Hours: {{ resource.hours }}</li>{% endif %}
   {% if resource.verified_on %}<li>Verified on: {{ resource.verified_on }}</li>{% endif %}
   {% if resource.last_checked %}<li>Last checked: {{ resource.last_checked }}</li>{% endif %}

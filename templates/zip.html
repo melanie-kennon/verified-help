@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Help for ZIP {{ zip_code }} — Verified Aid{% endblock %}
+{% block content %}
+<h1>Help for ZIP {{ zip_code }}</h1>
+<p>Every listing that serves this ZIP code, in order: first the listings that serve this ZIP itself, then the rest of the county, then help lines that work anywhere. A listing only claims a ZIP when its own published source states it.</p>
+{% if total %}
+  <p>{{ total }} {{ 'listing' if total == 1 else 'listings' }}.</p>
+  {% if serves %}
+  <h2 class="mt-4">Serves ZIP {{ zip_code }}</h2>
+  {% for r in serves %}
+    {% include "_resource_card.html" %}
+  {% endfor %}
+  {% endif %}
+  {% if area %}
+  <h2 class="mt-4">{{ middle_label }}</h2>
+  {% for r in area %}
+    {% include "_resource_card.html" %}
+  {% endfor %}
+  {% endif %}
+  {% if national %}
+  <h2 class="mt-4">Nationwide</h2>
+  {% for r in national %}
+    {% include "_resource_card.html" %}
+  {% endfor %}
+  {% endif %}
+{% else %}
+  <p>No listings matched this ZIP yet. Try a wider search, or call <a href="tel:211">211</a> — they can help you find local services.</p>
+{% endif %}
+<p><a href="{{ url_for('index') }}">Back to search</a></p>
+{% endblock %}

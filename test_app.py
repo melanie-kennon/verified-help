@@ -299,6 +299,100 @@ check("patient resources filter by state",
       b"Georgia Healthcare Facility Regulation" in r.data
       and b"NC DHSR Complaint Intake" not in r.data)
 
+# --- ZIP-first search: word matching + ranked ZIP tiers ---------------------
+# Melanie's own test (Dec 9, 2026) typed a whole sentence, a state,
+# a High Point ZIP and an audience, and got "No listings matched"
+# even though Guilford County has food and shelter listings. These
+# checks pin the fixed behavior. Two test listings stand in for the
+# High Point layer: one whose own ZIP is 27262, and a regional one
+# that serves 27262/27263 from a different office ZIP.
+
+with appmod.app.app_context():
+    db = appmod.get_db()
+    for name, zipc, szips, aud in (
+            ("High Point Test Pantry", "27262", "", "women_children"),
+            ("Regional Test Agency", "27401", "27262 27263", "everyone")):
+        db.execute(
+            "INSERT INTO resources (name, category, description, phone,"
+            " website, address, city, county, state, zip, hours,"
+            " verified_on, last_checked, status, source, is_national,"
+            " hide_address, audience, service_zips) VALUES (?, 'food',"
+            " 'Test listing for ZIP search.', '336-555-0111', '', '',"
+            " 'High Point', 'Guilford', 'NC', ?, '', '2026-12-09',"
+            " '2026-12-09', 'verified', 'test', 0, 0, ?, ?)",
+            (name, zipc, aud, szips))
+    db.commit()
+
+check("query tokenizer drops filler words",
+      appmod.query_tokens("food and shelter for women")
+      == ["food", "shelter", "women"])
+check("query tokenizer keeps a plain word",
+      appmod.query_tokens("food") == ["food"])
+
+r = client.get("/search", query_string={
+    "q": "food and shelter for women", "state": "NC", "zip": "27262",
+    "audience": "women_children"})
+check("Melanie's sentence search loads", r.status_code == 200)
+check("Melanie's sentence search is not empty",
+      b"No listings matched" not in r.data)
+check("sentence search finds the ZIP's own listing",
+      b"High Point Test Pantry" in r.data)
+check("sentence search labels the ZIP tier",
+      b"Serves ZIP 27262" in r.data)
+check("sentence search finds the county food listing",
+      b"Greensboro Urban Ministry - Food Pantry" in r.data)
+check("sentence search labels the county tier",
+      b"Guilford County" in r.data)
+check("ZIP tier ranks ahead of county tier",
+      r.data.find(b"High Point Test Pantry")
+      < r.data.find(b"Greensboro Urban Ministry - Food Pantry"))
+
+r = client.get("/search", query_string={
+    "q": "food", "state": "NC", "zip": "27288"})
+check("one-word search with a ZIP loads", r.status_code == 200)
+check("one-word ZIP search finds the Eden pantry",
+      b"Eden Food Pantry" in r.data)
+check("one-word ZIP search labels the served ZIP",
+      b"Serves ZIP 27288" in r.data)
+
+r = client.get("/search", query_string={"zip": "27263"})
+check("a served ZIP finds the regional listing",
+      b"Regional Test Agency" in r.data
+      and b"Serves ZIP 27263" in r.data)
+
+r = client.get("/search", query_string={
+    "category": "home_health", "zip": "31705"})
+check("seeded service_zips are searchable",
+      b"Phoebe Home Health" in r.data
+      and b"Serves ZIP 31705" in r.data)
+
+r = client.get("/search", query_string={
+    "q": "National Domestic Violence Hotline"})
+check("exact-phrase search still finds the hotline",
+      b"National Domestic Violence Hotline" in r.data)
+
+r = client.get("/zip/27262")
+check("browse-by-ZIP page loads", r.status_code == 200)
+check("browse-by-ZIP shows the served-ZIP group",
+      b"Serves ZIP 27262" in r.data
+      and b"High Point Test Pantry" in r.data)
+check("browse-by-ZIP shows the county group",
+      b"Guilford County" in r.data
+      and b"Greensboro Urban Ministry - Food Pantry" in r.data)
+check("browse-by-ZIP shows the nationwide group",
+      b"Nationwide" in r.data and b"988 Suicide" in r.data)
+
+r = client.get("/zip", query_string={"zip": "27262"})
+check("ZIP entry point redirects to the ZIP page",
+      r.status_code == 302 and "/zip/27262" in r.headers["Location"])
+r = client.get("/zip/123")
+check("a malformed ZIP is 404", r.status_code == 404)
+
+r = client.get("/zip/27299")
+check("unknown ZIP falls back to the ZIP area",
+      r.status_code == 200 and b"Same ZIP area (272xx)" in r.data
+      and b"Eden Food Pantry" in r.data)
+
 # --- browse by state -> county -> city --------------------------------------
 
 r = client.get("/browse")

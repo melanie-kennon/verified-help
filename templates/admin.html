@@ -116,13 +116,14 @@
 
 <h2>All listings</h2>
 <table class="table">
-  <thead><tr><th>Name</th><th>Kind</th><th>Place</th><th>Status</th><th>Last checked</th><th></th></tr></thead>
+  <thead><tr><th>Name</th><th>Kind</th><th>Place</th><th>Service ZIPs</th><th>Status</th><th>Last checked</th><th></th></tr></thead>
   <tbody>
     {% for r in resources %}
     <tr>
       <td><a href="{{ url_for('resource_detail', resource_id=r.id) }}">{{ r.name }}</a></td>
       <td>{{ category_name(r.category) }}</td>
       <td>{{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}{% if r.is_national %} (Nationwide){% endif %}</td>
+      <td>{{ r.service_zips or "" }}</td>
       <td>{{ r.status }}</td>
       <td>{{ r.last_checked or "" }}</td>
       <td>

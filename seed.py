@@ -36,6 +36,7 @@ RESOURCE_FIELDS = [
     "last_checked", "status", "source", "is_national", "hide_address",
     "eligibility", "what_to_bring", "intake_how", "intake_hours",
     "cost", "waitlist", "languages", "accessibility", "audience",
+    "service_zips",
 ]
 
 
@@ -57,12 +58,13 @@ def _ensure_schema(db):
         " eligibility TEXT, what_to_bring TEXT, intake_how TEXT,"
         " intake_hours TEXT, cost TEXT, waitlist TEXT, languages TEXT,"
         " accessibility TEXT, consecutive_failures INTEGER DEFAULT 0,"
-        " audience TEXT)")
+        " audience TEXT, service_zips TEXT)")
     existing = {row[1] for row in db.execute(
         "PRAGMA table_info(resources)").fetchall()}
     for column in ("eligibility", "what_to_bring", "intake_how",
                    "intake_hours", "cost", "waitlist", "languages",
-                   "accessibility", "consecutive_failures", "audience"):
+                   "accessibility", "consecutive_failures", "audience",
+                   "service_zips"):
         if column not in existing:
             if column == "consecutive_failures":
                 db.execute("ALTER TABLE resources ADD COLUMN %s"

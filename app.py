@@ -47,6 +47,7 @@ Run it locally with:  python3 app.py
 import datetime
 import hmac
 import os
+import re
 from functools import wraps
 
 from flask import (
@@ -200,7 +201,8 @@ def init_db():
             languages TEXT,
             accessibility TEXT,
             consecutive_failures INTEGER DEFAULT 0,
-            audience TEXT
+            audience TEXT,
+            service_zips TEXT
         );
         CREATE TABLE IF NOT EXISTS reports (
             id INTEGER PRIMARY KEY,
@@ -257,7 +259,8 @@ def init_db():
         "PRAGMA table_info(resources)").fetchall()}
     for column in ("eligibility", "what_to_bring", "intake_how",
                    "intake_hours", "cost", "waitlist", "languages",
-                   "accessibility", "consecutive_failures", "audience"):
+                   "accessibility", "consecutive_failures", "audience",
+                   "service_zips"):
         if column not in existing:
             if column == "consecutive_failures":
                 db.execute("ALTER TABLE resources ADD COLUMN %s"
@@ -343,6 +346,133 @@ def place_label(resource):
     parts = [p for p in (resource["city"], resource["county"],
                          resource["state"]) if p]
     return ", ".join(parts) if parts else "Nationwide"
+
+
+# ---------------------------------------------------------------------------
+# Search: natural-language words and ZIP-first tiers
+# ---------------------------------------------------------------------------
+# A professional types the way a person talks: "food and shelter
+# for women". The old search matched that whole sentence as one
+# LIKE phrase and found nothing. Now the words are matched one by
+# one (filler words dropped), and listings matching more words —
+# especially in their category — rank first.
+#
+# ZIP codes are places, not exact matches: each ZIP has different
+# services available. A ZIP search ranks (1) listings that serve
+# that ZIP (their own ZIP, or their published service-area ZIPs),
+# (2) listings in the ZIP's county, (3) national listings. The
+# county is resolved from the listings' own zip+county data; when
+# no listing carries the ZIP, the fallback is the same first-3-
+# digits ZIP area. A listing only ever claims a ZIP its own
+# published source states — service_zips is never guessed.
+
+STOPWORDS = {
+    "for", "and", "the", "a", "an", "in", "near", "me", "help",
+    "please", "with", "of", "to", "my", "i", "need", "needs",
+    "looking", "find", "get", "some", "any", "or", "at", "on",
+    "by", "from", "that", "this", "it", "its", "is", "are", "was",
+    "be", "can", "could", "do", "does", "have", "has", "will",
+    "would", "should", "about", "what", "where", "when", "who",
+    "how", "all", "more", "most", "other", "than", "then", "so",
+    "if", "but", "not", "no", "yes", "you", "your", "we", "they",
+    "them", "their", "our", "us", "am", "were", "been", "into",
+    "over", "under", "after", "before", "during", "through",
+    "out", "up", "down", "off", "again", "once", "here", "there",
+}
+
+
+def query_tokens(q):
+    """The meaningful words in a free-text search, in order."""
+    tokens = []
+    for word in re.findall(r"[a-z0-9]+", (q or "").lower()):
+        if word in STOPWORDS:
+            continue
+        if len(word) < 2 and not word.isdigit():
+            continue
+        if word not in tokens:
+            tokens.append(word)
+    return tokens
+
+
+def service_zips_list(resource):
+    """The ZIP codes a listing's own source says it serves."""
+    try:
+        raw = resource["service_zips"] or ""
+    except (IndexError, KeyError):
+        raw = ""
+    return [z for z in re.split(r"[\s,]+", str(raw).strip()) if z]
+
+
+def text_score(resource, tokens, phrase):
+    """How well a listing matches the search words.
+
+    Category match counts most (the word "food" should find food
+    listings first), then the name, then description and place.
+    An exact-phrase match gets a bonus, so a search that used to
+    work as a phrase still lands on top.
+    """
+    name = (resource["name"] or "").lower()
+    desc = (resource["description"] or "").lower()
+    cat_code = (resource["category"] or "").lower()
+    cat_name = CATEGORIES.get(resource["category"], "").lower()
+    place = " ".join(p for p in (resource["city"], resource["county"],
+                                 resource["state"]) if p).lower()
+    score = 0
+    for token in tokens:
+        forms = {token}
+        if token.endswith("s") and len(token) > 3:
+            forms.add(token[:-1])
+        if any(f == cat_code or f in cat_name for f in forms):
+            score += 3
+        if any(f in name for f in forms):
+            score += 2
+        if any(f in desc for f in forms):
+            score += 1
+        if any(f in place for f in forms):
+            score += 1
+    if phrase and len(phrase) > 3 and (phrase in name or phrase in desc):
+        score += 5
+    return score
+
+
+def resolve_zip_places(db, zip_code):
+    """The (county, state) pairs that use a ZIP code, resolved
+    from the listings' own zip + county data."""
+    rows = db.execute(
+        "SELECT DISTINCT county, state FROM resources"
+        " WHERE zip = ? AND county IS NOT NULL AND county != ''",
+        (zip_code,)).fetchall()
+    return {(r["county"], r["state"]) for r in rows}
+
+
+def zip_tier(resource, zip_code, places):
+    """Rank a listing for a ZIP search: (tier, plain-words label),
+    or None when the listing does not belong in this ZIP's results.
+
+    Tier 0: the listing serves this ZIP (its own ZIP, or the ZIP
+    is in its published service-area ZIPs). Tier 1: the listing is
+    in the ZIP's county — or, when the ZIP is not in the data at
+    all, in the same first-3-digits ZIP area. Tier 2: national.
+    """
+    zips = service_zips_list(resource)
+    if (resource["zip"] or "") == zip_code or zip_code in zips:
+        return (0, "Serves ZIP " + zip_code)
+    if places and (resource["county"], resource["state"]) in places:
+        county = resource["county"] or ""
+        if resource["state"] == "VA" or county.endswith("County"):
+            label = county
+        else:
+            label = county + " County"
+        return (1, label)
+    if resource["is_national"]:
+        return (2, "Nationwide")
+    if not places:
+        prefix = zip_code[:3]
+        own = resource["zip"] or ""
+        if own.startswith(prefix) or any(
+                z.startswith(prefix) for z in zips):
+            return (1, "Same ZIP area (" + prefix + "xx)")
+    return None
 
 
 # ---------------------------------------------------------------------------
@@ -482,12 +612,6 @@ def search():
     audience = (request.args.get("audience") or "").strip()
     where = [public_where()]
     params = []
-    if q:
-        where.append(
-            "(name LIKE ? OR description LIKE ? OR city LIKE ?"
-            " OR county LIKE ? OR state LIKE ?)")
-        like = "%" + q + "%"
-        params.extend([like, like, like, like, like])
     if state:
         # National lifelines work everywhere, so they stay in.
         where.append("(state = ? OR is_national = 1)")
@@ -498,7 +622,9 @@ def search():
     if city:
         where.append("(city LIKE ? OR is_national = 1)")
         params.append("%" + city + "%")
-    if zip_code:
+    zip_is_place = len(zip_code) == 5 and zip_code.isdigit()
+    if zip_code and not zip_is_place:
+        # Not a full ZIP: keep the old exact-match behavior.
         where.append("(zip = ? OR is_national = 1)")
         params.append(zip_code)
     if category and category in CATEGORIES:
@@ -516,10 +642,85 @@ def search():
                 or "everyone" in audience_list(r)]
     else:
         audience = ""
+    # Natural-language words: match word by word, best first.
+    tokens = query_tokens(q)
+    scores = {}
+    if tokens:
+        phrase = " ".join(q.lower().split())
+        kept = []
+        for r in rows:
+            s = text_score(r, tokens, phrase)
+            if s > 0:
+                scores[r["id"]] = s
+                kept.append(r)
+        rows = kept
+    # ZIP-first tiers: serves-this-ZIP, then the ZIP's county,
+    # then national listings. Each card shows its tier in words.
+    tier_labels = {}
+    if zip_is_place:
+        places = resolve_zip_places(db, zip_code)
+        tiered = []
+        for r in rows:
+            tier = zip_tier(r, zip_code, places)
+            if tier is not None:
+                tier_labels[r["id"]] = tier[1]
+                tiered.append((tier[0], r))
+        tiered.sort(key=lambda item: (
+            item[0], -scores.get(item[1]["id"], 0),
+            (item[1]["name"] or "").lower()))
+        rows = [r for _tier, r in tiered]
+    elif tokens:
+        rows = sorted(rows, key=lambda r: (
+            -scores.get(r["id"], 0), 0 if r["is_national"] else 1,
+            r["state"] or "", r["county"] or "", r["city"] or "",
+            (r["name"] or "").lower()))
     return render_template(
         "search.html", results=rows, q=q, state=state, county=county,
         city=city, zip_code=zip_code, category=category,
-        audience=audience)
+        audience=audience, tier_labels=tier_labels)
+
+
+@app.route("/zip")
+@approved_professional_required
+def browse_zip():
+    """Entry point for the browse-by-ZIP form: /zip?zip=27262."""
+    zip_code = (request.args.get("zip") or "").strip()
+    if len(zip_code) == 5 and zip_code.isdigit():
+        return redirect(url_for("browse_zip_code", zip_code=zip_code))
+    return redirect(url_for("index"))
+
+
+@app.route("/zip/<zip_code>")
+@approved_professional_required
+def browse_zip_code(zip_code):
+    """Everything available for one ZIP code, in ranked tiers:
+    listings that serve the ZIP, then the ZIP's county, then
+    national listings."""
+    if not (len(zip_code) == 5 and zip_code.isdigit()):
+        return render_template("404.html"), 404
+    db = get_db()
+    rows = db.execute(
+        "SELECT * FROM resources WHERE " + public_where()
+        + " ORDER BY state, county, city, name").fetchall()
+    places = resolve_zip_places(db, zip_code)
+    tier_labels = {}
+    groups = {0: [], 1: [], 2: []}
+    for r in rows:
+        tier = zip_tier(r, zip_code, places)
+        if tier is not None:
+            tier_labels[r["id"]] = tier[1]
+            groups[tier[0]].append(r)
+    if places:
+        middle_label = ", ".join(sorted(
+            {label for label in tier_labels.values()
+             if label not in ("Serves ZIP " + zip_code, "Nationwide")}))
+    else:
+        middle_label = "Same ZIP area (" + zip_code[:3] + "xx)"
+    return render_template(
+        "zip.html", zip_code=zip_code, serves=groups[0],
+        area=groups[1], national=groups[2], tier_labels=tier_labels,
+        middle_label=middle_label,
+        total=sum(len(v) for v in groups.values()))
 
 
 @app.route("/browse")
