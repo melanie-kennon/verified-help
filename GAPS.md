@@ -55,7 +55,7 @@ Every category now has verified entries, but several are thin and uneven by stat
 
 ## Other states — partial coverage (after the Dec 9, 2026 expansion)
 
-- **Virginia: 5,873 entries, 124 of 133 counties + independent cities** (after wave 18, Dec 10, 2026 — Sussex, Middlesex, Essex, Cumberland, Richmond County, Mathews, Franklin city, Rappahannock, Lexington, Charles City, Galax and Buena Vista deep-passed). Still not covered: 9 jurisdictions — Bath, Bland, Craig, Highland, King and Queen, Surry, Covington city, Emporia city and Norton city.
+- **Virginia: 6,281 entries, 133 of 133 counties + independent cities** (after wave 19, Dec 10, 2026 — Bath, Bland, Craig, Highland, King and Queen, Surry, Covington city, Emporia city and Norton city deep-passed). Coverage is complete, but 15 jurisdictions remain below 40 entries/Forsyth depth: Albemarle 3, Charlottesville 3, Henry 3, Portsmouth 3, Arlington 4, Hampton 4, Norfolk 4, Virginia Beach 4, Henrico 5, Lynchburg 5, Richmond 5, Fairfax 7, Loudoun 8, Alexandria 9, Roanoke 9.
 - **South Carolina: 122 entries, 29 of 46 counties.** 17 counties have no standalone entry. No verified clothing, childcare, or transport entry in SC yet.
 - **Tennessee: 127 entries, 24 of 95 counties.** 71 counties not covered. Only 1 addiction entry, 1 jobs entry, 1 clothing entry, and no transport entry.
 - **Georgia: 106 entries, 21 of 159 counties.** 138 counties uncovered. No verified addiction, childcare, or transport entry in GA yet.
