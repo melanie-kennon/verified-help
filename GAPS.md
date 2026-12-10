@@ -4467,3 +4467,41 @@ No in-county general shelter, hospital, public transit, housing authority/afford
 
 ## Validation
 Script-validated 2026-12-10: JSON parses, 13 rows, exact 30 schema keys + help_types, valid categories/audiences/help_types, formatted phones present in intake_process, source "Name - URL", no DV row, home-health audience seniors,adults,disabled, dates 2026-12-10/status verified/is_national 0, no (name,phone,county) duplicates vs seed or within file. Errors: none.
+
+
+## King and Queen (VA) second deep pass (Dec 10, 2026, wave 23) — 41 → 57 entries; what is still missing or flagged
+
+# King and Queen County, VA — Wave 23 second deeper pass (2026-12-10)
+
+## New count
+16 new verified rows in `king-and-queen-va-wave23.json` (existing 41 inspected in full; GAPS.md King and Queen section read). No padding: most are distinct named programs the first pass's general rows did not make findable (Bay Aging Meals on Wheels / Caregiver Support / Veteran Directed Care / VICAP / Weatherization, EnergyShare, pet pantry, AARP tax), plus genuinely missed orgs (Broadus Hebron food+furniture+firewood, VOA SSVF, VDVS Richmond VAMC office, county Emergency Management, DMV Hayes, MidPenRideShare at HUB33 Mattaponi, Extension 4-H, Hospice of Virginia).
+
+## Geography checked
+No incorporated towns. King and Queen Court House, St. Stephens Church, Mattaponi, Shanghai, Walkerton, Newtown, Cumnor, Plain View, Shacklefords, Bruington, Stevensville, Truhart, Indian Neck, Mascot, Little Plymouth, Gressitt, Salvia, Snow Hill, Cologne, Daisy, Owenton and other unincorporated communities; West Point treated as King William (nothing seeded on a West Point address without explicit King & Queen service — none qualified). In-county finds are sparse by reality: library/courthouse cluster, Mattaponi HUB33, emergency shelter sites (Gressitt, Walkerton, Newtown Rd).
+
+## 58-type checklist
+Found in new+existing (source-supported): food_pantry_groceries, hot_meals (new Meals on Wheels), food_benefits, clothing, permanent/affordable housing only via housing-crisis coordination (no in-county complex verified), rental_assistance (existing Thrive emergency assistance), mortgage_assistance (Thrive), eviction_prevention (new SSVF, veterans), power_bill_help, gas_heating_cooling_help, emergency_financial_help, public_benefits, veterans_services (new x3), seniors_aging, disability, medical, dental (CornerStone/GMCC), vision (CornerStone), pharmacy (CornerStone/GMCC), pregnancy_maternal (WIC/health dept family planning), home_health, hospice (new), mental_health, crisis_suicide, addiction_treatment (COPE line only), domestic_violence, sexual_assault, legal_aid, childcare, education_ged, job_training, employment, transportation, furniture_household_goods (new Broadus; Lily Field household items existing), hygiene (Little Free Pantry hygiene products), home_repair_weatherization, id_documents (new DMV), tax_help (new seasonal AARP), youth_services (new 4-H), family_support_case_management, disaster_relief (new county EM), pet_help (new pantry), support_groups (new caregiver; Avalon existing), information_referral (Bay Aging intake).
+No verified provider found: emergency_shelter (year-round general; disaster-only shelters + DV only), transitional_housing, water_sewer_bill_help (no county public-water assistance verified), phone_internet_help, detox, recovery_housing_support, human_trafficking (local), diapers_baby_supplies, car_repair, reentry (VADOC District 5 probation office Gloucester (804) 695-1693 serves county but is supervision, not a public reentry service — not seeded), immigrant_refugee_services, holiday_school_supplies (see Salvation Army below), burial_funeral_help, other_help (not needed).
+
+## Veterans / rental / power
+- Veterans: NO in-county VFW/American Legion post with public phone verified. New: VDVS Richmond VAMC office (official service area includes King and Queen, (804) 675-6546), VOA Chesapeake SSVF (explicit King & Queen, (703) 341-5077 — note a secondary directory gave (571) 765-1075 FY2026 SSVF intake; org's own published number used), Bay Aging Veteran Directed Care (804) 286-9543.
+- Rental: existing Thrive emergency assistance (rent/utilities/mortgage) + Bay Aging Housing Crisis remain the general routes; SSVF adds veterans housing stability (rental_assistance tag deliberately NOT used — org page does not promise rent payments). Bay Aging HCV/Section 8 list reported closed on secondary site, no official current intake page verified — not seeded. Salvation Army Central Virginia says it serves King and Queen (2025 Angel Tree release; rent/utility listed generally) but no current official intake phone/eligibility for this county verified (211 financial listing was Tri-Cities) — excluded, flag for live check; Hayes Salvation Army (804) 642-3960 in VADOC directory still has no explicit King & Queen area.
+- Power: new Dominion EnergyShare via KQ DSS (Oct 2026 agency list, 804-785-5977), distinct from existing state EAP row; Bay Aging WAP new. No Rappahannock Electric Cooperative assistance agency for this county verified.
+
+## Exclusions / closures / conflicts
+- Kiddie Korner Day Care, Walkerton: VDOE VQB5 profile says "This site is no longer operating" (Aug 2025 DSS inspection exists) — CLOSED, excluded; confirms first-pass childcare gap.
+- Thrive Shacklefords center and JAC: already documented closed, not re-seeded. Thrive Healthy Families is Charles City/New Kent ONLY (org site) — resolved, excluded.
+- Bruington Baptist / King & Queen Community Ministries Food Bank: only 2014-15 evidence; current church listings show worship only — unverified, excluded. Mount Zion pantry still unverified.
+- Hands Across Middlesex/Mathews, GUEST, Bread for Life, CVHS Aylett, Care Net Peninsula, Master Center (2022 grant minutes only), AA/NA aggregator listings (Shacklefords/West Point, no official intergroup phone): no explicit current King & Queen service / weak source — excluded.
+- Bridges of Change DV hotline conflict from GAPS remains unresolved — still not seeded, no location recorded.
+- Extension phone: joint office (804) 769-4955 (Fall 2025 Tide) used; 4-H agent page shows (804) 769-4995 (likely variant).
+- Hospice of Virginia: CMS Nov 2026 data lists King and Queen ZIPs; org site corroborates phone/Tappahannock but says only "surrounding counties" — row says call to confirm address.
+- AARP tax: 2026-season county announcement; row is explicitly seasonal/call for next season.
+- Emergency Management coordinator: county page Brad Burgess (804) 785-5996 used; VDEM directory still lists Greg Hunter 804-785-5975 ext 2007 — conflict flagged.
+- Existing-row conflicts: none new requiring correction beyond GAPS flags; note existing Bay Aging general row could gain help_types, and Regional Animal Shelter row does not mention pet pantry (now separate row). No edits made.
+
+## Gaps
+No year-round general shelter, in-county hospital/FQHC/licensed childcare (Kiddie Korner now closed), diapers, water/phone/car/burial/trafficking/detox/reentry providers; clothing still one regional row; food improved by Broadus but in-county still Little Free Pantry + WIC.
+
+## Validation
+JSON parses; 16 rows; exactly 30 cherokee keys + help_types; categories/audiences/help_types valid vs config (58 types); formatted phone in every intake_process; source URLs actually checked; dates 2026-12-10, verified, is_national 0; no DV rows added; no (name,phone,county) duplicates vs seed_resources.json or within file; service_zips blank.

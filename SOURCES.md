@@ -3054,3 +3054,15 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **medical:** Blue Ridge Care Connection for Children.
 - **other:** Highland County DSS Child and Adult Angel Tree, Highland County Emergency Management, Valley Program for Aging Services (VPAS) - VICAP Medicare Counseling Monterey, Brain Injury Connections of the Shenandoah Valley, Blue Ridge Court Services - Reentry Services, Highland County Humane Society, Virginia Veteran and Family Support Program - Central Region.
 - **utility_help:** BARC Electric Cooperative - Power from the Heart.
+
+## Dec 10, 2026 King and Queen (VA) second deep pass (seed_new/king-and-queen-va-wave23.json, 16 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **education:** Virginia Cooperative Extension - King William and King and Queen 4-H.
+- **financial_help:** AARP Free Tax Preparation - King and Queen County Library.
+- **food:** Broadus Church Hebron Campus - Food, Furniture and Firewood Ministries, Bay Aging - Meals on Wheels.
+- **medical:** Hospice of Virginia - Tappahannock.
+- **other:** Bay Aging - Caregiver Support, Bay Aging - Veteran Directed Care, Bay Aging - Virginia Insurance Counseling and Assistance Program (VICAP), Virginia Department of Veterans Services - Richmond VA Medical Center Office, King and Queen County Emergency Management, Virginia DMV - Gloucester Customer Service Center (Hayes), Regional Animal Shelter - Pet Pantry.
+- **shelter:** Volunteers of America Chesapeake - Supportive Services for Veteran Families (SSVF).
+- **transport:** MidPenRideShare - Middle Peninsula Rideshare.
+- **utility_help:** Bay Aging - Weatherization Assistance Program, Dominion Energy EnergyShare - King & Queen County Department of Social Services.
