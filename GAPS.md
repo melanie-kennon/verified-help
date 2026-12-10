@@ -75,6 +75,19 @@ Every category now has verified entries, but several are thin and uneven by stat
 - **Citizens Against Domestic Violence (Warren County):** hotline disconnected, shelter closed per 2014 reporting — NOT included. Infinite Possibilities covers Warren now.
 - **Christian Fellowship Home (Rocky Mount halfway house):** phone known but address unverified — NOT included. **Reach Out Crisis Pregnancy Center (Sanford):** address/phone noted but source URL not confirmed — NOT included.
 
+## Home health (added Dec 9, 2026) — what is still thin or unverified
+
+- **Coverage is complete but shallow:** every covered county (NC all 100; VA 27; SC 29; TN 24; GA 21) has at least one verified home health agency, but most counties have only 1–3. The small local agencies come with the county deep passes, same as every other category.
+- **NC DHSR-listed agencies (the in-county rows)** publish no intake details on the state list — eligibility, cost, and intake process are "Call to ask" on those rows until the agency's own site or a call confirms them. Medicare certification is claimed only for rows verified against a Medicare Care Compare profile.
+- **ECU Health home health** transitioned to Liberty Home Care and Hospice on Nov 1, 2026; the ECU rows say so and tell callers to confirm who will provide care. Re-check on the next pass and rename if Liberty publishes its own county list.
+- **Sentara Home Care (northeastern NC rows)** uses Sentara's own published central line 1-800-466-3227; a directory listing showed a different number (757-553-3000) for the Elizabeth City office. The organization's own number was used; a live call should confirm the local office number.
+- **State home care association patient resources** (AHHC of NC and the VA/SC/TN/GA associations) were not added: no patient-facing phone or resource page could be verified quickly in this pass. The state complaint lines and ombudsmen cover the patient-advocacy need in the meantime.
+- **Service-area ZIPs** are recorded only where a Medicare profile published the ZIP list (a few Georgia agencies so far). Most home health rows have no `service_zips` yet, so ZIP search finds them at the county tier, not the ZIP tier. Filling these in is part of the county deep passes.
+
+## Standing rule for county deep passes (set Dec 9, 2026)
+
+A county pass is NOT complete with only the major organizations and main numbers anyone can find. Every pass must include the small local layer — church food pantries and clothing closets, seasonal and winter shelters, small nonprofits, mutual-aid groups — each verified from a real published source, or explicitly logged here in GAPS.md as not verified. Forsyth County is the first deep pass, Guilford County the second; the same rule applies to every county pass after them.
+
 ## Verification process gaps
 
 - No phone calls were made in this pass. Every entry rests on web sources only. Before launch, the highest-priority entries (Help, Inc., Daymark, Salvation Army Eden/Reidsville, Rockingham HOPE, Cooperative Christian Ministries) should be confirmed by a live phone call.

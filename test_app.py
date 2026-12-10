@@ -177,7 +177,9 @@ with appmod.app.app_context():
     national = db.execute(
         "SELECT COUNT(*) FROM resources WHERE is_national = 1"
         ).fetchone()[0]
-    check("seed has 6 national lifelines", national == 6)
+    # 6 national lifelines + 2 national Medicare home-health
+    # patient resources (Care Compare and 1-800-MEDICARE).
+    check("seed has 8 national entries", national == 8)
     nc_counties = db.execute(
         "SELECT COUNT(DISTINCT county) FROM resources"
         " WHERE state = 'NC' AND is_national = 0 AND county != ''"
@@ -249,6 +251,53 @@ check("state search keeps national lifelines", b"988 Suicide" in r.data)
 r = client.get("/search?category=food&state=NC")
 check("food in NC shows Eden pantry", b"Eden Food Pantry" in r.data)
 check("food in NC hides DV shelter", b"Safe Haven Shelter" not in r.data)
+
+# --- home health: new category + home health patients audience --------------
+
+check("home_health is a real category", "home_health" in appmod.CATEGORIES)
+check("home health category has a display name",
+      appmod.CATEGORIES["home_health"] == "Home Health")
+check("home_health_patients is a real audience",
+      "home_health_patients" in appmod.AUDIENCES)
+
+r = client.get("/search?category=home_health")
+check("home health category filter loads", r.status_code == 200)
+check("home health shows a real agency",
+      b"Adoration Home Health" in r.data)
+check("home health hides food listings",
+      b"Eden Food Pantry" not in r.data)
+
+r = client.get("/search?category=home_health&state=NC&county=Rockingham")
+check("home health in Rockingham County loads", r.status_code == 200)
+check("home health in Rockingham shows the Reidsville agency",
+      b"Adoration Home Health" in r.data and b"Reidsville" in r.data)
+
+with appmod.app.app_context():
+    db = appmod.get_db()
+    hh_counties = db.execute(
+        "SELECT COUNT(DISTINCT county) FROM resources"
+        " WHERE category = 'home_health' AND state = 'NC'"
+        ).fetchone()[0]
+    check("home health covers all 100 NC counties", hh_counties == 100)
+    pat_count = db.execute(
+        "SELECT COUNT(*) FROM resources"
+        " WHERE audience LIKE '%home_health_patients%'").fetchone()[0]
+    check("home health patient resources are seeded", pat_count >= 12)
+
+r = client.get("/search?audience=home_health_patients")
+check("home health patients audience filter loads",
+      r.status_code == 200)
+check("audience filter shows the NC complaint line",
+      b"NC DHSR Complaint Intake" in r.data)
+check("audience filter shows Medicare Care Compare",
+      b"Medicare Care Compare" in r.data)
+check("audience filter hides the agencies themselves",
+      b"Adoration Home Health" not in r.data)
+
+r = client.get("/search?audience=home_health_patients&state=GA")
+check("patient resources filter by state",
+      b"Georgia Healthcare Facility Regulation" in r.data
+      and b"NC DHSR Complaint Intake" not in r.data)
 
 # --- browse by state -> county -> city --------------------------------------
 

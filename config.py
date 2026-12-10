@@ -21,6 +21,7 @@ CATEGORIES = {
     "transport": "Transport",
     "jobs": "Employment / Jobs",
     "financial_help": "Financial Help",
+    "home_health": "Home Health",
     "other": "Other",
 }
 
@@ -39,6 +40,7 @@ AUDIENCES = {
     "veterans": "Veterans",
     "disabled": "People with Disabilities",
     "immigrants": "Immigrants",
+    "home_health_patients": "Home Health Patients",
 }
 
 # US state names, for the browse-by-state pages.

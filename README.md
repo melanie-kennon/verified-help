@@ -4,7 +4,7 @@ One place for every social service, every county and city, every state — verif
 
 **Built by Melanie Kennon.**
 
-Food, clothing, shelters, domestic violence support, mental health, addiction services, utility help, childcare, legal aid, transport, jobs help, and more. Pick a state, then a county, then a city — or search by ZIP code. Every listing is checked before it goes live and checked again every day.
+Food, clothing, shelters, domestic violence support, mental health, addiction services, utility help, childcare, legal aid, transport, jobs help, home health, and more. Pick a state, then a county, then a city — or search by ZIP code. Every listing is checked before it goes live and checked again every day.
 
 ## Safety rule — non-negotiable
 
@@ -34,7 +34,7 @@ The public landing page has a **For organizations** section, and `/subscribe` ex
 
 ## How it works
 
-- **Home page** — for approved professionals: search by state, county, city, or ZIP code, plus two filters: the kind of help (food, shelter, medical care, education, financial help, and more) and who it is for (children, adults, seniors, women and children, families, veterans, people with disabilities, immigrants, or anyone). National help lines that work anywhere in the US are always shown.
+- **Home page** — for approved professionals: search by state, county, city, or ZIP code, plus two filters: the kind of help (food, shelter, medical care, education, financial help, home health, and more) and who it is for (children, adults, seniors, women and children, families, veterans, people with disabilities, immigrants, home health patients, or anyone). National help lines that work anywhere in the US are always shown.
 - **Browse** — State → County → City. National lifelines are listed on every page because they work everywhere.
 - **Resource pages** — a Verified badge, the verified-on and last-checked dates, phone as a tap-to-call link, and a website link when there is one. Addresses are hidden for domestic violence entries and for any resource marked `hide_address`.
 - **How to get help** — every resource page shows what it takes to actually get help: who can use it, what to bring, how intake works, intake hours, cost, waitlist, languages, and accessibility. Everything shown comes from what the organization itself publishes. Where it does not say, the page says "Call to ask" — nothing is guessed.
@@ -44,15 +44,17 @@ The public landing page has a **For organizations** section, and `/subscribe` ex
 
 ## Coverage (Dec 9, 2026 expansion)
 
-**1,055 resources** in the seed, all verified from real sources on Dec 9, 2026 — nothing invented. 6 national lifelines, plus local entries in 5 states:
+**1,371 resources** in the seed, all verified from real sources on Dec 9, 2026 — nothing invented. 8 national entries, plus local entries in 5 states:
 
-- **North Carolina: 610 entries, all 100 counties covered.** Every county has at least its DSS office. The deepest counties are Buncombe (16), Craven (15), Rockingham (15), Vance (15), and Wake (15). Five counties still have only their DSS office so far — Davidson, Davie, Person, Randolph, Surry — and several more have only DSS plus one food bank; those are the next research pass (see `GAPS.md`).
-- **Virginia: 84 entries, 27 of 133 counties/cities.** **South Carolina: 122 entries, 29 of 46 counties.** **Tennessee: 127 entries, 24 of 95 counties.** **Georgia: 106 entries, 21 of 159 counties.** Those four states are partial — the next passes keep going county by county.
-- **By kind of help:** food 280, shelter 96, domestic violence support 156, mental health 113, legal aid 68, jobs 44, utility help 37, addiction treatment 30, childcare 17, clothing 11, transport 5, other (mostly DSS offices) 198.
+- **North Carolina: 811 entries, all 100 counties covered.** Every county has at least its DSS office. The deepest counties are Buncombe (16), Craven (15), Rockingham (15), Vance (15), and Wake (15). Five counties still have only their DSS office so far — Davidson, Davie, Person, Randolph, Surry — and several more have only DSS plus one food bank; those are the next research pass (see `GAPS.md`).
+- **Virginia: 113 entries, 27 of 133 counties/cities.** **South Carolina: 157 entries, 29 of 46 counties.** **Tennessee: 153 entries, 24 of 95 counties.** **Georgia: 129 entries, 21 of 159 counties.** Those four states are partial — the next passes keep going county by county.
+- **Home health (added Dec 9, 2026): 304 agency entries** — NC 199 (at least one real agency in **all 100 counties**), VA 27 (every covered county/city), SC 33 (all 29 covered counties), TN 24 (all 24 covered counties), GA 21 (all 21 covered counties). Medicare-certified agencies come from Medicare Care Compare profiles; the rest are state-licensed agencies from the NC DHSR licensed-facility list. Intake fields (Medicare rules, cost) are filled only where the source publishes them. **Plus 12 patient resources** tagged for **home health patients** (people already receiving care at home): Medicare Care Compare and 1-800-MEDICARE coverage/rights information nationally, and for each of the 5 states the official home-health complaint line and the state long-term care ombudsman.
+- **By kind of help:** food 280, home health 304, shelter 96, domestic violence support 156, mental health 113, legal aid 68, jobs 44, utility help 37, addiction treatment 30, childcare 17, clothing 11, transport 5, medical 2, other (mostly DSS offices) 208.
 - **By who it serves:** every entry carries an audience tag (children, adults, seniors, women and children, families, veterans, people with disabilities, immigrants, or everyone), derived only from what the organization itself says it serves; county/state social-services agencies are tagged "everyone". Professionals can filter by kind of help **and** who it is for.
 - **Intake details:** 951 of the 1,055 entries carry at least one verified intake field (eligibility, what to bring, how intake works, intake hours, cost, waitlist, languages, accessibility). Where the organization does not publish a detail, the page says "Call to ask" — never a guess.
 - **Domestic violence rule, applied to all 156 DV entries:** no street address, ever. Every DV entry has a real intake contact (hotline, text line, website, or public email). The three Tennessee Family Justice Centers shipped with street addresses in the research files; those addresses were stripped before merge to match the existing Guilford County Family Justice Center, which lists city + phone only.
 - **One row per county:** a regional organization that serves several counties (a food bank, a crisis line) has one row per county it serves, so the county filter finds it everywhere it operates. The seed loader's duplicate key is name + phone + county.
+- **County deep passes — standing rule:** a county pass is not complete with only the major organizations and main numbers anyone can find. Every pass must include the small local layer — church food pantries and clothing closets, seasonal and winter shelters, small nonprofits, mutual-aid groups — each verified from a real source, or explicitly logged in `GAPS.md` as not verified. Forsyth County is the first deep pass, Guilford County the second.
 
 ## Keeping the list fresh — the daily process
 
@@ -116,9 +118,9 @@ python3 test_turso_path.py
 ## Files
 
 - `app.py` — the Flask app: pages, search, browse, reports, admin, robots/sitemap.
-- `config.py` — brand name, the 12 categories, the 50 states + DC, and the subscription settings (`SUBSCRIPTION_PRICE_LABEL` is set to "$29/month per organization"; `STRIPE_PAYMENT_LINK` stays empty until Melanie creates the Stripe link).
+- `config.py` — brand name, the 16 categories, the audience tags, the 50 states + DC, and the subscription settings (`SUBSCRIPTION_PRICE_LABEL` is set to "$29/month per organization"; `STRIPE_PAYMENT_LINK` stays empty until Melanie creates the Stripe link).
 - `db.py` — database connection: Turso when `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` are set, local SQLite otherwise. Lazy — nothing connects at import time.
-- `seed.py` + `seed_resources.json` — the seed loader and the seed: 6 national lifelines + 1,049 local resources across NC, VA, SC, TN, and GA (see "Coverage" above). `SOURCES.md` lists every source family; `GAPS.md` lists what could not be verified yet. The loader is idempotent on name + phone + county, so a regional org keeps one row per county it serves.
+- `seed.py` + `seed_resources.json` — the seed loader and the seed: 8 national entries + 1,363 local resources across NC, VA, SC, TN, and GA (see "Coverage" above). `SOURCES.md` lists every source family; `GAPS.md` lists what could not be verified yet. The loader is idempotent on name + phone + county, so a regional org keeps one row per county it serves.
 - `check_resources.py` — the daily checker.
 - `templates/` — the pages. `base.html` carries the crisis banner on every page.
 - `render.yaml` — Render service definition (free plan).
