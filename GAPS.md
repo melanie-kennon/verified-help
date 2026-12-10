@@ -665,3 +665,9 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **DV:** no new DV row — Albemarle Hopeline (already listed, 252-338-3011) remains the published DV intake for Perquimans.
 - **Coordinator dedupe:** the Hertford Housing Authority was filed twice (shelter and other, same 252-426-5663) — kept once, as the shelter row. Two new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
 - **Regional pattern:** many Perquimans services are delivered from Elizabeth City (PORT Health, Integrated Family Services, NCWorks, Salvation Army thrift and EnergyShare, ICPTA transit) — rowed under Perquimans because the providers publish Perquimans in their service areas, one row per county served.
+
+## Watauga County deep pass (Dec 10, 2026) — 9 → 56 entries; what is still missing or flagged
+
+- **DV:** no new DV row — OASIS (already listed) remains the published DV intake for Watauga; Hospitality House of Northwest NC (already listed, 828-264-1237) remains the regional shelter, and its Bread of Life community kitchen was added as a food row in this pass.
+- **Coordinator dedupe:** the Northwestern Regional Housing Authority was filed twice (shelter and other, same 828-264-6683) — kept once, as the shelter row. Two new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
+- **Shelter note:** beyond Hospitality House, Watauga's housing rows are the regional housing authority and Habitat for Humanity — no second emergency shelter was verified.
