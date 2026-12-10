@@ -1947,3 +1947,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Franklin City Department of Social Services - United Way Emergency Housing and Utility Funding, Franklin Redevelopment and Housing Authority, STOP Inc. - Housing Counseling and Assistance, Regional Housing Crisis Hotline - Southeastern Virginia Homeless Coalition.
 - **transport:** I-Ride Transit - Senior Services of Southeastern Virginia.
 - **utility_help:** Franklin City Department of Social Services - Energy Assistance, project:HOMES - Virginia Weatherization Assistance Program, Franklin City, The Salvation Army-Suffolk - Dominion EnergyShare, City of Franklin.
+
+
+## Dec 10, 2026 Rappahannock (VA) deep pass (seed_new/rappahannock-va-deep.json, 50 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Boxwood Treatment Center, S.E.E. Recovery Center.
+- **childcare:** Rappahannock County Elementary Pre-K, The Child Care and Learning Center, Skyline CAP Head Start.
+- **clothing:** Firehouse Treasures Thrift Shop.
+- **domestic_violence:** SAFE - Services to Abused Families.
+- **education:** Rappahannock County Library, Rappahannock County Public Schools, Piedmont Regional Adult and Career Education Programs, Laurel Ridge Community College - Fauquier Campus, Virginia Cooperative Extension - Rappahannock County.
+- **financial_help:** Rappahannock County Department of Social Services, Rappahannock Benevolent Fund, Salvation Army of Front Royal - Emergency Assistance, People Incorporated of Virginia.
+- **food:** Rappahannock County Health Department - WIC, Rappahannock Food Pantry, Blue Ridge Area Food Bank, Encompass Community Supports - Home-Delivered Meals, Rappahannock Senior Center.
+- **home_health:** Five Star Home Health Care - Fredericksburg, Hospice of the Piedmont.
+- **jobs:** Rappahannock Benevolent Fund - The Bridge, Virginia Career Works - Culpeper Center, Culpeper Career Resource Center, Virginia DARS Division of Rehabilitative Services - Culpeper.
+- **legal_aid:** Legal Aid Works - Culpeper.
+- **medical:** Rappahannock County Health Department, Fauquier Free Clinic, Fauquier Free Clinic - Dental Clinic, Fauquier Hospital, UVA Health Culpeper Medical Center, Rappahannock Convalescent Loan Closet.
+- **mental_health:** Encompass Community Supports - Crisis Services, Encompass Community Supports - Outpatient Mental Health and Substance Use.
+- **other:** Encompass Community Supports - Area Agency on Aging, Generations Central Adult Day Center, Cornerstone Cares, Aging Together, Rappahannock County Sheriff Daily Check-In, CASA Children's Intervention Services, Rappahannock Animal Welfare League.
+- **shelter:** Foothills Housing Network - Central Entry, Foothills Housing Corporation.
+- **transport:** Rapp at Home, Regional Transportation Collaborative Mobility Center, RappConnect.
+- **utility_help:** Rappahannock County Social Services - Energy Assistance, Community Housing Partners Weatherization.

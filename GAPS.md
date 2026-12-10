@@ -2852,3 +2852,16 @@ County to Franklin where needed. STOP HOME row dropped (Isle of Wight/Southampto
 has phone, source URL, intake_how + intake_process; county/state/date/status/is_national uniform;
 DV hidden; no internal duplicate names/tuples; zero tuple collisions vs seed_resources + all
 other seed_new files. No shared files edited, no commit, no Turso.
+
+
+## Rappahannock (VA) deep pass (Dec 10, 2026) — 0 → 50 entries; what is still missing or flagged
+
+# Wave 18 Rappahannock County, VA
+- 50 rows, all categories represented. Very small rural county (~7,348 per Extension 2025 report); many services are regional in Culpeper/Warrenton/Front Royal, included only where Rappahannock service was stated or it is a nearest hospital.
+- Collision: 0 existing county="Rappahannock" rows in seed_resources.json or other seed_new files.
+- DV: SAFE only, address/zip blank, hide_address=1, hotline intake. No national hotlines. service_zips all blank (none published used).
+- Food Pantry: current 37 Leggett Lane, Washington (moved June 2024); old Sperryville 11763 Lee Hwy and Mt Salem addresses NOT used. Hours from pantry listing.
+- Gaps: no verified general homeless shelter in-county (Foothills Housing Network central entry is the route; CHASS Culpeper excluded as 211 lists Culpeper County service area); clothing thin (Firehouse Treasures + Salvation Army clothing help in financial row); no in-county hospital; home health in-county office none found (Five Star explicitly lists Rappahannock; Hospice of the Piedmont explicit).
+- Flags: Skyline CAP says it extends many programs to Rappahannock and Head Start enrollment is open - row says call ext 210 to ask about local enrollment, no site address claimed. People Inc. row says call to ask what is available locally. Laurel Ridge Fauquier campus zip left blank (not in source). Extension/Sheriff city left blank.
+- Excluded: CHASS (Culpeper-only per 211), Piedmont CASA (does not serve Rappahannock; CASA CIS does), Infant & Toddler Connection of Rappahannock Area (Fredericksburg area, not this county), Rappahannock Area CSB/CASA (different region), Habitat Fauquier (current Rappahannock service not confirmed in sources seen), local home-health offices in Culpeper without explicit Rappahannock service area.
+- No 429s encountered. No shared edits/commit/Turso.
