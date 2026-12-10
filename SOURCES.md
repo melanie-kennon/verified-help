@@ -138,3 +138,8 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 
 - **County backbone:** Davidson County Senior Services Community Resource Directory for Older Adults (2025) — pantries, shelters, Daymark, Kintegra, utility help, transport, veterans; Davidson County Health and Wellness Resource Guide (2022, co.davidson.nc.us) as cross-check (Cooperative Community Ministry, Salvation Army, South Davidson Family Resource Center); Davidson County Community Action resource list (Head Start, Smart Start).
 - **Orgs / state pages:** Family Services of Davidson County (via DomesticShelters.org), Daymark Recovery Services, Smart Start of Davidson County (partnershipforchildren.org), Davidson-Davie Community College, NCWorks (ncworks.gov + state career-center list), Legal Aid of NC (via the NC Reentry Map), the county's Meals on Wheels page.
+
+## Dec 10, 2026 Davie County deep pass (seed_new/davie-deep.json, 41 rows)
+
+- **County backbone:** Davie County Community Resource Guide (daviecountync.gov) — Storehouse for Jesus, Family Promise, Just Hope, the Advocacy Center, Daymark, Kintegra, YVEDDI, Head Start, veterans services, Legal Aid; Davie County Community Resource Guide for Older Adults (2024) — Storehouse medical-ministries eligibility (uninsured, at or under 200% FPL), Senior Services meals, CareNet, Family Services Mocksville.
+- **Orgs / state pages:** Davie Center for Violence Prevention (daviecountync.gov + Davie County Blog spotlight — crisis line, bilingual/free/confidential, office hours); Davidson-Davie Community College contact page; Legal Aid of NC offices page (the Winston-Salem office serves Davie); state NCWorks career-center list; findhelp.org Storehouse listing (reviewed Dec 4, 2026).
