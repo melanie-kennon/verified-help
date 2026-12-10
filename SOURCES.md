@@ -732,3 +732,8 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 
 - **Basic needs:** Piedmont Community College – Pacer Pantry (Caswell Campus), Concord Christian Church Food Pantry (Cherry Grove), Locust Hill Missionary Baptist Church Food Pantry, Caswell County Schools – School Nutrition free meals (CEP), Piedmont Electric Cooperative – Helping Hand Foundation Energy Assistance.
 - **Health / services:** Telamon – Yanceyville Early Learning Center (Early Head Start), Rainbow Educational Childcare Center, A Step Forward Early Learning Academy, Gunn Memorial Public Library, AuthoraCare Collective hospice (serves Caswell), ADTS – CAP/DA Case Management for Caswell County, NC Independent Living Program – Burlington Office (serves Caswell).
+
+## Dec 10, 2026 Alleghany County top-up pass (seed_new/alleghany-deep.json, 13 rows)
+
+- **Basic needs:** Grace Kitchen (Sparta UMC free weekly community meal), Appetite for Abundance (monthly produce bags), The Salvation Army of Wilkes County (serves Alleghany), The Humble Hare of Sparta (thrift), Blue Ridge Energy Members Foundation — Operation Round Up (utility help via local agencies).
+- **Health / services:** Alleghany Partnership for Children (Smart Start), Child Care Resource Center (regional CCR&R serving Alleghany), Gap Civil Head Start (BROC Sparta center), Blue Ridge Developmental Day, NC Pre-K Program – Alleghany County Schools, Alleghany Pregnancy Care Center, Hugh Chatham Health at Home (serves Alleghany), Mountain Valley Hospice and Palliative Care (serves Alleghany). Plus one existing-row correction: Medi Home Health and Hospice's phone corrected to 336-372-8018 per the current NC DHSR hospice list.
