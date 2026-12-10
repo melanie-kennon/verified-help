@@ -4155,3 +4155,8 @@ No general adult homeless shelter physically in Lexington County verified (Trans
 ## Berkeley (SC) deep pass (Dec 10, 2026) — 4 → 54 entries; what is still missing or flagged
 
 50 new + 4 existing = 54, all 16 categories. Anchors Berkeley CMHC, Helping Hands Goose Creek, Feed Berkeley, Jean's Angels, Lowcountry CoC, hidden DV providers, Fetter, DPH, Roper Berkeley, Palmetto CAP, TriCounty Link; small church/CSFP sites. Cautions: Dream Center residency call-confirm, Habitat ownership not open, Jean's Angels beds when available, Roper phone conflict. Excluded Salvation Army Berkeley permanently closed, Sumpter Free Clinic, phoneless pantries, unproven legal assignments. Gaps clothing/transport/utility thin, no guaranteed year-round in-county shelter beds, northern county sparse. Existing Kennedy Center phone conflict flagged.
+
+
+## Anderson (SC) deep pass (Dec 10, 2026) — 4 → 65 entries; what is still missing or flagged
+
+61 new + 4 existing = 65, all 16. Second Harvest 4-21-26 pantry list small layer; SC DSS/DPH/DMH/HUD/VA/DEW/GetCare/ACOG/SHARE official. Pantry phone differences from older guides—2026 used, live recheck advised. PERC 864-845-5535 serves northern Anderson; Clemson Community Care western Anderson call-confirm. SC Works moved Pearman Dairy. Gaps addiction thin, no in-county SCLS office, clothing mostly thrift. Excluded Salvation Army Clemson Blvd permanently closed, AnMed Wellspring, Red Cross conflicts, stale shelters.

@@ -2723,3 +2723,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Jean's Angels Unhoused Services, Habitat for Humanity of Berkeley County, South Carolina Regional Housing Authority No. 3 - Berkeley County, Lowcountry Continuum of Care Homeless Connection Line - Berkeley County, Operation Home - Berkeley County.
 - **transport:** TriCounty Link.
 - **utility_help:** Palmetto Community Action Partnership - Berkeley County LIHEAP.
+
+
+## Dec 10, 2026 Anderson (SC) deep pass (seed_new/anderson-sc-deep.json, 61 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Southwest Carolina Treatment Center.
+- **childcare:** Belton-Honea Path Williamston Head Start and Early Head Start Center, Westside Head Start and Early Head Start Center, Flat Rock Head Start Center, Willis H. Crosby Head Start and Early Head Start, Starr Head Start Center.
+- **clothing:** The LOT Project, Haven of Rest Thrift Store, Goodwill Anderson North.
+- **domestic_violence:** Safe Harbor (serves Anderson County), First Light (Anderson and Oconee Counties).
+- **education:** Tri-County Technical College Anderson Campus, Anderson University, Anderson Adult Education 3, 4 and 5, Anderson Districts 1 and 2 Adult Education, Anderson County Main Library.
+- **financial_help:** Anderson Interfaith Ministries (AIM) Emergency Assistance.
+- **food:** Anderson Interfaith Ministries (AIM) Food Pantry, Anderson First Seventh-day Adventist Church Food Pantry, Belton Interfaith Ministries, Faith Food Bank, Honea Path United Ministries, First Baptist Church of Iva Food Pantry, Good Neighbor Cupboard, Overcomers Outreach Community Development, Royal Baptist Church Food Pantry, Salem Missionary Baptist Church Food Pantry, Tabernacle of Faith Food Pantry, Anderson Emergency Kitchen, Operation Care, Piedmont Emergency Relief Center (serves northern Anderson County), Clemson Community Care (serves western Anderson County), Meals on Wheels - Anderson.
+- **home_health:** All Ways Caring HomeCare - Anderson.
+- **jobs:** SC Works Anderson, SC Vocational Rehabilitation - Anderson, Goodwill Anderson South Career and Training Center.
+- **legal_aid:** South Carolina Legal Services - Telephone Intake (Anderson County), Anderson County Public Defender.
+- **medical:** Anderson County Health Department, Anderson Free Clinic, Foothills Community Health Care - Anderson, AnMed Medical Center, Anderson VA Clinic.
+- **mental_health:** Anderson-Oconee-Pickens Mental Health Center, DayBreak Center and W.E. Pascoe Child and Adolescent Clinic, Patrick B. Harris Psychiatric Hospital.
+- **other:** Anderson County Veterans Affairs, InspireAbilities of Anderson County, Calvary Home for Children, Alston Wilkes Society - Anderson.
+- **shelter:** Haven of Rest Rescue Mission, Salvation Army Stringer Emergency Lodge, Family Promise of Anderson County, Anderson Housing Authority, Habitat for Humanity of Anderson County.
+- **transport:** Electric City Transit, Senior Solutions / Meals on Wheels Upstate SC - Transportation, Clemson Area Transit - Pendleton Route.
+- **utility_help:** SHARE - Anderson Office, Salvation Army Anderson - Utility Assistance.
