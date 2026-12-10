@@ -423,3 +423,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Health:** Hope Clinic (own site/release — free clinic, Bayboro), Contentnea Health, Pamlico County Health Department, PORT Health / Easterseals PORT New Bern (SAMHSA OTP listing).
 - **Food / shelter / help:** Religious Community Services New Bern (own site — publishes Pamlico service), Habitat for Humanity of Pamlico County (habitat.org affiliate listing), Food Bank of Central & Eastern NC partner sources, Pamlico County Senior Services (county 2026 nutrition bid notice).
 - **Orgs / state:** Pamlico Community College, Craven-Pamlico Regional Library (CPRL — library's 2025 move), CARTS (Craven County official site), NCWorks / NCDHHS Voc Rehab listings (New Bern), Legal Aid of North Carolina, Liberty Home Care and Kingdom 1st Home Care listings.
+
+## Dec 10, 2026 Martin County deep pass (seed_new/martin-deep.json, 38 rows)
+
+- **Food:** Food Bank of the Albemarle partner/check sources (Back Swamp Church of Christ, Bibleway Project Relief, Friends of God Ministries, Liberty Christian Center, Full Gospel Way of the Cross, Kingdom Entity, TFBU Foundation), Catholic Charities senior box program, MTW District Health WIC.
+- **Health:** MTW (Martin-Tyrrell-Washington) District Health Department, Agape Health Services (CDC/HRSA listings), Metropolitan Community Health Services, PORT Health Services Williamston, Ruth's House (own site — Martin in its published service area).
+- **Orgs / state:** Martin Community College (catalogs/NCES), BHM Regional Library, NCWorks and NC DHHS EIPD listings, CADA (own site — Martin center), Economic Improvement Council, Martin-Pitt Partnership for Children, NC DHSR (Well Care Onslow's Martin approval), Martin County Transit.
