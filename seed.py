@@ -26,6 +26,7 @@ import os
 
 import db as dbmod
 import help_types as htmod
+import indepth as idmod
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SEED_PATH = os.path.join(BASE_DIR, "seed_resources.json")
@@ -38,7 +39,7 @@ RESOURCE_FIELDS = [
     "eligibility", "what_to_bring", "intake_how", "intake_hours",
     "cost", "waitlist", "languages", "accessibility", "audience",
     "service_zips", "help_types",
-]
+] + idmod.INDEPTH_FIELDS
 
 
 def _ensure_schema(db):
@@ -59,13 +60,18 @@ def _ensure_schema(db):
         " eligibility TEXT, what_to_bring TEXT, intake_how TEXT,"
         " intake_hours TEXT, cost TEXT, waitlist TEXT, languages TEXT,"
         " accessibility TEXT, consecutive_failures INTEGER DEFAULT 0,"
-        " audience TEXT, service_zips TEXT, help_types TEXT)")
+        " audience TEXT, service_zips TEXT, help_types TEXT,"
+        " answers_24_7 TEXT, last_intake TEXT, after_hours_phone TEXT,"
+        " same_day TEXT, barriers TEXT, referral_accepts TEXT,"
+        " drop_off TEXT, referral_phone TEXT, check_method TEXT,"
+        " funding_status TEXT)")
     existing = {row[1] for row in db.execute(
         "PRAGMA table_info(resources)").fetchall()}
     for column in ("eligibility", "what_to_bring", "intake_how",
                    "intake_hours", "cost", "waitlist", "languages",
                    "accessibility", "consecutive_failures", "audience",
-                   "service_zips", "help_types"):
+                   "service_zips", "help_types",
+                   *idmod.INDEPTH_FIELDS):
         if column not in existing:
             if column == "consecutive_failures":
                 db.execute("ALTER TABLE resources ADD COLUMN %s"
@@ -109,6 +115,21 @@ def load_seed(db=None, seed_path=None):
                 (entry.get("name", ""), phone, county),
             ).fetchone()
             if existing is not None:
+                # A listing already in the database still gains
+                # right-now / barrier details when a later seed
+                # carries them. Only non-empty in-depth fields are
+                # written, so a re-run never blanks a known answer
+                # and never touches the rest of the row.
+                updates = {
+                    f: idmod.normalize_field(f, entry.get(f, ""))
+                    for f in idmod.INDEPTH_FIELDS}
+                updates = {f: v for f, v in updates.items() if v}
+                if updates:
+                    db.execute(
+                        "UPDATE resources SET "
+                        + ", ".join(f + " = ?" for f in updates)
+                        + " WHERE id = ?",
+                        list(updates.values()) + [existing[0]])
                 skipped += 1
                 continue
             values = []
@@ -122,6 +143,12 @@ def load_seed(db=None, seed_path=None):
                     value = "verified"
                 if field in ("is_national", "hide_address"):
                     value = int(value or 0)
+                if field in idmod.INDEPTH_FIELDS:
+                    # Right-now / barrier fields (see indepth.py):
+                    # barriers and referral_accepts become JSON
+                    # text, yes/no fields are validated, and a
+                    # missing field stays "" = call to ask.
+                    value = idmod.normalize_field(field, value)
                 if field == "help_types":
                     # A wave may supply verified help_types codes;
                     # only real codes are kept. When it does not,
