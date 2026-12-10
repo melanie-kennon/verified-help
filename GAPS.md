@@ -726,3 +726,9 @@ A county pass is NOT complete with only the major organizations and main numbers
 
 - **Home health:** no additional Wilson home-health/hospice agency could be verified beyond the already-listed Home Health of Wilson, ECU Health Home Health and Hospice, and PruittHealth (research stopped on a 429) — follow-up candidate.
 - **Unverified and left out:** Wilson Literacy Council, a standalone Wilson County Schools Pre-K listing, and a Wilson-site-specific Head Start center (NEED, the regional provider, is rowed instead). Financial help is thin (Salvation Army rent assistance only), and no county-level transportation service was verifiable beyond the city RIDE system. The National DV Hotline was not re-rowed (national entry covers it).
+
+## Chatham County deep pass (Dec 10, 2026) — 11 → 62 entries; what is still missing or flagged
+
+- **No verifiable general emergency shelter in-county** — the shelter rows are Housing Authority vouchers, Habitat homeownership and Central Piedmont Community Action rapid rehousing. DV: Second Bloom of Chatham (already listed) is the only county DV organization found.
+- **Legal Aid of NC's Pittsboro office closed at the end of 2023** (relocated to Carrboro, 205 W Main St) — the row uses the Carrboro office and statewide helpline. **CCCC's old Siler City site (505 Martin Luther King Jr Blvd) is permanently closed** — the current 400 Progress Blvd center was rowed. NCWorks Chatham has also relocated (CCCC Pittsboro campus → Salvation Army, Siler City).
+- **JOCCA** (Joint Orange-Chatham Community Action) appears superseded by Central Piedmont Community Action and was not listed separately — not counted as a confirmed closure.
