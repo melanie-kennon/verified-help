@@ -442,3 +442,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Granville:** NC DHSR "Home Care All" licensed list (as of 06/2026) for Helping Hands Alternative of Oxford; First Baptist Creedmoor's own site (closure notice); Upon This Rock Ministry's own site + NC State Extension Granville food list; Vance County resources guide + GrantWatch 990 profile (Life Line Outreach); Town of Butner council minutes (Mother Love Inc).
 - **Graham:** NC DHHS DAAS Area Agency on Aging page + AAA staff roster (Southwestern Commission, Region A); Duke Energy's own assistance page (Share the Light Fund); Cherokee One Feather (2013) and a 2017 NC DOA report (Hope for Families corroboration).
 - **Halifax:** Monarch's own mobile-clinic page (monarchnc.org); Hannah's Place's own Hannah's Closet page + linked store listing + Daily Herald (Dec 9, 2026).
+
+## Dec 10, 2026 Northampton County deep pass (seed_new/northampton-deep.json, 40 rows)
+
+- **Food:** Food Bank of the Albemarle partner + mobile pantry sources (Big Heart Pantry and Soup Kitchen, CADA, Jackson UMC, Bethlehem Baptist Seaboard, Gaston Missionary Baptist), Zoar Missionary Baptist Church, Northampton County Health Department WIC, Office on Aging senior meals (NC DHHS directory).
+- **Health:** Rural Health Group (HRSA listings — Jackson, Rich Square, Gaston, dental), Roanoke-Chowan Community Health Center Woodland (primary + behavioral health), Northampton County Health Department, Trillium-listed Integrated Family Services mobile crisis.
+- **Orgs / state:** Choanoke Area Development Association (own site + Dominion EnergyShare Oct 2026 agency list — Head Start, vouchers, CSBG), Choanoke Public Transportation Authority, Albemarle Commission weatherization (NC DEQ provider list), Halifax and Roanoke-Chowan community colleges, NCWorks / NC DHHS EIPD listings, Upper Coastal Plain COG.
