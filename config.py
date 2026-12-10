@@ -76,23 +76,26 @@ STATES = {
 #   people using it (for example, 10 people = $120/month).
 # Major government agencies contact Melanie for custom pricing.
 #
-# Two separate Stripe Payment Links are needed:
-# - STRIPE_INDIVIDUAL_PAYMENT_LINK: $15.00/month, quantity 1.
+# Two separate Stripe Payment Links, verified live Dec 10, 2026:
+# - STRIPE_INDIVIDUAL_PAYMENT_LINK: $15.00/month, quantity fixed
+#   at 1.
 # - STRIPE_ORGANIZATION_PAYMENT_LINK: $12.00 per person/month,
-#   with adjustable quantity and a minimum quantity of 2.
-# Leave a link empty until its real Stripe link exists. The pages
-# then show the price and honestly say online subscription setup
-# is being updated; they never show a fake or old checkout button.
+#   starts at 2 people, adjustable quantity (minimum 2, maximum
+#   500), and asks for the organization name.
+# If a link is ever emptied, the pages show the price and honestly
+# say online subscription setup is being updated; they never show
+# a fake or old checkout button.
 #
-# Optional QR codes: after a real link exists, put its QR image in
-# static/ and set the matching filename below (for example,
-# "qr-subscribe-individual.png"). A QR is shown only when both its
-# payment link and QR filename are set. Never reuse a QR made for
-# a different price or payment link.
+# QR codes: each image in static/ was made from its matching link
+# above and decode-verified to that exact URL. A QR is shown only
+# when both its payment link and QR filename are set. Never reuse
+# a QR made for a different price or payment link.
 INDIVIDUAL_PRICE_LABEL = "$15.00/month for one person"
 ORGANIZATION_PRICE_LABEL = (
     "$12.00 per person/month for organizations with 2 or more people")
-STRIPE_INDIVIDUAL_PAYMENT_LINK = ""
-STRIPE_ORGANIZATION_PAYMENT_LINK = ""
-STRIPE_INDIVIDUAL_QR_IMAGE = ""
-STRIPE_ORGANIZATION_QR_IMAGE = ""
+STRIPE_INDIVIDUAL_PAYMENT_LINK = (
+    "https://buy.stripe.com/00w14m0GL7qaa5ofEt4Ni02")
+STRIPE_ORGANIZATION_PAYMENT_LINK = (
+    "https://buy.stripe.com/fZucN42OT5i24L44ZP4Ni03")
+STRIPE_INDIVIDUAL_QR_IMAGE = "qr-subscribe-individual.png"
+STRIPE_ORGANIZATION_QR_IMAGE = "qr-subscribe-organization.png"
