@@ -1349,3 +1349,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Buckingham County Department of Social Services, Centra Southside Community Hospital - Financial Assistance, Buckingham County Tax Stabilization for the Elderly and Disabled.
 - **home_health:** Centra Home Health - Farmville, Centra Hospice - Farmville.
 - **other:** Ellis Acres Park, Piedmont Senior Resources Area Agency on Aging, Virginia Department of Veterans Services - Lynchburg Office, Independence Resource Center, American Red Cross Central Virginia Chapter - Charlottesville, Buckingham County Emergency Services Child Safety Seat Checks.
+
+## Dec 10, 2026 Giles (VA) deep pass (seed_new/giles-va-deep.json, 52 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Giles County Christian Service Mission - 512 Food Pantry, WIC - Giles County Health Department, New River Valley Agency on Aging - Home Delivered Meals.
+- **clothing:** Giles County Christian Service Mission - Thrift Store and Clothing, Goodwill Pearisburg Store and Donation Center.
+- **shelter:** New River Community Action - Homeless Prevention and Rapid Rehousing (Giles), New River Community Action - Emergency Housing Central Intake, New River Community Action Housing Connections - Housing Choice Voucher, New River Community Action - To Our House Winter Shelter, New River Family Shelter, Habitat for Humanity of the New River Valley - Home Repair.
+- **domestic_violence:** Women's Resource Center of the New River Valley - Crisis Hotline and Emergency Housing.
+- **mental_health:** New River Valley Community Services - Giles Clinic, New River Valley Community Services - Crisis and Acute Services, Community Health Center of the NRV - Giles Center Behavioral Health.
+- **addiction:** New River Valley Community Services - Substance Use Services.
+- **medical:** Community Health Center of the NRV - Giles Center Medical, Community Health Center of the NRV - Giles Center Dental, Carilion Giles Community Hospital, Carilion Giles Medication Assistance Program (GMAP), Giles County Health Department.
+- **utility_help:** Giles County Department of Social Services - Energy Assistance, New River Community Action - Neighbor to Neighbor Electric Assistance, Community Housing Partners - Weatherization (Giles County).
+- **childcare:** New River Community Action - Pearisburg Head Start, Giles Health and Family Center - Kids & Co. Childcare and Early Head Start.
+- **education:** Pearisburg Public Library, Iris Brammer Public Library, Giles County Public Schools, New River Community College, New River Community College Adult Education - Region 4, New River Community College - ACCE Tuition Assistance (Giles), Literacy NRV.
+- **legal_aid:** Southwest Virginia Legal Aid Society - Christiansburg Field Office.
+- **transport:** New River Valley Agency on Aging - Non-Emergency Medical Transportation, Giles Health and Family Center - Non-Emergency Medical Transportation, NRVCS Community Transit Go (CTGo).
+- **jobs:** Virginia Career Works - Narrows Center, Virginia DARS Division of Rehabilitative Services - Christiansburg Office.
+- **financial_help:** Giles County Department of Social Services, Giles County Christian Service Mission - Emergency Rent and Utility Assistance, New River Community Action - Giles Emergency Assistance, New River Community Action - Volunteer Income Tax Assistance (VITA).
+- **home_health:** Carilion Clinic Home Care - Pearisburg.
+- **other:** New River Valley Agency on Aging, New River Community Action CHIP - Giles, Giles Health and Family Center - Adult Day Care, Virginia Cooperative Extension - Giles County, New River Valley Disability Resource Center, Virginia Veteran and Family Support - West Region, Giles County Senior Center, New River Community Action - Virginia CARES Re-Entry.

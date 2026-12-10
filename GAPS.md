@@ -1854,3 +1854,49 @@ Schema keys identical to russell-va-deep.json; categories/audiences valid per co
 - 429s: none.
 - Existing-edit flag: none (0 prior VA Buckingham rows; no edits made).
 - Validation: JSON parses; 53 rows; exact 30-field schema matching manassas-park-va-deep.json; category/audience codes from config.py; county Buckingham/state VA/dates 2026-12-10/status verified/is_national 0; DV row address+zip blank, hide_address 1, real hotline; no (name,phone,county) dupes within file or against seed_resources.json (9,683 rows).
+
+## Giles (VA) deep pass (Dec 10, 2026) — 0 → 52 entries; what is still missing or flagged
+
+**Count:** 52 new rows in `seed_new/giles-va-deep.json`; county `Giles`, state `VA`, all dates 2026-12-10, status verified, is_national 0. Population given for the task: 16,787; the existing seed had 0 Giles rows.
+
+**Category counts:** other 8, education 7, shelter 6, medical 5, financial_help 4, food 3, mental_health 3, transport 3, utility_help 3, childcare 2, clothing 2, jobs 2, addiction 1, domestic_violence 1, home_health 1, legal_aid 1. All 16 config categories are represented, but addiction, domestic violence, home health and legal aid are single-row categories — that reflects a small rural county served largely by regional New River Valley organizations, not padding.
+
+**Sources summary:** Primary/current official and organization sources were preferred: Virginia DSS, Virginia Department of Health (New River), Virginia Department of Education, DARS, Virginia Department of Veterans Services, Virginia DHCD, Library of Virginia, Virginia Cooperative Extension, New River Community Action, New River Valley Community Services, Community Health Center of the NRV, Carilion Clinic, Southwest Virginia Legal Aid Society, New River Community College, Literacy NRV, Habitat for Humanity of the NRV, Giles County Public Schools, the two public libraries, and the Giles County Christian Service Mission's 2025 brochure. 211 Virginia and Virginia/Senior/Disability Navigator were used for program-level listings (WIC, CHIP, Neighbor to Neighbor, homeless prevention, home-delivered meals, medical transportation, adult day care, senior center) where they explicitly state Giles service. Every row's `source` is a source name plus an exact tool-returned URL; no URL was guessed or constructed. No service ZIPs were recorded, because none were published in the sources used.
+
+**Key local facts:**
+- The local core is Pearisburg/Narrows: Giles DSS in Narrows; the Giles County Christian Service Mission (food pantry, thrift/clothing, emergency rent and utility help) and NRCA's Giles emergency-assistance office in Pearisburg; NRVCS Giles Clinic; Community Health Center of the NRV Giles Center (medical, dental, behavioral health); Carilion Giles Community Hospital, a 25-bed critical access hospital, plus its Giles Medication Assistance Program; Giles County Health Department and WIC; Giles Health and Family Center (childcare/Early Head Start, adult day care, non-emergency medical transportation); NRCA Head Start and CHIP; two public libraries; Giles County Public Schools; Virginia Career Works Narrows Center; Goodwill Pearisburg; Giles County Senior Center; Carilion home care in Pearisburg.
+- Much else is explicitly regional and is labelled as such in the rows, with the actual office town stated where a public office address was verified: Agency on Aging (Pulaski), legal aid and DARS (Christiansburg), Disability Resource Center (Fairlawn), NRCC and adult education (Dublin), Literacy NRV (Christiansburg), Housing Choice Voucher and NRCA administration (Radford), weatherization (Christiansburg).
+- Phone-only regional rows, with no Giles office claimed: NRCA emergency-housing central intake, NRVCS crisis and substance-use services, Virginia Veteran and Family Support West Region, Habitat home repair, and CTGo transit.
+- The domestic-violence row follows the hard rule: no address, no city, no ZIP, `hide_address: 1`, no location-revealing detail, and a published 24-hour crisis phone.
+- No general fixed-route public transit in Giles County was verified. Verified transport is CTGo (65+ / disability, reservation-based, currently fare free) plus non-emergency medical transportation.
+- Food is thin and concentrated: the Christian Service Mission pantry, WIC, and Agency on Aging home-delivered meals, with NRCA emergency assistance also providing monthly food. No current public church pantry in Narrows, Newport or Pembroke could be verified from a current primary source.
+
+**Gaps / unverifiable / excluded:**
+- An in-county emergency-shelter lead (Hope House) was **not rowed**: the county/tourism page describing it is old in substance, and current status and a reliable current contact could not be firmly verified; published contact leads conflicted. No location or contact detail for it is recorded here or in the JSON. Verified shelter/housing coverage therefore rests on NRCA prevention/rapid rehousing and central intake, a seasonal regional winter shelter, a regional family shelter, the Housing Choice Voucher program, Habitat home repair, and the hidden domestic-violence row. A live re-check of the in-county lead through the county or NRCA is the top follow-up.
+- Cornerstone pantry in Narrows: November 2026 news described a new pantry planned to open early the following year — not yet open/verified, excluded.
+- Giles Christian Kitchen / Christ Episcopal holiday meals, church backpack programs in Newport/Pearisburg/Narrows, Helping Hands Food Sackpack Ministry, and a place-listing-only Pearisburg church food bank: older guides or insufficient current verification, excluded rather than rowed stale.
+- Giles DSS childcare assistance was not specifically verified for Giles, so no DSS childcare row was added.
+- Old Narrows Head Start site from a 2018 guide was not in NRCA's current listing, so only the current Pearisburg Head Start was rowed.
+- Hospice: no Giles-specific hospice provider firmly verified. Home health rests on one Pearisburg Carilion home-care row; another Pearisburg home-health place lead was not sufficiently verified.
+- Veterans: no Giles-serving DVS benefits-office address firmly verified, and a VA Vet Center outreach location lead lacked a usable phone/hours in the source seen; only Virginia Veteran and Family Support West Region, which explicitly includes Giles, was rowed.
+- Affordable apartments / public housing: individual properties appeared only in third-party directories without reliable current intake phones; omitted. The voucher route is NRCA Housing Connections.
+- NRV CARES (child advocacy/CASA) was left out: direct-service value for a resource directory was less clear and published office addresses conflicted.
+- Salvation Army New River Valley was not rowed: current sources found did not explicitly establish Giles County assistance eligibility, and addresses/phones varied by program.
+
+**Conflicts and resolutions:**
+- Giles County Health Department: older sources gave a North Main Street address and a different phone. Current VDH primary page wins — 1 Taylor Avenue Suite 4, Pearisburg, (540) 235-3135.
+- NRCA Giles office: older sources gave a different Wenonah Avenue address. Current NRCA primary page and 211 agree on 516 Wenonah Avenue, Pearisburg.
+- Christian Service Mission hours: older directories conflicted. The Mission's own 2025 brochure hours were used, including its seasonal earlier closing.
+- Literacy NRV phone: 211 listed (540) 392-7295, but Literacy NRV's own current application pages and the Virginia Adult Learning Resource Center give 540-382-7262; the primary-source number was used.
+- Virginia Career Works Narrows phone: place/older listings gave a 540 number; current 211 (crawled within days) and a CareerOneStop-derived listing updated October 29, 2026 give (276) 477-9863; the current 211 number was used.
+- Goodwill Pearisburg: a 2018 guide gave a North Main Street address; the current VADOC District 28 directory and current place data give 186 Boxwood Lane. Hours were omitted and the row says call to ask.
+- Carilion Giles Community Hospital phone: one third-party site differed; Carilion's own location page number was used.
+- Library hours appeared only in place/search snippets, not confirmed on the library pages opened, so hours were omitted with call-to-ask intake.
+
+**Closed:** No organization was confirmed closed in this pass, so none is claimed closed. Stale or not-yet-open leads above were excluded on verification grounds, not asserted to be closed.
+
+**429s / rate limits:** None encountered.
+
+**Existing-edit flag:** None. The seed had 0 Giles rows, and no existing file was edited; no commit, push, or Turso load was made.
+
+**Validation:** JSON parses; 52 rows; every row has exactly the 30 keys of `manassas-park-va-deep.json` with no extras; all category and audience codes are in `config.py`; county/state/status/is_national and all three dates check on every row; the domestic-violence row has blank address/city/ZIP, `hide_address: 1` and a phone; no duplicate `(name, phone, county)` within the file or against `seed_resources.json`; every row has a phone, a named source with an http URL, and blank `service_zips`. Validation errors: none.
