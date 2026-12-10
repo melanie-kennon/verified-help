@@ -2315,3 +2315,62 @@ hide_address 1; cost/documents/waitlist/languages/accessibility/service_zips lef
 **Existing-edit:** none — no Nelson rows existed in seed; no existing seed/docs/code edited, no commit/push/Turso.
 
 **Validation:** JSON parses; 51 rows; exact 30-field schema matching manassas-park-va-deep.json; county Nelson / VA / verified / is_national 0 / all dates 2026-12-10; categories and audiences all config codes; DV rows blank address/city/zip with hide_address 1; service_zips blank throughout; every source has name + exact tool-returned URL; no national hotlines; no duplicate (name, phone, county) within file or against existing seed JSON (checked recursively).
+
+
+## Falls Church (VA) deep pass (Dec 10, 2026) — 0 → 51 entries; what is still missing or flagged
+
+File: `seed_new/falls-church-va-deep.json` — **51 rows**, county exactly "Falls Church", state VA, all 16 categories covered.
+
+Category counts: shelter 10, food 6, mental_health 4, medical 4, education 4, transport 3, financial_help 3, clothing 2, domestic_violence 2, addiction 2, childcare 2, jobs 2, legal_aid 2, home_health 2, other 2, utility_help 1.
+
+Audience tags: families 28, everyone 23, adults 22, children 21, seniors 19, disabled 16, women_children 4, immigrants 4, veterans 2, home_health_patients 2.
+
+### Geography rule applied
+Many "Falls Church" postal addresses (22041/22042/22043/22044) are Fairfax County, not the independent city. Such rows were included ONLY where the source explicitly serves City of Falls Church residents / the whole region, or access is genuinely unrestricted public (Columbia Baptist pantry "anyone welcome, no ID"; Clock Tower/Goodwill public thrift; Inova Fairfax regional hospital), and the description states plainly the site is outside the independent city. Core of the pass is City of Falls Church HHS programs plus Fairfax County programs the city contracts with or that name Falls Church City in their service area (CSP, CSB, CCAR, Energy Assistance, DARS, MetroAccess, Fastran, Rebuilding Together, Habitat, Capital Caring, ECNV, Second Story, Artemis House).
+
+### Sources (every row carries source name + exact tool-returned URL)
+City of Falls Church (HHS, Food Assistance, Aging Services, Shelters, ADU, Rental, Health Care Resources, Employment); Fairfax County (CSP handout, FY25-26 awards, CSB adult/youth/community resources, Health WIC + Find Healthcare, Family Services, NCS CCAR); FCCPS; Mary Riley Styles Library; Homestretch referral form; Habitat DC-NOVA; Columbia Baptist; Goodwill of Greater Washington; Inova; NVDS; VALRC; NOVA catalog; Virginia DARS; Virginia State Bar; 211 Virginia (Tahirih); SeniorNavigator/Disability Navigator/Virginia Navigator; WMATA; Capital Caring; Falls Church Community Service Council; Rehab.com (Unity Club only).
+
+### Key facts
+- City HHS 300 Park Ave Suite 102 W, 703-248-5005 is the front door; CSP 703-222-0880 Mon-Fri 8-4:30 explicitly serves the city.
+- Winter shelter Nov 15-Mar 31, 6pm-8am, referral only, 703-854-1400; year-round shelter is via city contract with Fairfax County/CSP.
+- DV: Artemis House 703-435-4940 and Fairfax DSVS 703-360-7273, both 24h, addresses hidden.
+- ADU waitlist from Feb 1 2026 limited to households living/working in the city; lengthy waitlist. CCAR subsidies on waitlist.
+- Fare Wheels $40/mo taxi coupons, $10 co-pay, 62+ or disabled, income ≤$37,000.
+- Small layer: Columbia Baptist Saturday pantry, FCS coalition emergency food/assistance, Unity Club 12-step clubhouse, Clock Tower thrift.
+
+### Gaps
+- No verified year-round general shelter physically in the city (seasonal winter shelter + contracted county shelters only).
+- Utility help thin (1 row): no explicit Falls Church local Dominion EnergyShare agency verified; FCS/HHS emergency help covers utilities under financial_help.
+- No veterans-specific row: Virginia DVS Fairfax own service area omitted Falls Church city; American Legion Post 130 current assistance/intake unverified. Veterans tagged only where served (VCW, Capital Caring).
+- No free clothing closet verified (two public low-cost thrift rows only); no in-city church pantry with explicit open access verified.
+- No in-city uninsured primary-care clinic verified (see exclusions); home health limited to contracted home-based care + Capital Caring hospice/palliative (Inova Home Health service area only on a staging page — skipped).
+- Arc of Northern Virginia skipped: current own service-area page not found (older material only).
+
+### Conflicts (resolved conservatively)
+- Winter shelter: city Nov 15-Mar 31 referral-only vs SeniorNavigator ~Nov 15-Apr 15 with address — used city, omitted address.
+- Homestretch: own 303 S Maple Ave vs 211 105 W Broad St Ste 200 / older 370 S Washington — used own form.
+- WIC Inova Cares Suite 110 (WIC page) vs Suite 148 (contacts) — used WIC page.
+- CSB Merrifield hours differ city vs CSB; entry 703-383-8500 vs some lists 703-383-8503 — omitted hours, used CSB general entry.
+- Dental income: clinic 200% FPL vs 2024 city minutes 80% AMI/$50 — row says income rules differ, call HHS.
+- Rent Relief: snippet said waitlist closed but FY2027 application available — phrased "call to ask".
+- Second Story teen hotline 1-800-729-8336 (body/211) vs Navigator metadata 800-729-7336 — used 8336.
+- Clock Tower and Unity Club hours conflicted — omitted. DARS Suite 300 (own) vs 211 Suite #1. LSNV address conflicts — omitted address. Capital Caring own 800-869-2136 vs Fairfax guide 1-800-737-2508 — used own. ECNV address conflicts (1550 Crystal Dr vs 2300 Clarendon) — omitted street address. Columbia Baptist primary page crawl was older (2024-11-20); schedule corroborated in 2026 search results — flag for live re-check.
+
+### Closed / excluded / stale
+- Community Health Care Network: Fairfax page stale after July 1, 2019 transition — excluded, current Find Healthcare programs used.
+- Culmore Clinic: address/phone/relocation conflicts, independent-city eligibility unclear — excluded.
+- Knox Presbyterian pantry, Falls Church-McLean Children's Center, Legal Aid Justice Center Falls Church office: Fairfax County-side, no explicit city eligibility captured — excluded.
+- Virginia DVS Fairfax: own service area omits Falls Church city despite Navigator listing it — excluded.
+- Planned Parenthood Falls Church: no current primary-source center verified — excluded. Dominion EnergyShare local agency unverified. NOVAnext program closed (NOVA college row does not mention it). National hotlines not re-rowed.
+
+### 429s
+None.
+
+### Collision / existing-edit check
+Current `seed_resources.json` at validation: 10,300 rows, 0 rows with county "Falls Church". No duplicate (name, phone, county) within the new file or against the seed (key excludes state). No existing rows to edit.
+
+### Validation
+Programmatic check passed: JSON parses; 51 rows; exact 30-field schema matching nelson-va-deep on every row; category/audience codes valid against config.py; county/state/status/is_national correct; all dates 2026-12-10; every source contains a URL; intake_how only phone/walk_in; DV rows blank address/city/zip, hide_address=1, real hotlines; service_zips blank throughout (none published); no duplicates within or vs seed.
+
+Only the JSON and these notes were written; no seed/docs/code edits, commit, push, or Turso.

@@ -1548,3 +1548,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Nelson County Social Services, Nelson County Community Development Foundation - First-Time Homeownership, Unity in Community Outreach Ministry - Financial Assistance.
 - **home_health:** Nelson County Social Services - Companion Care, Hospice of the Piedmont, Blue Ridge Respite.
 - **other:** Region Ten Nelson - Developmental Disability Case Management, JABA Cecilia Epps Community Senior Center, JABA Senior Helpline - Jefferson Area Board for Aging, Unity in Community Outreach Ministry - Household Items and Furniture, Central Virginia Farm Workers Initiative, Independence Resource Center, Arc of the Piedmont - Nelson Day Support, OAR Jefferson Area Community Corrections, American Legion Post 17 - Veterans Service Officer.
+
+
+## Dec 10, 2026 Falls Church (VA) deep pass (seed_new/falls-church-va-deep.json, 51 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** City of Falls Church Housing and Human Services - Food Assistance, Falls Church Community Service Council - Emergency Food Program, Falls Church Farmers Market - SNAP Doubling, Fairfax County WIC - Inova Cares Clinic for Women, Meals on Wheels for City of Falls Church Residents, Columbia Baptist Spend Yourself Food Pantry.
+- **clothing:** Clock Tower Thrift Shop, Goodwill of Greater Washington - East Falls Church.
+- **shelter:** Falls Church Homeless Shelter, Fairfax County Emergency Shelters for Falls Church Residents, Homestretch Transitional Housing, City of Falls Church Affordable Dwelling Unit Program, City of Falls Church Rent Relief, Housing Choice Voucher Program for Falls Church Residents, Second Story for Teens in Crisis, Second Story for Homeless Youth, Rebuilding Together Arlington/Fairfax/Falls Church, Habitat DC-NOVA Northern Virginia Home Repair.
+- **domestic_violence:** Artemis House, Fairfax County Domestic and Sexual Violence Services.
+- **mental_health:** Fairfax-Falls Church CSB - Adult Behavioral Health Entry and Referral, Fairfax-Falls Church CSB - Emergency Services, Fairfax-Falls Church CSB - Children, Youth and Families, CR2 Mobile Crisis.
+- **addiction:** Fairfax Detoxification Center, Unity Club.
+- **medical:** Fairfax County Health Department Clinics, Inova Fairfax Hospital, Northern Virginia Dental Clinic, Medical Care for Children Partnership.
+- **utility_help:** Fairfax County Energy Assistance.
+- **childcare:** Child Care Assistance and Referral, Jessie Thackrey Preschool.
+- **education:** Falls Church City Public Schools, Mary Riley Styles Public Library, English Empowerment Center, Northern Virginia Community College.
+- **legal_aid:** Legal Services of Northern Virginia, Tahirih Justice Center.
+- **transport:** Fare Wheels, MetroAccess, Fastran.
+- **jobs:** Virginia Career Works Northern Region, Virginia DARS - Fairfax Office.
+- **financial_help:** City of Falls Church Housing and Human Services, Fairfax County Coordinated Services Planning, Falls Church Community Service Council - Emergency Assistance Program.
+- **home_health:** Home-Based Care for City of Falls Church Residents, Capital Caring Health.
+- **other:** Falls Church Senior Center, ENDependence Center of Northern Virginia.
