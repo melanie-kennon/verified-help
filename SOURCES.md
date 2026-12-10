@@ -2682,3 +2682,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Transitions Homeless Center, Samaritan's Well, Nancy K. Perry Children's Shelter, SC Housing - Housing Choice Voucher Program, Housing Authority of the City of Cayce, Central South Carolina Habitat for Humanity.
 - **transport:** The COMET, The COMET - DART Paratransit.
 - **utility_help:** Aiken/Barnwell Counties Community Action Agency - LIHEAP Lexington, God's Helping Hands.
+
+
+## Dec 10, 2026 York (SC) deep pass (seed_new/york-sc-deep.json, 62 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Keystone Substance Abuse Services, FAVOR Piedmont - Rock Hill, Rock Hill Treatment Center.
+- **childcare:** Carolina Community Actions - Head Start, York County First Steps.
+- **clothing:** Oakland Baptist Ministry Center, Tender Hearts Thrift Store - York, Palmetto Women's Center - Baby and Maternity Items.
+- **education:** York County Library - Main, Rock Hill, York Technical College, Rock Hill Adult and Community Education, ParentSMART - Rock Hill.
+- **financial_help:** Salvation Army of Rock Hill - Emergency Assistance, Clover Area Assistance Center - Financial Assistance, York County Cancer Association.
+- **food:** Clover Area Assistance Center - Full Choice Pantry, Fort Mill Care Center, PATH of York - Food Pantry, The Manna House Pantry, Cornerstone Family Worship Center Food Pantry, Love-N-Cherish Family Center, St. Mary's Food Pantry - Rock Hill, Ultimate Life Ministries Food Pantry, The Community Cafe - Clover, The Community Cafe - Fort Mill, Covenant Presbyterian Church - Plentiful Harvest Kitchen, Catawba Indian Nation - CSFP.
+- **home_health:** Amedisys Home Health Care - Rock Hill, Interim HealthCare of Rock Hill, Hospice and Community Care - Rock Hill.
+- **jobs:** SC Works Rock Hill Center, South Carolina Vocational Rehabilitation - Rock Hill, Goodwill Job Connection - Rock Hill.
+- **legal_aid:** Sixteenth Circuit Public Defender - York County.
+- **medical:** Affinity Health Center - Rock Hill Main, Palmetto Community Health Care, North Central Family Medical Center - Rock Hill, SCDHEC Rock Hill Public Health Department, Rock Hill VA Outpatient Clinic.
+- **mental_health:** Catawba Community Mental Health Center - York Adult, Catawba Community Mental Health Center - York Child, Adolescent and Family Clinic, NAMI Piedmont Tri-County.
+- **other:** Pathways Community Center, Catawba Area Agency on Aging, York County Council on Aging, York County Veterans Affairs, Max Abilities of York County, Fullife Hope Center.
+- **shelter:** The Haven Men's Shelter - Rock Hill, Family Promise of York County, The Life House Women's Shelter, Bethel Day Shelter - Pathways, Children's Attention Home - Crossroads, Her Place - Rock Hill, Tender Hearts - House of Hope, Tender Hearts - Men's Shelter, Fullife Beauty for Ashes, Housing Authority of Rock Hill, York Housing Authority, Fort Mill Housing Authority.
+- **transport:** York County Access.
+- **utility_help:** Carolina Community Actions - LIHEAP and CSBG, York County.

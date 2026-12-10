@@ -4145,3 +4145,8 @@ No general adult homeless shelter physically in Lexington County verified (Trans
 - Existing Lexington County DSS audience is only `children` though description covers SNAP/Medicaid/TANF/energy/child-care/protective services — coordinator may widen.
 - Existing SC Works Lexington source URL points to Trident page (https://scworks.org/about-us/statewide-centers/trident); phone/address confirmed via SC Works Midlands/OPE Region 5.
 - Seed grew during research (13,121 → 13,198, Richland deep pass landed) — re-validated against final seed above.
+
+
+## York (SC) deep pass (Dec 10, 2026) — 11 → 73 entries; what is still missing or flagged
+
+62 new + 11 existing = 73. All 16 categories overall (DV existing Safe Passage; no new DV). Anchors Catawba Area Coalition Pocket Guide 2025-08-24, Rock Hill Schools guide Nov 2025, Second Harvest York list, SC BHDD/OEO/SC Works and official pages. My Ride Rock Hill fixed route ended 2026-05-22, excluded; York County Access demand-response current. Existing flags not edited: Dorothy Day, Calvary Baptist, Pilgrims' Inn, Hope of Rock Hill phone/address conflicts. York VA collision check clean. Gaps: transport/utility/childcare thin, western towns sparse, service_zips blank where unpublished.
