@@ -161,3 +161,10 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Orgs' own sites:** Anson Crisis Ministry (ansoncrisisministry.org), Feed My Lambs (feedmylambsnc.com — TEFAP self-declared / no-ID rule, CSFP for 60+, hours), Anson County Domestic Violence Coalition & Rape Crisis Center (acdvrcc.org), Homes of Hope (ansoncountyhomesofhope.com), Monarch (monarchnc.org/county/anson), Sandhills Center (sandhillscenter.org).
 - **County / state:** Anson County (co.anson.nc.us — Health Department, Senior Services, Transportation, Veteran Services), NC DHHS DSS / WIC / Aging directories, NC DHSR hospital and hospice lists (Atrium Health Anson; Atrium Health Hospice Anson 704-694-4880).
 - **Federal / statewide:** HRSA data via findhelp.org (ARMS FQHC sliding fee; Wadesboro Housing Authority), SAMHSA 2025 directory (Daymark Anson), CareerOneStop (NCWorks Anson), Legal Aid of NC (legalaidnc.org) and NC Courts, NC 211 / United Way NC (nc211.org), Disability Rights NC, NC Farm Stress (Therapeutic Alternatives mobile crisis for Anson).
+
+## Dec 10, 2026 Cabarrus County deep pass (seed_new/cabarrus-deep.json, 40 rows)
+
+- **Cooperative Christian Ministry (cooperativeministry.com):** the Crisis Center food pantry network and hours, financial-assistance intake documents and process, My Father's House family shelter.
+- **Guides / food:** NCWorks Cabarrus Community Resource Assistance Guide (ncworks.gov, Oct 2024) and the Second Harvest Food Bank of Metrolina partner pantry list — church pantries (Baptist Sharing House, Opportunity House, Cupboard of Love, Mt. Pleasant Food Ministry and others), Rowan-Cabarrus Community College.
+- **County / health:** Cabarrus Health Alliance (cabarrushealth.org — health, dental, LiVe Well counseling, older-adult resources); Cabarrus County (cabarruscounty.us — CCTS transit eligibility/intake, Veterans Services, senior centers).
+- **Orgs / state:** CVAN (cvan.org) and the City of Concord; Vaya Partners walk-in/crisis pages and Daymark Cabarrus; Legal Aid of NC; Habitat for Humanity Cabarrus; NCHFA partner list (Prosperity Unlimited); Salvation Army USA and ShelterListings for the Center of Hope.
