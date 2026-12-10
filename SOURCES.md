@@ -2598,3 +2598,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Homeless No More - Family Shelter, Homeless No More - St. Lawrence Place, The Women's Shelter - Columbia, Hannah House - Christ Central Ministries, Killingsworth Home for Women, Family Promise of the Midlands, Palmetto Place Children and Youth Services, Providence Home - Columbia, Columbia Housing, One80 Place - Midlands Office, Alston Wilkes Society - Columbia, Rapid Shelter Columbia.
 - **transport:** The COMET, The COMET - DART Paratransit, Senior Resources Transportation, ModivCare Medicaid Rides - Richland.
 - **utility_help:** Wateree Community Actions - LIHEAP Richland, The Salvation Army of the Midlands - Utility and Rent Assistance, Dominion Energy SC Customer Assistance.
+
+
+## Dec 10, 2026 Charleston (SC) deep pass (seed_new/charleston-sc-deep.json, 65 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** WakeUp Carolina - Charleston County, FAVOR Lowcountry.
+- **childcare:** Charleston County First Steps, Charleston County School District Early Head Start.
+- **clothing:** Lowcountry Orphan Relief.
+- **domestic_violence:** Tri-County S.P.E.A.K.S., Dee Norton Child Advocacy Center.
+- **education:** Trident Literacy Association, Charleston County Adult Education at SC Works Charleston, Trident Technical College, Charleston County Public Library - Main at Morrison.
+- **financial_help:** Palmetto Community Action Partnership - Outreach and Temporary Assistance, Origin SC.
+- **food:** East Cooper Community Outreach (ECCO), Neighbors Together, Our Lady of Mercy Community Outreach - Johns Island, Our Lady of Mercy Neighborhood House, James Island Outreach, The Salvation Army of Charleston Food Pantry, Seacoast Dream Center - North Charleston, Charleston Area Senior Citizens - Meals on Wheels, East Cooper Meals on Wheels.
+- **home_health:** Amedisys Home Health Care - Charleston, Amedisys Home Health Care - North Charleston, Interim HealthCare of Charleston.
+- **jobs:** SC Vocational Rehabilitation - Charleston Area Office and Training Center, South Carolina Commission for the Blind - Charleston, Palmetto Goodwill - North Charleston.
+- **legal_aid:** South Carolina Legal Services - Charleston Office, Charleston Pro Bono Legal Services, Charleston Legal Access, Center for Heirs' Property Preservation.
+- **medical:** Fetter Health Care Network - Charleston Family Health Center, Fetter Health Care Network - Hollywood Family Health Center, Fetter Health Care Network - One80 Place, Fetter Mobile Dental, CARES Medical Clinic, Harvest Free Medical Clinic, Johns Island Family Health Center, Shifa Free Clinic - Charleston, St. James Health and Wellness - McClellanville, Barrier Islands Free Medical Clinic, Palmetto Community Care, Mt. Pleasant WIC Office, Ralph H. Johnson VA Medical Center, Dream Center Clinic - North Charleston.
+- **mental_health:** Charleston Dorchester Mental Health Center, NAMI Charleston Area.
+- **other:** Trident Area Agency on Aging, HALOS, Charleston County Veterans Affairs, Association for the Blind and Visually Impaired SC, Trident United Way.
+- **shelter:** Star Gospel Mission, Housing Authority of the City of Charleston, Housing Authority of North Charleston, Charleston Habitat for Humanity, Sea Island Habitat for Humanity, Landmarks for Families, The Navigation Center, VA Charleston Community Resource and Referral Center.
+- **transport:** CARTA Customer Service Center, CARTA Tel-A-Ride.
+- **utility_help:** Palmetto Community Action Partnership - LIHEAP, Charleston Water System Good Neighbor Program.
