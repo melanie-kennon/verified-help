@@ -2388,3 +2388,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Norfolk Behavioral Health Services - The Center, Union Mission - Bashford Men's Shelter, Union Mission - Women and Children's Shelter, The Salvation Army - Emergency Men's Shelter, Norfolk Redevelopment and Housing Authority - Public Housing, Norfolk Redevelopment and Housing Authority - Housing Choice Voucher, Housing Crisis Hotline - Greater Hampton Roads, St. Columba Ecumenical Ministries - Day Center, Virginia Supportive Housing - Norfolk, Seton Youth Shelters.
 - **transport:** Hampton Roads Transit, Hampton Roads Transit - Paratransit.
 - **utility_help:** Catholic Charities of Eastern Virginia - Financial Assistance, STOP Inc..
+
+
+## Dec 10, 2026 Virginia Beach (VA) deep pass (seed_new/virginia-beach-va-deep.json, 72 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Pathways Center - Substance Use Disorder Treatment, Virginia Beach Psychiatric Center, Alcoholics Anonymous - Southside Tidewater.
+- **childcare:** Virginia Beach Child Care Subsidy, Virginia Beach Parks and Recreation Child Care, Armed Services YMCA Child Development Center, FOTE Outreach - Diapers, Our Children, Our Village - Diapers.
+- **clothing:** PiN Ministry - Clothing and Day Services, Freedom Fellowship Clothing, Community UMC Children's Clothing, Kempsville Christian Church Clothing.
+- **domestic_violence:** YWCA South Hampton Roads - 24/7 Crisis Hotline.
+- **education:** Tidewater Community College - Virginia Beach Campus, Virginia Beach Adult Learning Center - ABE/GED, Meyera E. Oberndorf Central Library, Virginia Beach GrowSmart.
+- **financial_help:** Virginia Beach Human Services - TANF and Benefits, Catholic Charities of Eastern Virginia - Financial and Housing Counseling, Virginia Beach Tax Relief Programs, Holy Apostles Catholic - Utilities and Rental Help.
+- **food:** Judeo-Christian Outreach Center (JCOC) - Food Pantry and Community Dinner, Good Shepherd Lutheran Food Pantry, Potter's House at VBUMC - Food, Star of the Sea Catholic Food Pantry, Foundry UMC Food Pantry, Jewish Family Service Food Pantry, Charity UMC Food Pantry, Ascension Catholic Food Pantry, Manna Ministry of Tidewater - Pantry Delivery, Armed Services YMCA Patriot's Pantry, Meals on Wheels of Virginia Beach, Virginia Beach WIC - Corporation Lane, Virginia Beach Human Services - SNAP, VB Community Development Corp Food Pantry.
+- **home_health:** Bon Secours Home Care by Compassus - Virginia Beach, Senior Services of Southeastern Virginia.
+- **jobs:** Urban League of Hampton Roads - Employment and Career Services, DARS Division of Rehabilitative Services - Norfolk / VA Beach Office, Virginia Beach Human Services Hiring Event, Virginia Career Works - Hampton Roads.
+- **legal_aid:** Legal Aid Society of Eastern Virginia, Virginia Beach Police Victim Witness Advocate.
+- **medical:** Virginia Beach Department of Public Health, Sentara Virginia Beach General Hospital, Sentara Princess Anne Hospital, ODU Community Care - Housing Resource Center, ODU Community Care - PiN Ministry, Bon Secours Care-A-Van - Good Samaritan Episcopal Church, Neighborhood Dental Clinic.
+- **mental_health:** Virginia Beach Community Services Board - Behavioral Health Services, NAMI Coastal Virginia, Catholic Charities of Eastern Virginia - Counseling, Virginia Beach Child and Youth Behavioral Health, Embrace Counseling - Jewish Family Service.
+- **other:** Endependence Center, Virginia Department of Veterans Services - Virginia Beach Oceana Office, Navy-Marine Corps Relief Society - Oceana, Virginia Beach Child Protective Services Hotline.
+- **shelter:** Virginia Beach Housing Resource Center, Virginia Beach Winter Shelter - PiN Ministry, Regional Housing Crisis Hotline - Virginia Beach, Seton Youth Shelters, Virginia Beach Community Development Corporation - Affordable Housing.
+- **transport:** Hampton Roads Transit, Hampton Roads Transit Paratransit, Senior Services of Southeastern Virginia - Senior Transportation.
+- **utility_help:** Virginia Beach Human Services - Energy and PIPP Help, Potter's House - Utilities Help, Holy Spirit Catholic - Financial Help, Bayside Baptist - Utilities Help, Ascension Catholic - Utilities Help.

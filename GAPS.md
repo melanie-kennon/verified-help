@@ -3556,3 +3556,29 @@ food 14, shelter 10, medical 9, mental_health 7, education 4, financial_help 4, 
 - Childcare is subsidy/Head Start/parenting support; YMCA childcare not established, not claimed.
 - Utility help is referral-based (Catholic Charities via Housing Crisis Hotline) + STOP weatherization; city emergency water funding unavailable.
 - Follow-ups for a later wave: Sentara hospitals from official site, Norfolk State, ForKids official, STOP address, Senior Services program split, Garden of Hope phone, more Foodbank pantries (many more partners listed than used).
+
+
+## Virginia Beach (VA) deep pass (Dec 10, 2026) — 4 → 76 entries; what is still missing or flagged
+
+# Virginia Beach city, VA — wave 20 notes (2026-12-10)
+
+New rows: 72. Existing 4 (not duplicated): Samaritan House, CSB Emergency Services, Department of Human Services, Sentara Home Care. Total 76.
+
+Core current source: BEACH Faith in Action Food Pantries and Resources for Virginia Beach Residents, effective 12/01/26 (monthly list) — pantry/clothing/diapers/utility/medical/senior/employment hours and phones taken from that December 2026 edition. Holiday closure notes in that list were not copied as permanent hours. Other sources: City of Virginia Beach housing/police/parks/library pages, VDH WIC, 211 Virginia, VirginiaNavigator/SeniorNavigator, DARS, Virginia DVS, TCC, VB Schools, CCEVA, Bon Secours, Endependence Center December 2026 newsletter, YWCA South Hampton Roads, Virginia State Bar.
+
+Safety: the one new domestic_violence row (YWCA 24/7 hotline, serving Virginia Beach) has blank address and hide_address=1. No domestic-violence street address appears anywhere in the JSON or these notes; directory pages that printed such addresses were not used as sources for DV rows, and a mobile-clinic stop at a DV agency in the December list was deliberately omitted.
+
+Geography/regional rows kept with true city: LASEVA, DARS Norfolk/VA Beach, CCEVA counseling main, Endependence (Norfolk); HRT paratransit office (Hampton). LASEVA Virginia Beach office appeared only in older/secondary directories while the State Bar says main offices are Norfolk and Hampton, so the Norfolk main was seeded. Kempsville Center for Behavioral Health is in Norfolk (youth) and was left out in favor of in-city VB Psychiatric Center/Pathways.
+
+Gaps / flags:
+- No verified current Head Start center address in Virginia Beach found (Children's Harbor centers are in other cities; a Mile High Kids listing was single secondary source) — childcare covered via subsidy, Parks & Rec, ASYMCA and diaper programs instead.
+- Seton Youth Shelters: 211 still lists the Lynnhaven Road suite; a 2021 campus relocation was announced, so confirm site live — hotline is the intake route.
+- Pathways street address rests on a treatment directory; phone/hours corroborated by the December 2026 city resource list.
+- Sentara Princess Anne street number from a provider directory; hospital/phone/ZIP corroborated by Virginia DCJS June 2025 directory.
+- Virginia Beach Vet Center omitted: VA page phone did not render and the only phone found was a secondary aggregator.
+- A few December-list rows had no ZIP in the list (Embrace, Care-A-Van site, Neighborhood Dental) — ZIP left blank rather than guessed.
+- DHS TANF/benefits row uses the benefits contact line from the December list; program list from SeniorNavigator.
+- service_zips only where published (Holy Spirit 23452/23453; Bayside Baptist 23455/23462). Manna delivery excludes 23457 per list, stated in description.
+- No 429s encountered.
+
+Source-audit corrections (same day): TANF/benefits and SNAP re-cited to the official City Human Services Financial Assistance page (SNAP/TANF/Medicaid listed, Customer Call Center 757-385-4306) plus the December 2026 list for the 3432 address; unverified suite and broad program list (general relief/auxiliary grants etc.) and SNAP hours dropped. Public Health re-cited to the VDH Virginia Beach Health Department page showing 4452 Corporation Lane, 23462, 757.518.2700 (not the WIC page). Also: child-care subsidy street address dropped (not in cited city page), SSSEVA "I-Ride"/area-agency wording dropped to what the December list says, Princess Anne "southern" dropped, HRT bus row softened, Pathways/Child & Youth/Endependence given dual sources covering address+phone/hours.
