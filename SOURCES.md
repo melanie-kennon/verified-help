@@ -211,3 +211,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **County backbone:** Union County 2026 Resource Guide (Crisis Assistance Ministry's current Roosevelt Blvd address and lines, Partners Health Management catchment, BAYADA Monroe office, Legal Aid Monroe) and Union County Transportation's published service pages.
 - **Orgs' own sites:** Community Shelter of Union County (shelter, food and Employment Lab programs), Turning Point (turningpointnc.org — DV crisis line 704-283-7233, sexual assault line 704-283-7770, Cassie's Place, Second Chance boutiques), Common Heart (five rotating church evening pantries with published eligibility), Community Health Services free clinic, Atrium Health Resource Medical, Matthews Free Medical Clinic, HealthQuest, Crisis Assistance Ministry.
 - **Church/small layer:** Mana from Heaven (Wingate), New Testament Baptist pantry, Food for Families mobile pantry, Waxhaw Baptist pantry, Loaves & Fishes at St. Paul's Episcopal.
+
+## Dec 10, 2026 Hyde County deep pass (seed_new/hyde-deep.json, 26 rows)
+
+- **DV verified:** Hyde County Hotline, Inc.'s own site (hydecounty-hotline.org — live, with a December 2026 newsletter), WomensLaw and the National Human Trafficking Hotline listings; NC Community Foundation's published service area for Ruth's House (Beaufort, Hyde, Martin, Pitt, Washington).
+- **Food:** Food Bank of the Albemarle partner listings (Swan Quarter mobile stop, Bread of Life Ocracoke) and ECU Health's Hyde County food list (Engelhard and Scranton mobile stops, B.R.A.C.E. Community Outreach, Job's Chapel senior meals).
+- **County/state/federal:** Hyde County Transit brochure (dial-a-ride fares and reservation rule), NCDOT Ferry Division, Hyde County's November 20, 2026 newsletter (current Veterans Service Officer), NC DHHS crisis directory Hyde listing and Integrated Family Services (mobile crisis), Medicare Care Compare (Liberty Home Care VII LLC, Swan Quarter, CCN 347096).
