@@ -1389,3 +1389,22 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Radford City Department of Social Services, New River Community Action - Emergency Assistance Radford, New River Community Action - VITA Tax Assistance.
 - **home_health:** Carilion Clinic Home Care - New River Valley, Carilion Clinic Hospice - New River Valley.
 - **other:** Presbyterian Church of Radford - Necessities Pantry, New River Valley Agency on Aging, Radford Senior Center, New River Valley Disability Resource Center, Virginia Department of Veterans Services - West Region, New River Community Action - Virginia CARES.
+
+## Dec 10, 2026 Brunswick (VA) deep pass (seed_new/brunswick-va-deep.json, 46 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Brunswick County Department of Social Services - SNAP, Brunswick WIC Clinic, Lake Country Area Agency on Aging - Home Delivered Meals, Lake Country Area Agency on Aging - South Brunswick Congregate Meal Site, Lake Country Area Agency on Aging - Emergency Food Bank, Feed More - Brunswick County Food Access.
+- **shelter:** Tri-County Community Action Agency - Virginia Homeless Solutions Program, Community Housing Partners - Essential Home and Accessibility Repair, Southside Outreach Group - Accessibility Grant Program.
+- **domestic_violence:** Madeline's House - STEPS, Inc..
+- **mental_health:** Southside Behavioral Health - Brunswick Outpatient Services, Southside Behavioral Health - 24/7 Crisis Services, Southside Behavioral Health - Brunswick Children and Family Services.
+- **addiction:** Southside Behavioral Health - Brunswick Substance Use Services.
+- **medical:** Brunswick County Health Department, CVHS Brunswick Health Center - Medical Care, CVHS Brunswick Health Center - Dental Care, VCU Health Community Memorial Hospital.
+- **utility_help:** Brunswick County Department of Social Services - Energy Assistance, Community Housing Partners - Brunswick County Weatherization.
+- **childcare:** Brunswick County Department of Social Services - Child Care Subsidy, The Improvement Association - St. Paul's Child Development Center, Brunswick Education Center - Early Childhood Programs.
+- **education:** Brunswick County Library, Brunswick Literacy Council, Virginia Cooperative Extension - Brunswick County, Brunswick County Public Schools, Southside Virginia Community College - Christanna Campus, Southside Virginia Community College - Adult Education.
+- **legal_aid:** Virginia Legal Aid Society - Farmville Office.
+- **transport:** Lake Country Area Agency on Aging - Medical Transportation, Blackstone Area Bus System - Brunswick Express.
+- **jobs:** Virginia Career Works - Lake Country Center, Virginia Career Works - Lake Country Youth Program, Virginia DARS Division of Rehabilitative Services - Petersburg Office.
+- **financial_help:** Brunswick County Department of Social Services, The Improvement Association - Brunswick Office, Lake Country Area Agency on Aging - VICAP Health Insurance Counseling, Southside Virginia Community College - Single Stop.
+- **home_health:** Lake Country Area Agency on Aging - In-Home Care, Amedisys Home Health Care - Crewe, Amedisys Hospice Care - Blackstone.
+- **other:** Southside Behavioral Health - Developmental Disabilities and Early Intervention, Lake Country Area Agency on Aging - Information and Assistance, Virginia Veteran and Family Support - Central Region, Brunswick Health Ambassadors.

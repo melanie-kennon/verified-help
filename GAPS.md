@@ -1912,3 +1912,102 @@ Schema keys identical to russell-va-deep.json; categories/audiences valid per co
 - **429s / rate limits:** None.
 - **Existing-edit flag:** None (0 prior Radford rows; no edits made).
 - **Validation:** JSON parses; 55 rows, exact 30-field schema matching manassas-park-va-deep.json; category/audience codes all in config.py; county "Radford", state VA, status verified, is_national 0, all dates 2026-12-10; DV rule pass (blank address/ZIP, hide_address 1, published hotline); no duplicate (name, phone, county) within file or against seed_resources.json (9,683 rows checked); every source contains a URL. No invented phones/addresses/hours/eligibility/ZIPs — blanks and call-to-ask used.
+
+## Brunswick (VA) deep pass (Dec 10, 2026) — 0 → 46 entries; what is still missing or flagged
+
+## Count
+46 distinct verified listings/programs in `seed_new/brunswick-va-deep.json`. County exactly `Brunswick`, state `VA`; no national hotlines re-rowed; no padding to fill clothing or pantry gaps.
+
+## Category counts
+- addiction 1
+- childcare 3
+- clothing 0
+- domestic_violence 1
+- education 6
+- financial_help 4
+- food 6
+- home_health 3
+- jobs 3
+- legal_aid 1
+- medical 4
+- mental_health 3
+- other 4
+- shelter 3
+- transport 2
+- utility_help 2
+
+## Sources
+Primary/current official or organization sources were preferred; 211 Virginia, Virginia Navigator and the September 2025 South Hill Community Resource Directory were used where they supplied program-level or service-area detail. Every JSON row carries its source name(s) plus exact tool-returned URL(s). Principal sources:
+- Virginia DSS — https://www.dss.virginia.gov/localagency/?showall=1&page=2
+- Southside Health District — https://www.vdh.virginia.gov/southside/locations/ and https://www.vdh.virginia.gov/southside/wic-women-infants-and-children/
+- Southside Behavioral Health — https://southsidebh.org/services/behavioral-health-and-wellness/ , https://southsidebh.org/services/children-family-services/ , https://southsidebh.org/condition/substance-use-disorder/
+- STEPS, Inc. — https://www.steps-inc.org/ ; Virginia Navigator service-area profile — https://virginianavigator.org/print/pdf/node/55872
+- The Improvement Association — http://impassoc.org/ ; Virginia DOE VQB5 — https://earlychildhoodquality.doe.virginia.gov/profiles/the-improvement-association-11304/
+- Lake Country Area Agency on Aging — https://lcaaa.org/nutrition/ , https://lcaaa.org/in-home-care/ , https://lcaaa.org/other-services/ ; Virginia DARS AAA directory — https://dars.virginia.gov/aging/home-community/find-local-aaa/
+- Feed More service area — https://feedmore.org/wp-content/uploads/2024/04/FM_Service-Area_Counties.pdf
+- Tri-County Community Action Agency — https://tricountyva.org/va-homeless-solutions-program/
+- Virginia DHCD weatherization and repair lists — https://www.dhcd.virginia.gov/sites/default/files/DocX/weatherization/providers-listing-by-county.pdf and https://dhcd.ur.virginia.gov/sites/default/files/Docx/eharp/EHARP-Contacts.pdf
+- VDH Resource Center / CVHS — https://therc.vdh.virginia.gov/search/116f44dd-d834-572e-9526-93fb807b0724
+- VCU Health — https://www.vcuhealth.org/community-memorial-hospital/contact-us/ and https://www.vcuhealth.org/community-memorial-hospital/our-story/history/
+- Brunswick County Public Schools — https://www.brunswickcps.org/apps/news/index.jsp?start=20&id=&uREC_ID=&type=&pREC_ID=&hideMenu=
+- Southside Virginia Community College — https://southside.edu/locations and https://southside.edu/community-resources
+- Virginia DARS rehabilitative services — https://dars.virginia.gov/employment-services/for-individuals/find-your-local-drs-office/
+- Virginia Department of Veterans Services — https://www.dvs.virginia.gov/benefits-services/veteran-and-family-support/find-support/central-region
+- VDH transportation guide — https://www.vdh.virginia.gov/content/uploads/sites/126/2025/07/Getting-You-There.pdf
+- Amedisys — https://locations.amedisys.com/va/crewe/home-health-1705/ and https://locations.amedisys.com/va/blackstone/hospice-1750/
+- South Hill Community Resource Directory (services as of September 2025) — https://www.southhillva.gov/Community Resource Directory 91625.pdf?t=202509180834380
+
+## Key facts
+- DSS is in Lawrenceville at 201 Sharp St., Suite 100, (434) 848-2142; distinct SNAP, Energy Assistance and Child Care Subsidy rows are supported by 211 Virginia.
+- Brunswick County Health Department and WIC share 1632 Lawrenceville Plank Road, 434-848-2525.
+- Southside Behavioral Health's Brunswick office is 2087 Lawrenceville Plank Road, 434-848-4121; 24/7 crisis 833-377-7272; centralized scheduling 1-833-272-2778.
+- The Improvement Association's own current site lists a Brunswick office at 100 College View Drive, Lawrenceville, and Saint Paul's CDC; Virginia DOE lists the center phone/hours.
+- LCAAA (South Hill) explicitly serves Brunswick; Lawrenceville congregate meal site is South Brunswick Community Center, 7283 Dry Bread Road.
+- Tri-County VHSP explicitly serves Brunswick: pre-screening (434) 404-3455; emergency after-hours (434) 446-6963 with published windows.
+- CVHS Brunswick FQHC medical/dental is at 8380 Boydton Plank Road, Alberta, (434) 949-7211.
+- VCU Health Community Memorial Hospital is in South Hill, not Brunswick County; VCU states Brunswick is in its service area.
+- DARS Petersburg office explicitly serves Brunswick; voice 804-863-1625, fax 804-862-6177.
+- Virginia Veteran and Family Support Central Region explicitly includes Brunswick County.
+- Amedisys Crewe home health and Blackstone hospice both list Brunswick among areas served.
+- Brunswick Health Ambassadors is a real small local health-equity nonprofit, but education/events only — not presented as a clinic.
+- DV row has blank address/city/ZIP, `hide_address: 1`, and only the published 24/7 hotline.
+
+## Gaps / unverifiable / excluded
+- Clothing: no current, reliable clothing closet or thrift intake verified. Second Chance Thrift Shop and out-of-county Goodwill leads were not rowed.
+- Church pantries: no current primary-source pantry schedule/intake verified. Tabernacle Zion pantry claim rested on a weak secondary directory; Faith Chapel, Waverly Fields, Jabez Center and God's Table Food Bank leads lacked current service/intake proof. Feed More covers Brunswick but no current Brunswick partner-pantry schedule was published in sources checked, so the row says call.
+- No verified year-round general homeless shelter physically in Brunswick County; Tri-County VHSP/coordinated crisis access is the verified route.
+- No hospital physically in Brunswick County identified; no separate free clinic beyond the CVHS FQHC verified.
+- No reliable local Housing Choice Voucher agency/contact verified; secondary "Brunswick County Public Housing Authority" claims excluded.
+- Center for Independent Living: DARS lists Brunswick as unserved, so no CIL row despite a secondary/secondary-service-area claim.
+- Southern Virginia Regional Medical Center and Emporia Career Works excluded for lack of explicit Brunswick service/access support in sources checked; Brunswick workforce area is South Central/Lake Country.
+- Virginia DVS Emporia office exists officially, but its Brunswick service area was not explicit in the official snippet; the explicitly-Brunswick VVFS Central Region was rowed instead.
+- DSS EnergyShare, APS, foster care and immunization sub-rows were not added merely to raise the count.
+- Mutual-aid/tiny-nonprofit coverage remains thin beyond Brunswick Health Ambassadors and local library/literacy/Extension.
+
+## Conflicts + resolution
+- Madeline's House hotline: Virginia Navigator/SVCC showed 888-819-2926; STEPS' current own site shows 1-866-297-1564. Resolution: current STEPS number used; Navigator cited only for explicit Brunswick service area; no location detail.
+- CVHS: VDH/CDC/Navigator support 8380 Boydton Plank Road and 434-949-7211; SVCC also listed 29 W First Ave and some directories showed an 804 area code. Resolution: 8380 Boydton Plank Road, (434) 949-7211.
+- Tri-County: DHCD March 2024 directory showed 434-696-1117; Tri-County's own page shows (434) 404-3455 and after-hours (434) 446-6963. Resolution: organization page.
+- Brunswick Express: older sources showed different days and a 50-cent fare; newer VDH guide shows Monday-Thursday 7:57 a.m.-4:20 p.m. and $1 cash. Resolution: VDH guide, with call-to-confirm wording.
+- Library: branch (434) 848-2418 vs system/administrative 434-848-6899. Resolution: branch number.
+- Literacy Council: current VALRC 434-378-2031 vs older VADOC (434) 848-1865. Resolution: VALRC.
+- CIL: DARS "unserved" vs Independence Resource Center secondary service area. Resolution: no row, gap logged.
+- Southside Behavioral Health Peer Warm Line snippets conflicted; not rowed.
+- Head Start sites: 2025-26 CACFP list named Red Oak-Sturgeon and Totaro, but BCPS reorganized elementary schools for 2026-27 and repurposed Totaro as Brunswick Education Center. Resolution: no expired school-site Head Start rows; current St. Paul's CDC and Brunswick Education Center early-childhood rows used.
+- Southside Outreach: a place listing marked the street address permanently closed, while the September 2025 provider-submitted directory lists active programs and PO Box 375, South Boston. Resolution: PO Box and program phone only.
+
+## Closed
+- Brunswick County Public Schools' three former elementary schools were to close at the end of 2025-26, with elementary students moving to the new Brunswick Elementary School in 2026-27 and Totaro repurposed as Brunswick Education Center. Expired Red Oak-Sturgeon/Totaro Elementary Head Start site listings were therefore excluded.
+- No other Brunswick, VA service organization was definitively established as closed; old pantry/thrift leads are logged as unverifiable, not closed.
+
+## 429s
+None.
+
+## Existing-edit flag
+None. Task stated 0 existing VA rows for this jurisdiction, and no existing VA row edit was identified. `seed_resources.json`, docs and code were not edited; no commit, push or Turso load.
+
+## Duplicate-key check / collisions
+Duplicate key `(name, phone, county)` excludes state. All 46 proposed keys were checked against the full `seed_resources.json` (9,791 rows at validation, including 58 Brunswick County, NC rows): **zero collisions** and zero internal duplicates. The only exact name shared with a Brunswick NC row is "Brunswick County Department of Social Services," but VA phone (434) 848-2142 differs from the NC row, so the key does not collide. No deceptive renaming was used.
+
+## Validation
+Programmatic validation passed: JSON parses; 46 rows; every row has exactly the 30 Manassas Park schema fields in the same order; category and audience codes all valid against `config.py`; county/state/status/is_national exact; all `last_checked`, `last_verified` and `verified_on` dates are 2026-12-10; DV address/city/ZIP blank with `hide_address: 1` and a published phone; every source contains a URL; no internal duplicate keys; no seed collisions.
