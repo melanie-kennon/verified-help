@@ -2220,3 +2220,48 @@ state VA, dates 2026-12-10, status verified, is_national 0; category/audience co
 intake_how phone/walk_in only; every source has name + exact URL; DV address/city/zip blank and
 hide_address 1; cost/documents/waitlist/languages/accessibility/service_zips left blank throughout
 (none published in sources used); hours/eligibility only where published.
+
+## Clarke (VA) deep pass (Dec 10, 2026) — 0 → 49 entries; what is still missing or flagged
+
+- File: `seed_new/clarke-va-deep.json` — **49 listings**, county "Clarke", state VA, all verified 2026-12-10, is_national 0, no national hotlines.
+- Categories: education 6, medical 5, food 4, other 4, shelter 4, childcare 3, clothing 3, transport 3, mental_health 3, home_health 3, jobs 3, financial_help 2, utility_help 2, addiction 2, domestic_violence 1, legal_aid 1. All 16 config categories covered.
+- Population given 14,783; 0 existing VA rows. Regional rows (Winchester / Front Royal / Middletown / Woodstock) included only where a source explicitly named Clarke County in the service area or the service is open regional access (hospital, VA clinic), with the location stated plainly in the description.
+
+### Sources / key facts
+- Clarke County community-resources page (https://www.clarkecounty.gov/residents/community-resources) anchored FISH, Christ Church Cares (Fridays 3–6 pm), Resilient Pathways, Centralized Housing Intake 540-271-1701, Clarke On-Demand transit, NW Works, Blue Ridge hospice.
+- Virginia DSS / 211 Virginia: Clarke DSS 311 E. Main St., Berryville, (540) 955-3700 — SNAP/Medicaid/TANF/CPS/adult services; distinct Energy Assistance and Child Care Subsidy (income-eligible) rows.
+- VDH Lord Fairfax: health department and WIC, 100 North Buckmarsh Street, Berryville, (540) 955-1033.
+- Food/clothing: FISH of Clarke County (36 East Main St., (540) 955-1823) pantry / emergency assistance (rent, electric, heating fuel, water, medical, gas) / clothing-thrift as distinct services; Christ Church Cares (Millwood); Duncan Memorial UMC Food Bank (third Friday 8:30–11 am, church site); Blue Ridge Care Berryville thrift; Froggy's Closet (Winchester, referral via Clarke DSS / Clarke schools).
+- Behavioral health: Northwestern CSB Clarke Clinic in Berryville (540) 277-8080, 24/7 crisis (540) 635-4804, Winchester substance-use clinic (540) 667-8888; Concern Hotline 540-667-0145 (Clarke explicitly served).
+- DV: The Laurel Center, 24-hour hotline 540-667-6466, Clarke/Frederick/Winchester — address "", zip "", city "", hide_address 1, no location detail anywhere.
+- Shelter/housing: Centralized Housing Intake 540-271-1701 (county page + VA DHCD crisis directory listing Clarke); WATTS seasonal low-barrier adult shelter (540) 327-5431, rotating host sites; Blue Ridge Habitat home repairs (<80% area average income) and home ownership; CHP weatherization (888) 229-3714 (DHCD provider list for Clarke).
+- Medical: Sinclair Health Clinic (Valley Health lists Clarke; 18+, <300% FPL, no private insurance/Medicare), Dental Clinic of Northern Shenandoah Valley (extractions only, $50/appointment, Clarke named), Winchester Medical Center, Healthy Families (Clarke named, free), Winchester VA Clinic.
+- Aging/transport: Seniors First AAA (DARS lists Clarke), Clarke County Senior Center, WellTran 540-551-5706, Virginia Regional Transit Clarke On-Demand (877) 777-2708 (book 24h ahead), Wheels for Wellness (Clarke named, free).
+- Education/jobs/disability: Clarke County Library, Public Schools, Head Start/Pre-K (VA DOE VQB5 2025–26, Mon–Fri 8:15–2:15), Laurel Ridge CC + Adult Education Region 7, Literacy Volunteers, Cooperative Extension, People Incorporated (community action, Woodstock), Access Independence (DARS), NW Works, Virginia Career Works Winchester, DARS rehabilitative services.
+- Home health: Blue Ridge Care hospice (no referral needed), Valley Health Home Health (Clarke in service area), James River Winchester (Clarke listed).
+
+### Gaps
+- No verified year-round general homeless shelter in Clarke County; only seasonal WATTS (adults, Nov–Mar, rotating) plus coordinated entry by phone.
+- No hospital, FQHC or free clinic in-county — Winchester regional. Shenandoah Community Health (Winchester FQHC) omitted: no source explicitly naming Clarke service was found.
+- Childcare beyond DSS subsidy, Head Start/Pre-K and Healthy Families not verified to listing standard (no current licensed-center intake confirmed).
+- Virginia DVS Front Royal benefits office (1516 N Shenandoah Ave., (540) 551-8909) found only in a 2024 guide and secondary directories, not a current primary DVS page — omitted; veterans covered by Winchester VA Clinic. Worth a live re-check.
+- Horseshoe Curve Benevolent Association: on the county resource page (food/financial) but intake/contact evidence stale — omitted.
+- Blue Ridge Area Food Bank: county page mentions emergency food, no current primary Clarke intake page found; local pantries cover food.
+
+### Conflicts (uncertain fields left blank)
+- WATTS: 211 service-area field says Winchester/Frederick, but the same 211 record describes host sites in "Winchester, Frederick and Clarke Counties" and Clarke County lists WATTS — included as seasonal/rotating with call-first intake; flag for live re-check.
+- FISH: 2025 Catholic Charities pantry list gave 540-955-1687 and Tue/Wed hours vs 211/county (540) 955-1823; used 1823, hours blank. Website fishofclarke.org vs fishofclarkecounty.org; used the latter.
+- Christ Church: street address conflicts (809 vs 843 Bishop Meade Rd.) — address/zip blank; current county Friday 3–6 pm used over older schedules.
+- Senior Center hours conflict (9:30–1 vs 10–1) — blank. Wheels for Wellness notice conflict (10 days vs 2 weeks) — "well in advance". Dental scope: 211 broader vs Winchester guide extractions only — used guide. Valley Health Home Health street address conflicts — blank. Career Works phone conflict ((540) 678-7079 VirginiaNavigator vs 540-545-4146 CareerOneStop) — used VirginiaNavigator, hours blank. Legal Services: 303 S. Loudoun (211) vs an erroneous S. Cameron listing. VRT: old COVID-era hours/free fare not carried forward. Health dept "Buchmarsh" typo in one VDH page vs Buckmarsh elsewhere.
+
+### Closed / excluded
+- Help with Housing (Berryville): evidence from 2013 only; helpwithhousing.org opened 2026-12-10 as a GoDaddy for-sale page — apparently defunct, excluded.
+
+### 429
+- No 429 / rate limit encountered.
+
+### Existing-edit / collisions
+- No seed/docs/code edits, no commit/push/Turso. Duplicate key (name, phone, county) excludes state: seed has 5 Clarke rows, all GA (Athens Area Emergency Food Bank 706-353-8182; Clarke County DFCS Office 1-877-423-4746; Food Bank of Northeast Georgia 706-354-8191; Georgia Department of Labor Career Center - Athens 706-583-2550; Project Safe (Athens) 706-543-3331). **Zero collisions** with the 49 VA rows; no existing row needs editing.
+
+### Validation
+- JSON parses; 49 rows; exact 30-field schema matching manassas-park-va-deep.json on every row; category/audience codes checked against config.py CATEGORIES/AUDIENCES; county/state/status/is_national and all three dates = 2026-12-10; intake_how only phone/walk_in; source = name + exact tool-returned URL on every row; no duplicate (name, phone, county) within file or against seed_resources.json (10,046 rows at validation); DV row address/zip/city blank, hide_address 1; uncertain documents/cost/waitlist/languages/accessibility/service_zips/what_to_bring/hours left blank rather than guessed.

@@ -1508,3 +1508,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Alleghany-Covington Department of Social Services, Total Action for Progress - TAP Covington.
 - **home_health:** ConnectionsPlus Healthcare + Hospice - Clifton Forge, ConnectionsPlus Advanced Illness Care, AmeriCare Plus - Alleghany.
 - **other:** Hazel E. Lawler Children's Center, Salvation Army Covington - Angel Tree Holiday Assistance, Local Office on Aging - Alleghany Highlands, Virginia Veteran and Family Support - West Region, Blue Ridge Independent Living Center, Virginia Cooperative Extension - Alleghany County.
+
+## Dec 10, 2026 Clarke (VA) deep pass (seed_new/clarke-va-deep.json, 49 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Clarke County Health Department, FISH of Clarke County - Food Pantry, Christ Church Cares Food Pantry, Duncan Memorial United Methodist Church Food Bank.
+- **clothing:** FISH of Clarke County - Clothing and Thrift Store, Blue Ridge Care Berryville Thrift Shop, Froggy's Closet.
+- **shelter:** Centralized Housing Intake, Winchester Area Temporary Thermal Shelter (WATTS), Blue Ridge Habitat for Humanity - Home Repairs, Blue Ridge Habitat for Humanity - Home Ownership.
+- **domestic_violence:** The Laurel Center.
+- **mental_health:** Northwestern Community Services Board - Clarke Clinic, Northwestern Community Services Board - Crisis Intervention, Concern Hotline.
+- **addiction:** Clarke County DSS - Resilient Pathways Program, Northwestern Community Services Board - Substance Use Services.
+- **medical:** Clarke County Health Department, Sinclair Health Clinic, Dental Clinic of Northern Shenandoah Valley, Winchester Medical Center, Winchester VA Clinic.
+- **utility_help:** Clarke County DSS - Energy Assistance, Community Housing Partners - Virginia Weatherization Assistance Program.
+- **childcare:** Clarke County DSS - Child Care Subsidy, Healthy Families Northern Shenandoah Valley, Clarke County Center - Head Start / Pre-K.
+- **education:** Clarke County Library, Clarke County Public Schools, Laurel Ridge Community College - Middletown Campus, Laurel Ridge Community College Adult Education Programs, Literacy Volunteers Winchester Area, Virginia Cooperative Extension - Clarke County Office.
+- **legal_aid:** Blue Ridge Legal Services - Winchester Office.
+- **transport:** Seniors First WellTran, Virginia Regional Transit - Clarke On-Demand, Wheels for Wellness.
+- **jobs:** NW Works, Inc., Virginia Career Works - Winchester Center, Virginia DARS Division of Rehabilitative Services - Winchester Office.
+- **financial_help:** Clarke County Department of Social Services, FISH of Clarke County - Emergency Assistance.
+- **home_health:** Blue Ridge Care - Hospice and Palliative Care, Valley Health Home Health, James River Home Health & Hospice - Winchester.
+- **other:** Seniors First, The Shenandoah Area Agency on Aging, Clarke County Senior Center, People Incorporated of Virginia - Woodstock Office, Access Independence, Inc..
