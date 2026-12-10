@@ -4943,3 +4943,40 @@ Exhausted gaps (15, no verified phone-bearing provider found): mortgage_assistan
 Key finds: 10 Harvest Hope pantries + Marion Church of God, Pick 42 Foundation, Marion Clothing Closet, Brittons Neck Head Start + health center, Nichols Head Start/library, Sellers library, PDCAP Marion LIHEAP office, ECHO + SSVF, Habitat Mullins + ReStore, Pee Dee Healthy Start.
 
 Validation: python script — exact 31 keys vs Williamsburg, config categories/audiences/help_types, phone regex NNN-NNN-NNNN, phone in intake, DV hidden/blank, no dups within or vs seed, all sources have URLs, dates 2026-12-10. Errors: none. Categories: other 16, food 12, childcare 7, shelter 7, medical 6, utility_help 3, education 3, clothing/mental_health/home_health/legal_aid 2 each, financial_help/domestic_violence/addiction/jobs/transport 1 each.
+
+# Jasper County, SC — Wave 24 deep pass (2026-12-10)
+
+## GAPS.md heading
+### Jasper County, SC (Wave 24, 2026-12-10) — 57 new rows, 0 existing
+
+Count: 57 new rows in `seed_new/jasper-sc-deep.json`. No existing Jasper SC rows in seed, so no existing-row conflicts.
+
+## Towns
+Covered with phone-bearing rows: Ridgeland (27), Hardeeville (10), Coosawhatchie (St. Paul Baptist pantry). Robertville: Robertville Nutrition Site (published Garnett address, 9731 Cotton Hill Rd) and Head Start Robertville site mentioned in program row. Pineland: served by Palmetto Breeze Route 308, no Pineland-addressed phone-bearing service verified. Levy: Healing Waters at 606 Levy Rd (Hardeeville address). No verified phone-bearing service found in Switzerland or Tillman (Tillman Road club is Ridgeland). Regional rows in Bluffton/Beaufort/Barnwell/Walterboro/Yemassee/North Charleston explicitly serve Jasper.
+
+## 58-type checklist
+Found (45): food_pantry_groceries, hot_meals, food_benefits, clothing, emergency_shelter, permanent_affordable_housing, rental_assistance, mortgage_assistance, eviction_prevention, power_bill_help, gas_heating_cooling_help, water_sewer_bill_help, emergency_financial_help, public_benefits, veterans_services, seniors_aging_services, disability_services, medical_care, dental_care, pharmacy_prescription_help, pregnancy_maternal, home_health, hospice, mental_health, crisis_suicide_help, addiction_treatment, domestic_violence, sexual_assault, legal_aid, childcare, diapers_baby_supplies, education_ged, job_training, employment, transportation, furniture_household_goods, home_repair_weatherization, reentry, youth_services, family_support_case_management, disaster_relief, holiday_school_supplies, pet_help, support_groups, information_referral.
+
+Explicit: veterans_services = Jasper County Veterans Affairs 843-726-7727 (Beaufort VA Clinic phone blank on VA page and One80 SSVF not official-verified, omitted). rental_assistance = Beaufort-Jasper EOC Jasper office, Salvation Army Lowcountry, Bluffton Self Help, Family Promise, SCRHA3. power_bill_help = EOC LIHEAP, Salvation Army, Bluffton Self Help, Family Promise.
+
+Exhausted gaps (13, incl. other_help unused): transitional_housing, phone_internet_help, vision_care, detox, recovery_housing_support, human_trafficking, hygiene_showers_laundry (United Way Showers of Dignity not verified from own site), car_repair, id_documents, tax_help (Lowcountry VITA Jasper eligibility not clearly official-verified), immigrant_refugee_services, burial_funeral_help, other_help. Also: no verified year-round general adult homeless shelter in-county (Family Promise is families; CoC line is coordinated entry only); no SC Works center in Jasper.
+
+## Closures excluded
+Technical College of the Lowcountry Ridgeland campus (permanently closed per place listing; regional TCL row used). School-based FQHC sites, Ruth P. Field/Chelsea (county unclear), vague leads (Jasper County Neighbors United, Osprey Village, Real Champions), phoneless pantry leads (Jasper County Hunger Free Zone, Senior Box at E&M Foundation) omitted.
+
+## Conflicts / flags
+- First Euhaw and Margaret F Curtis both publish 843-525-0089 on Second Helpings (also a Beaufort pantry phone there) — published, flag live re-check.
+- Novant official 833-383-3744 vs directories 843-784-8000; official used.
+- Hardeeville Senior Center 205 vs 317 Main St; address blanked.
+- New Life Center old 113 E Wilson vs current 651 Grays Hwy.
+- Emergency Services 843-726-7607 vs AAA plan 843-929-9054.
+- BJVIM Ridgeland street address not own-site verified; regional row, 843-706-7090.
+- Family Care Home Health rests on SC referral directory only — re-check.
+- DV: Hopeful Horizons blank city/address/zip, hide_address=1, hotline only.
+
+## Key finds
+11 Second Helpings/Catholic Charities pantries incl. Coosawhatchie; Bluffton Self Help explicitly Jasper families for rent/mortgage/water/electric/gas; EOC LIHEAP+rental+weatherization in Ridgeland; Family Promise family shelter; Antioch Educational Center multi-service; Boys & Girls Destiny Club (2026); free clinic dental via BJVIM.
+
+## Validation
+Python: 57 rows, exact 31 keys vs Williamsburg, config categories/audiences/help_types valid, all phones NNN-NNN-NNNN and in intake_process, DV hidden/blank, no duplicates within or against seed (name,phone,county), all sources have URLs, other_help unused. Errors: [].
+Categories: food 12, other 13, medical 6, education 5, shelter 4, financial_help 3, mental_health 2, legal_aid 2, childcare 2, home_health 2, jobs 2, addiction 1, domestic_violence 1, utility_help 1, transport 1.

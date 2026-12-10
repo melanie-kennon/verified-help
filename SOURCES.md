@@ -3268,3 +3268,23 @@ Each entry's own `source` field in `seed_new/marion-sc-deep.json` names its exac
 - **shelter:** Housing Authority of Marion, Housing Authority of Mullins, Eastern Carolina Housing Organization (ECHO) - Marion County Access, ECHO Supportive Services for Veteran Families - Marion County, SC, Pee Dee Community Action Agency Shelter - Florence (serves Marion County, SC), Salvation Army Florence Emergency Shelter - Pee Dee Region, Marion-Dillon County Habitat for Humanity.
 - **transport:** Pee Dee Regional Transportation Authority - Marion County.
 - **utility_help:** Pee Dee Community Action Partnership - Marion Office, Weatherization Assistance - Florence and Marion Counties, MPD Electric Cooperative Operation Round-Up - serves Marion County, SC.
+
+## Jasper County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/jasper-sc-deep.json` names its exact checked URL.
+
+- **addiction:** New Life Center - Ridgeland.
+- **childcare:** Beaufort-Jasper EOC Head Start and Early Head Start, Jasper County First Steps.
+- **domestic_violence:** Hopeful Horizons - serves Jasper County, SC.
+- **education:** Jasper-Hampton Adult Education - Ridgeland and Hardeeville, Technical College of the Lowcountry - serves Jasper County, SC, Antioch Educational Center, Pratt Memorial Library, Hardeeville Community Library.
+- **financial_help:** Jasper County DSS, Salvation Army of the Lowcountry Utility Rent Assistance - serves Jasper County, SC, Bluffton Self Help - serves Jasper County, SC.
+- **food:** Agape Family Life Center Food Pantry, Creative Church Food Pantry, First Euhaw Baptist Church Food Pantry, Glorious Church of Jesus Christ Food Pantry, Healing Waters Mission, Margaret F Curtis Food Pantry, St. Luke Baptist Church Food Pantry, St. Paul Baptist Church (AEC) Food Pantry, St. Stephens Ridgeland Food Pantry, Venture Church Food Pantry, Mercy Mission - Catholic Charities Hardeeville, Robertville Nutrition Site.
+- **home_health:** Friends of Caroline Hospice, Family Care Home Health - serves Jasper County, SC.
+- **jobs:** SC Works Beaufort Center - serves Jasper County, SC, SC Vocational Rehabilitation - Beaufort Office, serves Jasper County, SC.
+- **legal_aid:** Lowcountry Legal Volunteers - serves Jasper County, SC, South Carolina Legal Services - serves Jasper County, SC.
+- **medical:** Jasper County Health Department, Ridgeland Medical Center, Donald E. Gatch Medical Center, Novant Health Coastal Carolina Medical Center, Bluffton Jasper County Volunteers in Medicine - serves Jasper County, SC, Pregnancy Center of the Lowcountry - Ridgeland.
+- **mental_health:** Coastal Empire Community Mental Health Center - Ridgeland Clinic, Coastal Empire Mobile Crisis - serves Jasper County, SC.
+- **other:** Walton Options - serves Jasper County, SC, United Way of the Lowcountry - serves Jasper County, SC, Jasper County Council on Aging - Ridgeland Senior Center, Hardeeville Senior Center, Lowcountry Area Agency on Aging - serves Jasper County, SC, Jasper County Board of Disabilities and Special Needs, Jasper County Veterans Affairs, Boys and Girls Clubs of the Lowcountry - Destiny Club, SC Probation Parole and Pardon Services - Jasper County, SC Department of Juvenile Justice - Jasper County, Jasper County Emergency Services, American Red Cross Lowcountry SC Chapter - serves Jasper County, SC, Jasper Animal Rescue Mission.
+- **shelter:** Family Promise of the Lowcountry - serves Jasper County, SC, Lowcountry Continuum of Care Homeless Connection Line - serves Jasper County, SC, South Carolina Regional Housing Authority No. 3 - serves Jasper County, SC, Habitat for Humanity of the Lowcountry - serves Jasper County, SC.
+- **transport:** Palmetto Breeze Transit - serves Jasper County, SC.
+- **utility_help:** Beaufort-Jasper Economic Opportunity Commission - Jasper Office.
