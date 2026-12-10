@@ -27,8 +27,7 @@
 <p>Major government agency? Contact Melanie for pricing.</p>
 {% if stripe_link %}
 <p><a class="btn btn-primary" href="{{ stripe_link }}">Subscribe now</a></p>
-<p>Or scan to subscribe:</p>
-<p><img src="{{ url_for('static', filename='qr-subscribe.png') }}" alt="QR code — scan to subscribe to Verified Aid" width="180" height="180"></p>
+<p><img src="{{ url_for('static', filename='qr-subscribe.png') }}" alt="QR code — scan to subscribe to Verified Aid" width="180" style="height:auto"></p>
 <p>After subscribing, have each staff member request access below — Melanie will approve their accounts and activate them under your subscription.</p>
 {% else %}
 <p>Subscription setup is in progress. To subscribe now, contact Melanie: send an access request below with your organization's name, and she will set your organization up directly.</p>
