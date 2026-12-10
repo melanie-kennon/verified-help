@@ -1590,3 +1590,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Dickenson County Social Services, Dickenson County Real Estate Tax Relief.
 - **home_health:** AASC AllCare for Seniors PACE, Dickenson County Home Health and Hospice.
 - **other:** Dickenson County Social Services - Adult Services, Dickenson County Behavioral Health Services - Developmental Services, Appalachian Agency for Senior Citizens - Care Coordination, AASC Senior Citizens Site - Clintwood, AASC Senior Citizens Site - Clinchco, Clinch Independent Living Services, Virginia Department of Veterans Services - Dickenson Outreach.
+
+
+## Dec 10, 2026 Madison (VA) deep pass (seed_new/madison-va-deep.json, 52 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Madison, Madison Emergency Services Association (MESA) Food Pantry, Beth Car Baptist Church USDA Food Distribution, Encompass Home Delivered Meals.
+- **clothing:** For God's Kingdom Ministries Thrift.
+- **shelter:** Skyline CAP Housing Programs, Foothills Housing Network, Piedmont Warming Shelter (Culpeper Winter Heat Shelter), Foothills Housing Corporation Essential Home Repair.
+- **domestic_violence:** Services to Abused Families (SAFE).
+- **mental_health:** Encompass Community Supports Crisis Services, Encompass Community Supports Mental Health Services.
+- **addiction:** Encompass Community Supports Substance Use Services, Boxwood Recovery Center, RESTORE Madison.
+- **medical:** Madison County Health Department, Maternal and Child Health - Madison, Madison County Free Clinic, Madison County Free Clinic Dental and Vision, Piedmont Regional Dental Clinic.
+- **utility_help:** Madison County Social Services Energy Assistance, Community Housing Partners Weatherization.
+- **childcare:** Madison County Child Care Assistance, Skyline CAP Madison Head Start, Madison Primary Pre-K (VPI), Madison Boys & Girls Club.
+- **education:** Skyline CAP Project Discovery, Madison County Library, Madison County Public Schools, Madison County Public Schools Child Find, PRACEP Adult Education, Literacy Council of Madison County, Germanna Community College.
+- **legal_aid:** Legal Aid Works - Culpeper.
+- **transport:** Foothills Express, Regional Mobility Center.
+- **jobs:** Virginia Career Works - Culpeper Center, Virginia DARS Vocational Rehabilitation - Culpeper.
+- **financial_help:** Madison County Department of Social Services, Madison Emergency Services Association (MESA) Emergency Assistance.
+- **home_health:** Encompass In-Home Help and Caregiver Support, Hospice of the Piedmont.
+- **other:** Skyline CAP Healthy Families, Skyline CAP Indoor Plumbing Assistance, Encompass Community Supports Developmental Disability Services, Encompass Area Agency on Aging, Madison Senior Center, Virginia Cooperative Extension - Madison County, Foothills Child Advocacy Center, Infant Toddler Connection - Madison, Madison Day, Aging Together.

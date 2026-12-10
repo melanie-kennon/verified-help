@@ -2409,3 +2409,140 @@ No 429s. No existing Dickenson seed rows; no duplicate (name,phone,county) withi
 
 ### Validation
 49 rows; exact 30-field Nelson schema; category/audience codes valid vs config.py; intake_how phone/walk_in only; DV hide rule pass; every source name + exact tool-returned URL; no dup keys. Only seed_new/dickenson-va-deep.json + this notes file written.
+
+
+## Madison (VA) deep pass (Dec 10, 2026) — 0 → 52 entries; what is still missing or flagged
+
+Population given: 13,837. Previously 0 VA rows for Madison.
+Output: `seed_new/madison-va-deep.json` — **52 rows**, all `county="Madison"`, `state="VA"`,
+`status="verified"`, `is_national=0`, dates 2026-12-10. No national hotlines, no padding.
+Program-level rows used where separately verified (same style as Nelson VA).
+
+### Categories (all 16 covered)
+- other 10, education 7, medical 5, childcare 4, food 4, shelter 4, addiction 3,
+  financial_help 2, utility_help 2, mental_health 2, home_health 2, transport 2, jobs 2,
+  domestic_violence 1, legal_aid 1, clothing 1
+- Audiences: everyone, children, adults, seniors, women_children, families, disabled,
+  immigrants, home_health_patients. **Veterans: none tagged** — no primary source
+  explicitly established a veterans office serving Madison VA (only weak third-party
+  evidence for Charlottesville); unsupported tags were removed rather than assumed.
+
+### Sources (primary/current preferred; row source = name + exact tool-returned URL)
+Madison County (madisonco.virginia.gov — Social Services, Health Department, Education,
+local resources, board packets incl. 03/12/2026 Foothills Housing Corp funding application
+and 03/25/2025 Foothills Express material); Skyline CAP own site; Encompass Community
+Supports own site + Home Delivered Meals PDF; MESA own site; Madison County Public Schools
+Child Find; Virginia DSS childcare inspection (July 25, 2025); Virginia DOE (VPI profile,
+PRACEP); Virginia DARS; Virginia DHCD weatherization provider list; Library of Virginia;
+Virginia Tech Cooperative Extension; Germanna Community College; Piedmont Regional Dental
+Clinic; Virginia Sexual & Domestic Violence Action Alliance; Aging Together + its 2024
+resource guide (hosted by the county); 2025 regional Substance Use Disorder guide;
+Culpeper Human Services 2025 packet; Rappahannock Goodwill (Career Works center);
+211 Virginia for program-level listings (WIC, maternal/child health, senior center,
+Boxwood, Foothills Housing Network, warming shelter, free clinic, legal aid, schools,
+literacy council, child advocacy, hospice, indoor plumbing).
+Weakest row: For God's Kingdom Ministries thrift rests on place/location data only —
+description says so and tells users to call to confirm.
+
+### Key facts
+- Madison VA sits in the Rappahannock-Rapidan / Planning District 9 orbit: Encompass
+  (CSB + Area Agency on Aging), SAFE, Foothills Housing Network, Skyline CAP, Legal Aid
+  Works, PRACEP all explicitly name Madison among Culpeper/Fauquier/Madison/Orange/
+  Rappahannock.
+- Local layer: MESA (founded 1982, food pantry + emergency rent/utility funds, 927 Orange
+  Road), Beth Car Baptist USDA distribution, Madison County Free Clinic (125 N Main St),
+  RESTORE Madison recovery meeting at Rapidan Baptist Church (Thu 7-8pm), Literacy Council,
+  Madison Senior Center, Madison Day annual volunteer home projects, independent Madison
+  County Library (NOT Jefferson-Madison Regional), For God's Kingdom thrift.
+- DV: SAFE 24/7 hotline (800) 825-8876; row has no address/city/zip, hide_address=1.
+- Shelter entry is Foothills Housing Network coordinated entry (540) 724-6630, callback
+  24-48h. Piedmont Warming Shelter (St. Luke Lutheran, Culpeper, late Nov-Mar, homeless
+  adults) included: Foothills Housing Network Nov 18, 2025 minutes list Madison DSS among
+  transportation-to-shelter partners, and Madison board summaries Feb 2026 report on it.
+- Foothills Housing Corporation completed nine essential home repairs in Madison County in
+  2025 (county FY2027 funding application, 03/12/2026 packet).
+- Skyline CAP: two Head Start classrooms in Madison (3- and 4-year-olds, 2026-27 enrollment
+  open), Healthy Families, Project Discovery, 10 affordable units in Madison, vouchers/
+  counseling/rental assistance, indoor plumbing case management.
+- Piedmont Regional Dental Clinic: Madison residents explicitly in Tier 1 (50% off + lab)
+  and Tier 2 urgent ($25 copay/visit).
+
+### Gaps
+- No verified year-round general homeless shelter in Madison County; no hospital in-county.
+- Clothing thinnest: one place-data thrift row only. MESA/Connie's Thrift Shop appeared in
+  older material at former 534 S. Main St — current operation NOT verified, no row.
+  She She on Main is a moderate-price consignment store — not seeded.
+- No skilled home-health nursing explicitly serving Madison solidly verified (Nomad Nursing
+  conflicting/vague — skipped). Home health = Encompass in-home help (not skilled nursing)
+  + Hospice of the Piedmont.
+- Veterans-specific row: none verified (see above).
+- No other current church pantry / little free pantry / community meal solidly verified;
+  searches mostly returned Madison Heights or other Madisons. Beth Car rests on the 2024
+  Aging Together guide ("call first") — flagged in-row, no phone established, needs live
+  re-check.
+- Center for Independent Living: Virginia DARS lists Madison among areas with no CIL serving
+  it (https://dars.virginia.gov/cil/unserved-area/), despite disAbility Resource Center
+  grant language — omitted.
+- Boys & Girls Club phone/address not solidly established (county footer number 540-948-7500
+  deliberately NOT assigned); row has blank phone/address.
+- UVA Health Culpeper Medical Center and LifeSpring Pregnancy Centers: explicit Madison
+  service area not established in retrieved text — omitted. UVA Therapy Services Madison
+  (place data) also left out; count was already in range.
+- School free-meals/CEP division-wide status ambiguous (one school plan says all students
+  free breakfast/lunch; no division primary page) — no row.
+- People Incorporated VA CARES Culpeper: Madison service not explicit — skipped.
+
+### Conflicts logged
+- MESA address: own site 927 Orange Road, Pratts, VA 22731 vs 211/chamber Madison 22727.
+  Used own-site Pratts/22731.
+- Health department: stale 410 North Main Street in old VDH/directories vs current
+  1480 North Main Street, Suite A. Used current; hours omitted (incomplete/conflicting).
+- Encompass crisis: own site 540-617-0774 vs county local-resources page (540) 672-2718
+  (appears to be another clinic). Used Encompass's own number.
+- Skyline emergency home repair: own site lists it for Madison; Disability Navigator says
+  Greene only, Madison/Orange when funding allows. Row says funding must be confirmed;
+  indoor-plumbing row kept separate. Rapidan Better Housing Corp: stale evidence only, no
+  standalone row.
+- Culpeper Housing and Shelter Services (CHASS): Dec 2024 regional list implied Madison
+  priority, but its current site/211 say Culpeper residents — excluded; Foothills is the
+  Madison entry point.
+- Salvation Army Culpeper: Culpeper County only — excluded.
+- Foothills Express phones conflict (800-365-2868 / 540-829-7450 / 540-825-2456 /
+  540-825-8456): phone left blank, row directs users to county / Regional Mobility Center
+  540-445-0577; no fare/schedule claimed.
+- Virginia Career Works: Jan 21, 2026 presentation lists Madison & Orange mobile
+  540-515-4570 vs center (540) 212-4570 (likely typo). Used center phone.
+- Literacy Council address: 211 110 North Main Street vs place data 304 Thrift Rd. Used 211.
+- Cooperative Extension hours conflicted (8:00 vs 8:30 start) — omitted. Free Clinic hours
+  conflicted — omitted.
+
+### Closed / excluded
+No organization was definitively established as closed in this pass; stale/conflicting items
+above (old health-dept address, MESA thrift, Rapidan Better Housing, CHASS-for-Madison,
+Salvation Army Culpeper, disAbility Resource Center) were excluded without calling them
+closed.
+
+### 429
+None. No provider rate limit was hit in this research.
+
+### Collision check (critical — key excludes state; Madison NC and TN exist)
+Duplicate key `(name, phone, county)` checked programmatically 2026-12-10:
+- vs full `seed_resources.json` (10,300 rows): **zero collisions**.
+- vs all other `seed_new/*.json` (10,245 rows scanned): **zero collisions**.
+- Within the new file: no duplicates.
+Near names exist in NC (e.g. Madison County Department of Social Services 828-649-9498 NC
+vs 540-948-5521 VA; WIC, health department, schools) — all phones differ, so no key
+collision. Nothing was forced or renamed to dodge a collision.
+
+### Validation
+Script-checked: JSON parses; exact 30-field schema identical to nelson-va-deep.json on every
+row; category codes in config.CATEGORIES; audience codes in config.AUDIENCES;
+county/state/status/is_national correct; last_checked=last_verified=verified_on=2026-12-10;
+DV row hide_address=1 with blank address/city/zip and a published phone; every source is
+"name - http(s) URL"; service_zips blank throughout (none published); uncertain
+hours/documents/cost/waitlist/languages/accessibility left blank. Errors: none.
+Blank phones (3, deliberate): Beth Car, Foothills Express, Madison Boys & Girls Club.
+
+### Scope compliance
+Only `seed_new/madison-va-deep.json` and this notes file were written. No seed/docs/code
+edits, no commit/push, no Turso.
