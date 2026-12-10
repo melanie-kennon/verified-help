@@ -2678,3 +2678,37 @@ None encountered.
 
 ## Validation
 JSON parses; keys exactly match lancaster-va-deep.json; categories/audiences from allowed tokens; county Sussex/state VA/verified/dates 2026-12-10; DV safety checked; no (name,phone,county) duplicates within file or against seed_resources.json (0 prior Sussex rows); service_zips all blank (none published); every row has published phone and own source URL.
+
+
+## Middlesex (VA) deep pass (Dec 10, 2026) — 0 → 51 entries; what is still missing or flagged
+
+# Wave 18 Middlesex County, VA — notes (2026-12-10)
+
+51 rows written to seed_new/middlesex-va-deep.json. No existing Middlesex-county rows in seed_resources.json; no (name,phone,county) collisions.
+
+Category counts: other 7, education 7, medical 5, childcare 5, food 4, home_health 4, shelter 3, financial_help 2, utility_help 2, clothing 2, mental_health 2, addiction 2, legal_aid 2, jobs 2, transport 1, domestic_violence 1. All 16 categories covered.
+
+## Gaps
+- No verified general homeless shelter in Middlesex County. Shelter rows are Bay Aging housing-crisis coordinated entry (804-286-9563, DHCD PD17/18), Port Town Village I/II senior HUD 202, and Habitat Middlesex. Gloucester GUEST was not rowed — Middlesex service not verified.
+- No hospital in-county; Riverside Walter Reed (Gloucester) rowed as nearest, plus NNMFHC Kilmarnock + its Thursday Freeshade/Syringa outreach, county health dept, Riverside Saluda rehab.
+- Food is concentrated: Hands Across Middlesex Cryer Center is the central pantry (30+ churches feed into it). No separate small church pantry with published intake was verified (Zoar Baptist Deltaville etc. showed no pantry evidence) — not padded with church rows.
+- Transport only Bay Transit demand-response verified. Older Mancon/MedCarry volunteer listings (804-758-8852) appeared only in dated/secondary lists — not rowed.
+- Veterans: VDVS Williamsburg office service area published as New Kent/York/Gloucester/James City/Fort Eustis/Charles City/Williamsburg — Middlesex NOT listed, so not rowed. Bay Aging Veteran Directed Care rowed instead.
+
+## Closed / excluded
+- Laurel Shelter (Gloucester) closed 2017; Avalon Center extended comprehensive services to the Middle Peninsula following its closure (Avalon about page). Avalon is the DV row, address/zip blank, hide_address=1, 24h helpline (757) 258-5051, Middlesex in VSDV Alliance service list.
+- "CASA of Middlesex County" search results are East Brunswick, NJ — excluded. Northern Neck CASA Middlesex service not verified.
+- Salvation Army Middle Peninsula / Dominion EnergyShare Middlesex agency: no current published Middlesex intake found; DSS Energy Assistance + Bay Aging weatherization + Hands rowed instead.
+
+## Unverifiable / conflicts flagged
+- Middlesex Head Start: HeadStartPrograms lists 1823 Philpot Road, Locust Hill, (804) 843-2289 (PCDC/Bridges); some daycare directories place it at the Hartfield YMCA address. Row uses the Head Start directory address; re-check site address live.
+- Animal Shelter phone conflicts: 804-758-5293 (Local Scoop guide, Petfinder) vs 804-758-2779 / 758-4330 in older/county listings. Row uses 804-758-5293.
+- Hands/Habitat share Cryer Center, 7485 General Puller Hwy, and phone (804) 758-2044; city shown as Topping (211) / Locust Hill (Habitat) per respective sources.
+- MPNN CSB substance-use phone (804) 333-3671 from 211 (Saluda address); main CSB (804) 758-5314.
+- Lower UMC preschool: church handbook phone 804-776-6250 used (VDSS listings show other numbers).
+- 2nd Time Around and Riverside Saluda/Freeshade contacts rest on place/organization listings; zips left blank where not in source.
+
+## 429s
+None.
+
+Validation: JSON parses, exact Lancaster key order/set, categories/audiences valid, DV hidden, every row phone + source URL, county/state/status/dates correct, no duplicates/collisions. No shared files edited, no commit/push/Turso.

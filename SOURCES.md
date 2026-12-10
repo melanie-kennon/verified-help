@@ -1821,3 +1821,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Sussex County Housing Department - Housing Choice Voucher Program.
 - **transport:** Crater District Area Agency on Aging - Senior Transportation.
 - **utility_help:** Sussex County Department of Social Services - Energy Assistance, The Improvement Association - Dominion EnergyShare, project:HOMES - Virginia Weatherization Assistance Program.
+
+
+## Dec 10, 2026 Middlesex (VA) deep pass (seed_new/middlesex-va-deep.json, 51 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** MPNN CSB Substance Use Services, Master Center for Addiction Medicine - Gloucester.
+- **childcare:** Resource Mothers Program - Middlesex, Middlesex Head Start - Bridges Head Start, Lower United Methodist Church Buoys and Gulls Preschool, Three Rivers Healthy Families, Infant & Toddler Connection of the Middle Peninsula - Northern Neck.
+- **clothing:** Hands Across Middlesex - Clothing Closet and Furniture, 2nd Time Around Thrift Shop.
+- **domestic_violence:** Avalon Center.
+- **education:** Middlesex County Public Library - Urbanna Branch, Middlesex County Public Library - Deltaville Branch, Middlesex County Public Schools, Rappahannock Community College - Glenns, Middle Peninsula Regional Adult & Career Education, Bridging Communities Regional Career & Technical Center, Virginia Cooperative Extension - Middlesex County.
+- **financial_help:** Middlesex County Department of Social Services, Hands Across Middlesex - Financial Assistance and Home Repairs.
+- **food:** WIC - Middlesex County Health Department, Hands Across Middlesex - Cryer Center Food Pantry, Healthy Harvest Food Bank, Bay Aging Meals on Wheels.
+- **home_health:** Bay Aging Home and Personal Care Services, Riverside Walter Reed Home Health, Riverside Walter Reed Hospice, Visiting Angels Northern Neck-Middle Peninsula.
+- **jobs:** Northern Neck American Job Center, Virginia DARS - DRS Greater Richmond Office.
+- **legal_aid:** Legal Aid Society of Eastern Virginia, Middlesex County Victim/Witness Program.
+- **medical:** Middlesex County Health Department, Northern Neck - Middlesex Free Health Clinic, Northern Neck - Middlesex Free Health Clinic - Middlesex Outreach Office, Riverside Walter Reed Hospital, Riverside Lifelong Health & Rehabilitation Saluda.
+- **mental_health:** Middle Peninsula Northern Neck Community Services Board, MPNN CSB COPE Crisis Hotline.
+- **other:** Bay Aging - Area Agency on Aging, Middlesex County Active Lifestyle Center, Bay Aging VICAP Medicare Counseling, Bay Aging Veteran Directed Care, Middlesex Family YMCA, Middlesex County Animal Shelter, Freeshade Community Center.
+- **shelter:** Bay Aging - Northern Neck/Middle Peninsula Housing Crisis Assistance, Bay Aging Port Town Village I and II, Habitat for Humanity Middlesex.
+- **transport:** Bay Transit.
+- **utility_help:** Middlesex County Social Services - Energy Assistance Program, Bay Aging Weatherization Assistance.
