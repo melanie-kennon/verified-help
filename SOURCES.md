@@ -3247,3 +3247,24 @@ Each entry's own `source` field in `seed_new/union-sc-deep.json` names its exact
 - **other:** Children's Advocacy Center of Spartanburg, Cherokee and Union Counties, Union County Council on Aging, Catawba Area Agency on Aging - serves Union County, SC, Grace United Methodist Church - Salkehatchie Home Repair, Union County Disabilities and Special Needs Board, Able South Carolina - Upstate, serves Union County, SC, Union County Veterans Affairs, SC 211 / United Way of the Piedmont - serves Union County, SC, Union County Emergency Services, American Red Cross - Union County, SC, Union County Animal Shelter, SC Probation, Parole and Pardon Services - Union County, SC Department of Juvenile Justice - Union, SCDMV - Union, Union County YMCA, Union County Sheriff's Office - victim support.
 - **shelter:** Union Housing Authority.
 - **utility_help:** Carolina Community Actions - Union.
+
+## Marion County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/marion-sc-deep.json` names its exact checked URL.
+
+- **addiction:** Trinity Behavioral Care - Marion County.
+- **childcare:** Brittons Neck Head Start, McMillan Head Start - Marion, Springville Head Start - Marion, Nichols Head Start, Palmetto Head Start Center - Mullins, Mullins Early Head Start Center, Marion County First Steps.
+- **clothing:** Marion Clothing Closet Inc., Habitat ReStore - Mullins.
+- **domestic_violence:** Pee Dee Coalition Against Domestic and Sexual Assault - Marion County, SC.
+- **education:** Marion County Adult Education, Florence-Darlington Technical College - Mullins Campus, Clemson Extension - Marion County.
+- **financial_help:** Marion County DSS - Mullins, SC.
+- **food:** Mount Olive SDA Church Food Pantry - Marion, Robinson Temple Church Food Pantry - Marion, Saint James AME Food Pantry - Marion, Southern Chic Food Pantry - Marion, Canaan Land Revival Temple Food Pantry - Marion, Bethel Word Church Food Pantry - Mullins, Harvest Time Evangelistic Food Pantry - Mullins, Macedonia Methodist Church / Manna House - Mullins, New Birth Deliverance Ministry Food Pantry - Mullins, Skekinah Glory Vision Center Food Pantry - Mullins, Marion Church of God Food Bank, Harvest Hope Food Bank - Pee Dee (serves Marion County, SC).
+- **home_health:** Amedisys Home Health Care - Conway (serves Marion County, SC), McLeod Hospice of the Pee Dee - serves Marion County, SC.
+- **jobs:** SC Works Marion Center.
+- **legal_aid:** South Carolina Legal Services - Marion County, SC, Marion County Public Defender, SC.
+- **medical:** Marion County Public Health Department and WIC - Mullins, Health Care Partners of South Carolina - Marion, Health Care Partners Brittons Neck Health Center - Gresham, MUSC Health Marion Medical Center, Pee Dee Healthy Start - serves Marion County, SC, Florence VA Clinic - serves Marion County veterans.
+- **mental_health:** Pee Dee Mental Health Center - Marion County Clinic, SC Mobile Crisis Response Line - Marion County, SC.
+- **other:** Pick 42 Foundation - Mullins, The CARE House of the Pee Dee - Marion County, SC, Marion County Council on Aging, Pee Dee Area Agency on Aging - Marion County, SC, Marion/Dillon DSN Board - Marion, Marion County Library - Marion, Mullins Branch Library, Nichols Branch Library, Sellers Library, Marion County Veterans Affairs, SC, SC Probation, Parole and Pardon Services - Marion County, SC Department of Juvenile Justice - Marion County, American Red Cross - Pee Dee (serves Marion County, SC), Marion Emergency Management Services, Marion County Animal Shelter, SC 211 - Marion County, SC.
+- **shelter:** Housing Authority of Marion, Housing Authority of Mullins, Eastern Carolina Housing Organization (ECHO) - Marion County Access, ECHO Supportive Services for Veteran Families - Marion County, SC, Pee Dee Community Action Agency Shelter - Florence (serves Marion County, SC), Salvation Army Florence Emergency Shelter - Pee Dee Region, Marion-Dillon County Habitat for Humanity.
+- **transport:** Pee Dee Regional Transportation Authority - Marion County.
+- **utility_help:** Pee Dee Community Action Partnership - Marion Office, Weatherization Assistance - Florence and Marion Counties, MPD Electric Cooperative Operation Round-Up - serves Marion County, SC.

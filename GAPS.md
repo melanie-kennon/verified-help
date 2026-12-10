@@ -4916,3 +4916,30 @@ Conflicts/flags: Union Medical Center new 1201 Furman L Fendley Hwy vs old 322 W
 Key finds: Project R.E.S.T. DV shelter for Union, Safe Passage SA per SC Dept of Education, ReGenesis FQHC dental, CCA LIHEAP, 8 Mon Aetna sites reaching Buffalo/Lockhart/Cross Keys, C4 and Prodigal's Home small local counseling, Common Ground, Bikers Against Hunger.
 
 Validation: python script — 60 rows, exact 31 keys vs Williamsburg, config categories/audiences/help_types valid, phones NNN-NNN-NNNN and in intake, DV blank/hidden, no dup within or vs seed, sources have URLs, other_help alone. Categories: financial 2, medical 5, mental_health 4, addiction 1, DV 2, other 16, food 12, utility 1, shelter 1, education 6, jobs 2, childcare 3, legal 1, home_health 3, clothing 1 (no transport category; Senior Ride tagged).
+
+# Marion County, SC — Wave 24 deep pass (GAPS.md heading)
+
+Count: 67 new rows (0 existing Marion SC rows in seed_resources.json; no existing-row conflicts). All 16 categories represented.
+
+Towns covered: Marion (24), Mullins (19), Nichols (2: Head Start, library), Brittons Neck (Head Start), Gresham/Brittons Neck health center, Sellers (library), plus regional Florence/Conway/phone rows explicitly serving Marion. No verified phone-bearing helping service found in Centenary, Rains, Gallivants Ferry area (largely Horry), or other unincorporated communities beyond the above; they are served by county/regional rows.
+
+## 58-type checklist
+Found (43): food_pantry_groceries, hot_meals (Council on Aging meal delivery), food_benefits, clothing, emergency_shelter, transitional_housing, permanent_affordable_housing, rental_assistance, eviction_prevention, power_bill_help, gas_heating_cooling_help, phone_internet_help, emergency_financial_help, public_benefits, veterans_services, seniors_aging_services, disability_services, medical_care, dental_care, pharmacy_prescription_help, pregnancy_maternal, home_health, hospice, mental_health, crisis_suicide_help, addiction_treatment, domestic_violence, sexual_assault, legal_aid, childcare, education_ged, job_training, employment, transportation, furniture_household_goods, home_repair_weatherization, reentry, youth_services, family_support_case_management, disaster_relief, pet_help, support_groups, information_referral.
+Explicit: veterans = county VA 843-423-8255, ECHO SSVF, Florence VA Clinic. Rental = housing authorities (vouchers), ECHO SSVF rapid re-housing; no verified general non-veteran cash rental program currently published (PDCAP CSBG/ESG and ECHO coordinated entry are the routes — call). Power = PDCAP LIHEAP Marion office 843-765-3495, MPD Electric Operation Round-Up, weatherization.
+Exhausted gaps (15, no verified phone-bearing provider found): mortgage_assistance, water_sewer_bill_help, vision_care, detox, recovery_housing_support, human_trafficking (route via Pee Dee Coalition crisis line, not tagged), diapers_baby_supplies, hygiene_showers_laundry, car_repair, id_documents, tax_help, immigrant_refugee_services, holiday_school_supplies, burial_funeral_help, other_help (none needed). No general homeless shelter physically in Marion County verified — nearest PDCAP/Salvation Army in Florence via ECHO coordinated entry.
+
+## Closures / exclusions / flags
+- Helping Hands Free Medical Clinic (Mullins/Marion): excluded — directory says "needs confirmation / not recently verified", conflicting addresses/phones (230 S Main 843-464-8750 vs 518 S Main). Live re-check worthwhile.
+- Kings Court, Mullins listed as "shelter" in BHDD PDF: excluded — appears to be apartments/motel, not a verified homeless shelter.
+- Catholic Charities Pee Dee: only stale 2019/secondary sources for Marion emergency aid; excluded.
+- Pee Dee Electric Marion office permanently closed / merged into MPD Electric — MPD row used.
+- Pantry phones/hours from HelpByState's Harvest Hope map data (checked Oct 9, call-first noted in descriptions); Mount Olive ZIP typo in source (25971) corrected to Marion 29571. "Skekinah" spelling as published.
+- Mullins library phone 843-434-9621 as published in Palmetto Care Connections guide (434 exchange unusual — flag for live re-check).
+- FDTC Mullins phone is the SCDHHS nurse-aide listing; another directory gives 843-676-8567 — flagged in row.
+- Trinity Behavioral Care: BHSA directory gives 424 Guyton Court, Mullins; older DAODAS registry gave 103 Court St, Marion, same phone.
+- DV: single Pee Dee Coalition row, hide_address=1, blank city/address/zip, 800-273-1820 only; satellite street address deliberately NOT used.
+- Boys & Girls Club / United Way / Goodwill in-county: none verified (search hits were other states).
+
+Key finds: 10 Harvest Hope pantries + Marion Church of God, Pick 42 Foundation, Marion Clothing Closet, Brittons Neck Head Start + health center, Nichols Head Start/library, Sellers library, PDCAP Marion LIHEAP office, ECHO + SSVF, Habitat Mullins + ReStore, Pee Dee Healthy Start.
+
+Validation: python script — exact 31 keys vs Williamsburg, config categories/audiences/help_types, phone regex NNN-NNN-NNNN, phone in intake, DV hidden/blank, no dups within or vs seed, all sources have URLs, dates 2026-12-10. Errors: none. Categories: other 16, food 12, childcare 7, shelter 7, medical 6, utility_help 3, education 3, clothing/mental_health/home_health/legal_aid 2 each, financial_help/domestic_violence/addiction/jobs/transport 1 each.
