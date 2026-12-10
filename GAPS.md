@@ -2568,3 +2568,12 @@ edits, no commit/push, no Turso.
 ### Gaps / conflicts / excluded
 - No verified general shelter in Amelia (Journey Village motel renovation not verified open, excluded); no hospital; Centra Southside excluded (Amelia not named); home health only PSR homemaker (AT Home Care conflict); Giles LIHTC aggregator-only; Piedmont Habitat does not serve Amelia.
 - Conflicts: pantry days, Crossroads 214/215 Bush River, ITC address, library hours; call-first. Hope Thrift phoneless. No 429; zero collisions; validation passed.
+
+
+## Poquoson (VA) deep pass (Dec 10, 2026) — 0 → 52 entries; what is still missing or flagged
+
+**Count:** 52; all 16: food 9, other 6, financial 5, utility 4, education 4, DV 3, mental_health 3, shelter 3, medical 3, childcare/addiction/clothing/jobs/home_health 2 each, transport/legal 1 each. Exact sources in JSON.
+### Key facts
+- Shared York-Poquoson DSS; Emmaus SHINE/mobile pantry (published zips 23662/23693), Church Women United, Parish Thrift, Bargain Box/YCVA, Yorkminster Deacons' Fund, PAA meals. DV hidden: Avalon (757) 258-5051, Transitions (757) 723-7774, Center for Sexual Assault Survivors (757) 236-5260. CBH, THRIVE, Housing Crisis Hotline, legal aid, VDH/WIC, Lackey, project:HOMES, Riverside.
+### Gaps / conflicts / excluded
+- No in-city hospital/general shelter; transport only PAA 60+ medical rides, no fixed route; childcare thin, Trinity Preschool weak data excluded; Bacon Street Yorktown permanently-closed place record excluded/live re-check. Bargain Box hours, Salvation Army/Career Works phones, Colonial CASA address conflicts handled blank/call. Regional only where Poquoson named. No 429; zero collisions.

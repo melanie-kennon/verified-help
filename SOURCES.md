@@ -1653,3 +1653,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Amelia County Department of Social Services.
 - **home_health:** Piedmont Senior Resources - Homemaker Services.
 - **other:** Amelia County Department of Social Services - Adult and Child Protection, Infant & Toddler Connection of the Heartland, Amelia County Parks and Recreation, Amelia County Christmas Parents, Virginia Veteran and Family Support - Central Region.
+
+
+## Dec 10, 2026 Poquoson (VA) deep pass (seed_new/poquoson-va-deep.json, 52 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** York-Poquoson Social Services - SNAP, Emmaus Baptist Church - SHINE Pantry, Poquoson Mobile Food Pantry at Emmaus Baptist Church, THRIVE Peninsula - The Market at THRIVE, Church Women United of York County Food Closet, Virginia Peninsula Foodbank, Peninsula Agency on Aging - Poquoson Congregate Meals and Senior Center, Peninsula Agency on Aging - Home Delivered Meals, Peninsula Health District - WIC.
+- **clothing:** The Bargain Box Thrift Store, The Parish Thrift Shop.
+- **shelter:** Greater Virginia Peninsula Regional Housing Crisis Hotline, Habitat for Humanity Peninsula and Greater Williamsburg - Home Repair, NATASHA House.
+- **domestic_violence:** Avalon Center, Transitions Family Violence Services, Center for Sexual Assault Survivors.
+- **mental_health:** Colonial Behavioral Health - York-Poquoson Office, Colonial Behavioral Health - Crisis Services, Tabernacle United Methodist Church - GriefShare.
+- **addiction:** Colonial Behavioral Health - Intensive Outpatient Substance Use Program, Colonial Behavioral Health - Adolescent Substance Use Disorder Services.
+- **medical:** Peninsula Health Center, Lackey Clinic - Medical Care, Lackey Clinic - Dental Care.
+- **utility_help:** York-Poquoson Social Services - Energy Assistance, Parish Thrift Shop - Utility and Rent Assistance, Yorkminster Presbyterian Church - Deacons' Fund, project:HOMES - Weatherization Assistance Program.
+- **childcare:** York-Poquoson Social Services - Child Care Subsidy, Child Development Resources - Early Head Start.
+- **education:** Poquoson Public Library, Poquoson City Public Schools, Virginia Peninsula Community College - Hampton Campus, Peninsula Regional Education Program.
+- **legal_aid:** Legal Aid Society of Eastern Virginia.
+- **transport:** Peninsula Agency on Aging - Medical Transportation.
+- **jobs:** Virginia Career Works - Hampton Center, Virginia DARS - Hampton/Newport News Rehabilitative Services.
+- **financial_help:** York-Poquoson Department of Social Services, THRIVE Peninsula - Financial Assistance, York County Volunteer Association - Family Assistance, United Way of the Virginia Peninsula - Community Assistance Network, City of Poquoson - Real Estate Tax Relief for the Elderly and Disabled.
+- **home_health:** Riverside Regional Home Health, Riverside Hospice - In-Home Hospice Services.
+- **other:** Peninsula Agency on Aging - Care Coordination and Caregiver Support, Colonial Behavioral Health - Child and Adolescent Developmental Disabilities Case Management, Virginia Health Department - Low-Income Safety Seat Program, Salvation Army Virginia Peninsula - Mobile Canteen and Emergency Assistance, Colonial CASA, Poquoson Parks and Recreation.
