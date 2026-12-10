@@ -3089,3 +3089,14 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **other:** Camp Joy Summer Day Camp - Clinch Valley Community Action, Tazewell County Animal Control and Public Animal Shelter, 29th Judicial District CASA Program, Project13Three, Tazewell County Emergency Management.
 - **shelter:** Cumberland Plateau Regional Housing Authority, Bluefield Union Mission, Volunteers of America Chesapeake and Carolinas - Supportive Services for Veteran Families.
 - **utility_help:** Clinch Valley Community Action - Emergency Services and EFSP Utility Assistance.
+
+## Dec 10, 2026 Galax (VA) second deep pass (seed_new/galax-va-wave23.json, 15 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** God's Storehouse - Celebrate Recovery.
+- **food:** Cornerstone Community Church - Community Meal.
+- **home_health:** Senior Home Share - Galax Office.
+- **medical:** Tri-Area Pregnancy Resource Center, Galax City Health Department - BabyCare, Mount Rogers Health District - Community Health Doulas.
+- **other:** Virginia Department of Veterans Services - Wytheville Office, Galax Carroll Grayson Animal Shelter, Galax City Emergency Management, Virginia DMV - Galax Customer Service Center.
+- **shelter:** Elisha's House Warming Shelter, Northway Apartments, Harmony Village Apartments, Glendale Apartments - Galax.
+- **utility_help:** Rooftop of Virginia - Neighbor to Neighbor Electric Bill Help.

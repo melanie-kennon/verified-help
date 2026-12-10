@@ -4594,3 +4594,40 @@ No in-county general homeless shelter; no verified diaper bank, mortgage, phone/
 
 ## Validation
 JSON parses; 20 rows; exactly 30 schema keys + help_types each; valid categories/audiences/help_types; formatted phones present and in intake_process; source URLs present and checked 2026-12-10; dates/status/is_national correct; home-health audience seniors,adults,disabled; no DV rows; no (name, phone, county) duplicates vs seed or within file ignoring state. Errors: [].
+
+
+## Galax (VA) second deep pass (Dec 10, 2026, wave 23) — 43 → 58 entries; what is still missing or flagged
+
+# Galax city, VA — Wave 23 second deeper pass (2026-12-10)
+
+New: **15** verified rows in `seed_new/galax-va-wave23.json` (43 existing Galax rows inspected; GAPS.md Galax section read). Small independent city; no padding.
+
+Geography: City of Galax only (downtown/Main St, Oldtown, Carroll St, Glendale Rd, Stuart Dr, Fair St, Wilson Ave, Carrollton Pike Galax mailing). Carroll/Grayson sites (Hillsville, Independence, Fries, Laurel Fork, Cana, Fancy Gap) excluded unless source explicitly serves Galax city. Regional kept: DVS Wytheville (service area explicitly Galax City, location stated), VDH Community Health Doulas (explicitly Galax).
+
+New rows: Elisha's House Warming Shelter (key find: adults, <35°, meal/shower), Rooftop Neighbor to Neighbor electric help, Cornerstone community meal, God's Storehouse Celebrate Recovery, Tri-Area Pregnancy Resource Center, BabyCare, Community Health Doulas, DVS Wytheville veterans, Northway/Harmony Village/Glendale affordable apartments, Senior Home Share, Galax Carroll Grayson Animal Shelter, Galax Emergency Management, Virginia DMV Galax.
+
+## Veterans / rental / power
+- Veterans: DVS Wytheville added (276-228-5211, explicit Galax City). Galax VFW Post 7568 / American Legion / DAV found only in IRS/nonprofit lists with no current phone/service — excluded. Wytheville VA Clinic not added: no source explicitly listing Galax in its service area checked.
+- Rental: existing Rooftop HCV + Open Door crisis; new permanent affordable properties above. No new verified emergency rental-assistance fund distinct from Rooftop/Salvation Army/Open Door.
+- Power: Neighbor to Neighbor added (Appalachian Power, up to $300/yr, 150% FPL, disconnect notice) plus existing DSS Energy Assistance. No verified local water/sewer bill fund; phone/internet only federal Lifeline (statewide, not seeded as local).
+
+## 58-type checklist
+Found in new+existing (by description): food_pantry_groceries, hot_meals, food_benefits, clothing, emergency_shelter, transitional_housing, permanent_affordable_housing, rental_assistance (HCV), power_bill_help, gas_heating_cooling_help (DSS energy), emergency_financial_help, public_benefits, veterans_services, seniors_aging_services, disability_services, medical_care, dental_care (existing free clinic description mentions prescription/referrals; dental corroborated in directories but not re-seeded—see conflicts), pharmacy_prescription_help, pregnancy_maternal, home_health, hospice, mental_health, crisis_suicide_help, addiction_treatment, detox (Life Center), recovery_housing_support, domestic_violence, sexual_assault (Family Resource Center), legal_aid, childcare, education_ged, job_training, employment, transportation, furniture_household_goods (thrift), hygiene_showers_laundry (Elisha's shower), home_repair_weatherization, id_documents, tax_help (VITA), youth_services (schools/Head Start), family_support_case_management, disaster_relief, pet_help, support_groups, information_referral (library/AAA).
+No verified local provider found / not seeded: mortgage_assistance, eviction_prevention (legal aid general only), water_sewer_bill_help, phone_internet_help (federal Lifeline only), vision_care (Lions of Virginia statewide only), human_trafficking, diapers_baby_supplies (Tri-Area site did not publish diapers—do not assume), car_repair, reentry (VADOC District 16 probation serves Galax but is supervision, not a help intake), immigrant_refugee_services, holiday_school_supplies (Galax Fire Community Christmas Food Fund reported in news, conflicting/absent intake phone — excluded), burial_funeral_help (211 DSS text mentions General Relief for burial within existing DSS row; no distinct verified program page), other_help.
+
+## Exclusions / conflicts
+- Twin County United Way permanently closed (prior pass). Weak place-only childcare (Big Hearts, Homegrown Littles, Jamie's, First Baptist preschool), Caring Companions, Blue Ridge Home Health (official page checked had no phone in fetched text), nursing homes (commercial, not aid), consignment shops, Habitat (no Galax affiliate verified), Red Cross (no Galax chapter), AA/NA directory aggregators with sponsored phones.
+- Cornerstone phone: official site footer 276-236-2583 used; older page/place listing 276-233-8750.
+- Harmony Village address: VADOC 1149 Glendale Rd used (cited source); housing directories say 1151, Harmony House 1149 — coordinator may re-check before merge.
+- Senior Home Share: official site 106 Calhoun St used; place listing showed 2752 Glendale Rd.
+- Neighbor to Neighbor age threshold conflict in 211 text (over 62 vs over 65 for $75) — omitted from row.
+
+## Existing-row conflicts (not edited)
+- God's Storehouse existing row is food-only; Celebrate Recovery is a distinct Thursday program (new row, not duplicate).
+- Free clinic: directories claim dental care; existing row says primary care/prescription/referrals. Proposed: coordinator verify galaxfreeclinic.org dental before adding dental tag.
+- GAPS said no general women/families shelter: Elisha's House now covers adult men AND women on cold nights only; children still excluded — families gap remains.
+- Open Door phone existing 276-200-1665 (DHCD) vs WCC 276-228-6280 / other 276-228-5610 — flag live re-check.
+
+Gaps remain: year-round women/families shelter, water/phone funds, diapers, vision, trafficking, reentry nonprofit, car repair, immigrant services, verified holiday intake.
+
+Validation: JSON parses; 15 rows; exactly 30 example keys + help_types; categories/audiences/help_types valid; formatted phones in intake; source URLs present and checked; no DV rows; 0 dup (name,phone,county) vs seed or within file; county="Galax", VA, 2026-12-10, verified, is_national 0.
