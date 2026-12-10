@@ -1926,3 +1926,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Gloucester United Emergency Shelter Team (GUEST), Bay Aging Housing Crisis.
 - **transport:** Bay Transit.
 - **utility_help:** Mathews County Social Services Energy Assistance and EnergyShare, The Salvation Army of Gloucester/Mathews.
+
+
+## Dec 10, 2026 Franklin city (VA) deep pass (seed_new/franklin-city-va-deep.json, 51 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Western Tidewater Community Services Board - Substance Use Services, Franklin, BHG Franklin Treatment Center.
+- **childcare:** The Children's Center - Early Head Start Center, Franklin, Infant and Toddler Connection of Western Tidewater - Franklin, The Children's Center - Franklin, Boys & Girls Club of Southeast Virginia - Franklin Club.
+- **clothing:** Franklin Cooperative Ministry - Clothing Closet and Hygiene Pantry.
+- **domestic_violence:** The Genieve Shelter - Domestic Violence Services.
+- **education:** Franklin City Public Schools, Franklin City Public Schools - Adult Education Program, Blackwater Regional Library - Ruth Camp Campbell Memorial Library, Franklin, Paul D. Camp Community College - Franklin Campus.
+- **financial_help:** Franklin City Department of Social Services, Franklin Cooperative Ministry - Emergency Assistance.
+- **food:** Franklin City Department of Social Services - SNAP, WIC - Franklin City Health Department, Foodbank of Southeastern Virginia - Western Tidewater Branch, Kingdom Impact / Hope Centers - Food Pantry, James L. Camp YMCA - Food Distribution, Senior Services of Southeastern Virginia - Meals on Wheels.
+- **home_health:** Southampton Memorial Home Health, Edmarc - Pediatric Hospice and Home Health.
+- **jobs:** Virginia Career Works - Franklin Center, FastForward Out-of-School Youth Program - Camp Community College, Virginia DARS - Division of Rehabilitative Services, Portsmouth Office.
+- **legal_aid:** Virginia Legal Aid Society - Suffolk Office, Victim and Witness Assistance - Franklin and Southampton County.
+- **medical:** Franklin City Health Department, Bon Secours Southampton Medical Center, Franklin Community Health Center, Western Tidewater Free Clinic, STOP Inc. - Mobile Telehealth Clinic, Franklin.
+- **mental_health:** Blakey Weaver Counseling Center - Franklin, Western Tidewater Community Services Board - Franklin Community Counseling Center, Western Tidewater Community Services Board - Crisis Receiving Center.
+- **other:** Hayden Village Center - Senior Services of Southeastern Virginia, Senior Services of Southeastern Virginia - Area Agency on Aging, James L. Camp Jr. Family YMCA, Habitat for Humanity ReStore - Southampton/Franklin, Endependence Center, Inc. - Center for Independent Living, Virginia Department of Veterans Services - East Region / Franklin Outreach, Franklin-Southampton Area United Way, Derrick Thompson Foundation - Diaper Bank.
+- **shelter:** Franklin City Department of Social Services - United Way Emergency Housing and Utility Funding, Franklin Redevelopment and Housing Authority, STOP Inc. - Housing Counseling and Assistance, Regional Housing Crisis Hotline - Southeastern Virginia Homeless Coalition.
+- **transport:** I-Ride Transit - Senior Services of Southeastern Virginia.
+- **utility_help:** Franklin City Department of Social Services - Energy Assistance, project:HOMES - Virginia Weatherization Assistance Program, Franklin City, The Salvation Army-Suffolk - Dominion EnergyShare, City of Franklin.

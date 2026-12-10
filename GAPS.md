@@ -2782,3 +2782,73 @@ Small county (2020 Census 8,533, per GAPS.md); much coverage is honestly regiona
 - HRCAP rowed with "call to ask what is available in Mathews" — VDSS report documents Middle Peninsula expansion incl. Mathews, current Mathews program list not independently confirmed.
 
 Validation: JSON parses, exact Lancaster key set all rows, allowed categories only, county/state/dates/status correct, source name+URL + phone + intake every row, DV clean, service_zips all blank (none published), no internal dupes, 0 collisions vs seed_resources.json (10,910 rows, 0 prior Mathews) by (name,phone,county). No national hotlines. No shared edits/commit/Turso.
+
+
+## Franklin city (VA) deep pass (Dec 10, 2026) — 0 → 51 entries; what is still missing or flagged
+
+# Wave 18 — Franklin city, VA (independent city)
+
+File: seed_new/franklin-city-va-deep.json — 51 rows, county="Franklin", state VA, verified 2026-12-10.
+All 16 categories: other 8, food 6, medical 5, shelter 4, education 4, childcare 4, utility_help 3,
+mental_health 3, jobs 3, financial_help 2, addiction 2, legal_aid 2, home_health 2,
+domestic_violence 1, clothing 1, transport 1.
+
+## Collision check (CRITICAL)
+Key (name, phone, county) lacks state. seed_resources has 57 county="Franklin" rows, all NC
+(Franklin County NC); Franklin County VA is county="Franklin County" (franklin-va-deep.json, 52).
+Checked all 51 new tuples against seed_resources.json AND every other seed_new/*.json: ZERO
+collisions, and zero name-only overlap with Franklin NC seed rows. City agencies truthfully named
+"Franklin City Department of Social Services" / "Franklin City Health Department" /
+"Franklin City Public Schools" (not "Franklin County ..."), which also avoids the NC names.
+
+## City-specific layer (freshly verified this run)
+- Franklin City DSS, 306 N. Main St, (757) 562-8520, Mon-Fri 8:30-5 (city site; note 211 lists
+  100 E. 4th Ave — same corner, city CommonHelp page gives 306 N Main, used that). Rows: financial,
+  Energy Assistance, SNAP, United Way emergency housing/utility funding (DSS distributes it).
+- Franklin City Health Department 200 Fairview Dr (757) 562-6109 + WIC (VirginiaNavigator:
+  service area Franklin City). Note an old VDH WIC page says 110 Fairview/(757) 514-4721 — used
+  current 211/Navigator 200 Fairview/(757) 562-6109.
+- Franklin Redevelopment & Housing Authority 100 E. 4th Ave (757) 562-0384 (VA DOC District 42;
+  place listings show other site addresses for same phone — DOC address used).
+- Franklin City Public Schools PK-12 + Adult Education (211), Ruth Camp Campbell Library
+  280 N College Dr (757) 562-4801, Hayden Village Center 680 Oak St (757) 517-2904
+  (211 wellness listing gives (757) 963-9221 — SSSEVA own site phone used).
+- Children's Center Early Head Start 507 W 3rd Ave (757) 516-2722; Infant & Toddler Connection
+  700 Campbell Ave. Blakey Weaver Counseling Franklin 177 Commerce Park Rd (757) 255-8099 (DOC).
+- DHCD weatherization: Franklin City = project:HOMES (804) 233-2827 (Franklin Co = STEP, different).
+- Dominion EnergyShare Oct 2026: "Franklin, City of — The Salvation Army-Suffolk 757-516-2636"
+  (distinct from Suffolk corps 757-539-5201; no address given, left blank).
+- STOP Inc. Housing Counseling: SeniorNavigator service area incl. Franklin City, 5700 Thurston
+  Ave Ste 101 Virginia Beach, (757) 858-1364. STOP Mobile Telehealth Franklin phone updated to
+  (757) 675-2719 per DOC (Southampton file had main line).
+
+## Regional rows
+Adapted from the verified Southampton file where the service area explicitly includes Franklin /
+facility is in Franklin (WTCSB Franklin + crisis center, BHG, Genieve, Bon Secours Southampton,
+Franklin Community Health, Western Tidewater Free Clinic, Regional Housing Crisis Hotline,
+Franklin Cooperative Ministry x2, Foodbank Western Tidewater branch/Kingdom Impact/YMCA food,
+SSSEVA meals/AAA/I-Ride — I-Ride demand-response in Franklin City confirmed, VLAS Suffolk
+serves City of Franklin, Victim/Witness, Career Works Franklin, FastForward, DARS Portsmouth
+incl. Franklin City, Children's Center Franklin, Boys & Girls Franklin Club, YMCA, Camp CC,
+Habitat ReStore, Southampton Memorial Home Health, Edmarc, Endependence, DVS Franklin outreach,
+United Way, Derrick Thompson diaper bank). Descriptions/eligibility reworded from Southampton
+County to Franklin where needed. STOP HOME row dropped (Isle of Wight/Southampton only).
+
+## DV / gaps / exclusions
+- DV: Genieve Shelter only — serves City of Franklin (VSDV Alliance), no address/zip,
+  hide_address=1, intake by phone. No national hotlines.
+- No verified general homeless shelter in the city found; shelter = Housing Authority, DSS United
+  Way emergency funding, Regional Housing Crisis Hotline, STOP housing counseling.
+- Clothing thin (Cooperative Ministry closet only; Habitat ReStore is home goods, filed other;
+  no Goodwill in Franklin found). Transport = I-Ride only.
+- Excluded: UP Center Suffolk (Navigator service area Suffolk City only), Camp25 / T2 Fitness /
+  Tidewater Youth Services Franklin programs (United Way partners but no verified phone/address
+  found this run), Zeno Wellness (single DOC line, garbled zip), Southampton County DSS/health/
+  schools/Courtland pantries (wrong locality), Franklin County VA and Franklin NC anything.
+- No 429s encountered.
+
+## Validation
+51 rows; keys exactly match lancaster-va-deep.json; all categories valid and present; every row
+has phone, source URL, intake_how + intake_process; county/state/date/status/is_national uniform;
+DV hidden; no internal duplicate names/tuples; zero tuple collisions vs seed_resources + all
+other seed_new files. No shared files edited, no commit, no Turso.
