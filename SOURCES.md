@@ -1369,3 +1369,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Giles County Department of Social Services, Giles County Christian Service Mission - Emergency Rent and Utility Assistance, New River Community Action - Giles Emergency Assistance, New River Community Action - Volunteer Income Tax Assistance (VITA).
 - **home_health:** Carilion Clinic Home Care - Pearisburg.
 - **other:** New River Valley Agency on Aging, New River Community Action CHIP - Giles, Giles Health and Family Center - Adult Day Care, Virginia Cooperative Extension - Giles County, New River Valley Disability Resource Center, Virginia Veteran and Family Support - West Region, Giles County Senior Center, New River Community Action - Virginia CARES Re-Entry.
+
+## Dec 10, 2026 Radford (VA) deep pass (seed_new/radford-va-deep.json, 55 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Radford City Department of Social Services - SNAP, Radford City Health Department - WIC, New River Community Action - Food Pantry Radford, Radford-Fairlawn Daily Bread - Dining Room, Radford-Fairlawn Daily Bread - Home Delivered Meals, It's All About Jesus Outreach and Help Center - Food Pantry, Beans and Rice - Weekly Radford Food Distribution, Bobcat Backpack Program, Radford University - Highlander Pantry, New River Valley Agency on Aging - Home Delivered Meals.
+- **clothing:** It's All About Jesus Outreach and Help Center - Clothing, Radford Clothing Bank, Goodwill Industries of the Valleys - Radford.
+- **shelter:** New River Community Action - Homeless Central Intake, New River Community Action - To Our House Winter Shelter, New River Family Shelter, Radford City Rental Assistance Office - Housing Choice Voucher, Habitat for Humanity of the New River Valley, Radford City Schools - Project Hope.
+- **domestic_violence:** Women's Resource Center of the New River Valley.
+- **mental_health:** New River Valley Community Services - Radford Center, New River Valley Community Services - Raft Crisis Hotline, New River Valley Community Services - New Horizons, Carilion Clinic Saint Albans Hospital.
+- **addiction:** New River Valley Community Services - Substance Use Treatment, Pyramid Healthcare - New River Valley Detox and Residential.
+- **medical:** Radford City Health Department, Carilion New River Valley Medical Center, Community Health Center of the New River Valley - Radford/Pulaski Center, Radford University CARES Mobile Health Clinic, New River Community Action - CHIP.
+- **utility_help:** Radford City Department of Social Services - Utility and Rent Benefits.
+- **childcare:** New River Community Action - Head Start McHarg Elementary, Radford Early Learning Center.
+- **education:** Radford Public Library, New River Community College - Adult Education, Literacy NRV, Radford City Public Schools, Radford City Public Schools - Parent Resource Center.
+- **legal_aid:** Southwest Virginia Legal Aid Society - Christiansburg Field Office.
+- **transport:** Radford Transit, Community Transit - Agency on Aging On-Demand.
+- **jobs:** Virginia Works - Radford Center, Virginia DARS - Christiansburg Rehabilitative Services Office.
+- **financial_help:** Radford City Department of Social Services, New River Community Action - Emergency Assistance Radford, New River Community Action - VITA Tax Assistance.
+- **home_health:** Carilion Clinic Home Care - New River Valley, Carilion Clinic Hospice - New River Valley.
+- **other:** Presbyterian Church of Radford - Necessities Pantry, New River Valley Agency on Aging, Radford Senior Center, New River Valley Disability Resource Center, Virginia Department of Veterans Services - West Region, New River Community Action - Virginia CARES.
