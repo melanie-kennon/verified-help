@@ -5027,3 +5027,123 @@ Validation: exact keys, config codes, phones in intake, DV hide_address/blank ad
 
 
 Validation: exact keys, config codes, phones in intake, DV hide_address/blank address+ZIP, no duplicates vs seed, source URLs.
+
+# Barnwell County, SC - Wave 24 notes (2026-12-10)
+
+## Count
+63 NEW rows in `seed_new/barnwell-sc-deep.json`. Existing Barnwell County SC rows in seed_resources.json: 0 (rechecked at validation). 42 of 58 help types covered; 16 honest gaps. No padding: private dentists, ordinary thrift/consignment stores, churches without a source-supported helping ministry, and unresolved organizations were not seeded.
+
+## Towns covered / no-service towns
+- Barnwell: 31 rows (DSS, community action, housing authority, ministerial association, United Way, health department/WIC, FQHC, pediatrics, FQHC pharmacy, mental health, Axis I, Gail Reyes senior meals, DDSN, SC Works, First Steps, school district McKinney-Vento, YMCA, Clemson Extension, library, public defender, juvenile justice, probation, veterans affairs, Vietnam Veterans, emergency management, animal shelter/rescue, New Jerusalem pantry).
+- Williston: 7 rows (FQHC, library, Summer Grove, Williston Church of Christ, Winfield Heights and Young Rosemary pantries, Community of Hope Ministry food + free mobile clothing).
+- Blackville: 2 rows (Family Medical Center FQHC, library).
+- No-service towns: Elko, Hilda, Kline and Snelling - no verified helping-place row established in any of them despite targeted checks; residents rely on Barnwell/Williston/Blackville and regional rows.
+- Regional/statewide rows (county=Barnwell, actual city where established): Aiken 8, Denmark 3, Orangeburg 2, West Columbia 2, Columbia 1, plus blank-city hotline/statewide rows (MACH, SC 211, mobile crisis, Cumbee DV hidden, Barnwell County Help Line hidden, Acelero Head Start, Red Cross).
+
+## GAPS
+- No verified general homeless shelter physically in Barnwell County; regional Transitions (Columbia, explicitly serves Barnwell), Salvation Army Red Shield Shelter in Aiken (Barnwell in its listed service communities - call first), Midlands Area Consortium for the Homeless, and the hidden Cumbee DV shelter are the routes.
+- No verified transitional housing, mortgage assistance, dedicated eviction-prevention program (SC Legal Services handles housing cases but was not tagged eviction prevention), water/sewer-specific bill help, phone/internet help, low-cost/sliding-scale dental or vision care (only private dentists found), detox, recovery housing, human-trafficking-specific provider, diapers/baby supplies, furniture/household goods, in-county hygiene/shower/laundry (Transitions regional only), car repair, ID/documents program, or burial/funeral help.
+- No separate pregnancy center; health department family planning/WIC is the verified maternal route.
+- No current general public transit provider independently established after Generations Unlimited closed; Lower Savannah ADTRC is the transportation-information route and Comfort Keepers rides are part of its care plans.
+- Alston Wilkes Society SSVF/reentry Barnwell coverage could not be fully established from checked sources, so it was not seeded; probation office carries reentry.
+- No inpatient hospital in county; MUSC Bamberg-Barnwell freestanding ED in Denmark is regional emergency care.
+- other_help: not used (no row needed it).
+
+## 58-type checklist (explicit: veterans_services, rental_assistance, power_bill_help all COVERED)
+- food_pantry_groceries (Food Pantry / Groceries): COVERED - Golden Harvest Food Bank - Aiken (serves Barnwell County); New Jerusalem Baptist Church Food Pantry; Summer Grove Missionary Baptist Food Pantry - Williston; Williston Church of Christ Food Pantry
+- hot_meals (Hot Meals): COVERED - Transitions Homeless Center - Columbia (serves Barnwell County); Gail Reyes Center - Barnwell County Senior Meals; Barnwell Community Soup Kitchen; The Salvation Army of Aiken - serves Barnwell County
+- food_benefits (SNAP / WIC / Food Benefits): COVERED - Barnwell County Department of Social Services; Barnwell County Health Department and WIC
+- clothing (Clothing): COVERED - Community of Hope Ministry - Williston
+- emergency_shelter (Emergency Shelter): COVERED - Transitions Homeless Center - Columbia (serves Barnwell County); Cumbee Center to Assist Abused Persons - Barnwell County; The Salvation Army of Aiken - serves Barnwell County
+- transitional_housing (Transitional Housing): GAP - no verified provider found
+- permanent_affordable_housing (Permanent / Affordable Housing): COVERED - South Carolina Regional Housing Authority No. 3 - Barnwell
+- rental_assistance (Rental Assistance): COVERED - Barnwell County Ministerial Association
+- mortgage_assistance (Mortgage Assistance): GAP - no verified provider found
+- eviction_prevention (Eviction Prevention): GAP - no verified provider found
+- power_bill_help (Power Bill Help): COVERED - Aiken/Barnwell Counties Community Action Agency - Barnwell Office; Barnwell County Ministerial Association
+- gas_heating_cooling_help (Gas / Heating / Cooling Help): COVERED - Aiken/Barnwell Counties Community Action Agency - Barnwell Office
+- water_sewer_bill_help (Water / Sewer Bill Help): GAP - no verified provider found
+- phone_internet_help (Phone / Internet Help): GAP - no verified provider found
+- emergency_financial_help (Emergency Financial Help): COVERED - Aiken/Barnwell Counties Community Action Agency - Barnwell Office; Barnwell County Ministerial Association
+- public_benefits (Public Benefits): COVERED - Barnwell County Department of Social Services; Lower Savannah Area Agency on Aging / Aging, Disability and Transportation Resource Center; Barnwell County Veterans Affairs
+- veterans_services (Veterans Services): COVERED - SC Works Barnwell Center; Barnwell County Veterans Affairs; Aiken VA Clinic - nearest VA clinic for Barnwell County; Vietnam Veterans Chapter #828 - Barnwell County
+- seniors_aging_services (Seniors / Aging Services): COVERED - Lower Savannah Area Agency on Aging / Aging, Disability and Transportation Resource Center; Gail Reyes Center - Barnwell County Senior Meals; Comfort Keepers of Orangeburg - Barnwell
+- disability_services (Disability Services): COVERED - Lower Savannah Area Agency on Aging / Aging, Disability and Transportation Resource Center; Allendale/Barnwell Disabilities and Special Needs Board; Walton Options - Aiken Office (serves Barnwell County); SC Vocational Rehabilitation Department - Barnwell County access
+- medical_care (Medical Care): COVERED - Barnwell County Health Department and WIC; Barnwell Family Medicine - Low Country Health Care System; Barnwell Pediatrics - Low Country Health Care System; Family Medical Center of Blackville - Low Country Health Care System
+- dental_care (Dental Care): GAP - no verified provider found
+- vision_care (Vision Care): GAP - no verified provider found
+- pharmacy_prescription_help (Pharmacy / Prescription Help): COVERED - Barnwell Family Medicine Pharmacy
+- pregnancy_maternal (Pregnancy / Maternal Care): COVERED - Barnwell County Health Department and WIC
+- home_health (Home Health): COVERED - Amedisys Home Health Care - Aiken (serves Barnwell); Comfort Keepers of Orangeburg - Barnwell
+- hospice (Hospice): COVERED - Amedisys Hospice Care - West Columbia (serves Barnwell)
+- mental_health (Mental Health): COVERED - Aiken-Barnwell Mental Health Center - Polly Best Center, Barnwell; SC Mobile Crisis - Barnwell County; Child Advocacy Center of Aiken County - Barnwell County
+- crisis_suicide_help (Crisis / Suicide Help): COVERED - SC Mobile Crisis - Barnwell County; Barnwell County Help Line
+- addiction_treatment (Addiction Treatment): COVERED - Axis I Center of Barnwell
+- detox (Detox): GAP - no verified provider found
+- recovery_housing_support (Recovery Housing / Support): GAP - no verified provider found
+- domestic_violence (Domestic Violence): COVERED - Cumbee Center to Assist Abused Persons - Barnwell County; Barnwell County Help Line
+- sexual_assault (Sexual Assault): COVERED - Cumbee Center to Assist Abused Persons - Barnwell County
+- human_trafficking (Human Trafficking): GAP - no verified provider found
+- legal_aid (Legal Aid): COVERED - Cumbee Center to Assist Abused Persons - Barnwell County; South Carolina Legal Services - Orangeburg Office (serves Barnwell County); Barnwell County Public Defender
+- childcare (Childcare): COVERED - Bamberg/Barnwell Adult Education; Acelero Learning Head Start - Aiken and Barnwell; Barnwell County Family YMCA
+- diapers_baby_supplies (Diapers / Baby Supplies): GAP - no verified provider found
+- education_ged (Education / GED): COVERED - Bamberg/Barnwell Adult Education; Denmark Technical College; Acelero Learning Head Start - Aiken and Barnwell; Barnwell County First Steps
+- job_training (Job Training): COVERED - SC Vocational Rehabilitation Department - Barnwell County access; SC Works Barnwell Center; Bamberg/Barnwell Adult Education; Denmark Technical College
+- employment (Employment / Jobs): COVERED - Aiken/Barnwell Counties Community Action Agency - Barnwell Office; SC Vocational Rehabilitation Department - Barnwell County access; SC Works Barnwell Center
+- transportation (Transportation): COVERED - Lower Savannah Area Agency on Aging / Aging, Disability and Transportation Resource Center; Comfort Keepers of Orangeburg - Barnwell
+- furniture_household_goods (Furniture / Household Goods): GAP - no verified provider found
+- hygiene_showers_laundry (Hygiene / Showers / Laundry): COVERED - Transitions Homeless Center - Columbia (serves Barnwell County)
+- home_repair_weatherization (Home Repair / Weatherization): COVERED - Aiken/Barnwell Counties Community Action Agency - Barnwell Office; USDA Rural Development - Aiken Area Office (serves Barnwell County)
+- car_repair (Car Repair): GAP - no verified provider found
+- id_documents (ID / Documents): GAP - no verified provider found
+- tax_help (Tax Help): COVERED - South Carolina Legal Services - Orangeburg Office (serves Barnwell County)
+- reentry (Reentry After Jail or Prison): COVERED - SC Probation, Parole and Pardon Services - Barnwell County
+- immigrant_refugee_services (Immigrant / Refugee Services): COVERED - South Carolina Legal Services - Orangeburg Office (serves Barnwell County)
+- youth_services (Youth Services): COVERED - Child Advocacy Center of Aiken County - Barnwell County; SC Works Barnwell Center; Acelero Learning Head Start - Aiken and Barnwell; Barnwell County First Steps
+- family_support_case_management (Family Support / Case Management): COVERED - Barnwell County Department of Social Services; Aiken/Barnwell Counties Community Action Agency - Barnwell Office; Transitions Homeless Center - Columbia (serves Barnwell County); Cumbee Center to Assist Abused Persons - Barnwell County
+- disaster_relief (Disaster Relief): COVERED - Barnwell County Emergency Management; American Red Cross Central South Carolina - Barnwell County
+- holiday_school_supplies (Holiday / School Supplies): COVERED - The Salvation Army of Aiken - serves Barnwell County
+- pet_help (Pet Help): COVERED - Barnwell County Animal Shelter; The Animal Advocates - Barnwell
+- burial_funeral_help (Burial / Funeral Help): GAP - no verified provider found
+- support_groups (Support Groups): COVERED - Cumbee Center to Assist Abused Persons - Barnwell County
+- information_referral (Information / Referral): COVERED - Aiken/Barnwell Counties Community Action Agency - Barnwell Office; Midlands Area Consortium for the Homeless - Barnwell County; United Way of Allendale, Bamberg and Barnwell - Barnwell; SC 211 - Barnwell County
+- other_help (Other Help): GAP - no verified provider found
+Explicit callouts: veterans_services = Barnwell County Veterans Affairs, Aiken VA Clinic, Vietnam Veterans Chapter #828, SC Works veterans representative. rental_assistance = Barnwell County Ministerial Association (utility and housing rent assistance, per local United Way listing). power_bill_help = Aiken/Barnwell Community Action LIHEAP/emergency energy + Ministerial Association utility help.
+
+## Closures / excluded
+- Southern Palmetto Hospital / former Barnwell County Hospital closed Jan. 2016 - excluded; county has no inpatient hospital.
+- Generations Unlimited (former senior centers/Local Motion operator) closed spring 2026 - excluded. Barnwell County took over senior meals at the Gail Reyes Center; a November 11, 2026 People-Sentinel report confirms the center open and fully operational, Mon-Fri 8:30 a.m.-3:00 p.m., 839-569-4377, 11403 Ellenton Street. Local Motion current status unverified - not seeded.
+- Butterfly House, Blackville - excluded: sources conflict sharply (transitional housing, assisted living, family-violence shelter, residential center for unwed teen mothers); current service/status not reliable.
+- Old ABCCAA Head Start center addresses (Barnwell/Blackville/Williston) not seeded after the Nov. 1, 2024 Acelero provider transition; Acelero row is phone-first with no invented address.
+- Barnwell Family Specialty Services (124 Wren St.) not seeded separately: exact site services could not be cleanly verified beyond the FQHC row.
+- Private dentists (Barnwell Family Dentistry, Palmetto Dentistry) not seeded as low-cost dental help.
+
+## Conflicts / flags
+- Cumbee Center: some state pages swap office/hotline labels for 803-641-4162 and 803-649-0480; multiple current sources identify 803-649-0480 as the 24-hour hotline. DV row hides city/address/ZIP entirely.
+- New Jerusalem pantry: 2505 SC Highway 37 listed as Barnwell 29812 in pantry sources and Williston 29853 elsewhere - row says call to confirm.
+- Young Rosemary pantry: food-bank directory 5300 Hwy 39 / 803-671-3373 vs. church listing 1500 SC Highway 39 / 803-266-5364 - directory contact used, row says call first.
+- Axis I: current 179 Fuldner Road vs. older 1644 Jackson Street listings.
+- USDA Rural Development: Barnwell appears under both Aiken and Orangeburg offices on the USDA page; Aiken used, row says call to confirm correct office.
+- Barnwell County Veterans Affairs: 34 Pechman Street vs. 57 Wall Street - address left blank, conflict stated in row.
+- Emergency Management: multiple published phones (803-259-7013 county business; 839-833-6342 director in SC DNR directory; 803-541-1085 elsewhere) - business number used.
+- Gail Reyes Center: older Generations Unlimited listings show 803-259-4599 and conflicting Ellenton Street numbers; November 2026 county-era phone/address used.
+- Amedisys Hospice West Columbia areas-served list is very broad and includes Barnwell; row says call to confirm current coverage.
+- ABCCAA rental: an old 2006 housing manual and a secondary benefits guide (GEAP rent/medical/childcare crisis help) claim it, but the official SC OEO page and agency brochure checked did not confirm current rental help - NOT tagged rental; Ministerial Association carries rental.
+- SC Legal Services Orangeburg office coverage of Barnwell and case types (incl. immigration and tax law) from WomensLaw listing; statewide intake phone used.
+- Aiken VA Clinic is the nearest VA clinic per a secondary Barnwell County source; official VA listing establishes clinic/address/phone but not a Barnwell service area.
+- One United Way ABB page open timed out during research and was not retried; Ministerial Association and Vietnam Veterans details rest on the checked search-result listing from that agency page. A follow-up Alston Wilkes SSVF search failed and was not repeated; that coverage remains an open flag.
+
+## Key finds
+- Barnwell County Ministerial Association (803-259-1128) - the explicit in-county rent + utility + emergency-needs provider.
+- Gail Reyes Center still open under Barnwell County after the 2026 Generations Unlimited closure, with a new county phone.
+- Four Williston church pantries plus Community of Hope Ministry, The Well pantry and Barnwell Community Soup Kitchen in Barnwell, New Jerusalem, and Golden Harvest regional distributions.
+- Low Country FQHC footprint in all three service towns (Barnwell, Blackville, Williston) plus pediatrics and FQHC pharmacy.
+- Transitions Homeless Center explicitly lists Barnwell among counties served; MACH is the HUD Continuum of Care.
+- Walton Options Center for Independent Living explicitly serves Barnwell; Child Advocacy Center of Aiken is Barnwell's listed CAC.
+
+## Back-door sweep (Melanie re-emphasis, 2026-12-10)
+Explicitly swept church lunch/meal programs, blessing boxes/little pantries, clothes closets, ride ministries, school closets, tiny local funds and super-small nonprofits. ADDED 6 verified rows: Community of Hope Ministry, Williston (Golden Harvest partner pantry every 2nd Saturday + free mobile clothing ministry, 803-508-0430 - closes the clothing gap); The Well Community Collaborative and Pantry, Barnwell (client-choice pantry, Mon-Thu 11-3, 803-621-2034); Barnwell Community Soup Kitchen, listed at 161 Allen Street, the First Baptist address (2026 Friendsgiving serving 250+; no separate phone found in checked sources, so the row uses the First Baptist office 803-259-1128 and says so); Salvation Army of Aiken (Barnwell in its listed service counties, Christmas gifts explicitly including Barnwell; pantry, soup kitchen, Red Shield Shelter, Christmas/Angel Tree - closes holiday gap); Barnwell County Help Line (24-hour crisis hotline 803-259-3333 in SC AG 2026 list, location hidden); For Treasures in Heaven (tiny youth-mentoring outdoor nonprofit serving Barnwell County).
+Unverifiable leads logged, NOT seeded: no blessing box/little free pantry with a verifiable Barnwell County sponsor+phone found (searches surfaced only The Well and out-of-county boxes); checked searches found no school closet, ride ministry, backpack/diapers program or tiny benevolence fund with a published contact (Ministerial Association and community action emergency financial help already seeded; One SC Fund Hurricane Helene grants to Barnwell United Way/Axis I were disaster-specific and applications closed); Greater Faith Ministries Barnwell claims 40+ community ministries but no specific verifiable helping program; Remnant of Grace Outreach Ministries, Williston - no specific service published; Blackville Community Development Corporation - old housing-rehab/community-garden grants, no current direct-help phone found; Barnwell Volunteers - in checked searches, a name on a 2024 farm-bill letter only; Finest Kind Ministries (May 2026) and Wellspring Womens Center Inc (Jun 2026) - new IRS listings only, no service/phone; Pick of the Litter Shoppe / Twice But Nice / Aplus Fashions - retail thrift, no need-based free clothing evidence; Barnwell Farmers Market SNAP/Healthy Bucks - market, not a helping-place row; HSM Back to Life Operation Boots on the Ground - volunteer coordinator posting only in the checked result.
+
+## Validation
+Programmatic check 2026-12-10: 63 rows; exact 31-key pattern and key order matching williamsburg-sc-deep.json; all category/audience/help-type codes valid against config.py; every phone matches NNN-NNN-NNNN and appears in intake_process; county=Barnwell, state=SC, status=verified, is_national=0, all dates 2026-12-10; every source is 'Name - URL'; no duplicate (name, phone, county) within file or against seed_resources.json (0 existing Barnwell SC rows); other_help never combined (unused); both DV rows hide_address=1 with blank city/address/ZIP. Errors: none. No seed/README/GAPS/SOURCES edits, no commit.

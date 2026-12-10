@@ -3387,3 +3387,22 @@ Each entry's own `source` field in `seed_new/fairfield-sc-deep.json` names its e
 - **shelter:** Good Samaritan House of Fairfield County - Christ Central Ministries, Transitions Homeless Center - serves Fairfield County, SC, SC Housing Housing Choice Voucher Program - Fairfield County, Winnsboro Arms Apartments, Winnfield West Apartments, Fairfield Senior Village, Castlewood Apartments, One80 Place Midlands Office.
 - **transport:** Fairfield County Transit System.
 - **utility_help:** Carolina Community Actions - Fairfield County, Winnsboro, Fairfield Electric Cooperative - Operation Round Up, Winnsboro.
+
+## Barnwell County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/barnwell-sc-deep.json` names its exact checked URL.
+
+- **addiction:** Axis I Center of Barnwell.
+- **childcare:** Acelero Learning Head Start - Aiken and Barnwell, Barnwell County First Steps, Barnwell County Family YMCA.
+- **domestic_violence:** Cumbee Center to Assist Abused Persons - Barnwell County, Barnwell County Help Line.
+- **education:** Bamberg/Barnwell Adult Education, Denmark Technical College, Barnwell County School District - McKinney-Vento, Clemson Extension - Barnwell County, Barnwell County Public Library, Blackville Library, Williston Branch Library.
+- **financial_help:** Barnwell County Department of Social Services, Barnwell County Ministerial Association.
+- **food:** Golden Harvest Food Bank - Aiken (serves Barnwell County), New Jerusalem Baptist Church Food Pantry, Summer Grove Missionary Baptist Food Pantry - Williston, Williston Church of Christ Food Pantry, Winfield Heights Baptist Church Food Pantry - Williston, Young Rosemary Baptist Food Pantry - Williston, Gail Reyes Center - Barnwell County Senior Meals, Community of Hope Ministry - Williston, The Well Community Collaborative and Pantry - Barnwell, Barnwell Community Soup Kitchen, The Salvation Army of Aiken - serves Barnwell County.
+- **home_health:** Amedisys Home Health Care - Aiken (serves Barnwell), Amedisys Hospice Care - West Columbia (serves Barnwell), Comfort Keepers of Orangeburg - Barnwell.
+- **jobs:** SC Vocational Rehabilitation Department - Barnwell County access, SC Works Barnwell Center.
+- **legal_aid:** South Carolina Legal Services - Orangeburg Office (serves Barnwell County), Barnwell County Public Defender.
+- **medical:** Barnwell County Health Department and WIC, Barnwell Family Medicine - Low Country Health Care System, Barnwell Pediatrics - Low Country Health Care System, Barnwell Family Medicine Pharmacy, Family Medical Center of Blackville - Low Country Health Care System, Williston Family Medicine - Low Country Health Care System, MUSC Health Bamberg-Barnwell Emergency and Imaging - Denmark, Aiken VA Clinic - nearest VA clinic for Barnwell County.
+- **mental_health:** Aiken-Barnwell Mental Health Center - Polly Best Center, Barnwell, SC Mobile Crisis - Barnwell County.
+- **other:** United Way of Allendale, Bamberg and Barnwell - Barnwell, SC 211 - Barnwell County, Child Advocacy Center of Aiken County - Barnwell County, Lower Savannah Area Agency on Aging / Aging, Disability and Transportation Resource Center, Allendale/Barnwell Disabilities and Special Needs Board, Walton Options - Aiken Office (serves Barnwell County), SC Department of Juvenile Justice - Barnwell, SC Probation, Parole and Pardon Services - Barnwell County, Barnwell County Veterans Affairs, Vietnam Veterans Chapter #828 - Barnwell County, Barnwell County Emergency Management, American Red Cross Central South Carolina - Barnwell County, Barnwell County Animal Shelter, The Animal Advocates - Barnwell, For Treasures in Heaven - Barnwell County.
+- **shelter:** South Carolina Regional Housing Authority No. 3 - Barnwell, Midlands Area Consortium for the Homeless - Barnwell County, Transitions Homeless Center - Columbia (serves Barnwell County), USDA Rural Development - Aiken Area Office (serves Barnwell County).
+- **utility_help:** Aiken/Barnwell Counties Community Action Agency - Barnwell Office.
