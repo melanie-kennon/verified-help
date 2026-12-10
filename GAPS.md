@@ -3371,3 +3371,24 @@ Category counts (new): food 9, medical 8, other 7, shelter 6, education 6, menta
 - Several additional verified orgs were trimmed to stay in target range (Blue Ridge Area Food Bank walk-in, Network2Work, PATH, extra hospices, Belmont Baptist pantry); they are not closures.
 - No 429s encountered. Zips blank where source did not publish them; service_zips blank throughout.
 - Home health beyond existing UVA Continuum is hospice/home-health offices verified from org listings; service-area detail should be confirmed by phone.
+
+
+## Charlottesville (VA) deep pass (Dec 10, 2026) — 3 → 75 entries; what is still missing or flagged
+
+# Charlottesville city, VA — wave 20 notes (2026-12-10)
+
+72 new rows + 3 existing seed rows = 75 total. Categories (new): food 12, shelter 8, medical 8, other 7, addiction 5, education 5, clothing 4, mental_health 4, childcare 3, jobs 3, legal_aid 3, transport 3, utility_help 3, financial_help 2, domestic_violence 1, home_health 1 (plus existing DSS other, Shelter for Help in Emergency DV, UVA Continuum home_health).
+
+Sources: Charlottesville Street Sheet detailed doc (12/1/25) and V36/V37 pamphlets, plus official/current checks: PACEM get-help (2026-27 season), AIM programs, Immanuel Lutheran, CareerOneStop (updated 10/20/2026), CDC, 211 Virginia, CRHA, VDH Blue Ridge, JMRL, JABA, Charlottesville Free Clinic, Loaves & Fishes, The Haven, TJPDC, Charlottesville Tomorrow Housing Resources Guide, Habitat, Hospice of the Piedmont. No 429s.
+
+Corrections applied in the JSON itself (not just flagged):
+- PACEM: replaced old shelter lines with official 2026-27 lines — men (434) 995-1974, women (434) 995-1441 — and official season/hours (Oct 27, 2026-Apr 12, 2027, 5:30pm-7am). Added City Holiday Drive Shelter (2000 Holiday Drive, (434) 970-3100, daily intake 11am-3pm) from the same official page, replacing the Salvation Army thrift row whose address conflicted (604 vs 605 Cherry Ave).
+- Immanuel's Closet: official church page confirms 2416 Jefferson Park Avenue (pamphlet 416 was truncated), phone (434) 295-4038, one Saturday monthly noon-2pm.
+- Belmont Baptist pantry: newest Street Sheet V37 (5/5/26) phone (434) 977-6876 and Friday 10:30am-12pm; eligibility left as call to ask (211 lists a Belmont/Carlton restriction).
+- AIM: description rewritten from official programs page (utility help for seniors 55+, some programs referral-only) instead of blanket disconnection prevention.
+- Love INC moved financial_help -> other (source says no financial funding currently).
+- Dominion EnergyShare: rewritten as last-resort, apply at Salvation Army, per Housing Resources Guide.
+- CRHA: conflicting street offices replaced with official PO Box 1405; Downtown Job Center and Network2Work street addresses blanked (listings conflict); First Church of the Brethren schedule blanked (every vs third Saturday conflict).
+- Workforce center renamed Virginia Career Works - Charlottesville Center with CareerOneStop 10/20/2026 phone (434) 529-6828 and hours.
+
+Remaining gaps: Street Sheet detail for small pantries is ~1 year old, so most hours left blank with call-to-confirm; no-phone rows are Church of the Incarnation, First Church of the Brethren, Church of the Good Shepherd. DV: only new row SARA, address blank, hide_address 1. Excluded archived/closed items and national hotlines. Childcare/home_health thin; verified extras trimmed to stay in range (Sentara Martha Jefferson, MicroCAT, PATH, NAMI, Stepping Stone, Adoration, etc.).

@@ -2262,3 +2262,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Salvation Army Emergency Shelter (Charlottesville), The Haven, PACEM Cold Weather Shelter, Homeless Information Line (Charlottesville Area), MACAA Hope House, Albemarle County Housing Choice Vouchers.
 - **transport:** JAUNT Regional Public Transit, Charlottesville Area Transit (CAT), Community Bikes Cville.
 - **utility_help:** Albemarle County Emergency Relief Program (ACERP), Dominion EnergyShare (local intake), Start a Spark.
+
+
+## Dec 10, 2026 Charlottesville (VA) deep pass (seed_new/charlottesville-va-deep.json, 72 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Region Ten Substance Use Services, Addiction Allies, ARS Pantops Clinic, UVA Office Based Opioid Treatment (OBOT), Charlottesville Area Harm Reduction.
+- **childcare:** Barrett Early Learning Center, MACAA Head Start and Early Head Start, Donor Diapers.
+- **clothing:** CVBA Clothing Center, Immanuel's Children's Clothing Closet, First Church of the Brethren Clothing Closet, Church of the Good Shepherd Clothes Closet.
+- **domestic_violence:** Sexual Assault Resource Agency (SARA).
+- **education:** Jefferson-Madison Regional Library - Central, Piedmont Virginia Community College, Thomas Jefferson Adult Career Education (TJACE), Literacy Volunteers of Charlottesville/Albemarle, Sin Barreras / Without Borders.
+- **financial_help:** Charlottesville Rent Relief for Elderly and Disabled, Piedmont Housing Alliance.
+- **food:** Emergency Food Network, Loaves & Fishes Food Pantry, Holy Comforter Catholic Church Food Pantry, Church of Our Saviour Episcopal Food Pantry, New Beginnings Christian Community Food Pantry, Church of the Incarnation Food Ministry, St. Paul's Episcopal Church Food Distribution, Unitarian Universalists of Charlottesville Food Distribution, Belmont Baptist Church Food Pantry, Meals on Wheels of Charlottesville/Albemarle, JABA Home Delivered Meals, Blue Ridge Health District WIC - Charlottesville.
+- **home_health:** Hospice of the Piedmont.
+- **jobs:** Downtown Job Center, Network2Work at PVCC, Virginia Career Works - Charlottesville Center.
+- **legal_aid:** Legal Aid Justice Center - Charlottesville, Central Virginia Legal Aid Society, Charlottesville Office of Human Rights.
+- **medical:** Charlottesville Free Clinic - Medical, Charlottesville Free Clinic - Dental, Central Virginia Health Services - Charlottesville, Charlottesville/Albemarle Health Department, Planned Parenthood Charlottesville Health Center, Child Health Partnership, UVA Medical Center, LifeSpring Charlottesville.
+- **mental_health:** Region Ten Community Services Board - Mental Health, On Our Own Charlottesville, The Women's Initiative, ReadyKids Child and Family Counseling.
+- **other:** Love INC Charlottesville, JABA Jefferson Area Board for Aging, International Rescue Committee - Charlottesville, Habitat for Humanity of Greater Charlottesville, Home to Hope, Charlottesville VA Clinic, Virginia Department of Veterans Services - Charlottesville.
+- **shelter:** The Haven, Salvation Army Emergency Shelter - Charlottesville, PACEM Cold Weather Shelter, Homeless Information Line - Charlottesville, MACAA Hope House Family Navigation, ReadyKids Runaway Emergency Services, Charlottesville Redevelopment and Housing Authority, City of Charlottesville Holiday Drive Shelter.
+- **transport:** JAUNT, Charlottesville Area Transit (CAT), Community Bikes Charlottesville.
+- **utility_help:** Community Resource Hotline - Charlottesville, Alliance for Interfaith Ministries (AIM), Dominion EnergyShare - Salvation Army Charlottesville.
