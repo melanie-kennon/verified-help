@@ -387,3 +387,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Food / shelter / help:** Salvation Army Goldsboro (own pages — pantry, thrift, rent/utility help); Habitat for Humanity of Goldsboro-Wayne (own site — office and ReStore); Community Soup Kitchen of Goldsboro; WAGES (own site — Head Start, Meals on Wheels, self-sufficiency).
 - **Health:** Goshen Medical Center (CDC NPIN / HRSA listings); Cherry Hospital (NC DHHS page); ICGH Goldsboro; UNC Health Wayne.
 - **Transport / jobs:** Goldsboro-Wayne Transportation Authority (ridegwta.com); NC DHHS Vocational Rehabilitation office listing.
+
+## Dec 10, 2026 Sampson County deep pass (seed_new/sampson-deep.json, 45 rows)
+
+- **County backbone:** Sampson County Health Department Community Resource Directory 2024.
+- **Health:** CommWell Health (own site + CDC NPIN), Goshen Medical Center, Sampson Regional Medical Center, Easterseals UCP.
+- **Orgs / state:** Telamon (Head Start), Fayetteville Area Habitat for Humanity (Sampson office), Legal Aid of North Carolina (Fayetteville office — Sampson in its published counties), Salvation Army Smithfield, NC DHHS directories, Second Harvest Food Bank of Southeast NC partner list.
