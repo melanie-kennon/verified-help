@@ -3045,3 +3045,12 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Gaffney Housing Authority, Habitat for Humanity of Cherokee County SC, Cherokee Children's Home - Gaffney.
 - **transport:** Senior Centers of Cherokee County - Medical Transportation, ModivCare Medicaid Transportation - Region 1 Cherokee.
 - **utility_help:** GLEAMNS LIHEAP - Cherokee County.
+
+## Dec 10, 2026 Highland (VA) second deep pass (seed_new/highland-va-wave23.json, 13 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **financial_help:** Highland County Department of Social Services - Auxiliary Grants, USDA Rural Development - Harrisonburg Home Repair Loans and Grants.
+- **home_health:** Highland County Social Services - Companion Care, Amedisys Home Health Care - Staunton.
+- **medical:** Blue Ridge Care Connection for Children.
+- **other:** Highland County DSS Child and Adult Angel Tree, Highland County Emergency Management, Valley Program for Aging Services (VPAS) - VICAP Medicare Counseling Monterey, Brain Injury Connections of the Shenandoah Valley, Blue Ridge Court Services - Reentry Services, Highland County Humane Society, Virginia Veteran and Family Support Program - Central Region.
+- **utility_help:** BARC Electric Cooperative - Power from the Heart.

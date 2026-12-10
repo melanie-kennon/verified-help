@@ -4421,3 +4421,49 @@ JSON parses; 52 rows; every row has exactly the same 30 keys in the same order a
 
 47 new + 5 existing = 52, all 16 categories in new file. Food layer from Second Harvest Cherokee pantry list (Encounter, Iron City, Pure Heart Blacksburg, Lighthouse Baptist, Salvation Army Gaffney, Word of Deliverance), soup kitchen, Meals on Wheels. DV Project R.E.S.T. - Cherokee County (formerly SAFE Homes), 864-583-9803 / 1-800-273-5066, hidden. LIHEAP GLEAMNS Gaffney; Piedmont Community Actions CSBG. EXISTING-ROW CONFLICT NOT EDITED: Cherokee County Rescue Mission (Miracle Hill) seed phone 864-268-4357 vs Miracle Hill official page 227 Henderson St Gaffney 29341, 864-488-0376 — live re-check. Excluded Limestone University (closed 2025), Boys & Girls Club Gaffney (permanently closed); Blacksburg Senior Center consolidated into Gaffney. Chesnee town is Spartanburg County; no verified Macedonia service; no general public transit (senior medical + Medicaid ModivCare only). Cherokee Mental Health 133 Wilmac Road (BHDD) vs older 125 E Robinson. Some unsupported ZIPs/hours blanked. (/tmp research notes lost in tmp wipe; summary from researcher report.)
 
+
+
+## Highland (VA) second deep pass (Dec 10, 2026, wave 23) — 41 → 54 entries; what is still missing or flagged
+
+# Highland County, VA — Wave 23 second deeper pass (2026-12-10)
+
+## New count
+**13 new rows** in `seed_new/highland-va-wave23.json` (existing 41 VA rows county="Highland" inspected in full; no Highland rows in other states). Small honest number: very small rural county, first pass was thorough, most second-pass leads failed explicit-Highland, current-phone, or duplication tests.
+
+New: Highland DSS Auxiliary Grants; DSS Companion Care; DSS Child and Adult Angel Tree (seasonal, stated as such); Highland County Emergency Management; BARC Electric Power from the Heart (Millboro, BARC portion of Highland); USDA Rural Development Harrisonburg home repair loans/grants; Blue Ridge Care Connection for Children (Charlottesville); VPAS VICAP Medicare counseling Monterey; Brain Injury Connections of the Shenandoah Valley (Harrisonburg); Blue Ridge Court Services reentry (Staunton); Highland County Humane Society; Amedisys Home Health Staunton; Virginia Veteran and Family Support Program Central Region.
+
+## Geography checked
+Monterey, McDowell, Blue Grass, Hightown, Williamsville, Doe Hill, Mustoe, Mill Gap, Bolar and other Highland communities, plus explicitly-serving regional providers in Staunton, Harrisonburg, Charlottesville, Millboro. No current church pantry/closet beyond the existing county food pantry was verified in any small community; Lions/Ruritan clubs (Monterey, Blue Grass, Mill Gap, Stonewall, Bolar) show fair/festival activity but no published individual-assistance intake.
+
+## 58-type checklist
+Existing rows (derived by help_types.py) + new rows cover 38 of 58:
+addiction_treatment, burial_funeral_help (DSS General Relief, possible), childcare, clothing, crisis_suicide_help, dental_care, disability_services, disaster_relief (NEW), domestic_violence, education_ged, emergency_financial_help, emergency_shelter, employment, family_support_case_management, food_benefits, food_pantry_groceries, gas_heating_cooling_help, holiday_school_supplies (NEW), home_health (strengthened: Amedisys explicitly serves Highland + DSS Companion Care), home_repair_weatherization (strengthened: USDA), hot_meals, information_referral (also statewide 211 Virginia row already in seed — not duplicated), job_training, legal_aid, medical_care, mental_health, pet_help (NEW), pharmacy_prescription_help, power_bill_help, pregnancy_maternal, public_benefits, reentry (NEW), rental_assistance, seniors_aging_services, sexual_assault, transportation, veterans_services, youth_services.
+
+No verified provider explicitly serving Highland (20): car_repair, detox, diapers_baby_supplies, eviction_prevention (as a distinct program), furniture_household_goods, hospice, human_trafficking, hygiene_showers_laundry, id_documents, immigrant_refugee_services, mortgage_assistance, other_help, permanent_affordable_housing, phone_internet_help, recovery_housing_support, support_groups, tax_help, transitional_housing, vision_care, water_sewer_bill_help.
+
+## Veterans / rental / power
+- Veterans: existing VA DVS Staunton benefits office + NEW Virginia Veteran and Family Support Central Region (844-838-7838, Highland explicitly listed). No current American Legion/VFW post in county with intake phone; no SSVF provider explicitly serving Highland; Staunton VA Clinic (102 Lacy B. King Way, 540-886-5777) excluded — no source explicitly assigns Highland.
+- Rental: existing DSS General Relief (may pay rent) + Valley Homeless Connection. No new explicit Highland rental/eviction fund; Salvation Army Staunton is Staunton/western Augusta only.
+- Power: existing DSS Energy Assistance + weatherization + NEW BARC Power from the Heart for BARC members in its Highland portion. Shenandoah Valley Electric Cooperative also serves Highland but Operation Round Up is nonprofit grants and its FAQ only refers members to outside bill-relief resources — no direct individual fund verified, excluded. VPAS Senior Cool Care is Dominion Energy service area only — not Highland.
+
+## Exclusions / closures / conflicts
+- Twice is Nice thrift, 168 West Main St Monterey (benefits Highland Medical Center): current, but no own published phone; Chamber phone is not store intake. Excluded (phone required).
+- Fantastic Finds Monterey: weak place/travel listings only. McDowell Presbyterian Blessing Box: old article, no current confirmation/phone. Highland Helpline: COVID-era, not current.
+- SERCAP Indoor Plumbing Rehabilitation: DHCD regional list naming Highland is 2022; current Highland assignment not re-verified — excluded, USDA used instead.
+- NAMI Central Shenandoah Valley: service area includes Highland but phone conflicts (540-466-1177 vs 540-480-4765), none on official directory. ComfortCare Women's Health Staunton (diapers for patients), DBVI Staunton, Blue Ridge CASA (Highland not included), Habitat Staunton-Augusta-Waynesboro, Fairfield Center mediation (court contracts do not list Highland): no explicit Highland service.
+- Highland Telephone Cooperative Lifeline: aggregators only, Tennessee co-op confusion. DMV Select Monterey is vehicle-only, no ID. No local VITA/AARP Tax-Aide. No in-county AA meeting (nearest aggregator result Marlinton WV). HUD aggregator "Highland County Public Housing Authority" uncorroborated/templated. Red Cross chapter geography for Highland not explicitly established — County Emergency Management used.
+- Highland Medical Center ACA counseling (211): current official confirmation not found; existing HMC row already covers dental/behavioral/pharmacy, so no split rows. DSS APS/CPS already in existing DSS description.
+- Blue Ridge Court Services address: Jan 2026 DCJS/211 say 125 South New Street; newest Nov 2026 DCJS directory says 9 Lawyers Row, Staunton — newest used.
+- Brain Injury Connections ZIP 22801 (211/Easy Access) vs 22807 MSC mailing — 22801 used. Amedisys DisabilityNavigator typo 866-2970; official 540-886-2970 used.
+- No confirmed closures among candidates beyond stale/COVID-era items above.
+
+## Existing-row conflicts (not edited)
+- Highland County Food Pantry phone: existing 540-468-2739 (school post, Dale Simmons, reconfirmed in a recent school live-feed post) vs pantry's own site (443) 745-7234. No decisive correction — local number is recently republished by the schools; flag for live call check.
+- VPAS VICAP Monterey phone (540) 468-1975 differs from existing VPAS rows (540) 468-2178; 211 lists VICAP separately at 49 Spruce Street.
+- Prior GAPS flags stand: Goodwill Staunton address conflict (blank), Career Works Fishersville duplicate listing, library Saturday hours conflict, Safehome Systems not re-verified.
+
+## Gaps
+No in-county general shelter, hospital, public transit, housing authority/affordable housing, clothing closet with a phone, Salvation Army, community action agency; plus the 20 types above — notably hospice, diapers, furniture, water/phone bill help, detox, trafficking, immigrant services, tax/ID, car repair, support groups, vision. Documented-exhausted at verified-current standard for this pass.
+
+## Validation
+Script-validated 2026-12-10: JSON parses, 13 rows, exact 30 schema keys + help_types, valid categories/audiences/help_types, formatted phones present in intake_process, source "Name - URL", no DV row, home-health audience seniors,adults,disabled, dates 2026-12-10/status verified/is_national 0, no (name,phone,county) duplicates vs seed or within file. Errors: none.
