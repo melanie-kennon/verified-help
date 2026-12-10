@@ -133,3 +133,8 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **YVEDDI (yveddi.com):** Stokes DV office 336-593-7011 / 24-7 crisis line 336-593-9323, CSBG Stokes 336-593-2371, transportation 336-679-2071.
 - **County / city:** Stokes County (co.stokes.nc.us) — Senior Services 336-593-8156 (700 N Main St, Danbury), Health Department 336-593-2400 / WIC 336-593-2402; King Senior Center 336-983-0751 and Walnut Cove Senior Center 336-591-5442 from city/county senior-center calendars; RMHC Piedmont Triad resource library for The Rock Church pantry and Goodwill King.
 - **Medical:** CMS Hospital General Information — LifeBrite Community Hospital of Stokes, 336-593-2831, Danbury.
+
+## Dec 10, 2026 Davidson County deep pass (seed_new/davidson-deep.json, 45 rows)
+
+- **County backbone:** Davidson County Senior Services Community Resource Directory for Older Adults (2025) — pantries, shelters, Daymark, Kintegra, utility help, transport, veterans; Davidson County Health and Wellness Resource Guide (2022, co.davidson.nc.us) as cross-check (Cooperative Community Ministry, Salvation Army, South Davidson Family Resource Center); Davidson County Community Action resource list (Head Start, Smart Start).
+- **Orgs / state pages:** Family Services of Davidson County (via DomesticShelters.org), Daymark Recovery Services, Smart Start of Davidson County (partnershipforchildren.org), Davidson-Davie Community College, NCWorks (ncworks.gov + state career-center list), Legal Aid of NC (via the NC Reentry Map), the county's Meals on Wheels page.
