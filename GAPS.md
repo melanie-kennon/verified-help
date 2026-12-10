@@ -2623,3 +2623,12 @@ edits, no commit/push, no Turso.
 - Joint Greensville/Emporia DSS, health/WIC, GET transit, Greater Reach CSB crisis 804-862-8000, Improvement Association/Head Start; Samaritan soup kitchen/thrift, El Shaddai, Elnora Jarrell food/closet, school market, Habitat, senior center. Family Violence Sexual Assault Unit (434) 348-0100 hidden. Jackson-Feild, FQHC, hospital, VA/DVS, home health.
 ### Gaps / conflicts / excluded
 - Emporia housing authority city-only excluded. Closed: Goodwill Emporia, Adult Activity Services, old VEC office. No general shelter in-county; DHCD coordinated entry St Joseph's Villa 804-722-1181. Clothing/legal/transport thin. Conflicts Samaritan, health/WIC phones, YMCA area code, Southside Outreach. No 429; zero collisions.
+
+
+## Lancaster (VA) deep pass (Dec 10, 2026) — 0 → 49 entries; what is still missing or flagged
+
+**Count:** 49; all 16: other 7, food 6, shelter/education 5 each, medical/childcare 4 each, financial 3, utility/transport/clothing/mental_health/jobs/home_health 2 each, DV/addiction/legal 1 each. Exact sources in JSON.
+### Key facts
+- DSS/EnergyShare, health department, free clinic, Rappahannock General, church pantries, Healthy Harvest, Interfaith, The Link, Bay Aging meals/transit/weatherization/housing crisis 804-286-9563, Holly Court, New Horizons, Habitat/ReStore, thrifts, Haven DV 800-224-2836 hidden, MPNN/COPE, Master Center, Legal Aid Works, CASA, education/childcare/jobs/home care.
+### Gaps / conflicts / excluded
+- No general year-round shelter or in-county veterans office verified. Holy Tabernacle excluded (2025 list vs permanently closed/conflicts); old-list pantries excluded; Kilmarnock CIT closed 2019. Seconds Unlimited/Wiley CDC conflicts. No 429; zero collisions.

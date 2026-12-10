@@ -1779,3 +1779,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Greensville/Emporia Department of Social Services, The Salvation Army Greensville County Service Unit.
 - **home_health:** Adoration Home Health - Emporia, Care Advantage Home Care - Emporia.
 - **other:** Greensville/Emporia Department of Social Services - Adult Protective Services, Emporia-Greensville Senior Center, Virginia Department of Veterans Services - Emporia Office, The Improvement Association.
+
+
+## Dec 10, 2026 Lancaster (VA) deep pass (seed_new/lancaster-va-deep.json, 49 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Kilmarnock Baptist Church Food Pantry, White Stone Baptist Church Food Pantry, Upper Lancaster County Food Pantry, Healthy Harvest Food Bank, Lancaster-Northumberland Interfaith Service Council - Emergency Food Boxes, Bay Aging Meals on Wheels.
+- **clothing:** Seconds Unlimited, Corrottoman Baptist Church Lighthouse Thrift Shop.
+- **shelter:** Bay Aging - Northern Neck/Middle Peninsula Housing Crisis Assistance, Bay Aging Tartan Village I and II, Holly Court Apartments, New Horizons Apartments, Lancaster/Northumberland Habitat for Humanity.
+- **domestic_violence:** The Haven Shelter and Services.
+- **mental_health:** Middle Peninsula Northern Neck Community Services Board, MPNN CSB COPE Crisis Hotline.
+- **addiction:** Master Center for Addiction Medicine - Kilmarnock.
+- **medical:** Lancaster County Health Department, Northern Neck - Middlesex Free Health Clinic, Bon Secours Rappahannock General Hospital, Lancashire Nursing & Rehabilitation Center.
+- **utility_help:** Lancaster County Social Services - Dominion EnergyShare, Bay Aging Weatherization Assistance.
+- **childcare:** Boys & Girls Club of the Northern Neck, Northern Neck Family YMCA Wiley Child Development Center, Lancaster County Public Schools Pre-K, Infant & Toddler Connection of the Middle Peninsula - Northern Neck.
+- **education:** Lancaster Community Library, Rappahannock Community College Adult Education and High School Equivalency, Lancaster County Public Schools, Virginia Cooperative Extension - Lancaster County, Northern Neck Technical Center.
+- **legal_aid:** Legal Aid Works - Tappahannock.
+- **transport:** Bay Transit, Northern Neck Commuter Services (NeckRide).
+- **jobs:** Northern Neck American Job Center, Virginia DARS Division of Rehabilitative Services - Fredericksburg.
+- **financial_help:** Lancaster County Department of Social Services, The Link - Linking Hope and Help, Lancaster-Northumberland Interfaith Service Council.
+- **home_health:** Visiting Angels Northern Neck-Middle Peninsula, Love and Loyalty Home Care.
+- **other:** Bay Aging - Area Agency on Aging, Bay Aging VICAP Medicare Counseling, Habitat for Humanity ReStore - Kilmarnock, Animal Welfare League of the Northern Neck - Spay/Neuter Assistance, Northern Neck CASA, Lancaster-Northumberland Interfaith Service Council - Household Warehouse, Northern Neck Family YMCA.
