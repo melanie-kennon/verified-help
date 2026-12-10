@@ -1,0 +1,37 @@
+[
+  {
+    "accessibility": "",
+    "address": "215 S. Main Street",
+    "audience": "everyone",
+    "category": "food",
+    "city": "Bishopville",
+    "cost": "",
+    "county": "Lee",
+    "description": "Church Blessing Box ministry: boxes stocked and maintained with food and necessities (July 2026 church newsletter, still active). Call the church office for current box locations.",
+    "documents_needed": "",
+    "eligibility": "",
+    "hide_address": 0,
+    "hours": "",
+    "intake_hours": "",
+    "intake_how": "phone",
+    "intake_process": "Call 803-484-5441 to ask how to get help and what to bring.",
+    "is_national": 0,
+    "languages": "",
+    "last_checked": "2026-12-10",
+    "last_verified": "2026-12-10",
+    "name": "Bishopville Presbyterian Church Blessing Box Ministry",
+    "phone": "803-484-5441",
+    "service_zips": "",
+    "source": "Bishopville Presbyterian Church July 2026 newsletter - https://img1.wsimg.com/blobby/go/7f6678ca-0131-46f5-abc1-ee23c13cf2e3/downloads/6d5a5730-e054-4707-9270-c65749b73d4c/July%202026%20Newsletter.pdf?ver=1785513500079",
+    "state": "SC",
+    "status": "verified",
+    "verified_on": "2026-12-10",
+    "waitlist": "",
+    "website": "",
+    "what_to_bring": "Call to ask what to bring.",
+    "zip": "29010",
+    "help_types": [
+      "food_pantry_groceries"
+    ]
+  }
+]

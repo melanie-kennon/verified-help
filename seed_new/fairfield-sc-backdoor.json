@@ -1,0 +1,38 @@
+[
+  {
+    "accessibility": "",
+    "address": "650 9th St",
+    "audience": "disabled",
+    "category": "other",
+    "city": "Winnsboro",
+    "cost": "",
+    "county": "Fairfield",
+    "description": "Volunteer ramp ministry begun at Winnsboro First Church of the Nazarene; Fairfield County recognized it August 10, 2026, about 184 ramps built for county residents in need. Materials generally paid by client when possible, donations help those who cannot afford it.",
+    "documents_needed": "",
+    "eligibility": "Eligible Fairfield County residents whose homes can safely accommodate proper construction and who can provide a doctor prescription, per county.",
+    "hide_address": 0,
+    "hours": "",
+    "intake_hours": "",
+    "intake_how": "phone",
+    "intake_process": "Call 803-635-4463 to ask how to get help and what to bring.",
+    "is_national": 0,
+    "languages": "",
+    "last_checked": "2026-12-10",
+    "last_verified": "2026-12-10",
+    "name": "Bridge Builders for Christ Ramp Ministry - Winnsboro",
+    "phone": "803-635-4463",
+    "service_zips": "",
+    "source": "Fairfield County recognizes Bridge Builders - https://www.fairfieldsc.com/news-events/fairfield-county-recognizes-the-bridge-builders-group",
+    "state": "SC",
+    "status": "verified",
+    "verified_on": "2026-12-10",
+    "waitlist": "",
+    "website": "",
+    "what_to_bring": "Call to ask what to bring.",
+    "zip": "29180",
+    "help_types": [
+      "disability_services",
+      "home_repair_weatherization"
+    ]
+  }
+]

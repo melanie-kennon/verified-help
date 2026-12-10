@@ -1,0 +1,37 @@
+[
+  {
+    "accessibility": "",
+    "address": "927 Columbia Road",
+    "audience": "everyone",
+    "category": "food",
+    "city": "Edgefield",
+    "cost": "",
+    "county": "Edgefield",
+    "description": "Church food ministry partnering with Golden Harvest Food Bank and USDA, sharing food with people in need. Church site lists Monday 7:00AM and Saturday 8:00-10:00AM or until food is gone (wording ambiguous) - call the organizer to confirm current days before going. Site prints city as Edgewood; 927 Columbia Road, 29824 is Edgefield.",
+    "documents_needed": "",
+    "eligibility": "",
+    "hide_address": 0,
+    "hours": "Published: Monday 7:00AM; Saturday 8:00-10:00AM or until food is gone - call to confirm",
+    "intake_hours": "",
+    "intake_how": "phone",
+    "intake_process": "Call 803-292-1288 to ask how to get help and what to bring.",
+    "is_national": 0,
+    "languages": "",
+    "last_checked": "2026-12-10",
+    "last_verified": "2026-12-10",
+    "name": "Bethlehem Baptist Church Golden Harvest Food Ministry - Edgefield",
+    "phone": "803-292-1288",
+    "service_zips": "",
+    "source": "Bethlehem Baptist Church ministries - https://www.bethlehembcsc.org/ministries/",
+    "state": "SC",
+    "status": "verified",
+    "verified_on": "2026-12-10",
+    "waitlist": "",
+    "website": "",
+    "what_to_bring": "Call to ask what to bring.",
+    "zip": "29824",
+    "help_types": [
+      "food_pantry_groceries"
+    ]
+  }
+]

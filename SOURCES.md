@@ -3467,3 +3467,7 @@ Each entry's own `source` field in `seed_new/lee-sc-deep.json` names its exact c
 - **shelter:** Eastern Carolina Housing Organization (ECHO) - Lee County, SC Housing Housing Choice Voucher Program - Lee County, Lee County Shared Hope Inc, Pepper Tree Apartments - Bishopville, Cloverleaf Apartments - Bishopville, Woodside of Bishopville Apartments.
 - **transport:** Lee County Transit - Santee Wateree Regional Transportation Authority.
 - **utility_help:** Wateree Community Actions (serves Lee County).
+
+## Wave 24 back-door adds
+
+Dreams with Open Arms Blessing Box - Calhoun Falls (Abbeville), Tiny Steps Foundation - serves Dillon County, SC (Dillon), Bethlehem Baptist Church Golden Harvest Food Ministry - Edgefield (Edgefield), Bridge Builders for Christ Ramp Ministry - Winnsboro (Fairfield), Lawtonville Baptist Church Food Pantry and Clothes Closet - Estill (Hampton), Nixville Baptist Church Food Pantry - Estill (Hampton), E&M Foundation Senior Box (CSFP) - Ridgeland (Jasper), Bishopville Presbyterian Church Blessing Box Ministry (Lee), Tiny Steps Foundation - serves Marion County, SC (Marion), Tiny Steps Foundation - serves Marlboro County, SC (Marlboro), Thomas Memorial Baptist Church Laundromat Love and Ramp Ministry - Bennettsville (Marlboro), Mt. Lebanon Baptist Church Clothes Closet and Blessing Box - Buffalo (Union), Morningside Baptist Church Blessing Box - Union, SC (Union), Jonesville Baptist Church Blessing Box - Jonesville, SC (Union). Exact URLs in seed_new/*-sc-backdoor.json source fields.

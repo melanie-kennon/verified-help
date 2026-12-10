@@ -1,0 +1,38 @@
+[
+ {
+  "accessibility": "",
+  "address": "444 Wise Street",
+  "audience": "seniors",
+  "category": "food",
+  "city": "Ridgeland",
+  "cost": "",
+  "county": "Jasper",
+  "description": "Lowcountry Food Bank Commodity Supplemental Food Program (senior box) site for Jasper County in Ridgeland, listed on the food bank's current CSFP site list. Call to ask about enrollment and eligibility.",
+  "documents_needed": "",
+  "eligibility": "Seniors; call to ask about CSFP enrollment and income rules.",
+  "hide_address": 0,
+  "hours": "1st Thursday 9:00 am-11:00 am",
+  "intake_hours": "",
+  "intake_how": "phone",
+  "intake_process": "Call 843-540-8794 to ask how to get help and what to bring.",
+  "is_national": 0,
+  "languages": "",
+  "last_checked": "2026-12-10",
+  "last_verified": "2026-12-10",
+  "name": "E&M Foundation Senior Box (CSFP) - Ridgeland",
+  "phone": "843-540-8794",
+  "service_zips": "",
+  "source": "Lowcountry Food Bank CSFP sites - https://lowcountryfoodbank.org/about-us/partner-agencies/csfp/",
+  "state": "SC",
+  "status": "verified",
+  "verified_on": "2026-12-10",
+  "waitlist": "",
+  "website": "https://lowcountryfoodbank.org/about-us/partner-agencies/csfp/",
+  "what_to_bring": "Call to ask what to bring.",
+  "zip": "29936",
+  "help_types": [
+   "food_pantry_groceries",
+   "seniors_aging_services"
+  ]
+ }
+]

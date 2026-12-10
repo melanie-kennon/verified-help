@@ -5472,3 +5472,94 @@ Script validated all 55 rows: exact 31 keys in Williamsburg order; category/audi
 
 ## Validation
 Script checked 2026-12-10: 50 rows, 0 errors — exactly the pattern's 31 keys; category/audience/help-type codes all in config.py; phones NNN-NNN-NNNN and present in intake_process; dates 2026-12-10, verified, is_national 0, SC/Lee; DV rows hidden with blank city/address/ZIP; no (name,phone,county) duplicates within file or against existing SC seed; every source "Name - URL"; other_help never combined.
+
+## Wave 24 back-door supplemental sweep (2026-12-10)
+
+Melanie's re-emphasis: church meals/lunches, blessing boxes/little pantries with verifiable sponsors, clothes closets, ride ministries, school closets, tiny funds. Verified adds only; unverifiable leads below.
+
+# Abbeville SC back-door notes (Wave 24)
+Count: 1 new. Checked seed (0) + deep (59); no dup.
+Seeded: Dreams with Open Arms Blessing Box - county page (Helene-era, still live) gives phone; corroborated active by Nov 2026 Upper Savannah AAA free-food Calhoun Falls post mirror (govserv) naming Dreams/Second Harvest blessing boxes and Clemson Rural Health 2024-2025 collaborator list. Hours/address not seeded (mirror only).
+Unverifiable/same-org: AAMC Community Resource Center food boxes/hygiene/baby items 864-366-2525 (county Helene page) = Abbeville Area Medical Center already deep, disaster-era - flag for enrichment, not re-seeded; Lowndesville Pentecostal Holiness (TCTC library food list, conflicting phones 803-917-9665 vs 864-348-2598, not on Second Harvest 4-21-26 Abbeville pantry list); Abbeville Housing ride to pantries for residents (housing authority already deep). Second Harvest 2026 pantry list = only deep rows. No clothes closet/diaper/school pantry verified.
+Validation: script-checked.
+
+# Dillon SC back-door notes (Wave24 supplemental)
+New rows: 1 — Tiny Steps Foundation (Florence-based diaper/baby essentials, own site explicitly lists Dillon County; note it also says it is seeking distribution-site partners in Dillon, so the row says call to ask about distribution).
+Checked seed_resources.json AND seed_new/<slug>-sc-deep.json; no (name,phone,county) duplicate and no same organization re-seeded. Searched church lunches/meals, blessing boxes/little free pantries, clothes closets, ride ministries, school closets/pantries, tiny local funds, mutual aid, backpack/weekend food and diaper closets. Verified only: real published phone + checked source URL. Validation: 31 keys, category/audience/help-type codes in config.py, phone format and phone in intake_process, SC/exact county, 2026-12-10, verified, is_national 0, no DV rows, sources present. No other edits/commits.
+
+## Unverifiable leads (not seeded)
+- Miracle Temple Family Fellowship (Lake View), Faith Tabernacle Pentecostal Holiness and New Memorial Temple (Dillon) food pantries: undated statewide pantry list/aggregators only, absent from the current Harvest Hope-map-derived list used in the deep pass, conflicting phones for some; church sites did not confirm a current pantry.
+- Bibleway Tabernacle Church Food Distribution Center (Dillon): place listing only.
+- Helping Hands Food Bank (Dillon): same phone/address family as the already-seeded Johnson Foundation — not re-seeded.
+- No verifiable blessing box with sponsor+phone, clothes closet, church lunch, ride ministry, school closet or mutual-aid fund beyond seeded rows.
+
+# Edgefield SC back-door notes (Wave 24)
+Count: 1 new. Checked seed_resources.json (0 Edgefield SC) + edgefield-sc-deep.json (42); no dup/same org.
+Seeded: Bethlehem Baptist Golden Harvest ministry (own site, organizer phone published).
+Unverifiable leads: Springfield Baptist food pantry (SC Rare list + Golden Harvest 990 food grants; own site springfield1870.org shows no pantry/phone found); Pleasant Grove Baptist food pantry/ACR Family Resource Center (directory/old grant only, 803-637-6473 directory); Edward Senior Memorial Restoration Center, 3315 Hwy 19 Trenton (Golden Harvest TY2024 990 food recipient, no phone found); Johnston First Baptist (Golden Harvest 990 recipient, phone 803-275-4954 SC Baptist, but no source found stating a public pantry); Johnston Food Bank (old nonprofit listing); Johnston Elementary weekend food (2015 report card only). No verifiable blessing box, clothes closet, diaper, ride ministry, mutual aid found. ECCHO/Women in Unity/Cheryl's Kitchen already deep - not re-seeded.
+Validation: see final report; keys/codes/phone/source checked in script.
+
+# Fairfield SC back-door notes (Wave 24)
+Count: 1 new. Checked seed (0) + deep (51); no dup.
+Seeded: Bridge Builders for Christ Ramp Ministry (county Aug 10 2026 recognition; church phone 803-635-4463 / 650 9th St from consistent directories, own site wcotn.org lists Handicap Ramp Application Form but no phone - flag phone directory-sourced).
+Same-org/not re-seeded: Fairfield Community Food Bank Weekend Food Backpack 2025-2026 (8 schools, McKinney-Vento; partners St John's Episcopal, Sion Presbyterian, Blair Coalition of Churches/CTW, Harvest Hope) - food bank already deep, flag enrichment; intake via school/food bank so church partners not seeded standalone.
+Unverifiable: First UMC Winnsboro Blessing Box Ministry (non-food/hygiene/diapers, 1st Thu; 2019 SC Advocate + 2021 county directory + 2023 Fairfield Electric Trust grant, phone 803-635-4087 - no 2025/26 confirmation found); Salkehatchie-Fairfield, 422 Four West Wateree (grant mentions only). No clothes closet/diaper closet verified current.
+Validation: script-checked.
+
+# Hampton SC back-door notes (Wave 24)
+Count: 2 new. Checked seed (0) + deep (55); no dup.
+Seeded: Lawtonville Baptist food pantry/clothes closet and Nixville Baptist food pantry, both Dec 2025 Allendale-Hampton Baptist Association newsletter with published contact phones (named individuals, published for this purpose).
+Unverifiable (no phone): Lowcountry Food Bank partners Miracles Are Happening Now Varnville, Mt Sinai Baptist Varnville, First Estill Baptist, St Jude Apostolic Yemassee, Greater Cherry Grove; Community of One Estill (Second Helpings partner, no phone); blessing boxes Brunson 800 N Railroad Ave and Hampton UMC (old Lowcountry Blessing Box list; Hampton UMC pantry already deep); Hampton school Backpack Buddies (2024 mention, no intake). Open Arms soup kitchen already deep.
+Validation: script-checked.
+
+# Jasper SC back-door notes (Wave24 supplemental)
+New rows: 1 — E&M Foundation Senior Box (CSFP), Ridgeland, on Lowcountry Food Bank's current CSFP site list (1st Thursday).
+Checked seed_resources.json AND seed_new/<slug>-sc-deep.json; no (name,phone,county) duplicate and no same organization re-seeded. Searched church lunches/meals, blessing boxes/little free pantries, clothes closets, ride ministries, school closets/pantries, tiny local funds, mutual aid, backpack/weekend food and diaper closets. Verified only: real published phone + checked source URL. Validation: 31 keys, category/audience/help-type codes in config.py, phone format and phone in intake_process, SC/exact county, 2026-12-10, verified, is_national 0, no DV rows, sources present. No other edits/commits.
+
+## Unverifiable leads (not seeded)
+- Jasper County Hunger Free Zone (Ridgeland): Lowcountry partner in directories but no published phone for the site.
+- New Life Center blessing box/meals: aggregator claim only, and New Life Center is already seeded — do not re-seed; flag for a possible description update if a primary source is found.
+- Agape Family Life Center Back-Pack Buddy: old program description; Agape pantry already seeded.
+- Agape Thrift Center / Fresh Start Clothing (Ridgeland): thrift retail listings only, no verified free-help program.
+- Lowcountry School Food Centers/BackPack Buddies: regional program page does not name a Jasper school site with phone.
+- No verifiable diaper closet, ride ministry or tiny local fund beyond seeded rows.
+
+# Lee SC back-door notes (Wave 24)
+Count: 1 new. Checked seed (0) + deep (50); no dup.
+Seeded: Bishopville Presbyterian Blessing Box Ministry (own July 2026 newsletter, church phone/address; boxes food+necessities, locations not published - call).
+Unverifiable: Victory Outreach Mission Bishopville (place listing only, no services source); Reeseville AME Alcolu (Harvest Hope partner per directory, Alcolu is Clarendon County - out of county); Mt Calvary FoodShare (already deep as Mt Calvary pantry). No clothes closet, diaper, school pantry/backpack, ride ministry verified.
+Validation: script-checked.
+
+# Marion SC back-door notes (Wave24 supplemental)
+New rows: 1 — Tiny Steps Foundation (Florence-based diaper/baby essentials, own site explicitly lists Marion County, pregnant/child 0-4).
+Checked seed_resources.json AND seed_new/<slug>-sc-deep.json; no (name,phone,county) duplicate and no same organization re-seeded. Searched church lunches/meals, blessing boxes/little free pantries, clothes closets, ride ministries, school closets/pantries, tiny local funds, mutual aid, backpack/weekend food and diaper closets. Verified only: real published phone + checked source URL. Validation: 31 keys, category/audience/help-type codes in config.py, phone format and phone in intake_process, SC/exact county, 2026-12-10, verified, is_national 0, no DV rows, sources present. No other edits/commits.
+
+## Unverifiable leads (not seeded)
+- Backpack Buddies of Marion County: nonprofit/tax listings only, no published phone or current program page found.
+- Success Academy Palmetto Education Center (Mullins) comfort closet / take-home snacks: DonorsChoose projects only, no current public intake or phone for the closet.
+- Monument of Faith Raven's Nest, Tabernacle AME, Truth Ministries Outreach, Sandy Grove Holiness food pantries: appear on an undated statewide pantry list and aggregators, absent from the current Harvest Hope-map-derived county list used in the deep pass, with conflicting phones for some; no current primary corroboration.
+- No verifiable blessing box with sponsor+phone, ride ministry, mutual-aid fund or church lunch beyond rows already seeded.
+
+# Marlboro SC back-door notes (Wave24 supplemental)
+New rows: 2 — Tiny Steps Foundation (own site explicitly lists Marlboro County; also seeking distribution-site partners there, row says call) and Thomas Memorial Baptist Church Laundromat Love + ramp ministry + first-Sunday community breakfast (church's own ministries page; distinct from already-seeded Community Kitchen of Bennettsville, laundromat date/location not published so row says call).
+Checked seed_resources.json AND seed_new/<slug>-sc-deep.json; no (name,phone,county) duplicate and no same organization re-seeded. Searched church lunches/meals, blessing boxes/little free pantries, clothes closets, ride ministries, school closets/pantries, tiny local funds, mutual aid, backpack/weekend food and diaper closets. Verified only: real published phone + checked source URL. Validation: 31 keys, category/audience/help-type codes in config.py, phone format and phone in intake_process, SC/exact county, 2026-12-10, verified, is_national 0, no DV rows, sources present. No other edits/commits.
+
+## Unverifiable leads (not seeded)
+- New Hill Free Will Church, Sandy Grove Missionary Baptist (Bennettsville) and Greater Rock Outreach (Clio) food pantries: undated statewide pantry list/aggregators, absent from the current Harvest Hope-map-derived list used in the deep pass, conflicting phones for some; no current primary corroboration.
+- Clothes closet and grab-and-go meal bags run jointly by two Bennettsville Baptist churches: a 2026 pastor blog names the outreach but not its location, hours or intake, so not seeded as a separate closet.
+- Mobile diaper giveaway event in Bennettsville (December 2026): one-time event, not a standing listing.
+- Harvest Hope weekend backpacks at a Clio school: 2017-18 school report only.
+- No verifiable blessing box with sponsor+phone, ride ministry or mutual-aid fund beyond seeded rows.
+
+# Union SC back-door notes (Wave24 supplemental)
+New rows: 3 — Mt. Lebanon Baptist clothes closet + blessing box (Buffalo; phone in the school-district list), Morningside Baptist blessing box (Union), Jonesville Baptist blessing box. Sponsor phones/addresses for the latter two corroborated by the South Carolina Baptist Convention directory. Source list: Union County Schools local resources (blessing boxes for emergency food supplies + clothes closets).
+Checked seed_resources.json AND seed_new/<slug>-sc-deep.json; no (name,phone,county) duplicate and no same organization re-seeded. Searched church lunches/meals, blessing boxes/little free pantries, clothes closets, ride ministries, school closets/pantries, tiny local funds, mutual aid, backpack/weekend food and diaper closets. Verified only: real published phone + checked source URL. Validation: 31 keys, category/audience/help-type codes in config.py, phone format and phone in intake_process, SC/exact county, 2026-12-10, verified, is_national 0, no DV rows, sources present. No other edits/commits.
+
+Phone corroboration: Jonesville Baptist - https://www.scbaptist.org/page/110/?post_type=churches ; Morningside Baptist (Union) - https://www.scbaptist.org/page/90/?post_type=churches
+
+## Unverifiable leads (not seeded)
+- Other blessing-box locations on the same school list without a verified sponsor phone in this sweep: Lockhart Fire Station, Buffalo Pond Bridge area, Buffalo Methodist Church, Union Christian Day School, church at Seigler Road/Lakeside Drive, West Town Plaza, a hair-styling shop on North Pinckney Street, Tabernacle Baptist Church, Padgetts Creek Baptist. Boxes at YMCA, Grace Methodist, Union Carnegie Library, C4 Ministries and McBeth Baptist were not seeded because those organizations/sites are already in the seed/deep rows.
+- Union Cancer Center/Services (library-listed: financial help for medication, transportation and nutritional supplements, equipment loans, wigs, for Union County residents with a confirmed cancer diagnosis): the library resources page publishes no phone for it, so not seeded under the real-phone rule. High-value follow-up if a published program phone is confirmed.
+- Bethel UMC food bank (Union): old denominational grant list only.
+- Out-of-state Union County (NC) results (e.g. Hope Center/Elijah's Closet) were excluded.
+- No verifiable diaper closet, school pantry with public intake, or ride ministry beyond seeded senior rides.

@@ -1,0 +1,37 @@
+[
+  {
+    "accessibility": "",
+    "address": "",
+    "audience": "everyone",
+    "category": "food",
+    "city": "Calhoun Falls",
+    "cost": "",
+    "county": "Abbeville",
+    "description": "Small local nonprofit Blessing Box in Calhoun Falls giving away food to those in need; county page says call to request food or to donate. Call for current distribution place and times.",
+    "documents_needed": "",
+    "eligibility": "",
+    "hide_address": 0,
+    "hours": "",
+    "intake_hours": "",
+    "intake_how": "phone",
+    "intake_process": "Call 404-772-1880 to ask how to get help and what to bring.",
+    "is_national": 0,
+    "languages": "",
+    "last_checked": "2026-12-10",
+    "last_verified": "2026-12-10",
+    "name": "Dreams with Open Arms Blessing Box - Calhoun Falls",
+    "phone": "404-772-1880",
+    "service_zips": "",
+    "source": "Abbeville County Hurricane Helene Recovery Resources - https://abbevillecountysc.com/hurricane-helene-recovery/",
+    "state": "SC",
+    "status": "verified",
+    "verified_on": "2026-12-10",
+    "waitlist": "",
+    "website": "",
+    "what_to_bring": "Call to ask what to bring.",
+    "zip": "",
+    "help_types": [
+      "food_pantry_groceries"
+    ]
+  }
+]
