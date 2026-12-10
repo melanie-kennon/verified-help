@@ -2786,3 +2786,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Salvation Army Shelter - Aiken, Aiken Housing Authority, Habitat for Humanity - Aiken, Stand at the Crossroads Ministries, Helping Hands, Inc. - Aiken, Nurture Home.
 - **transport:** Best Friends Express, Dial-A-Ride / Pony Express - Aiken.
 - **utility_help:** Aiken/Barnwell Counties Community Action Agency - LIHEAP, United Way of Aiken County - Utility Assistance, American Red Cross - Aiken, Telamon Corporation - Aiken (Migrant Services).
+
+
+## Dec 10, 2026 Dorchester (SC) deep pass (seed_new/dorchester-sc-deep.json, 51 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **childcare:** Dorchester School District Two - 4K Preschool, Dorchester School District Four Pre-Kindergarten.
+- **clothing:** Salvation Army Dorchester County, Seacoast Dream Center - Dorchester County, Second Chance Thrift Shop - Summerville.
+- **domestic_violence:** My Sister's House - Dorchester County, Tri-County S.P.E.A.K.S. - Dorchester County, Kay Phillips Child Advocacy Center - Dorchester Center.
+- **education:** Dorchester County Adult Education, Dorchester County Library - Summerville, Dorchester County Library - St. George, Trident Technical College - Dorchester Campus.
+- **financial_help:** Palmetto Community Action Partnership - Dorchester County Emergency Assistance, Trident United Way Dorchester Center for Strong Families.
+- **food:** House of Prayer and Praise - CSFP Harleyville, Shady Grove UMC - CSFP St. George, St. Paul's Summerville - CSFP, Meals on Wheels of Summerville, Dorchester Seniors - Faith Sellers Senior Center, Dorchester Seniors - David Sojourner Senior Center, Lowcountry Food Bank - Dorchester County.
+- **home_health:** Interim HealthCare of Charleston - Dorchester County.
+- **jobs:** SC Vocational Rehabilitation - Berkeley-Dorchester (Dorchester County), Palmetto Goodwill - Dorchester County, Charleston Trident Urban League - Dorchester County.
+- **legal_aid:** Dorchester County Public Defender's Office, Center for Heirs' Property Preservation - Dorchester County, Charleston Legal Access - Dorchester County.
+- **medical:** Dorchester County Health Department, Thaddeus J. Bell, MD Family Health Center, Dorchester Family Health Center, St. George Medical Center, Medical Outreach Clinic of Summerville, HCA Healthcare Summerville Medical Center.
+- **mental_health:** Charleston Dorchester Mental Health Center - Dorchester Clinic, NAMI Charleston Area - Dorchester County.
+- **other:** Dorchester County Veterans Affairs, Trident Area Agency on Aging - Dorchester County, HALOS - Dorchester County Kinship Care, Carolina Teen Center, AccessAbility - Dorchester County.
+- **shelter:** Keys to Change - Anchor House Men's Center, Keys to Change - Light House Women's Center, Dorchester County Warming Center - Seacoast Church Summerville, Habitat for Humanity of Dorchester County, SC Housing Housing Choice Voucher Program - Dorchester County, Operation Home - Dorchester County.
+- **transport:** TriCounty Link - Dorchester County, Dorchester Seniors Transportation.
+- **utility_help:** Palmetto Community Action Partnership - Dorchester County LIHEAP, Society of St. Vincent de Paul - Summerville Assistance.

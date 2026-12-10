@@ -4170,3 +4170,8 @@ No general adult homeless shelter physically in Lexington County verified (Trans
 ## Aiken (SC) deep pass (Dec 10, 2026) — 7 → 69 entries; what is still missing or flagged
 
 62 new + 7 existing = 69, all 16. Small layer mainly City of Aiken directory updated 7/18/2024, call-confirm. Phone/ZIP conflicts Our Lady of Valley, Margaret Weston, Adult Education, Community Hope. Head Start directory-sourced ZIPs blank. Excluded HopeHealth/YMCA childcare conflicts, Christ Central Wagener/New Ellenton and Family Promise no reliable phone. Rural eastern county thin; no closures verified in sources seen.
+
+
+## Dorchester (SC) deep pass (Dec 10, 2026) — 4 → 55 entries; what is still missing or flagged
+
+51 new + 4 existing = 55, all 16 combined; addiction existing county commission. Regional Dorchester rows Seacoast Dream Center, Charleston Legal Access, Interim Charleston also represented Charleston—per-county pattern retained. SC Housing serves Dorchester, voucher waitlist closed. Lowcountry CoC excluded HUD list omitted county. Tri-County SPEAKS phone conflict 843-577-9882 used vs 745-0144. Gaps childcare/Head Start, addiction, HELP Summerville, First Steps, small pantries weak phones. Hands and Feet possibly temporarily closed, Origin paused—excluded.
