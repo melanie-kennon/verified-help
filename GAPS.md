@@ -2942,3 +2942,19 @@ Categories: food 6, shelter 4, financial_help 4, childcare 4, medical 3, clothin
 All rows: name, allowed category, county=Galax, state=VA, status, source containing URL, description, intake_process, phone present — problems: none. Internal duplicates (name+county+category): none. Exact collisions vs other seed_new/*.json + seed_resources.json on name+county+category: none (same organizations exist under Carroll/Grayson counties, expected). DV row: hide_address=1, address='', zip='', phone intake.
 
 No shared edits, commit, or Turso.
+
+
+## Buena Vista (VA) deep pass (Dec 10, 2026) — 0 → 52 entries; what is still missing or flagged
+
+# Wave 18 — Buena Vista city, VA
+
+- Output: `seed_new/buena-vista-va-deep.json` — 52 verified rows, county="Buena Vista", VA, verified 2026-12-10.
+- Categories: food 9, shelter 8, education 5, other 4, medical 3, transport 3, jobs 3, clothing 3, utility_help 2, childcare 2, mental_health 2, addiction 2, legal_aid 2, home_health 2, financial_help 1, domestic_violence 1. All 16 covered.
+- 26 rows physically in Buena Vista, including small documented local programs: Christ Episcopal community lunches and free clothing, Stone Church of the Brethren Food Bank, Bridge to Hope clothes closet, Rockbridge CAN (Buena Vista stops), Blue Ridge Mile clinic at Buena Vista District Court, Hillcrest Manor, Treemont, Vista Apartments, Buena Vista Head Start, Buena Vista Health Department/WIC, public library, city schools, Southern Virginia University, Peoplelink.
+- Rockbridge/regional rows included ONLY where Buena Vista is explicit in service area (DSS, RACS, Project Horizon, RARA — official site: serves Rockbridge County and cities of Buena Vista and Lexington, Carilion hospital service area includes Buena Vista City, Campus Kitchen deliveries in Buena Vista, RATS/RADAR, Blue Ridge Legal, Career Works, DARS, adult education, United Way, Housing Choice Voucher, Valley Homeless Connection DHCD listing includes Buena Vista, veterans, ConnectionsPlus, Amedisys).
+- Excluded as not explicit/current for BV: Rockbridge County schools, Glasgow/Goshen libraries and pantries, Habitat housing program (ReStore in BV kept), Goodwill Lexington, Village at Rockbridge, W&L legal clinic (area wording), YMCA after-school (2026-27 listing shows Lexington/Rockbridge County, not Enderly), national hotlines, Celebrate Recovery (email only, no phone), Pro Careers (weak directory-only).
+- DV: Project Horizon and Lisa's House have no address, no zip, hide_address=1, phone intake. A directory published an office address; it was NOT used.
+- Phone notes: Treemont used 211 Virginia (540) 261-6685 (Smart2Start shows 540-260-6685, likely typo). Vista used 211 (540) 885-0836 (Knopp; Smart2Start also lists a local 540-261-7356).
+- Gap: no verified general (non-DV, non-recovery) homeless shelter physically in Buena Vista; Valley Housing Crisis Hotline + RARA motel voucher/regional shelter transport carry it. Financial help thin (DSS; RARA utilities/housing separate).
+- Validation: JSON valid; schema/key order matches lancaster-va-deep.json; all rows have source URL, phone, intake_how/process; is_national=0; no internal duplicates; no name+phone+county collisions vs seed_resources.json or other seed_new files (same orgs under Rockbridge county are intentional cross-county rows per seed.py key).
+- No 429s. Paced sequential searches. No shared edits, commit, or Turso.

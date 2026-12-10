@@ -2031,3 +2031,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Galax Hope House Ministries - Hostel of the Good Shepherd, Rooftop of Virginia - Housing Choice Voucher Program, Open Door Community - Planning District 3 Crisis Assistance, Rooftop of Virginia CAP - Essential Home Repair.
 - **transport:** Mountain Lynx Transit - City of Galax (District Three).
 - **utility_help:** Rooftop of Virginia - Weatherization Assistance Program, Galax City DSS - Energy Assistance Program.
+
+
+## Dec 10, 2026 Buena Vista (VA) deep pass (seed_new/buena-vista-va-deep.json, 52 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Rockbridge Area Community Services (RACS) - Substance Use Services, Rockbridge Recovery - Peer Recovery Center.
+- **childcare:** Rockbridge-Buena Vista-Lexington Area Department of Social Services - Child Care Subsidy Program, Total Action for Progress (TAP) - Buena Vista Head Start Child Development Center.
+- **clothing:** Rockbridge Area Habitat for Humanity ReStore - Buena Vista, Bridge to Hope Clothes Closet, Christ Episcopal Church Free Clothing.
+- **domestic_violence:** Project Horizon.
+- **education:** Mountain Gateway Community College - Rockbridge Regional Center, Shenandoah Initiative for Adult Education (Region 6), Buena Vista Public Library, Buena Vista City Public Schools, Southern Virginia University.
+- **financial_help:** Rockbridge-Buena Vista-Lexington Area Department of Social Services.
+- **food:** Rockbridge Area Relief Association (RARA) - Neighborhood Grocery, Lexington, Bridge to Hope Food Pantry and Community Cafe - Rockbridge Community Church of the Nazarene, Unity4Kids Food Pantry and Meal Delivery, Campus Kitchen at Washington and Lee University (CKWL) - Meal Delivery and Backpack Program, Valley Program for Aging Services (VPAS) - Meals on Wheels, WIC - Buena Vista Health Department, Christ Episcopal Church Community Lunches, Stone Church of the Brethren Food Bank, Rockbridge Connect and Nourish (Rockbridge CAN).
+- **home_health:** ConnectionsPlus Healthcare + Hospice, Amedisys Home Health Care - Staunton.
+- **jobs:** Virginia Career Works - Shenandoah Valley (serving Rockbridge County), Virginia Department for Aging and Rehabilitative Services (DARS) - Fishersville Office, Peoplelink Staffing Solutions - Buena Vista.
+- **legal_aid:** Blue Ridge Legal Services - Lexington Office, Blue Ridge Mile - Buena Vista District Court Clinic.
+- **medical:** Carilion Rockbridge Community Hospital, Rockbridge Area Health Center - Buena Vista, Buena Vista Health Department - Central Shenandoah Health District.
+- **mental_health:** Rockbridge Area Community Services (RACS) - Mental Health Services, Rockbridge Area Community Services (RACS) - 24-Hour Crisis Line.
+- **other:** Rockbridge Area Community Services (RACS) - Developmental Disability and Early Intervention Services, Valley Program for Aging Services (VPAS) - Maury River Senior Center, United Way of Rockbridge, Lexington & Buena Vista, Virginia Department of Veterans Services - Staunton Benefits Office.
+- **shelter:** Project Horizon - Lisa's House Emergency Shelter, Rockbridge Area Relief Association (RARA) - Housing Support, Rockbridge Area Rental Assistance Office - Housing Choice Voucher Program (Section 8), Valley Housing Crisis Hotline (Valley Homeless Connection), Rockbridge Recovery - HOPE House Sober Living, Hillcrest Manor, Treemont Apartments, Vista Apartments (Knopp Enterprises).
+- **transport:** Rockbridge Area Transportation System (RATS), Maury River Express (RADAR Transit), Valley Program for Aging Services (VPAS) - Senior Transportation.
+- **utility_help:** Rockbridge-Buena Vista-Lexington Area Department of Social Services - Energy Assistance Program (LIHEAP), Rockbridge Area Relief Association (RARA) - HelpLine Utilities Assistance.
