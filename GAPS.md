@@ -3072,3 +3072,37 @@ No existing Craig rows; no internal/existing (name,phone,county) collisions. DV 
 - Goodwill "New Castle" listings in low-quality directories only, not on official Goodwill Valleys site — excluded as unverifiable.
 - West Lance / New Castle Manor senior apartments found in housing directories without verified management phone — not rowed.
 - Family Service of Roanoke Valley counseling not rowed: Craig explicit only for guardian program in sources found.
+
+
+## Highland (VA) deep pass (Dec 10, 2026) — 0 → 41 entries; what is still missing or flagged
+
+# Highland County, VA — wave 19 deep pass notes (2026-12-10)
+
+Count: 41 listings. Categories: food 5, other 5, childcare 4, education 4, financial_help 3, medical 3, mental_health 3, jobs 3, utility_help 2, addiction 2, shelter 2, domestic_violence 1, transport 1, home_health 1, legal_aid 1, clothing 1. All 16 categories covered.
+
+Very small county (Monterey/McDowell); landed at 41 where verified orgs run out. No prior Highland County rows existed in seed_resources.json or seed_new/*.json; no internal or existing (name, phone, county) collisions. DV row (New Directions Center, phone (540) 886-6800): address='', city='', zip='', hide_address=1, hours='24-hour hotline' — no location fields in the file.
+
+## Local layer verified
+- Highland County Food Pantry + Mobile Food Unit (Stonewall Ruritan Building, McDowell; school-district post gives Dale Simmons 540-468-2739 — the pantry's own site also shows (443) 745-7234, conflict noted; used the local number from the schools post).
+- Highland Medical Center (FQHC, dental/behavioral/pharmacy onsite; HRSA lists MAT/substance use), Highland Children's House, The Highland Center Youth Employment, Dare to Dream Therapeutic Horsemanship, library, Extension, VPAS Monterey office, DSS, health department/WIC.
+
+## Gaps
+- No verified general homeless shelter, hospital, public transit, housing authority/affordable-housing property, clothing closet, church pantry beyond the county food pantry, Salvation Army unit, or community action agency inside Highland County. Shelter carried by Valley Homeless Connection (explicitly serves Highland) + Valley Mission, Staunton (nearest verified, description says so). Hospital: Bath Community Hospital (service area includes Highland). Transport: VPAS senior transportation only (limited, pre-register). Clothing: nearest Goodwill, Staunton.
+- Home health thin: VPAS case management/home visit only. Augusta Health Hospice of the Shenandoah service area found listed as Augusta County only, and Augusta Health Home Health did not explicitly list Highland — both excluded rather than assumed. CMS-derived pages suggest 2 home health agencies serve Highland ZIPs but did not name them in usable form — follow-up lead.
+- Legal aid 1 (Blue Ridge Legal Services Harrisonburg, explicitly Highland); DV 1 (New Directions, explicitly Highland). Safehome Systems appeared in an old (2020) directory as also covering Highland — not re-verified currently, left out.
+
+## Conflicts / unverifiable / excluded
+- Food pantry phone conflict (above).
+- Goodwill Staunton street address conflicts across listings (1104/1111/1201 Greenville Ave) — address and zip both left blank in the file (city='Staunton' only), description tells users to call to confirm the current address.
+- Virginia Career Works Fishersville: CareerOneStop has duplicate entries with (540) 887-9895 and 540-332-7750 (latter appears to be the VEC line) and a wrong ZIP on one; used 211 Virginia's (540) 887-9895, 1076 Jefferson Highway, Staunton 24401.
+- Fantastic Finds thrift, Monterey: only a place listing + travel mention, no strong published intake — excluded as unverifiable.
+- Highland Medical Equipment Loan Program: only a place-description snippet, no corroborating current source — excluded.
+- Strength in Peers: VARR says it serves Harrisonburg/Rockingham/Page/Shenandoah, not Highland — excluded despite Valley proximity.
+- CAPSAW (Staunton/Augusta/Waynesboro only), BRITE transit (no Highland route found), ComfortCare, Augusta Regional Dental — no explicit Highland service found; dental is in-county at Highland Medical Center anyway.
+- HUD aggregator pages implying a "Highland County Public Housing Authority" were not corroborated by any official source — treated as bogus/templated, excluded.
+- Ohio's Highland County Community Action / resource directory surfaced repeatedly — wrong state, ignored.
+- Library Saturday hours conflict between its pages (9-12 vs 9-3) — hours left blank.
+- Closed: none confirmed closed among candidates checked.
+
+## 429s
+None.

@@ -2115,3 +2115,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Blue Ridge Behavioral Healthcare - Permanent Supportive Housing, Housing Connections - New River Community Action, City of Roanoke Central Intake - One Door, Rescue Mission of Roanoke.
 - **transport:** Local Office on Aging - Vital Transportation, Craig County.
 - **utility_help:** Craig County DSS - Energy Assistance Program, TAP Weatherization Assistance Program, Craig-Botetourt Electric Cooperative - Serious Medical Condition Program.
+
+
+## Dec 10, 2026 Highland (VA) deep pass (seed_new/highland-va-deep.json, 41 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Highland Medical Center - Substance Use and Medication Assisted Treatment, Valley Community Services Board - Substance Use Services.
+- **childcare:** Highland County Department of Social Services - Child Care Subsidy, Highland Children's House, Shenandoah Valley Head Start and Early Head Start, Infant & Toddler Connection of Augusta-Highland.
+- **clothing:** Goodwill Industries of the Valleys - Staunton Store.
+- **domestic_violence:** New Directions Center.
+- **education:** Highland County Public Schools, Highland County Public Library, Shenandoah Initiative for Adult Education (SHINE) - Region 6, Blue Ridge Community College.
+- **financial_help:** Highland County Department of Social Services, Highland County Social Services - General Relief, Valley Program for Aging Services (VPAS) - Emergency Services Monterey.
+- **food:** WIC - Highland County Health Department, Highland County Food Pantry, Highland County Food Pantry - Mobile Food Unit, Blue Ridge Area Food Bank, Valley Program for Aging Services (VPAS) - Meals on Wheels Monterey.
+- **home_health:** Valley Program for Aging Services (VPAS) - Case Management Monterey.
+- **jobs:** The Highland Center - Youth Employment Program, Virginia Career Works - Fishersville Center, Virginia DARS Division of Rehabilitative Services - Fishersville Office.
+- **legal_aid:** Blue Ridge Legal Services, Inc. - Harrisonburg Office.
+- **medical:** Highland County Health Department - Central Shenandoah Health District, Highland Medical Center, Bath Community Hospital.
+- **mental_health:** Valley Community Services Board, Valley Community Services Board - Emergency Services (Crisis), Dare to Dream Therapeutic Horsemanship Center.
+- **other:** Valley Program for Aging Services (VPAS) - Highland Senior Services, Virginia Cooperative Extension - Highland County Office, Valley Associates for Independent Living (VAIL), Virginia Department of Veterans Services - Staunton Office, Valley Children's Advocacy Center.
+- **shelter:** Valley Homeless Connection - Valley Community Services Board, Valley Mission.
+- **transport:** Valley Program for Aging Services (VPAS) - Senior Transportation Monterey.
+- **utility_help:** Highland County Department of Social Services - Energy Assistance Program, Community Housing Partners - Weatherization Assistance Program.
