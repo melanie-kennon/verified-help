@@ -3420,3 +3420,28 @@ Categories (new): food 17, medical 8, education 8, shelter 7, other 7, addiction
 - Childcare is thin (childcare desert noted locally): DSS subsidy, Boys & Girls Clubs, YMCA early learning/after-school. PCCA Head Start in Henry was not confirmed with a current Henry site/phone in sources checked — left out.
 - Home health: existing Sovah Home Health plus Mountain Valley Hospice Martinsville only; no other agency confirmed with a local address/phone in paced search.
 - No national hotlines, no invented zips (service_zips all blank; zip blank where source did not publish it), no 429s encountered.
+
+
+## Portsmouth (VA) deep pass (Dec 10, 2026) — 3 → 70 entries; what is still missing or flagged
+
+# Portsmouth city, VA — wave 20 notes (2026-12-10)
+
+New rows: 67. Existing 3 (not duplicated): HER Shelter (Portsmouth), Portsmouth Department of Social Services (general), Sentara Home Care Services - Virginia Beach. Total after merge: 70.
+
+Categories (new): food 14, childcare 11, other 6, shelter 5, mental_health 4, medical 4, education 4, addiction 3, jobs 3, utility_help 3, financial_help 3, clothing 2, transport 2, domestic_violence 1, home_health 1, legal_aid 1. All 16 categories represented in new file.
+
+Validation: JSON parses; every row exactly 30 fields matching norton-va-deep.json keys; county Portsmouth / VA; dates 2026-12-10; real source URL and phone each row; no duplicate names; DV row (YWCA) address "" hide_address 1; HER Restore also address "" hide 1; service_zips left "" (no published service-ZIP lists copied into that field; Salvation Army ZIPs noted only in description from source); no national hotlines.
+
+Excluded / cautions:
+- Portsmouth WIC Churchland Office temporarily closed per VDH — excluded, main office only. WIC hours differ slightly between VDH main and WIC pages — row says call to confirm.
+- The Up Center Portsmouth physical office has moved/consolidated to Norfolk; Parents as Teachers still serves Portsmouth — filed at Norfolk address, not old Airline Blvd.
+- Third Baptist Church address differs in older directories (416 Godwin vs 1312 Queen in VA DOC directory used) — row flags call to confirm.
+- Wesley Community Service Center phone in one food guide differed; used (757) 399-0541 from VA DOC directory.
+- Salvation Army Portsmouth address 2306 Airline (211) vs 2316 in one SeniorNavigator listing — used 2306.
+- Portsmouth Behavioral Healthcare outpatient address listings vary (1811 King central intake vs 505 Washington in SeniorNavigator) — used 1811 King central intake.
+- Craddock / Sportsplex mobile pantries, Goodwill Portsmouth (conflicting addresses/phones), Bon Secours Home Care Virginia Beach (Portsmouth service area not confirmed in snippet), Boys & Girls Club Portsmouth (no current phone/address verified) — left out, follow-up leads.
+- HRCHC dental Lincoln Street rests on a current directory listing; main HRCHC site is better sourced. Call-first intake used.
+
+Gaps: clothing thin (2 new); home_health thin in new file (Edmarc pediatric + existing Sentara); legal_aid single regional provider; no verified free clinic separate from FQHC/health department; youth recreation limited to YMCA.
+
+No 429s encountered. No other files edited, no commit/push/Turso.

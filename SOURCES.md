@@ -2304,3 +2304,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Community Dream Center, Warming Center of Martinsville and Henry County, Anchor Commission, STEP, Inc. - Homeless Prevention and Rapid Rehousing, United Way - Virginia Eviction Reduction Pilot (VERP), Martinsville Redevelopment and Housing - Housing Choice Vouchers, Piedmont Community Services - Permanent Supportive Housing.
 - **transport:** Southern Area Agency on Aging - Mobility Management, Henry County Senior Transportation Program, PART Public Transportation.
 - **utility_help:** Henry-Martinsville Social Services - Fuel and Energy Assistance, Grace Network - Rent, Electric and Fuel Assistance, PCCA - Weatherization Assistance Program.
+
+
+## Dec 10, 2026 Portsmouth (VA) deep pass (seed_new/portsmouth-va-deep.json, 67 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Portsmouth Behavioral Healthcare Services - Outpatient Mental Health and Substance Abuse, Life's Journey - Substance Abuse Treatment, Portsmouth, Southeastern Virginia ASAP.
+- **childcare:** Portsmouth DSS - Child Care Assistance, HRCAP Portsmouth Head Start, HRCAP Cavalier Manor Head Start, HRCAP JFK Head Start, Mt. Hermon Preschool Center, Olive Branch Preschool Center, Thomas B. Hargrave Educational Center, Creative Learners Academy, La Petite Academy #7139 - Portsmouth, The Up Center - Parents as Teachers, YMCA Child Care at Portsmouth YMCA.
+- **clothing:** Oasis Social Ministry - Clothes Closet, Mercy Drops Dream Center - Clothing.
+- **domestic_violence:** YWCA South Hampton Roads - Crisis Services.
+- **education:** Tidewater Community College - Portsmouth Campus, Portsmouth Public Library - Elmhurst Lane, Portsmouth Public Schools - Adult Education, Portsmouth Public Schools - Special Education.
+- **financial_help:** STOP Inc. - Housing Counseling, Portsmouth DSS - TANF and General Relief, Catholic Charities of Eastern Virginia.
+- **food:** Oasis Social Ministry - Client Choice Food Pantry, Oasis Social Ministry - Soup Kitchen, Mercy Drops Dream Center - Food Pantry, Crossroads United Methodist Church - Food Pantry, The Rescue Church - Food Pantry, St. Mark Deliverance Center - Food, Third Baptist Church - Food Pantry, Kingdom Connections Worship Center - Food, Wesley Community Service Center, Salvation Army Portsmouth Corps - Food Pantry, Ollivier Community Circle - Food Pantry, Portsmouth DSS - SNAP, Portsmouth WIC Main Office, Senior Services of Southeastern Virginia - Home-Delivered Meals.
+- **home_health:** Edmarc Hospice for Children.
+- **jobs:** TCC Skilled Trades Academy, Virginia Career Works - Portsmouth Center, Virginia DARS - DRS Portsmouth Office.
+- **legal_aid:** Legal Aid Society of Eastern Virginia.
+- **medical:** Portsmouth Health Department, Bon Secours Maryview Medical Center, Hampton Roads Community Health Center - Barbara L. Willis Wellness Center, Hampton Roads Community Health Center - Dental, Lincoln Street.
+- **mental_health:** Portsmouth Department of Behavioral Healthcare Services - Crisis, Life's Journey - Mental Health Services, Portsmouth, Harbor Point Behavioral Health Center, Bon Secours Maryview Behavioral Medicine Center.
+- **other:** Senior Services of Southeastern Virginia - Area Agency on Aging, The Senior Station - Portsmouth, Endependence Center, Inc., Virginia Department of Veterans Services - Portsmouth Office, Bay Aging Long-Term Care Ombudsman Regional Office, Effingham Street Family YMCA.
+- **shelter:** Portsmouth Volunteers for the Homeless - Homeless Service Center, H.E.R. - Restore Family Shelter, Portsmouth Area Resources Coalition (PARC) - Supportive Housing, Portsmouth Redevelopment & Housing Authority, ForKids - Housing Crisis Hotline.
+- **transport:** Hampton Roads Transit - Bus Service, Hampton Roads Transit - Paratransit.
+- **utility_help:** Portsmouth DSS - Energy Assistance, Salvation Army Portsmouth Corps - EnergyShare, Community Housing Partners - Weatherization, Portsmouth.
