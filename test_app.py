@@ -893,11 +893,12 @@ appmod.config.STRIPE_PAYMENT_LINK = "https://buy.stripe.com/test-link"
 r = client.get("/subscribe")
 check("subscribe page shows the Stripe button once the link is set",
       b"https://buy.stripe.com/test-link" in r.data)
-appmod.config.STRIPE_PAYMENT_LINK = real_link
+appmod.config.STRIPE_PAYMENT_LINK = ""
 appmod.config.SUBSCRIPTION_PRICE_LABEL = ""
 r = client.get("/subscribe")
 check("subscribe page hides price and button again when unset",
       b"buy.stripe.com" not in r.data and b"$" not in r.data)
+appmod.config.STRIPE_PAYMENT_LINK = real_link
 appmod.config.SUBSCRIPTION_PRICE_LABEL = "$29/month per organization"
 
 # A second professional signs up and is approved — but not paid.
