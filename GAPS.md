@@ -658,3 +658,10 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **DV:** a Jones County advocate row was added for Coastal Center for Hope & Healing (252-674-6561) — advocate name and contact only, no address, following the DV rule.
 - **Home health stays thin:** only one new agency verified with a Jones County presence (3HC Pollocksville); other agencies serve Jones from Craven/Lenoir offices already listed under those counties.
 - **Coordinator normalization:** one new home-care row arrived tagged with the patient-resources audience and was normalized to the standard agency audience at merge.
+
+## Perquimans County deep pass (Dec 10, 2026) — 9 → 49 entries; what is still missing or flagged
+
+- **Shelter:** no general homeless shelter in Perquimans County. The shelter rows are the Hertford Housing Authority and Albemarle Hopeline's Hope House emergency shelter (Elizabeth City program serving Perquimans; rowed under shelter with its published number, while Hopeline's DV crisis line stays the DV row).
+- **DV:** no new DV row — Albemarle Hopeline (already listed, 252-338-3011) remains the published DV intake for Perquimans.
+- **Coordinator dedupe:** the Hertford Housing Authority was filed twice (shelter and other, same 252-426-5663) — kept once, as the shelter row. Two new home-care rows arrived tagged with the patient-resources audience and were normalized to the standard agency audience at merge.
+- **Regional pattern:** many Perquimans services are delivered from Elizabeth City (PORT Health, Integrated Family Services, NCWorks, Salvation Army thrift and EnergyShare, ICPTA transit) — rowed under Perquimans because the providers publish Perquimans in their service areas, one row per county served.
