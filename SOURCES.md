@@ -1151,3 +1151,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Scott County Department of Social Services, Appalachian Community Action and Development Agency (AppCAA) - Financial Opportunities Center, AppCAA - Tax Preparation Service (VITA).
 - **home_health:** AppCAA - CHORE Program, Dungannon Development Commission - DDC Caring In-Home Assistance, Mountain Empire PACE, Mountain Empire Older Citizens - Personal Care Services.
 - **other:** AppCAA - Scott County Hygiene Voucher Program, Mountain Empire Older Citizens (MEOC) - Area Agency on Aging, Southwest Virginia Children's Advocacy Center (MEOC), Virginia Department of Veterans Services - Big Stone Gap Office, Junction Center for Independent Living.
+
+## Dec 10, 2026 Greene (VA) deep pass (seed_new/greene-va-deep.json, 55 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Greene County Health Department, Feeding Greene - The Food Pantry of Greene County, Feeding Greene - Weekend Backpack Program, Tuesday's Table - Stanardsville United Methodist Church, Loaves and Fishes Food Pantry, JABA - Home Delivered Meals, Greene Community Senior Center - JABA.
+- **clothing:** GRACE - Household Items and Clothing Referrals, Another Time Around Thrift Store, Goodwill - Ruckersville.
+- **shelter:** Skyline CAP - Affordable Rental Housing and Housing Choice Vouchers, Skyline CAP - Emergency Home Repair, Ramps and Indoor Plumbing, Habitat for Humanity of Greene County, The Haven - Homeless Information Line and Coordinated Entry, The Haven - Day Shelter, PACEM - Cold Weather Shelter, Salvation Army Charlottesville - Emergency Shelter.
+- **domestic_violence:** Shelter for Help in Emergency (SHE), Sexual Assault Resource Agency (SARA).
+- **mental_health:** Region Ten Community Services Board - Greene Counseling Center (Mental Health), Region Ten Community Services Board - Emergency Services (24-Hour Crisis), ReadyKids - Child and Parent Counseling.
+- **addiction:** Region Ten Community Services Board - Substance Use Services (Stanardsville), Region Ten - Mohr Center Residential Substance Use Treatment.
+- **medical:** Greene County Health Department - Blue Ridge Health District, Greene Care Clinic, Greene Care Clinic - Community Medical Supply Closet, UVA Health Mobile Care Unit - Greene County, UVA Medical Center, Sentara Martha Jefferson Hospital.
+- **utility_help:** Greene County Department of Social Services - Energy Assistance Program (LIHEAP), Community Housing Partners - Weatherization (Central Virginia).
+- **childcare:** Greene County Department of Social Services - Child Care Subsidy, Skyline CAP - Greene County Head Start, Greene County Child Care Center.
+- **education:** Greene County Library - Jefferson-Madison Regional Library, Greene County Public Schools, Piedmont Virginia Community College - Eugene Giuseppe Center, Thomas Jefferson Adult & Career Education @ PVCC (TJACE) - Greene, Virginia Cooperative Extension - Greene County.
+- **legal_aid:** Legal Aid Justice Center - Charlottesville Office, Central Virginia Legal Aid Society - Charlottesville Office.
+- **transport:** JAUNT Regional Public Transit - Greene County.
+- **jobs:** Virginia Career Works - Charlottesville Center (Piedmont Region), Virginia DARS - Charlottesville Rehabilitative Services Office.
+- **financial_help:** Greene County Department of Social Services, JABA - Insurance Counseling Program (VICAP), GRACE - Greene Alliance of Church and Community Efforts (Emergency Financial Assistance).
+- **home_health:** Hospice of the Piedmont, Home Instead - Charlottesville (serving Greene County).
+- **other:** Region Ten Community Services Board - Developmental Disability Services (Stanardsville), JABA (Jefferson Area Board for Aging), Skyline CAP, Inc., Virginia Department of Veterans Services - Charlottesville Benefits Office, United Way of Greater Charlottesville.

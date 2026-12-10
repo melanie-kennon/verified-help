@@ -1500,3 +1500,42 @@ Gaps/conflicts/unverifiable:
 Existing row edits needed: none made; none required in seed (no prior Scott rows). Coordinator may want to note in GAPS.md that Hope House is now current-211 verified for Scott/Lee.
 
 Validation: JSON parses; schema keys identical to russell-va-deep.json; categories/audiences in config.py; DV address "" hide_address 1 with hotline; unique (name,phone,county); no SAMHSA in mental_health; every source has name + tool-returned URL.
+
+## Greene (VA) deep pass (Dec 10, 2026) — 0 → 55 entries; what is still missing or flagged
+
+File: `seed_new/greene-va-deep.json` — **55 listings**, county exactly "Greene", VA, all verified, dates 2026-12-10. No pre-existing Greene VA rows in seed_resources.json (0), so no existing-edit flags; GAPS.md Greene mentions are Greene NC except Skyline CAP service-area note (Fauquier/Greene/Madison/Orange/Page/Rappahannock/Warren in one Culpeper note vs Skyline's own Greene/Madison/Orange community-action area — used Skyline's own).
+
+## Category counts
+food 7, shelter 7, medical 6, other 5, education 5, financial_help 3, childcare 3, mental_health 3, clothing 3, utility_help 2, addiction 2, domestic_violence 2, legal_aid 2, jobs 2, home_health 2, transport 1. All 16 categories and all 10 audiences present.
+
+## Sources summary
+Official/government first: VA DSS local agency page, VDH Blue Ridge, VA DOE VQB5 + adult ed, DARS, DHCD weatherization providers-by-county, CareerOneStop, VSB Access to Justice, VCE/VT, PVCC, JMRL, UVA; 211 Virginia and Virginia/Senior/Disability/VeteransNavigator for program rows; providers' own sites (Region Ten, Skyline CAP, Feeding Greene, The Haven, PACEM, BRACH, Hospice of the Piedmont, Legal Aid Justice Center, JABA via Navigator). Every row carries source name + tool-returned URL. No national hotlines re-rowed; no SAMHSA in mental_health. DV rows (SHE 434-293-8509, SARA 434-977-7273) address "" hide_address 1.
+
+## Key local layer
+Feeding Greene pantry + weekend backpacks, Tuesday's Table (Stanardsville UMC, rotating churches), GRACE emergency aid + household/clothing vouchers, Another Time Around, Goodwill Ruckersville, Greene Care Clinic + medical supply closet, UVA mobile care monthly at senior center, Skyline CAP Head Start/vouchers/home repair in Ruckersville, Habitat of Greene County, Greene County Child Care Center, PVCC Giuseppe Center + TJACE.
+
+## Gaps
+- No verified general homeless shelter in Greene County itself; regional continuum is Charlottesville (Haven HIL/coordinated entry explicitly Greene-inclusive, Haven day shelter, PACEM seasonal, Salvation Army year-round). Holiday Drive city shelter not rowed — city-run, Greene eligibility not verified.
+- No hospital or FQHC in-county verified: Greene Care Clinic (free, uninsured adults) + UVA mobile + UVA Medical Center / Sentara Martha Jefferson rowed. CVHS Charlottesville FQHC sites exist but Greene service not verified from source read — not rowed.
+- Transport thin (1): JAUNT only (curb-to-curb + Charlottesville runs + 2026 Greene app, currently fare-free). PATH not rowed (phone not in source read).
+- Skilled Medicare home health agency serving Greene not cleanly verified; Hospice of the Piedmont (Greene explicit) + Home Instead senior home care (Greene explicit) rowed.
+- Child Health Partnership/CHiP serves Charlottesville/Albemarle/Fluvanna/Louisa only per source — excluded. Foothills CAC Greene service not verified in sources read — not rowed.
+
+## Conflicts / flags (blanks or call-to-confirm used)
+- **DSS address moved**: VA DSS current page = 8767 Seminole Trail Ste 201, Ruckersville 22968 (used); 211/Navigator/county guides still show 10009 Spotswood Trail, Stanardsville. Phone (434) 985-5246 consistent.
+- Feeding Greene: place listing 81 Main St + Tue/Wed/Thu/Sat hours (used, call to confirm) vs older town page 41 Ford Ave Tue/Thu 10-12 + 3rd Wed. ZIP left blank (not in source).
+- Greene Care Clinic hours conflict (Mon/Thu 9-noon vs Mon-Thu mornings vs Mon/Tue/Thu) and income 200% vs 300% FPL, ages 18-64 vs 19-64 — hours blank, 211 eligibility with call-to-confirm.
+- Region Ten Greene hours conflict (8:30-5 vs 8-6/8-5 Fri) — blank. Old 24 Rectory Lane / 434-985-5220 listing superseded by 9963 Spotswood / 481-3890.
+- Mohr Center address: Region Ten brochure 1014 E Market (used) vs older Louisa guide 1907 Cedar Hill Rd.
+- CVLAS suites 201&202 vs 1&2, phones 296-8851 / 800-552-7977 (lawyer referral?) / 800-868-1012 — used Charlottesville (434) 296-8851.
+- Career Works 944 vs 943 Glenwood Station — CareerOneStop 944 used. Greene County Job Spot (211, old DSS address) not rowed separately.
+- Home Instead phone: description 434-979-4663 (used) vs place phone 434-269-9012.
+- Goodwill hours conflict in listing (10-7 vs 8-8) — blank. VCE place address 11235 Spotswood vs Extension's own 10013 (used). Schools district 10415 Spotswood (211) vs 40 Celt Rd place listing. WIC phone 972-6200 (211 district) vs clinic 985-2262.
+- Habitat of Greene County rests on SeniorNavigator (PO Box 150, 22968, 434-990-9977) — worth live re-check; Greater Charlottesville Habitat also builds in Greene historically.
+
+## Closed / unverifiable / 429
+- No closures confirmed this pass. Emergency Food Network Charlottesville is Charlottesville/Albemarle only — excluded. Greene County Food Bank via DSS/Women's Club (211, old DSS address) not rowed separately from Feeding Greene — possible legacy duplicate.
+- **No 429s encountered.**
+
+## Validation
+Schema keys identical to russell-va-deep.json; categories/audiences vs config.py; DV hide rule; unique (name, phone) keys; all sources have URLs; dates 2026-12-10 — all pass.
