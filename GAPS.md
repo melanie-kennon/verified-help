@@ -1723,3 +1723,61 @@ Conflicts: DSS hours 8:00 vs 8:30 (blank); CVHS hours vary by directory (blank);
 Closed/unverifiable: Union Hope Baptist food bank ministry appears in Sept 2026 Country Courier church listing (571 Union Hope Road) but hours text truncated/ambiguous and only phone was 2020 — excluded; Healthy Harvest six-county area not verified to include King William; WJCC Head Start King William center address/phone not verified (program row only); PCDC Bridges Head Start may be superseded by WJCC-CAA — only Smart Start rowed.
 429: none.
 Existing-edit flag: seed_resources has 0 King William rows. Neighbor rows already note King William service (Moments, Habitat, Project Hope/Bridges in New Kent, DARS, Bridging) — no edits needed; note New Kent Bridges row uses 335-4019, same conflict above. GAPS.md had no King William mention.
+
+## Bristol (VA) deep pass (Dec 10, 2026) — 0 → 54 entries; what is still missing or flagged
+
+Date checked: 2026-12-10. File: `seed_new/bristol-va-deep.json`. **54 rows**, county exactly "Bristol", state VA, status verified, no national hotlines re-rowed, no SAMHSA in mental_health.
+
+## Category counts
+addiction 2, childcare 3, clothing 2, domestic_violence 1, education 4, financial_help 4, food 7, home_health 2, jobs 2, legal_aid 2, medical 7, mental_health 2, other 5, shelter 7, transport 1, utility_help 3. All 16 categories and all 10 audiences represented (immigrants via Mount Rogers ESL; home_health_patients via hospice/home health/meals; veterans via VA clinic, DVS, Career Works, coordinated entry).
+
+## Sources summary
+Official/government first: Virginia DSS, VDH/Mount Rogers, CDC NPIN, Virginia DHCD (weatherization provider by county), HUD PHA contact report, VA, DARS, DBVI, DVS, Virginia DOE (early childhood + adult ed), Virginia DOC March 2026 directory, CareerOneStop, Medicare Care Compare. 211 Virginia for WIC, Faith in Action utilities, Emergency Food Pantry, Salvation Army food/rent, People Inc. coordinated entry + King's Mountain PSH + VITA Bristol, Healing Hands, DBVI address. VirginiaNavigator/SeniorNavigator for LIHEAP, crisis contacts, Feeding SWVA service area, Salvation Army shelter, housing programs, hospice, transit, VHCC service area. Organization sites: Highlands CSB, Abuse Alternatives, Bristol Faith in Action, Haven of Rest, Family Promise, Ballad Health (hospital + financial assistance), Appalachian Highlands Dental, SVLAS, library, BVPS, Goodwill Tenneva, Fairview Housing, CenterWell, Holston Habitat, United Way of Bristol TN/VA partner list (Girls Inc., YWCA). District Three service detail partly from a secondary senior-benefits summary, anchored by the VDH AAA directory.
+
+Convention followed from Washington County file: organizations physically in Bristol, TN but verified serving Bristol VA/Southwest Virginia keep state VA + county Bristol, with "physically in Bristol, TN" stated in the description (Salvation Army, Haven, Family Promise, A Place to Be, Bristol Regional, Healing Hands, hospice house, YWCA).
+
+## DV
+Abuse Alternatives, Inc. — address "", zip "", hide_address 1, 24/7 hotline 1-800-987-6499 (also 423-764-2287 in intake). Its public office address exists on the source but was not rowed.
+
+## Gaps
+- No general homeless shelter physically in Bristol, VA verified; coverage is Bristol, TN shelters (Salvation Army, Haven, Family Promise) + People Inc. coordinated entry 833-429-7754 and King's Mountain PSH in Bristol, VA.
+- Transport thin: only Bristol Virginia Transit (fixed route + paratransit certification in one row; official paratransit page not separately verified). District Three medical transportation mentioned in meals/in-home row.
+- Church-specific pantries beyond Faith in Action/Haven/Emergency Food Pantry not verified (First Assembly of God 1400 Lee Hwy appeared in a school list with incomplete program/hours; Higher Faith Ministries weak secondary only; Calvary search returned Bristol, PA). Not rowed.
+- No Bristol Habitat ReStore (Kingsport/Johnson City only).
+- Pregnancy resource center, local legal clinic, YMCA childcare, Bristol Youth Services/Family Resource Center, Clarvida Bristol, Jones Creativity Center literacy, Virginia Primary Pre-K (covered by BVPS row) not fully verified / omitted to avoid padding.
+- Appalachian Highlands Dental says Southwest Virginia incl. Washington/Smyth/Russell "and surrounding areas" — Bristol not named explicitly; rowed as regional with that wording.
+- HCS current 24/7 crisis number not confidently verified; weak secondary 1-800-500-7019 claim NOT used. Row uses HCS daytime number + VirginiaNavigator after-hours Bristol Central Dispatch (276) 645-7400, CIT hours not stated as current.
+- DSS childcare subsidy not split into its own row (only a mirror source named it); DSS row kept general.
+
+## Conflicts (resolution in file)
+- DSS: official 355 Bristol East Road 24202 used (SeniorNavigator energy page had 24201); hours conflicted (8:30-4:30 vs phone 8-5/public 9-4) — hours left blank.
+- Bristol Faith in Action: official/United Way 1534 Euclid Ave used; 211/directories say 1556. Hours not officially confirmed — blank.
+- Bristol Emergency Food Pantry: current 211 155 Washington St 24201 used; older 21 Washington St, board page ZIP 24203.
+- Housing Authority: HUD 120 Hope Lane used; older 809 Edmond St. Waitlist open/closed conflicted — "call to confirm."
+- Bristol VA Clinic: 3130 Lee Highway (facility page) vs 2426 Lee Highway (2025/26 VA events) — street address left blank, ZIP 24202, phone (276) 645-4520, call to confirm location. **Flag for live re-check.**
+- Career Works Bristol Center: Suite 40 vs Suite 300 and conflicting hours — suite and hours omitted.
+- Douglass/Douglas Senior Center: 711 Oakview Ave vs 145 Birch St Suite 130, same phone — omitted rather than guess.
+- VHCC ZIP 24210 vs 24212-0828 — ZIP blank. CenterWell Bristol ZIP not returned — blank. HCS CIT 614 Campus Drive ZIP not in source — blank.
+- Mount Rogers Adult Ed: DOE 276-619-4396 used over older 276-739-2547.
+- Bristol Community Health Center: suite 202 vs older Twin City Suite 6 — suite omitted; VADOC phone typo 276-669-5169 rejected for CDC/official 276-669-5179.
+- Health dept: current 341 Piedmont used over older 205 Piedmont WIC page.
+- People Inc. Bristol office phone 276-466-5587 is from a 2020 assessment — general office row omitted; current 211 VITA/Head Start rows at 800 MLK Jr Blvd used instead.
+- Bristol Lifestyle Recovery: resource library said men only at Bristol, official snippet did not — row says call to ask who is currently admitted.
+- DVS Abingdon phone: current (276) 525-6559 over older 276-623-0070.
+
+## Closed / unverifiable / excluded
+- No closure definitively established; none invented.
+- Benhams Head Start (7741 Rich Valley Road, Bristol mailing address) excluded — Washington County location, city service not verified.
+- Ballad Homecare Abingdon skipped (Bristol service not explicit, phone conflicts); CenterWell Bristol used.
+- United Way itself omitted (funder, limited direct service).
+
+## 429s
+None. No provider rate limit occurred in this pass.
+
+## Existing-edit flag
+None. `seed_resources.json` has 0 existing Bristol, VA rows (re-checked at validation); no duplicate keys against seed or within file.
+
+## Validation
+JSON parses; 54 rows; exact Russell key set every row; county/state/status/dates correct; categories/audiences valid against config.py; unique names and (name, category, county, state); DV address blank/hide_address 1/phone present; every row has phone and source name + URL; no SAMHSA in mental_health; is_national 0 throughout. ERRORS [].
+
+No changes to seed_resources.json, docs, git, or Turso.

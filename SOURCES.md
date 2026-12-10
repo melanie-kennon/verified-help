@@ -1271,3 +1271,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** King William County Department of Social Services, Thrive Virginia.
 - **home_health:** Bay Aging - Home and Personal Care Services, Bay Aging - Veteran Directed Care, All About Personal Care.
 - **other:** King William County Department of Social Services - Adult Protective Services, Middle Peninsula Northern Neck Community Services Board - Developmental Disability Case Management, Bay Aging, Bay Aging - West Point Active Lifestyle Center, Virginia Department of Veterans Services - Virginia Veteran and Family Support, East Region.
+
+## Dec 10, 2026 Bristol (VA) deep pass (seed_new/bristol-va-deep.json, 54 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Bristol City Health Department, Bristol Faith in Action - Food Pantry, Bristol Emergency Food Pantry, Feeding Southwest Virginia - Abingdon Distribution Center, Salvation Army Bristol - Food Pantry, Haven Rescue Mission (Haven of Rest) - Meals and Food Pantry, District Three Senior Services - Meals and In-Home Services.
+- **clothing:** Haven Rescue Mission (Haven of Rest) - Clothing Vouchers, Goodwill Industries of Tenneva - Bristol, VA Store.
+- **shelter:** Salvation Army Bristol - Emergency Shelter, Haven Rescue Mission (Haven of Rest) - Emergency Shelter, People Incorporated - Homeless Coordinated Entry, King's Mountain Supportive Housing - People Incorporated, Bristol Redevelopment & Housing Authority (Beyond Housing), Holston Habitat for Humanity, Family Promise of Bristol.
+- **domestic_violence:** Abuse Alternatives, Inc..
+- **mental_health:** Highlands Community Services - Mental Health, Highlands Community Services - Crisis Services / CIT Assessment Center.
+- **addiction:** Highlands Community Services - Substance Use Services, Bristol Lifestyle Recovery - Fairview Housing.
+- **medical:** Bristol City Health Department - Mount Rogers Health District, Bristol Regional Medical Center - Ballad Health, Bristol Community Health Center - Southwest Virginia Community Health Systems, Crossroads Medical Mission, Healing Hands Health, Appalachian Highlands Community Dental Center, Bristol VA Clinic.
+- **utility_help:** Bristol City DSS Energy Assistance (LIHEAP), Bristol Faith in Action - Utility and Emergency Assistance, People Incorporated - Weatherization.
+- **childcare:** People Inc. Bristol Child Development Center - Head Start & Early Head Start, Girls Incorporated of Bristol, YWCA NETN and SWVA.
+- **education:** Bristol Virginia Public Schools, Bristol Public Library, Virginia Highlands Community College, Mount Rogers Regional Adult Education.
+- **legal_aid:** Southwest Virginia Legal Aid Society - Marion Field Office, Southwest Virginia Legal Aid Society - Centralized Intake.
+- **transport:** Bristol Virginia Transit.
+- **jobs:** Virginia Career Works - Bristol Center, Virginia DARS - DRS Abingdon Office.
+- **financial_help:** Bristol City Department of Social Services, Salvation Army Bristol - Rent and Emergency Assistance, People Incorporated VITA - Bristol Tax Preparation, Ballad Health Financial Assistance.
+- **home_health:** Ballad Health Hospice House - Bristol, CenterWell Home Health - Bristol.
+- **other:** A Place to Be - Day Services, District Three Senior Services - Area Agency on Aging, Virginia Department for the Blind and Vision Impaired - Bristol Regional Office, Appalachian Independence Center, Virginia Department of Veterans Services - Abingdon Office.
