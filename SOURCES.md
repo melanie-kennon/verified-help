@@ -429,3 +429,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Food:** Food Bank of the Albemarle partner/check sources (Back Swamp Church of Christ, Bibleway Project Relief, Friends of God Ministries, Liberty Christian Center, Full Gospel Way of the Cross, Kingdom Entity, TFBU Foundation), Catholic Charities senior box program, MTW District Health WIC.
 - **Health:** MTW (Martin-Tyrrell-Washington) District Health Department, Agape Health Services (CDC/HRSA listings), Metropolitan Community Health Services, PORT Health Services Williamston, Ruth's House (own site — Martin in its published service area).
 - **Orgs / state:** Martin Community College (catalogs/NCES), BHM Regional Library, NCWorks and NC DHHS EIPD listings, CADA (own site — Martin center), Economic Improvement Council, Martin-Pitt Partnership for Children, NC DHSR (Well Care Onslow's Martin approval), Martin County Transit.
+
+## Dec 10, 2026 Mitchell County deep pass (seed_new/mitchell-deep.json, 40 rows)
+
+- **Food:** MANNA FoodBank partner sources, OurJourney Mitchell County guide (Dec 2025), MY Community Resources (Shepherd's Staff, Neighbors Feeding Neighbors, Ave Maria, Bakersville Baptist, Buladean, Centro Latino, Cry of a Child).
+- **Health:** Blue Ridge Regional Hospital, Toe River Health District (Mitchell County Health Department), Mountain Community Health Partnership (HRSA listings — Bakersville, Spruce Pine, dental), RHA (SAMHSA), Hospice & Home Care of the Blue Ridge and CarePartners (Medicare Care Compare).
+- **Orgs / state:** Mitchell-Yancey Habitat for Humanity (own site), Spruce Pine Housing Authority, WAMY Community Action (Spruce Pine), Mayland Community College, NCWorks Mitchell, Mitchell County Transportation Authority, Blue Ridge Partnership for Children, AMY / Toe River Valley Regional Library, Legal Aid of North Carolina.
