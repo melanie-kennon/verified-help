@@ -2640,3 +2640,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Sea Haven Youth Crisis Center, Housing Authority of Conway, Housing Authority of Myrtle Beach, Eastern Carolina Housing Organization, Habitat for Humanity of Horry County.
 - **transport:** Coast RTA, Coast RTA Paratransit.
 - **utility_help:** Waccamaw Economic Opportunity Council - LIHEAP, Waccamaw Economic Opportunity Council - Weatherization.
+
+
+## Dec 10, 2026 Spartanburg (SC) deep pass (seed_new/spartanburg-sc-deep.json, 66 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** The Forrester Center for Behavioral Health, FAVOR Upstate - Spartanburg, GoForth Recovery, BHG Spartanburg Treatment Center.
+- **childcare:** Spartanburg County First Steps, Piedmont Community Actions Head Start, YMCA of Greater Spartanburg Childcare, Kelly's Kids Early Childhood Program.
+- **clothing:** The Bridge at Green Street Clothing Warehouse, Goodwill Spartanburg - East Blackstock Store, Helping Hands Ministries of Woodruff Clothes Closet.
+- **domestic_violence:** Children's Advocacy Center of Spartanburg, Cherokee and Union Counties.
+- **education:** Spartanburg County Adult Education, Spartanburg County Public Libraries - Headquarters, Spartanburg Community College.
+- **financial_help:** Piedmont Community Action General Emergency Assistance, Greer Relief and Resources Agency, Helping Hands Ministries of Woodruff Financial Assistance, United Way of the Piedmont Free Tax Preparation.
+- **food:** Bethlehem Center Food Pantry, Buck Creek Baptist Church Food Assistance, Church Builders Tabernacle Food Distribution, Greer Community Ministries (Spartanburg County residents), Liberty United Methodist Church Food Pantry, Middle Tyger Community Center Food Pantry, Mt. Moriah Baptist Church Food Pantry, Upstate Family Resource Center Food Pantry, Mobile Meals of Spartanburg, St. Matthew's Episcopal Church Food Pantry and Free Clinic, First Presbyterian Neighborhood Meal Ministry (Spartanburg).
+- **home_health:** Amedisys Home Health Care - Spartanburg, Spartanburg Regional Home Health, CenterWell Home Health - Spartanburg, Elite Home Care - Spartanburg.
+- **jobs:** Goodwill Career and Training Center - Spartanburg, The Butterfly Foundation Culinary Job Training, SC Vocational Rehabilitation - Spartanburg, Urban League of the Upstate - Spartanburg.
+- **legal_aid:** South Carolina Legal Services - Spartanburg Office, Spartanburg County Public Defender.
+- **medical:** St. Luke's Free Medical Clinic (Spartanburg), ReGenesis Health Care - Spartanburg, AccessHealth Spartanburg, Healthy Smiles of Spartanburg, Piedmont Care (Spartanburg), The Point Teen Health Center, Spartanburg Shares.
+- **mental_health:** Spartanburg Area Mental Health Center, Peer Support Living Room (Spartanburg), New Day Clubhouse.
+- **other:** Spartanburg Council on Aging, Charles Lea Center, Spartanburg County Veterans Affairs, Upstate Warrior Solution - Spartanburg, Upstate Fatherhood Coalition - Spartanburg, Vida y Salud (Boiling Springs).
+- **shelter:** Spartanburg Housing, A Way Home - A Place to Call Home, Angels Charge Ministry, Hope Center for Children, Habitat for Humanity of Spartanburg.
+- **transport:** SPARTA Bus - Spartanburg Area Regional Transit, Dial-A-Ride - Spartanburg Regional Transportation Services.
+- **utility_help:** GLEAMNS Spartanburg LIHEAP Office, Operation Hope (Landrum), St. Vincent de Paul Society (Spartanburg Districts 5 and 6).

@@ -4055,3 +4055,49 @@ Main source: HGTC community resources guide (https://www.hgtc.edu/documents/curr
 
 ## Validation
 JSON parses; 65 rows; exactly the Roanoke 30-key set every row; categories/audiences valid per config.py; phones present; SC/Horry/verified/is_national=0/dates 2026-12-10; DV row blank address/city/ZIP hide_address=1; no forbidden federal-agency word; home health agencies do not use home_health_patients; no (name,phone,county) duplicates vs full seed ignoring state; no exact-name duplicates vs full seed (Shepherd's Table renamed "The Shepherd's Table of Conway" after a collision elsewhere); no internal duplicates; every source contains a real URL seen in tool results. No shared files edited, no commit.
+
+
+## Spartanburg (SC) deep pass (Dec 10, 2026) — 12 → 78 entries; what is still missing or flagged
+
+# Wave 21 — Spartanburg County, SC notes (2026-12-10)
+
+## Counts
+- Existing SC Spartanburg rows: 12. New rows: 66. Total if merged: 78.
+- New by category: food 11, medical 7, other 6, shelter 5, addiction 4, childcare 4, jobs 4, financial_help 4, home_health 4, clothing 3, mental_health 3, utility_help 3, education 3, legal_aid 2, transport 2, domestic_violence 1. All 16 categories in new file.
+- Combined: food 17, other 7, medical 7, shelter 6, jobs 5, home_health 5, utility_help/addiction/childcare/financial_help 4 each, clothing/mental_health/education 3 each, domestic_violence/legal_aid/transport 2 each.
+- Validation: JSON parses; 30 fields, same keys/order as seed_new/roanoke-va-deep.json; config.py categories/audiences only; every row published phone + real source URL seen in tools; dates 2026-12-10, verified, is_national 0, SC/Spartanburg; no (name,phone,county) duplicates vs full seed ignoring state; no exact-name collisions after renaming Greer Community Ministries row (see below); no national hotlines; service_zips blank throughout (none published as ZIP lists); DV row blank address/city/zip, hide_address=1.
+
+## Anchors / sources
+- Main current directory: Spartanburg Housing official community-resources page (crawled 2026-12-10) — pantries, LIHEAP, shelters, medical, transport, jobs, education, childcare, seniors/disability. Small local layer from it: Buck Creek Baptist (Chesnee), Church Builders Tabernacle, Liberty UMC, Mt. Moriah Baptist, Operation Hope (Landrum), Helping Hands Woodruff, Bridge at Green Street, Bethlehem Center.
+- St. Paul the Apostle community relief page: St. Matthew's, First Presbyterian meal, Spartanburg Shares (free medical-equipment loans), St. Vincent de Paul Districts 5/6, Vida y Salud.
+- Official/org pages: A Place to Call Home (A Way Home), Hope Center, New Day Clubhouse, Forrester Center, BHG, St. Luke's, SC First Steps, Spartanburg libraries, SCC, SC Commission of Indigent Defense, United Way of the Piedmont VITA, Amedisys, Spartanburg Regional home health, CenterWell, Charles Lea, SC Dept. of Veterans' Affairs, Children's Advocacy Center, Goodwill SC, Wofford (SC Legal Services Spartanburg), SC Appalachian COG (Piedmont Head Start).
+- Regional rows only with explicit Spartanburg service/site: Greer Community Ministries (page says serves Spartanburg County residents in Greer/Taylors/Duncan/Lyman/Wellford), Greer Relief (Duncan/Lyman/Wellford/Startex), AccessHealth, CAC tri-county, United Way VITA.
+
+## Shared phones (distinct programs)
+- (864) 476-2401 Helping Hands Woodruff clothes closet + financial assistance.
+- (864) 585-8183 Piedmont Community Actions Head Start + General Emergency Assistance.
+- No phone overlap with the 12 existing Spartanburg rows. Goodwill store (699-0514) vs Career Center (699-0511) are different published numbers at same address.
+
+## Conflicts / closures / excluded
+- SPIHN / The Haven: NOT seeded under old names/phones. A Place to Call Home says Spartanburg County had lost both family shelters three years ago; A Way Home (formerly SPIHN per First Presbyterian) is the current rotational family shelter, seeded at (864) 580-5022, no street address (church rotation / PO Box only). Old SPIHN 899 S. Pine / 597-0699 and Haven 458 N. Church / 582-6737 in the older SCACOG page treated as stale.
+- SCACOG Spartanburg page is partly stale (Safe Homes old name, TOTAL at old 420 Union St, Housing Authority at 325 S. Church, Salvation Army 573-5493) — used only for Piedmont Head Start program description; current Spartanburg Housing page preferred elsewhere.
+- Spartanburg Housing address: 170 Arch Street 29303 per HUD-derived/CLPHA listings; official site footer gives phone/hours only. Older 201 Caulder / 325 S. Church addresses not used.
+- Upstate Family Resource Center: Housing page utility section typos 864-478-6013 once; 864-578-6013 used (published twice on same page).
+- Spartanburg Regional Home Health: official page phone 864-560-2273 used; directories also show 560-3900 (one lists it as fax). Address 120 Heywood Ave from directory/place listings.
+- County Veterans Affairs: SCDVA current roster 864.598.7089 used; older county PDF 864-596-2553.
+- Health department/WIC NOT seeded: current DPH farmers-market list puts Spartanburg County Health Department at 120 Dillon Drive, older sources 151 East Wood St, and no clear current local clinic phone verified in tools (state appointment line only). Gap for live re-check.
+- Boys & Girls Clubs of the Upstate: now Kids Upstate (school-based clubs); old 901 S. Pine listing permanently closed and no published intake phone found — excluded.
+- BirthMatters: Housing page gives only vanity "(864) 69-BIRTH" — not seeded rather than derive digits.
+- Anointed Visions, Angels of Hope, Victory Outreach, Divinity Care, Fuller Center, Upstate Homeless Coalition Transitions (old SCACOG only / conflicting Divinity phones 948-5170 vs 948-9700): excluded as unverifiable-current.
+- Catholic Charities Upstate (Greenville site, no explicit Spartanburg site in page text), Able-SC Greenville, Grace Mar Charlotte: excluded regional without explicit Spartanburg site/service in the row text used.
+- CenterWell ZIP and Spartanburg Shares ZIP not published in sources seen — left blank. ReGenesis seeded at 750 S. Church (Housing page); org site also shows 460 Langdon St — multiple sites, noted.
+- Greer Community Ministries already in seed under Greenville County exact name; Spartanburg row renamed "(Spartanburg County residents)" — same org/phone, explicit Spartanburg service; coordinator may drop if cross-county duplicates unwanted.
+
+## Existing-row conflicts (for coordinator, not edited)
+- Spartanburg Rescue Mission existing phone 864-268-4357 (Miracle Hill central); current Miracle Hill/Housing pages give shelter 864.583.1628, intake 7am-2pm.
+- SC Works existing 110 Commerce Street; Housing page says 145 North Church Street (entrance on Commerce St), same phone.
+- Believers Fellowship existing zip blank; Housing page: 150 Marion Avenue, 29306, Tuesdays 9-11AM.
+- Project R.E.S.T. existing DV row correctly hidden; do not add the 236 Union St address that directories publish.
+
+## Gaps
+- No verified current WIC/health-department local phone; legal aid and transport thin (2 each combined); DV is Project R.E.S.T. + Children's Advocacy Center only; childcare is programs/voucher centers, no ABC voucher office row; Chesnee/Cowpens/Pacolet/Inman coverage beyond existing HOPE and Buck Creek is thin; no general single-adult shelter beyond existing Miracle Hill verified current.
