@@ -1350,3 +1350,38 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **Not verified, not added:** New Kent Head Start phone/operator; Liberty Baptist Lanexa's current pantry (2020/21 packet only); Matthew's Haven current status (Oct 2023 street sheet only); Pappy's Pantry contact details; Jordan River Primary Care; a New Kent-specific DSS Child Care Subsidy page; Thrive Head Start, weatherization or a New Kent pantry (not on its current site).
 - **Weaker-source flag:** Thrifts & Threads rests on a secondary listing, with hours phrased call to confirm.
 - **Conflicts logged (value used):** Purpose Medical Outreach — 9660 Tunstall Road, New Kent 23124 (its own site and VDH) vs 211's 9800 Tunstall Rd, Quinton. CVLAS — own current Get Help page, 115 S. 15th St Suite 400, Mon–Fri 9–4:30, over older 101 W. Broad guides. Providence UMC pantry — church description Tue 10am–12pm over an Oct 2023 street sheet's Mon/Thu. New Hope Pantry — Tue 4:00–5:30pm, $10/household suggested; conflicting Saturday hours from a secondary directory omitted. Henrico crisis — current official (804) 727-8484 over older 1-877-264-8484 / (804) 966-2496. VCU Emergency Center — VCU's own 1-800-762-6161 over a secondary local number.
+
+## Waynesboro (VA) deep pass (Dec 10, 2026) — 0 → 53 entries; what is still missing or flagged
+
+Count: 53 rows, all 16 categories. Category counts: food 8, other 7, medical 5, shelter 5, jobs 4, education 4, financial_help 3, childcare 3, mental_health 3, utility_help 2, addiction 2, home_health 2, clothing 2, domestic_violence 1, transport 1, legal_aid 1.
+
+File: seed_new/waynesboro-va-deep.json (county exactly "Waynesboro", VA, verified 2026-12-10). No existing Waynesboro rows in seed_resources.json; no duplicate (name,phone,county) vs seed or within file. DV row (New Directions, 540-886-6800) address "", hide_address 1. No SAMHSA in mental_health. Validated JSON/schema keys vs staunton file, categories/audiences vs config.py.
+
+Sources summary: VDSS local agency list; City of Waynesboro 211 brochure 2024 and CAPSAW board packet; VDH Central Shenandoah; 211 Virginia (WIC, CSB substance use, Ruth's WARM House, Salvation Army pantry/financial, Main Street UMC, Disciples Kitchen, VPAS, Head Start); Valley CSB own site; DMAS preferred OBAT list Mar 2026 (SaVida Waynesboro site); WARM, WRHA, SAW Habitat/Habitat.org, HERO, LIFEworks, Augusta Health own pages, SeniorNavigator/VirginiaNavigator (dental, EnergyShare, VPAS meals, VAIL), VA/DVS/DARS/DOE/CareerOneStop official, BRCC, Waynesboro schools/library, org own sites for thrift/youth/Embrace/Vector; Augusta County Pathways guide Apr 2026 for Arc.
+
+Gaps / not rowed:
+- No FQHC or general free medical clinic verified in Waynesboro: Augusta Regional Clinic medical clinic closed July 1, 2020 (per GAPS.md Augusta pass); Augusta Health Community Clinic rowed with explicit "not free / billed" note, dental clinic rowed separately.
+- SACRA explicitly does NOT serve Waynesboro (its site directs Waynesboro to HERO + Salvation Army) — correctly excluded.
+- United Way of Staunton, Augusta County & Waynesboro closed Sept 2024 (GAPS.md) — excluded despite stale brochure listings.
+- Church pantries only on Nov 2022 Waynesboro DSS list (Shiloh Baptist, First Presbyterian Waynesboro, Basic UMC supply closet, St John the Evangelist) not rowed without current 211/own-site confirmation; Main Street UMC rowed via current 211 (hours left off row — 2022 list said Mon-Thu 9:30-11, call to confirm).
+- ComfortCare Women's Health: Staunton site found but no explicit Waynesboro service-area statement in returned sources — dropped.
+- YMCA Waynesboro childcare, Valley Mission (Staunton shelter; access via Valley Homeless Connection, rowed), Amedisys/Shenandoah Valley Home Health, Daily Living Center, Renewing Homes, Valley Children's Advocacy Center, CASA: not verified to Waynesboro intake in this pass — follow-up leads.
+- HERO publishes no phone (online intake only); rowed with blank phone/address.
+- Clothing is thrift-only (Goodwill, Love INC) plus Embrace closets mentioned in its other row; no standalone free clothing closet verified.
+- Transport single row (BRITE); VPAS senior transportation phone 540-471-1695 appears only in 2024 brochure — not rowed separately.
+- No 429s encountered.
+
+Conflicts logged (value used):
+- WIC: 211 lists health dept (540) 569-4848 (row phone); VDH health-services page says call 540-332-7830 option 2 to schedule (in description/intake). Health dept old number 540-949-0137 still in brochures; current VDH 569-4848 used.
+- Career Works Fishersville: (540) 887-9895 used (brochure + newer CareerOneStop record, which erroneously shows ZIP 22802) vs (540) 332-7750 / ZIP 24401 in another CareerOneStop record; ZIP 24401 used.
+- Augusta Health retired 932- numbers (e.g. 540-932-4000, hospice 540-932-4909); current 332- numbers used. Hospital address appears as 78 Medical Center Circle (current site footer) vs Drive (clinic pages) — each row follows its source page.
+- Community Clinic phone: announcement page 833-242-4584 used vs provider page 540-332-5595.
+- CAPSAW: 540-292-0017 (city board packets) used vs 540-942-6757 in a secondary directory (that number is Office on Youth in the 211 brochure).
+- Arc of Augusta: 1025 Fairfax Ave Waynesboro (Apr 2026 Pathways guide + own site listing) used vs Arc of Virginia chapter list 14 Old Oaks Dr Ste 105 Fishersville (likely admin).
+- WARM cold shelter: org phone 540-324-8166 rowed; 211 cold-weather listing gives Valley Homeless Connection 540-213-7347 as intake (noted). Older guides show 1801 Monroe St / 540-254-7888.
+- Salvation Army Waynesboro (540) 943-7591 used vs stale (540) 943-9897.
+- Disciples Kitchen lunch end 12:00pm (211) vs 12:15pm (church pages); 211 used.
+- BRLS ZIP 22803 (mailing, org material) vs 22802 street in some listings.
+- ZIPs left blank where returned source did not show one (library, Boys & Girls Club, Love INC thrift, River City Bread Basket, HERO, DV).
+
+Existing-row edits: none made. Possible follow-up for parent: Staunton/Augusta rows already note most of these conflicts; Augusta-pass VPAS Cafe note is now resolved for Waynesboro (211 lists VPAS Cafe 540-942-1838 as distinct senior center row here). No edit required.
