@@ -2558,3 +2558,13 @@ edits, no commit/push, no Turso.
 - No verified year-round general homeless shelter in city; Warming Center Oct-Mar nights at/below 38F, Community Dream Center transitional, Anchor youth, HCV waitlist closed per source.
 - Conflicts: Christ Church closet schedule (hours blank), Community Storehouse thrift hours (primary Tue-Sat 10-4), Grace Network site, VA DVS address (blank). PATHS/some church meals rest on Feb 2025 VDH guide; live re-check.
 - Henry-only/out-of-city excluded; Habitat Martinsville & Henry unverified; no definitively closed org confirmed. No 429. Zero duplicate-key collisions; validation passed.
+
+
+## Amelia (VA) deep pass (Dec 10, 2026) — 0 → 48 entries; what is still missing or flagged
+
+**Count:** 48; all 16: food 10, childcare 5, other 5, medical 4, education 4, utility/mental_health/jobs 3 each, transport/clothing/shelter 2 each, financial/home_health/DV/addiction/legal 1 each. Exact sources in JSON.
+### Key facts
+- DSS; VDH Piedmont food sites (County Food Pantry, Journey, Union Branch), Healthy Food Boxes, WIC, PSR meals; STEPS housing crisis 1-855-955-5501, Head Start/workforce/EnergyShare; Madeline's House DV current STEPS 24/7 1-866-297-1564 hidden; Crossroads clinic/crisis/addiction; BABS; project:HOMES; VLAS.
+### Gaps / conflicts / excluded
+- No verified general shelter in Amelia (Journey Village motel renovation not verified open, excluded); no hospital; Centra Southside excluded (Amelia not named); home health only PSR homemaker (AT Home Care conflict); Giles LIHTC aggregator-only; Piedmont Habitat does not serve Amelia.
+- Conflicts: pantry days, Crossroads 214/215 Bush River, ITC address, library hours; call-first. Hope Thrift phoneless. No 429; zero collisions; validation passed.

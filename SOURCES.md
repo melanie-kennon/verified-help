@@ -1632,3 +1632,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Henry/Martinsville Social Services, Salvation Army Martinsville - Emergency Assistance, All Vets, United Way of Henry County and Martinsville.
 - **home_health:** Commonwealth Healthcare at Home - Martinsville, Commonwealth Hospice - Martinsville, Amedisys Home Health Care.
 - **other:** Southern Area Agency on Aging, Disability Rights and Resource Center, FOCUS on Youth/CASA, Martinsville-Henry County SPCA, Pregnancy Care Center of Martinsville and Henry County, Virginia Department of Veterans Services - Benefits Assistance.
+
+
+## Dec 10, 2026 Amelia (VA) deep pass (seed_new/amelia-va-deep.json, 48 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Amelia County Food Pantry at Church of Christ Apostolic Church, Union Branch Missionary Circle Food Pantry, Journey Community Center - Blessing Box and Weekend Meals, Feed More, Amelia County Health Department - WIC, Piedmont Health District - Healthy Food Boxes, Amelia, Piedmont Senior Resources - Home-Delivered Meals, Piedmont Senior Resources - Friendship Cafe, Amelia, Piedmont Senior Resources - Farm Market Fresh, Amelia County Public Schools - Free School and Summer Meals.
+- **clothing:** Amelia Thrift Store (Journey Community Center), Hope Thrift Store.
+- **shelter:** STEPS, Inc. - Housing Crisis and Emergency Shelter, Crossroads Community Services Board - Supported Residential Services.
+- **domestic_violence:** Madeline's House (STEPS, Inc.).
+- **mental_health:** Crossroads Community Services Board - Amelia Clinic, Crossroads Community Services Board - Emergency/Crisis Intervention, Crossroads Community Services Board - Outpatient Counseling, Amelia.
+- **addiction:** Crossroads Community Services Board - Substance Use Case Management, Amelia.
+- **medical:** Amelia County Health Department, Amelia Healthcare Center (Southern Dominion Health Systems), Amelia Rehabilitation and Health Care Center, Amelia Emergency Squad, Inc..
+- **utility_help:** Amelia County Department of Social Services - Heating and Cooling Assistance, project:HOMES - Weatherization Assistance Program, STEPS, Inc. - EnergyShare.
+- **childcare:** Amelia County Department of Social Services - Child Day Care, Journey Community Center - After School Programs, STEPS Head Start and Early Head Start, Amerikids Preschool, Little Hands of Hope Preschool.
+- **education:** James L. Hamner Public Library, Southside Virginia Community College - Adult Education, Virginia Cooperative Extension - Amelia County, Amelia County Public Schools - Pre-K and Enrollment.
+- **legal_aid:** Virginia Legal Aid Society - Farmville Office.
+- **transport:** Piedmont Senior Resources - Medical Transportation, Blackstone Area Bus System (BABS) - Amelia Express.
+- **jobs:** Virginia Career Works South Central Region, Virginia DARS Division of Rehabilitative Services - Farmville Office, STEPS, Inc. - Workforce Development.
+- **financial_help:** Amelia County Department of Social Services.
+- **home_health:** Piedmont Senior Resources - Homemaker Services.
+- **other:** Amelia County Department of Social Services - Adult and Child Protection, Infant & Toddler Connection of the Heartland, Amelia County Parks and Recreation, Amelia County Christmas Parents, Virginia Veteran and Family Support - Central Region.
