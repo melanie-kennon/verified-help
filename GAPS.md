@@ -3048,3 +3048,27 @@ Count: 45. Categories: medical 7, food 5, other 5, education 5, financial_help 3
 
 ## Rate limits
 - No 429s encountered in this pass.
+
+
+## Craig (VA) deep pass (Dec 10, 2026) — 0 → 42 entries; what is still missing or flagged
+
+# Craig County, VA — wave 19 notes (2026-12-10)
+Count: 42. Categories: food 5, medical 5, education 5, shelter 4, utility_help 3, childcare 3, other 3, financial_help 2, mental_health 2, domestic_violence 2, jobs 2, home_health 2, clothing 1, addiction 1, transport 1, legal_aid 1. All 15 categories covered.
+No existing Craig rows; no internal/existing (name,phone,county) collisions. DV rows address/zip blank, hide_address=1. No 429s.
+
+## Gaps
+- Very small rural county; most services are regional providers explicitly listing Craig (BRBH, TAP, LOA, legal aid, DARS, BRILC, Housing Connections, Central Intake).
+- No general homeless shelter, hospital, public transit, or thrift store verified in-county. Shelter via DHCD Central Intake (Craig listed) + Rescue Mission regional; hospital LewisGale Salem; transport only LOA seniors 60+; clothing only Craig Valley winter coats.
+- Addiction thin: BRBH crisis/detox only in verified public route.
+- Childcare: TAP described Craig County Child Care Center as only licensed provider (2023).
+
+## Conflicts / flags
+- Craig Valley Baptist pantry hours conflict (DOC directory Mon/Wed/Fri 9am-2pm vs directory 9am-12pm) — hours left blank.
+- Craig County Health Center: DOC directory stale (161 Main, 540-864-6320); current 211/CDC show 226 Market, (540) 864-6390 — used current. HRSA lists parent phone (304) 772-3064.
+- Central Intake address conflicts (1 South Jefferson vs 1510 Williamson) — address blank, phone from DHCD.
+- BRBH intake: official site Mon-Fri 8:00 AM-2:00 PM walk-in (other listings 8:30) — used official.
+- DSS emergency food based on Sept 2024 New Castle Record — flagged call to confirm.
+- Legal aid intake is Blue Ridge Legal Services (540) 344-2080; LASRV eligibility page confirms Craig and directs applicants there.
+- Goodwill "New Castle" listings in low-quality directories only, not on official Goodwill Valleys site — excluded as unverifiable.
+- West Lance / New Castle Manor senior apartments found in housing directories without verified management phone — not rowed.
+- Family Service of Roanoke Valley counseling not rowed: Craig explicit only for guardian program in sources found.

@@ -2094,3 +2094,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Valley Homeless Connection, Mountain Crest Apartments.
 - **transport:** VPAS Senior Transportation - Bath County.
 - **utility_help:** Bath County DSS - Energy Assistance, Total Action for Progress - Weatherization for Bath County, Salvation Army Covington - Dominion EnergyShare for Bath County.
+
+
+## Dec 10, 2026 Craig (VA) deep pass (seed_new/craig-va-deep.json, 42 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Blue Ridge Behavioral Healthcare - Crisis Stabilization and Detox.
+- **childcare:** Craig County DSS - Child Care Assistance, Craig County Child Care Center, Infant and Toddler Connection of the Roanoke Valley.
+- **clothing:** Craig Valley Baptist Church - Winter Coats.
+- **domestic_violence:** TAP Domestic Violence Services (Total Action for Progress), SARA Roanoke - Sexual Assault Response and Awareness.
+- **education:** Craig County Public Library, Virginia Cooperative Extension - Craig County Office, Craig County Public Schools, Roanoke Valley - Alleghany Adult Education (Region 5), Virginia Western Community College.
+- **financial_help:** Craig County Department of Social Services, TAP Housing Counseling Services.
+- **food:** Craig County DSS - Emergency Food Assistance, WIC - Craig County Health Department, Craig Valley Baptist Church - Food Pantry, Local Office on Aging - Meals on Wheels, Craig County, Feeding Southwest Virginia.
+- **home_health:** Good Samaritan Hospice, Amedisys Home Health Care - Roanoke.
+- **jobs:** Virginia DARS - Roanoke Rehabilitative Services Office, Virginia Career Works - Roanoke Center.
+- **legal_aid:** Blue Ridge Legal Services - Roanoke Office.
+- **medical:** Craig County Health Department, Craig County Health Center - Monroe Health Center, Craig County Dental Center - Monroe Health Center, LewisGale Medical Center, Salem VA Medical Center.
+- **mental_health:** Blue Ridge Behavioral Healthcare, Blue Ridge Behavioral Healthcare - 24-Hour Crisis Services.
+- **other:** Local Office on Aging (LOA) - Craig County, Blue Ridge Independent Living Center, Virginia Department of Veterans Services - Salem VA Medical Center/Roanoke Office.
+- **shelter:** Blue Ridge Behavioral Healthcare - Permanent Supportive Housing, Housing Connections - New River Community Action, City of Roanoke Central Intake - One Door, Rescue Mission of Roanoke.
+- **transport:** Local Office on Aging - Vital Transportation, Craig County.
+- **utility_help:** Craig County DSS - Energy Assistance Program, TAP Weatherization Assistance Program, Craig-Botetourt Electric Cooperative - Serious Medical Condition Program.
