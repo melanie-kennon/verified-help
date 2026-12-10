@@ -83,6 +83,13 @@ check("preview shows both real plan buttons and QR codes",
       and b"Subscribe as an organization" in r.data
       and b"Organization QR code" in r.data
       and b"qr-subscribe-organization.png" in r.data)
+check("preview shows veterans, rental, and power bill counts",
+      b"Veterans Services:" in r.data
+      and b"Rental Assistance:" in r.data
+      and b"Power Bill Help:" in r.data
+      and b"types of help" in r.data)
+check("preview sample cards show help offered",
+      b"Help offered:" in r.data)
 check("preview links to the subscribe page", b'href="/subscribe"' in r.data)
 check("preview links to the access-request page",
       b'href="/signup"' in r.data)

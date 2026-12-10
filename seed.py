@@ -25,6 +25,7 @@ import json
 import os
 
 import db as dbmod
+import help_types as htmod
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SEED_PATH = os.path.join(BASE_DIR, "seed_resources.json")
@@ -36,7 +37,7 @@ RESOURCE_FIELDS = [
     "last_checked", "status", "source", "is_national", "hide_address",
     "eligibility", "what_to_bring", "intake_how", "intake_hours",
     "cost", "waitlist", "languages", "accessibility", "audience",
-    "service_zips",
+    "service_zips", "help_types",
 ]
 
 
@@ -58,13 +59,13 @@ def _ensure_schema(db):
         " eligibility TEXT, what_to_bring TEXT, intake_how TEXT,"
         " intake_hours TEXT, cost TEXT, waitlist TEXT, languages TEXT,"
         " accessibility TEXT, consecutive_failures INTEGER DEFAULT 0,"
-        " audience TEXT, service_zips TEXT)")
+        " audience TEXT, service_zips TEXT, help_types TEXT)")
     existing = {row[1] for row in db.execute(
         "PRAGMA table_info(resources)").fetchall()}
     for column in ("eligibility", "what_to_bring", "intake_how",
                    "intake_hours", "cost", "waitlist", "languages",
                    "accessibility", "consecutive_failures", "audience",
-                   "service_zips"):
+                   "service_zips", "help_types"):
         if column not in existing:
             if column == "consecutive_failures":
                 db.execute("ALTER TABLE resources ADD COLUMN %s"
@@ -121,6 +122,14 @@ def load_seed(db=None, seed_path=None):
                     value = "verified"
                 if field in ("is_national", "hide_address"):
                     value = int(value or 0)
+                if field == "help_types":
+                    # A wave may supply verified help_types codes;
+                    # only real codes are kept. When it does not,
+                    # types derive from the listing's own verified
+                    # category, audience, name, and description.
+                    codes = (htmod.valid_help_types(value)
+                             or htmod.derive_help_types(entry))
+                    value = ",".join(codes)
                 values.append(value)
             db.execute(
                 "INSERT INTO resources (" + ", ".join(RESOURCE_FIELDS) + ")"

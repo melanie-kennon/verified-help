@@ -43,6 +43,103 @@ AUDIENCES = {
     "home_health_patients": "Home Health Patients",
 }
 
+# Every kind of help a resource can offer, in plain language.
+# This is a SECOND, finer-grained tag list on top of CATEGORIES:
+# a resource keeps exactly one broad primary category (that
+# contract above is unchanged — do not rename or replace it), and
+# it can also carry as many of these help types as it really
+# offers. One Salvation Army office can be food, clothing, rental
+# assistance and power bill help at the same time, and someone
+# filtering for any one of those should find it. Stored in the
+# database as a comma-separated list of these codes, in the
+# `help_types` field, in the order they appear here.
+#
+# Contract for future research waves:
+# - Check EVERY help type below for the county/area being
+#   researched, not just the broad categories. Melanie wants
+#   veterans services, rental assistance, power bill help and
+#   anything else a person can get help for to be listed and
+#   findable; a type nobody looked for is a gap, not a finding.
+#   When a type truly has no verified provider in an area, record
+#   that gap the usual way instead of inventing a listing.
+# - A seed row MAY supply `help_types` as a list of these codes
+#   (or a comma-separated string of them). Supplied codes win over
+#   the automatic classifier in help_types.py, so use them when
+#   the source says something the description alone would not make
+#   clear — and list every type the place really offers, not only
+#   the primary one.
+# - Nothing unverified: only tag a help type the organization's
+#   own published information (or a source of the same standing
+#   the rest of the row relies on) actually supports. Never tag a
+#   type because a similar organization elsewhere offers it, and
+#   never tag a referral line with every topic it can refer to.
+# - "other_help" is for real, verified help that fits nothing else
+#   here. It is not a catch-all to add alongside real types.
+# - These codes are stored in the database, so do not rename them;
+#   adding a genuinely new kind of help is fine, with a classifier
+#   rule in help_types.py to match.
+HELP_TYPES = {
+    "food_pantry_groceries": "Food Pantry / Groceries",
+    "hot_meals": "Hot Meals",
+    "food_benefits": "SNAP / WIC / Food Benefits",
+    "clothing": "Clothing",
+    "emergency_shelter": "Emergency Shelter",
+    "transitional_housing": "Transitional Housing",
+    "permanent_affordable_housing": "Permanent / Affordable Housing",
+    "rental_assistance": "Rental Assistance",
+    "mortgage_assistance": "Mortgage Assistance",
+    "eviction_prevention": "Eviction Prevention",
+    "power_bill_help": "Power Bill Help",
+    "gas_heating_cooling_help": "Gas / Heating / Cooling Help",
+    "water_sewer_bill_help": "Water / Sewer Bill Help",
+    "phone_internet_help": "Phone / Internet Help",
+    "emergency_financial_help": "Emergency Financial Help",
+    "public_benefits": "Public Benefits",
+    "veterans_services": "Veterans Services",
+    "seniors_aging_services": "Seniors / Aging Services",
+    "disability_services": "Disability Services",
+    "medical_care": "Medical Care",
+    "dental_care": "Dental Care",
+    "vision_care": "Vision Care",
+    "pharmacy_prescription_help": "Pharmacy / Prescription Help",
+    "pregnancy_maternal": "Pregnancy / Maternal Care",
+    "home_health": "Home Health",
+    "hospice": "Hospice",
+    "mental_health": "Mental Health",
+    "crisis_suicide_help": "Crisis / Suicide Help",
+    "addiction_treatment": "Addiction Treatment",
+    "detox": "Detox",
+    "recovery_housing_support": "Recovery Housing / Support",
+    "domestic_violence": "Domestic Violence",
+    "sexual_assault": "Sexual Assault",
+    "human_trafficking": "Human Trafficking",
+    "legal_aid": "Legal Aid",
+    "childcare": "Childcare",
+    "diapers_baby_supplies": "Diapers / Baby Supplies",
+    "education_ged": "Education / GED",
+    "job_training": "Job Training",
+    "employment": "Employment / Jobs",
+    "transportation": "Transportation",
+    "furniture_household_goods": "Furniture / Household Goods",
+    "hygiene_showers_laundry": "Hygiene / Showers / Laundry",
+    "home_repair_weatherization": "Home Repair / Weatherization",
+    "car_repair": "Car Repair",
+    "id_documents": "ID / Documents",
+    "tax_help": "Tax Help",
+    "reentry": "Reentry After Jail or Prison",
+    "immigrant_refugee_services": "Immigrant / Refugee Services",
+    "youth_services": "Youth Services",
+    "family_support_case_management":
+        "Family Support / Case Management",
+    "disaster_relief": "Disaster Relief",
+    "holiday_school_supplies": "Holiday / School Supplies",
+    "pet_help": "Pet Help",
+    "burial_funeral_help": "Burial / Funeral Help",
+    "support_groups": "Support Groups",
+    "information_referral": "Information / Referral",
+    "other_help": "Other Help",
+}
+
 # US state names, for the browse-by-state pages.
 STATES = {
     "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",

@@ -46,6 +46,7 @@ import datetime
 import hmac
 import os
 import re
+import threading
 from functools import wraps
 
 from flask import (
@@ -56,6 +57,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 
 import config
 import db as dbmod
+import help_types as htmod
 import seed as seedmod
 
 app = Flask(__name__)
@@ -75,6 +77,7 @@ DEMO_ADMIN_PASSWORD = "admin123"
 CATEGORIES = config.CATEGORIES
 STATES = config.STATES
 AUDIENCES = config.AUDIENCES
+HELP_TYPES = config.HELP_TYPES
 
 
 def demo_logins_enabled():
@@ -201,7 +204,8 @@ def init_db():
             consecutive_failures INTEGER DEFAULT 0,
             last_failure_date TEXT,
             audience TEXT,
-            service_zips TEXT
+            service_zips TEXT,
+            help_types TEXT
         );
         CREATE TABLE IF NOT EXISTS reports (
             id INTEGER PRIMARY KEY,
@@ -275,7 +279,7 @@ def init_db():
     for column in ("eligibility", "what_to_bring", "intake_how",
                    "intake_hours", "cost", "waitlist", "languages",
                    "accessibility", "consecutive_failures", "audience",
-                   "service_zips"):
+                   "service_zips", "help_types"):
         if column not in existing:
             if column == "consecutive_failures":
                 db.execute("ALTER TABLE resources ADD COLUMN %s"
@@ -305,6 +309,47 @@ def init_db():
     if count == 0:
         added, _skipped = seedmod.load_seed(db)
         print("seeded %d resources" % added)
+    # Help types for listings that predate the column. Reading a
+    # listing derives its types when the column is blank (see
+    # help_types.help_type_list), so the site is correct the
+    # moment this deploys; the backfill just makes the tags
+    # durable. Local SQLite is fast enough to fill in right here.
+    # Turso is over the network, so its backfill runs in a
+    # background thread in committed batches — a web request
+    # never waits on it, and re-running it changes nothing.
+    if dbmod.using_turso():
+        _start_help_type_backfill()
+    else:
+        htmod.backfill_help_types(db)
+
+
+_help_type_backfill_started = False
+
+
+def _start_help_type_backfill():
+    """Fill blank help_types on Turso in the background, once per
+    process. Batched and idempotent; failures only print, because
+    blank rows still read correctly by deriving their types."""
+    global _help_type_backfill_started
+    if _help_type_backfill_started:
+        return
+    _help_type_backfill_started = True
+
+    def run():
+        try:
+            conn = dbmod.connect(DB_PATH)
+            try:
+                n = htmod.backfill_help_types(conn)
+                if n:
+                    print("help types backfilled for %d listings" % n)
+            finally:
+                conn.close()
+        except Exception as exc:  # noqa: BLE001 - keep serving
+            print("warning: help type backfill did not finish: %s"
+                  % (exc,))
+
+    threading.Thread(target=run, daemon=True,
+                     name="help-type-backfill").start()
 
 
 # ---------------------------------------------------------------------------
@@ -321,6 +366,8 @@ def inject_helpers():
         "has_intake_contact": has_intake_contact,
         "audience_names": audience_names,
         "audiences": AUDIENCES,
+        "help_types": HELP_TYPES,
+        "help_type_names": help_type_names,
         "tel_link": tel_link,
         "is_pro": pro is not None,
         "pro_can_use": pro_can_use_directory(pro),
@@ -361,6 +408,30 @@ def audience_list(resource):
 def audience_names(resource):
     """Display names for who a resource serves."""
     return [AUDIENCES.get(code, code) for code in audience_list(resource)]
+
+
+def help_type_names(resource):
+    """Display names for every type of help a listing offers.
+
+    A listing can offer many kinds of help at once — a community
+    action agency might do rent, power bills, and food together.
+    Stored tags win; a blank column derives from the listing's
+    own verified words, so older listings work before backfill.
+    """
+    return [HELP_TYPES[code] for code in htmod.help_type_list(resource)
+            if code in HELP_TYPES]
+
+
+def requested_help_type():
+    """The ?help_type= filter, only when it is a real type."""
+    code = (request.args.get("help_type") or "").strip()
+    return code if code in HELP_TYPES else ""
+
+
+def filter_by_help_type(rows, code):
+    if not code:
+        return rows
+    return [r for r in rows if code in htmod.help_type_list(r)]
 
 
 def place_label(resource):
@@ -427,7 +498,7 @@ def service_zips_list(resource):
     return [z for z in re.split(r"[\s,]+", str(raw).strip()) if z]
 
 
-def text_score(resource, tokens, phrase):
+def text_score(resource, tokens, phrase, help_codes=()):
     """How well a listing matches the search words.
 
     Category match counts most (the word "food" should find food
@@ -456,6 +527,12 @@ def text_score(resource, tokens, phrase):
             score += 1
     if phrase and len(phrase) > 3 and (phrase in name or phrase in desc):
         score += 5
+    # Plain words for a type of help count most of all: "power
+    # bill", "lights", "rent", or "veterans" should find every
+    # listing tagged for that help, whatever words it uses.
+    if help_codes:
+        score += 6 * len(set(help_codes)
+                         & set(htmod.help_type_list(resource)))
     return score
 
 
@@ -671,6 +748,14 @@ def preview():
             + public_where() + " GROUP BY category").fetchall():
         if row["category"] in category_counts:
             category_counts[row["category"]] = row["n"]
+    help_type_counts = {code: 0 for code in HELP_TYPES}
+    for row in db.execute(
+            "SELECT name, category, description, audience,"
+            " eligibility, help_types FROM resources WHERE "
+            + public_where()).fetchall():
+        for code in htmod.help_type_list(row):
+            if code in help_type_counts:
+                help_type_counts[code] += 1
     samples = []
     for name, county in PREVIEW_SAMPLE:
         row = db.execute(
@@ -682,6 +767,7 @@ def preview():
     return render_template(
         "preview.html", total=total, state_rows=state_rows,
         county_count=county_count, category_counts=category_counts,
+        help_type_counts=help_type_counts,
         samples=samples, **subscription_context())
 
 
@@ -713,6 +799,7 @@ def search():
     zip_code = (request.args.get("zip") or "").strip()
     category = (request.args.get("category") or "").strip()
     audience = (request.args.get("audience") or "").strip()
+    help_type = requested_help_type()
     where = [public_where()]
     params = []
     if state:
@@ -745,14 +832,16 @@ def search():
                 or "everyone" in audience_list(r)]
     else:
         audience = ""
+    rows = filter_by_help_type(rows, help_type)
     # Natural-language words: match word by word, best first.
     tokens = query_tokens(q)
+    help_codes = htmod.search_help_types(q)
     scores = {}
-    if tokens:
+    if tokens or help_codes:
         phrase = " ".join(q.lower().split())
         kept = []
         for r in rows:
-            s = text_score(r, tokens, phrase)
+            s = text_score(r, tokens, phrase, help_codes)
             if s > 0:
                 scores[r["id"]] = s
                 kept.append(r)
@@ -772,7 +861,7 @@ def search():
             item[0], -scores.get(item[1]["id"], 0),
             (item[1]["name"] or "").lower()))
         rows = [r for _tier, r in tiered]
-    elif tokens:
+    elif tokens or help_codes:
         rows = sorted(rows, key=lambda r: (
             -scores.get(r["id"], 0), 0 if r["is_national"] else 1,
             r["state"] or "", r["county"] or "", r["city"] or "",
@@ -780,7 +869,8 @@ def search():
     return render_template(
         "search.html", results=rows, q=q, state=state, county=county,
         city=city, zip_code=zip_code, category=category,
-        audience=audience, tier_labels=tier_labels)
+        audience=audience, help_type=help_type,
+        tier_labels=tier_labels)
 
 
 @app.route("/zip")
@@ -806,6 +896,8 @@ def browse_zip_code(zip_code):
         "SELECT * FROM resources WHERE " + public_where()
         + " ORDER BY state, county, city, name").fetchall()
     places = resolve_zip_places(db, zip_code)
+    help_type = requested_help_type()
+    rows = filter_by_help_type(rows, help_type)
     tier_labels = {}
     groups = {0: [], 1: [], 2: []}
     for r in rows:
@@ -822,7 +914,7 @@ def browse_zip_code(zip_code):
     return render_template(
         "zip.html", zip_code=zip_code, serves=groups[0],
         area=groups[1], national=groups[2], tier_labels=tier_labels,
-        middle_label=middle_label,
+        middle_label=middle_label, help_type=help_type,
         total=sum(len(v) for v in groups.values()))
 
 
@@ -853,9 +945,11 @@ def browse_state(state):
         "SELECT * FROM resources WHERE (state = ? OR is_national = 1)"
         " AND " + public_where() + " ORDER BY is_national DESC, county,"
         " city, name", (state,)).fetchall()
+    help_type = requested_help_type()
+    resources = filter_by_help_type(resources, help_type)
     return render_template(
         "browse_state.html", state=state, counties=counties,
-        resources=resources)
+        resources=resources, help_type=help_type)
 
 
 @app.route("/browse/<state>/<county>")
@@ -877,9 +971,11 @@ def browse_county(state, county):
         " AND " + public_where()
         + " ORDER BY is_national DESC, city, name",
         (state, county)).fetchall()
+    help_type = requested_help_type()
+    resources = filter_by_help_type(resources, help_type)
     return render_template(
         "browse_county.html", state=state, county=county, cities=cities,
-        resources=resources)
+        resources=resources, help_type=help_type)
 
 
 @app.route("/browse/<state>/<county>/<city>")
@@ -895,9 +991,11 @@ def browse_city(state, county, city):
         " OR is_national = 1) AND " + public_where()
         + " ORDER BY is_national DESC, name",
         (state, county, city)).fetchall()
+    help_type = requested_help_type()
+    resources = filter_by_help_type(resources, help_type)
     return render_template(
         "browse_city.html", state=state, county=county, city=city,
-        resources=resources)
+        resources=resources, help_type=help_type)
 
 
 @app.route("/resource/<int:resource_id>")

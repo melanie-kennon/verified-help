@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Help for ZIP {{ zip_code }}</h1>
 <p>Every listing that serves this ZIP code, in order: first the listings that serve this ZIP itself, then the rest of the county, then help lines that work anywhere. A listing only claims a ZIP when its own published source states it.</p>
+{% include "_help_type_filter.html" %}
 {% if total %}
   <p>{{ total }} {{ 'listing' if total == 1 else 'listings' }}.</p>
   {% if serves %}
