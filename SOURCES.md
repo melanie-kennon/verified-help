@@ -435,3 +435,10 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Food:** MANNA FoodBank partner sources, OurJourney Mitchell County guide (Dec 2025), MY Community Resources (Shepherd's Staff, Neighbors Feeding Neighbors, Ave Maria, Bakersville Baptist, Buladean, Centro Latino, Cry of a Child).
 - **Health:** Blue Ridge Regional Hospital, Toe River Health District (Mitchell County Health Department), Mountain Community Health Partnership (HRSA listings — Bakersville, Spruce Pine, dental), RHA (SAMHSA), Hospice & Home Care of the Blue Ridge and CarePartners (Medicare Care Compare).
 - **Orgs / state:** Mitchell-Yancey Habitat for Humanity (own site), Spruce Pine Housing Authority, WAMY Community Action (Spruce Pine), Mayland Community College, NCWorks Mitchell, Mitchell County Transportation Authority, Blue Ridge Partnership for Children, AMY / Toe River Valley Regional Library, Legal Aid of North Carolina.
+
+## Dec 10, 2026 wave-4 follow-up pass (seed_new/iredell-followup.json, granville-followup.json, graham-followup.json, halifax-followup.json — 7 rows)
+
+- **Iredell:** Interim HealthCare's own Mooresville location page; NC Drug Education School list (ncdes.org, Feb 2026) for the Insight Human Services Statesville listing.
+- **Granville:** NC DHSR "Home Care All" licensed list (as of 06/2026) for Helping Hands Alternative of Oxford; First Baptist Creedmoor's own site (closure notice); Upon This Rock Ministry's own site + NC State Extension Granville food list; Vance County resources guide + GrantWatch 990 profile (Life Line Outreach); Town of Butner council minutes (Mother Love Inc).
+- **Graham:** NC DHHS DAAS Area Agency on Aging page + AAA staff roster (Southwestern Commission, Region A); Duke Energy's own assistance page (Share the Light Fund); Cherokee One Feather (2013) and a 2017 NC DOA report (Hope for Families corroboration).
+- **Halifax:** Monarch's own mobile-clinic page (monarchnc.org); Hannah's Place's own Hannah's Closet page + linked store listing + Daily Herald (Dec 9, 2026).
