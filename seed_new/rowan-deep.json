@@ -1136,7 +1136,7 @@
  {
   "name": "Adoration Home Health (Salisbury)",
   "category": "home_health",
-  "audience": "home_health_patients,seniors",
+  "audience": "seniors,adults,disabled",
   "description": "A Medicare-certified home health agency with an office in Salisbury serving Rowan County: skilled nursing, physical therapy, occupational therapy, speech therapy, medical social work and home health aides. Rated 4.5 of 5 quality stars in Medicare data.",
   "phone": "704-639-1060",
   "website": "",

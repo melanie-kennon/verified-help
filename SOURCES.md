@@ -222,3 +222,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 
 - **Orgs' own sites / directories:** Friend to Friend (friendtofriend.me — 24/7 crisis line 910-947-3333, Serenity House) and the Village of Pinehurst crisis page; Family Promise of Moore County's resource directory (Team Workz, Trillium as Moore's LME/MCO); Meals on Wheels of the Sandhills; Interfaith Food Pantry Aberdeen, West End UMC, Vass Community Food Pantry, Robbins Area Christian Ministries; Bethany House and Bethesda Inc. recovery residences.
 - **County/state/federal:** Moore County Department of Aging program pages (nutrition/transport line 910-947-4185), Sandhills Community Action, Medicare/CMS Care Compare service-area data for Moore ZIPs (Liberty Home Care Southern Pines, Well Care of the Southern Triangle, BAYADA Laurinburg).
+
+## Dec 10, 2026 Rowan County deep pass (seed_new/rowan-deep.json, 44 rows)
+
+- **County backbone:** Rowan County's own food pantry list (Oct 2025) and the 2025 Community Needs Assessment Appendix H (Gethsemane Food Outreach with its published document list, Grateful Heart, Rufty-Holmes Senior Center and Lunch Clubs, county clinic listings); Rowan Helping Ministries' published food-program line (704-637-6838 Ext 116).
+- **Orgs' own sites / directories:** Family Crisis Council of Rowan (24/7 crisis line 704-636-4718, via domesticshelters.org — English/Spanish, wheelchair accessible), Daymark Recovery Services (daymarkrecovery.org — Rowan Center 704-633-3616 and the 24/7 BHUC 704-210-1005), Vaya Partners (vayapartners.org county list — Rowan moved to Vaya Partners in the Oct 1, 2026 merger), NCWorks (Rowan center's temporary relocation to 205 Guffy St), Medicare Care Compare (home-health agencies serving Rowan ZIPs).
+- **Small layer:** Big Elm, Rockwell Church of God, Rock Grove UMC, Stallings Memorial, Main Street Marketplace (China Grove), Joseph's Closet, Meals on Wheels of Rowan.
