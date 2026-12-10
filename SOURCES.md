@@ -3005,3 +3005,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Georgetown Housing Authority, Habitat for Humanity Georgetown County, Eastern Carolina Housing Organization - Georgetown County, Friendship Place - Georgetown LIVES.
 - **transport:** Coast RTA - Georgetown County, Coast RTA Paratransit - Georgetown County.
 - **utility_help:** Waccamaw Economic Opportunity Council - Georgetown LIHEAP, Waccamaw Economic Opportunity Council - Weatherization, Helping Hands of Georgetown County, St. Cyprian Outreach Center.
+
+## Dec 10, 2026 Darlington (SC) deep pass (seed_new/darlington-sc-deep.json, 52 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Starting Point of Darlington.
+- **childcare:** Darlington County First Steps, Boys & Girls Clubs of the Pee Dee Area - Hartsville Club, Darlington County Community Action Agency - Head Start.
+- **clothing:** Darlington County Habitat ReStore - Hartsville, Darlington County Habitat ReStore - Darlington.
+- **domestic_violence:** Pee Dee Coalition Against Domestic & Sexual Assault - Darlington County.
+- **education:** Darlington County Library - Darlington, Hartsville Memorial Library, Lamar Library, Society Hill Library, Darlington-Lee Adult Education - Darlington, Darlington-Lee Adult Education - Hartsville, Florence-Darlington Technical College - Hartsville Campus.
+- **financial_help:** Darlington County Community Action Agency - CSBG, United Way of Greater Hartsville, Darlington County DSS - Hartsville, Darlington County DSS - Darlington, Darlington County DSS - Lamar.
+- **food:** The Lord Cares, Hartsville Interfaith Ministries, Hartsville Soup Kitchen, All For Christ Ministries, Darlington County Council on Aging.
+- **home_health:** Amedisys Home Health Care - Hartsville.
+- **jobs:** SC Vocational Rehabilitation - Hartsville.
+- **legal_aid:** South Carolina Legal Services - Darlington County, Darlington County Public Defender.
+- **medical:** Darlington Health Department, Hartsville Health Department, CareSouth Carolina - Hartsville, CareSouth Carolina Rosa Lee Gerald Center - Society Hill, Genesis Healthcare Pee Dee Health Care, Genesis Lamar Family Care, Mercy Medical Free Clinics - Darlington, Mercy Medical Free Clinics - Hartsville, Carolina Pines Regional Medical Center.
+- **mental_health:** Genesis Healthcare Darlington Behavioral Health, Pee Dee Mental Health Center - Hartsville Clinic.
+- **other:** Durant Children's Center - Hartsville, Pee Dee/Vantage Point Area Agency on Aging, Darlington County Disabilities and Special Needs Board, Man 2 Man Fatherhood Initiative - Darlington County, Darlington County Veterans Affairs.
+- **shelter:** Trent Hill Center for Children & Families, Housing Authority of Darlington, Housing Authority of Hartsville, Darlington County Habitat for Humanity, Eastern Carolina Housing Organization (ECHO) - Darlington County.
+- **transport:** Pee Dee Regional Transportation Authority - Darlington County.
+- **utility_help:** Darlington County Community Action Agency - LIHEAP, Weatherization Assistance - Darlington County.

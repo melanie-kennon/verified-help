@@ -4376,3 +4376,42 @@ Validation: JSON parses; 60 rows (target 50-65); exact 30 keys matching dorchest
 
 No shared files modified, nothing committed.
 
+
+
+## Darlington (SC) deep pass (Dec 10, 2026) — 3 → 55 entries; what is still missing or flagged
+
+# Verified Aid Wave 22 — Darlington County, SC
+
+- New rows: 52. Existing rows: 3 (Rubicon Family Counseling Services, SC Works Hartsville (Darlington), McLeod Home Health). Total: 55, within the 50-65 target.
+- Output: seed_new/darlington-sc-deep.json only, plus these notes. No shared files modified, no commit.
+- Verification date for all new rows: 2026-12-10.
+
+## Category counts (new rows)
+addiction 1, childcare 3, clothing 2, domestic_violence 1, education 7, financial_help 5, food 5, home_health 1, jobs 1, legal_aid 2, medical 9, mental_health 2, other 5, shelter 5, transport 1, utility_help 2. All 16 categories represented in the new file; existing rows add addiction, jobs and home_health depth.
+
+## Geographic coverage
+Hartsville 27, Darlington 13, Lamar 4, Society Hill 2, Florence-based regional services 3 (Man 2 Man, SC Legal Services, PDRTA — all named for Darlington County and genuinely serving it), Cheraw-based weatherization 1, and 2 rows with no street address (hidden DV row; ECHO coordinated entry). PDRTA routes include DART, Hartsville, Florence-Darlington Commuter and Society Hill Commuter. DCCAA satellites in Darlington, Lamar and Society Hill are noted in the LIHEAP row. No separate verified Dovesville storefront resource was established.
+
+## Key sources
+SC Office of Economic Opportunity (LIHEAP/CSBG/weatherization), SC DSS county and domestic-violence pages, SC Department of Public Health, SC BHDD, HUD PHA contact report, SAMHSA, GetCareSC, SC State Library, SC Career Readiness directory, SC Commission on Indigent Defense, SC Department of Veterans' Affairs, Habitat for Humanity International, and official organization pages (DCCAA, Mercy Medical, Genesis Healthcare, Trent Hill, Pee Dee Coalition, ECHO, PDRTA, Amedisys, FDTC). Hartsville Interfaith Ministries contact details are from its IRS Form 990-EZ; its current food-bank activity was corroborated in December 2026 reporting.
+
+## Decisions and caveats
+- DV row is Pee Dee Coalition, county-specific, hide_address=1, with blank address, city and ZIP and the crisis line only.
+- Home-health audience is seniors,adults,disabled, never everyone.
+- Mercy Medical: the former Free Medical Clinic of Darlington County merged into Mercy Medical Free Clinics. Darlington and Hartsville sites and hours are on the official services page; the current Darlington/Hartsville phone is used for both.
+- Adult education phone is the SC Career Readiness directory number for both sites.
+- Veterans Affairs phone is the SC Department of Veterans' Affairs listed number, preferred over a conflicting news-article number.
+- Trent Hill is youth residential care by referral, explicitly not described as a walk-in shelter.
+- ECHO is the coordinated-entry/housing access point; no Darlington office address was established, so none was invented.
+
+## Gaps and exclusions
+- No verified general walk-in homeless shelter inside Darlington County was established. Christ City of Refuge operates structured transitional housing in Hartsville, but no real public phone could be verified, so it was excluded rather than inventing a number.
+- Harvest Hope Food Bank Pee Dee serves Darlington County through partners, but its Florence location states it does not currently have an emergency food pantry, so it was not listed as direct food help. Named local partners Life Cathedral Food Bank and Cherry Grove Missionary Baptist Church were excluded for lack of verified contact details.
+- Carolina's Kids is active (weekend food bags, Kids Closets) but no reliable public phone was found; excluded.
+- New Vision CDC, Child & Family Resource Center, YMCA after-school care, Community Home Care, Elite Home Care, Pee Dee Healthy Start and Palmetto Goodwill stores were left out where current services or phones rested only on weak, dated or conflicting listings.
+- McLeod Darlington campus was left out because current official hospital listings make its present role unclear (not listed among McLeod's seven hospitals); Carolina Pines, FQHCs, health departments and free clinics cover medical care without risk of misleading users.
+- Regional Florence shelters other than ECHO coordinated entry were not added, to avoid padding and overstating Darlington-specific service.
+
+## Validation
+JSON parses; 52 rows; every row has exactly the same 30 keys in the same order as seed_new/dorchester-sc-deep.json; categories all within the allowed 16 with none missing; county=Darlington, state=SC, status=verified, is_national=0; all dates 2026-12-10; every row has a formatted real phone and a source URL, and the phone appears in intake_process; DV row hidden with blank address/city/ZIP; no internal duplicate keys and no key collisions (name+phone+county, ignoring state) against seed_resources.json or any other seed_new file; no overlap with the 3 existing Darlington rows.
+
