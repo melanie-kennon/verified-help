@@ -5255,3 +5255,117 @@ Unverifiable leads (NOT rows):
 
 ## Validation
 Programmatic: rows 56, errors [], seed_dups set(). Checked exact 31 keys vs williamsburg example, category/audience/help-type codes from config.py, phone regex, phone in intake_process, dates/status/state/county/is_national, DV/sexual-assault hide_address=1 with blank address/city/ZIP, internal and seed duplicates, source "Name - URL", other_help alone (unused).
+
+# Hampton County, SC - Wave 24 notes
+
+Final count: **55 new rows** in `seed_new/hampton-sc-deep.json` (0 existing Hampton County, SC rows in seed_resources.json). Researched 2026-12-10. No commit; main seed/README/GAPS/SOURCES untouched.
+
+## Towns
+- In-county places with seeded phone-bearing services: Hampton, Varnville, Estill, Yemassee, Early Branch.
+- Regional/phone rows: Walterboro, Barnwell, Ridgeland, Beaufort, Bluffton, North Charleston, plus statewide/phone-only lines (SC 211, SC Mobile Crisis, SC Legal Services, Lowcountry Legal Volunteers, Low Country Coalition, Boys & Girls Clubs of the Lowcountry, Palmetto Electric Operation Round Up).
+- No-service towns (no verified phone-bearing helping place found): Brunson, Furman, Gifford, Luray.
+- Scotia: Hopewell CME Church pantry found but no published phone, so excluded under the phone rule (see GAPS).
+
+## GAPS
+- No verified general emergency shelter physically in Hampton County. Nearest seeded: Safe Haven Shelter, Walterboro (women/children/families only, up to 60 days; Lowcountry Community Action Agency serves Hampton) plus Low Country Coalition coordinated entry (HUD lists Hampton among counties served, 843-737-8357). No single-adult-male shelter verified.
+- Hampton County Health Department temporarily closed (see Closures) - no seeded local WIC/public-health clinic row; pregnancy_maternal is a gap.
+- Help types with no verified row: transitional_housing, eviction_prevention (legal aid seeded, but no source-supported eviction-specific program tagged), water_sewer_bill_help, phone_internet_help, vision_care, pregnancy_maternal, detox, recovery_housing_support, human_trafficking, diapers_baby_supplies, hygiene_showers_laundry, car_repair, id_documents, tax_help, immigrant_refugee_services, holiday_school_supplies, burial_funeral_help, support_groups. other_help not used.
+- SSVF-specific Hampton provider not firmly verified (names seen without enough service-area/program support); veterans covered by county Veterans Affairs and Beaufort VA Clinic.
+- Clothing thin: Cancer Thrift Store Hampton only; inventory varies, call first.
+- Dental thin: Estill Medical Center dental listed; current availability = call to ask.
+- Real pantries excluded solely for lack of a published phone: Community of One, 1120 5th St, Estill; First Estill Baptist Church, 416 Lawton Ave, Estill; Hopewell CME Church, 3200 Daley Rd, Scotia, SC 29939; Miracles Are Happening Now, 234 Pepper St, Varnville; Mt. Sinai Baptist, 455 Mt. Sinai Rd, Varnville. Greater Cherry Grove Church and St. Jude Apostolic Faith Church appeared without enough phone detail.
+- HELP of Beaufort not seeded: Hampton eligibility not firmly established. United Way of the Lowcountry serves Beaufort and Jasper, not Hampton - excluded. Yemassee Heights / Beaufort Housing Authority excluded: not established whether the site is in the Hampton County part of Yemassee.
+
+## 58-help-type checklist
+Explicit: veterans_services FOUND (Hampton County Veterans Affairs 803-914-2085; Beaufort VA Clinic 843-577-5011); rental_assistance FOUND (Salvation Army of the Lowcountry 843-524-3727; BJHCHS HOPWA 843-987-7400, HOPWA-eligible only); power_bill_help FOUND (Lowcountry Community Action Agency Hampton LIHEAP 803-914-0601; Salvation Army utility assistance; HOPWA utility, eligibility rules apply).
+
+- food_pantry_groceries: FOUND - FoodShare Hampton Hub - Huspah Missionary Baptist Church; Hampton United Methodist Church Food Pantry; New Abundant Life Church Food Pantry - Varnville; Open Arms Fellowship Pantry and Soup Kitchen - Hampton
+- hot_meals: FOUND - Open Arms Fellowship Pantry and Soup Kitchen - Hampton; Hampton County Council on Aging - Hampton Nutrition Site; Estill Nutrition Center
+- food_benefits: FOUND - Hampton County Department of Social Services
+- clothing: FOUND - Cancer Thrift Store Hampton
+- emergency_shelter: FOUND - Safe Haven Shelter - Walterboro (regional); Low Country Coalition Coordinated Entry (serves Hampton County)
+- transitional_housing: GAP - no verified phone-bearing source found
+- permanent_affordable_housing: FOUND - South Carolina Regional Housing Authority No. 3 - Barnwell (serves Hampton County)
+- rental_assistance: FOUND - Beaufort, Jasper, Hampton Comprehensive Health Services HOPWA - Ridgeland; The Salvation Army of the Lowcountry Rent and Utility Assistance (serves Hampton County)
+- mortgage_assistance: FOUND - Beaufort, Jasper, Hampton Comprehensive Health Services HOPWA - Ridgeland
+- eviction_prevention: GAP - no verified phone-bearing source found
+- power_bill_help: FOUND - Lowcountry Community Action Agency - Hampton; Beaufort, Jasper, Hampton Comprehensive Health Services HOPWA - Ridgeland; The Salvation Army of the Lowcountry Rent and Utility Assistance (serves Hampton County)
+- gas_heating_cooling_help: FOUND - Lowcountry Community Action Agency - Hampton
+- water_sewer_bill_help: GAP - no verified phone-bearing source found
+- phone_internet_help: GAP - no verified phone-bearing source found
+- emergency_financial_help: FOUND - The Salvation Army of the Lowcountry Rent and Utility Assistance (serves Hampton County); Palmetto Electric Cooperative Operation Round Up (serves Hampton County)
+- public_benefits: FOUND - Hampton County Department of Social Services; Healthy Connections Medicaid - Hampton County Eligibility Office
+- veterans_services: FOUND - Hampton County Veterans Affairs; Beaufort VA Clinic (serves Hampton County veterans)
+- seniors_aging_services: FOUND - Hampton County Council on Aging - Hampton Nutrition Site; Estill Nutrition Center; Yemassee Senior Center; Lowcountry Area Agency on Aging - Yemassee
+- disability_services: FOUND - Lowcountry Area Agency on Aging - Yemassee; Hampton County DSN Board; SC Vocational Rehabilitation - Walterboro (serves Hampton County)
+- medical_care: FOUND - Hampton Regional Medical Center - Varnville; Hampton Medical Center (Beaufort-Jasper-Hampton Comprehensive Health Services); Estill Medical Center (Beaufort-Jasper-Hampton Comprehensive Health Services); Varnville Medical Center (Beaufort-Jasper-Hampton Comprehensive Health Services); Beaufort VA Clinic (serves Hampton County veterans)
+- dental_care: FOUND - Estill Medical Center (Beaufort-Jasper-Hampton Comprehensive Health Services)
+- vision_care: GAP - no verified phone-bearing source found
+- pharmacy_prescription_help: FOUND - Estill Community Pharmacy LLC
+- pregnancy_maternal: GAP - no verified phone-bearing source found
+- home_health: FOUND - Amedisys Home Health Care - Walterboro (serves Hampton County)
+- hospice: FOUND - Agape Hospice - Varnville
+- mental_health: FOUND - Hampton County Mental Health Clinic - Coastal Empire; SC Mobile Crisis - Hampton County; Beaufort VA Clinic (serves Hampton County veterans)
+- crisis_suicide_help: FOUND - Hampton County Mental Health Clinic - Coastal Empire; SC Mobile Crisis - Hampton County
+- addiction_treatment: FOUND - New Life Center - Hampton
+- detox: GAP - no verified phone-bearing source found
+- recovery_housing_support: GAP - no verified phone-bearing source found
+- domestic_violence: FOUND - Hopeful Horizons - Hampton County
+- sexual_assault: FOUND - Hopeful Horizons - Hampton County
+- human_trafficking: GAP - no verified phone-bearing source found
+- legal_aid: FOUND - South Carolina Legal Services - Hampton County; Lowcountry Legal Volunteers (serves Hampton County); Hampton County Public Defender - 14th Circuit
+- childcare: FOUND - Estill Head Start
+- diapers_baby_supplies: GAP - no verified phone-bearing source found
+- education_ged: FOUND - Technical College of the Lowcountry Hampton Campus - H. Mungin Center; Jasper-Allendale-Hampton Adult Education - Hampton; Hampton County School District; Clemson Extension Hampton County
+- job_training: FOUND - SC Vocational Rehabilitation - Walterboro (serves Hampton County); Technical College of the Lowcountry Hampton Campus - H. Mungin Center; SC Works Hampton Center - Varnville; Jasper-Allendale-Hampton Adult Education - Hampton
+- employment: FOUND - SC Vocational Rehabilitation - Walterboro (serves Hampton County); SC Works Hampton Center - Varnville
+- transportation: FOUND - Palmetto Breeze / Lowcountry Regional Transportation Authority (serves Hampton County)
+- furniture_household_goods: FOUND - Cancer Thrift Store Hampton
+- hygiene_showers_laundry: GAP - no verified phone-bearing source found
+- home_repair_weatherization: FOUND - Lowcountry Community Action Agency Weatherization - Walterboro (serves Hampton County)
+- car_repair: GAP - no verified phone-bearing source found
+- id_documents: GAP - no verified phone-bearing source found
+- tax_help: GAP - no verified phone-bearing source found
+- reentry: FOUND - SC Probation, Parole and Pardon Services - Hampton County
+- immigrant_refugee_services: GAP - no verified phone-bearing source found
+- youth_services: FOUND - New Life Center - Hampton; Hopeful Horizons - Hampton County; Hampton County First Steps; Estill Head Start; Boys & Girls Clubs of the Lowcountry (serves Hampton County); Hampton County School District; Clemson Extension Hampton County; SC Department of Juvenile Justice - Hampton County
+- family_support_case_management: FOUND - Safe Haven Shelter - Walterboro (regional); Beaufort, Jasper, Hampton Comprehensive Health Services HOPWA - Ridgeland; Hampton County First Steps
+- disaster_relief: FOUND - American Red Cross Lowcountry SC Chapter (serves Hampton County); Hampton County Emergency Management
+- holiday_school_supplies: GAP - no verified phone-bearing source found
+- pet_help: FOUND - Hampton County Animal Shelter - Varnville
+- burial_funeral_help: GAP - no verified phone-bearing source found
+- support_groups: GAP - no verified phone-bearing source found
+- information_referral: FOUND - Low Country Coalition Coordinated Entry (serves Hampton County); SC 211 - Hampton County; Lowcountry Food Bank Southern Regional Food Center - Early Branch; Lowcountry Area Agency on Aging - Yemassee; Hampton County Library; Estill Public Library; Clemson Extension Hampton County; Hampton County Emergency Management
+- other_help: GAP - no verified phone-bearing source found
+
+## Closures
+- Hampton County Health Department, 531 Carolina Ave., West, Varnville, SC 29944, 803-943-3878: SC DPH listed it temporarily closed on 2026-12-10 (family planning, immunizations, STD/HIV/Hep C, WIC, opioid OD kits, STI PEP). Excluded per brief; re-check for reopening. Source: https://dph.sc.gov/public/public-health-clinics
+
+## Conflicts / flags
+- Hampton Medical Center phone: recent listings 843-943-2233 (seeded) vs older 803-943-2233.
+- Estill Medical Center address conflicts (777/776 2nd St E, older 454 2nd St E) - street blanked, call for location.
+- Hampton United Methodist Church pantry: church listing 204 Elm St W vs pantry directories 204 Mulberry Street - street blanked; phone 803-943-2222 from church listing, pantry/hours from food-bank partner directory.
+- Estill Community Pharmacy: recent 137 Solomon Lane (seeded) vs older 136 Martin L King Jr Blvd N.
+- Estill Nutrition Center street conflicts (791/750/571/591 Fifth Street variants) - street blanked.
+- Hampton County DSN Board: state directory 294 Hampton Road, Varnville (seeded) vs place listing 210 Hampton Rd, Hampton.
+- Estill Head Start local 803-625-9681 (seeded) vs grantee main-office 843-835-2760.
+- SC Works Hampton hours conflict between state pages - hours omitted.
+- Hopeful Horizons: organization 24-hour line 843-770-1070 seeded; DSS also listed hotline 800-868-2632 and business 843-524-2256. DV row hidden: hide_address=1, blank city/address/ZIP, no location detail.
+- Low Country Coalition: HUD lists Hampton as served; a secondary guide describes the Homeless Connection Line mainly for Charleston/Berkeley/Dorchester - HUD source used, flag for live re-check.
+- Beaufort VA Clinic: VA page phone fields blank; 843-577-5011 is the Ralph H. Johnson VA Health Care System number, and Hampton service area rests on a secondary listing (veterans in Beaufort, Hampton and Jasper).
+- SC Vocational Rehabilitation Walterboro serving Hampton rests on an older resource list; current guide confirms office/phone.
+- Public defender phone 843-717-3683 is the SCCID-listed Hampton office contact; other listings show 803-914-2242/2243.
+- Lowcountry Legal Volunteers addresses conflict - phone-only row. Salvation Army street address not reverified on official page - city Beaufort only.
+- Boys & Girls Clubs of the Lowcountry: Hampton County work confirmed, exact Hampton site not established - phone-only.
+- FoodShare Hampton Hub address 719 Magnolia St. W from GetCareSC; church place listings differ.
+
+## Key finds
+- Lowcountry Food Bank Southern Regional Food Center in Early Branch (495 Commerce Parkway, 843-589-4118), opened 2025, serving Beaufort/Colleton/Hampton/Jasper through partner agencies - tagged information_referral only, not a direct pantry.
+- Open Arms Fellowship (Hampton) pantry + Thursday soup kitchen; New Abundant Life Church (Varnville) pantry; FoodShare Hampton Hub at Huspah Missionary Baptist Church.
+- BJHCHS FQHC sites in Hampton, Estill (dental listed) and Varnville, plus Hampton Regional Medical Center 24-hour ER.
+- HOPWA rent/mortgage/utility for Hampton via BJHCHS Ridgeland; SCRHA3 public housing/vouchers including Hampton; LCAA LIHEAP in Hampton + weatherization.
+- Senior layer: Hampton and Estill nutrition sites, Yemassee Senior Center, Lowcountry Area Agency on Aging in Yemassee.
+- Amedisys Walterboro home health explicitly serving Hampton; Agape Hospice Varnville.
+
+## Validation
+Script validated all 55 rows: exact 31 keys in Williamsburg order; category/audience/help-type codes all in config.py; other_help never combined (unused); every phone matches NNN-NNN-NNNN and appears in intake_process; every source is "Name - http(s)://..."; county Hampton, state SC, status verified, is_national 0, all dates 2026-12-10; no duplicate (name, phone, county) within file or against seed_resources.json (existing Hampton SC = 0); DV row hide_address=1 with blank address/city/ZIP. Result: 55 rows; errors [].

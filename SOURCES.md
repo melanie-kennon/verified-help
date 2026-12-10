@@ -3426,3 +3426,24 @@ Each entry's own `source` field in `seed_new/saluda-sc-deep.json` names its exac
 - **shelter:** South Carolina Regional Housing Authority No. 1 - Saluda County, Saluda Terrace Apartments, Willow Creek Apartments - Saluda, Saluda Commons.
 - **transport:** SC Medicaid Non-Emergency Transportation - ModivCare Region 1.
 - **utility_help:** GLEAMNS Human Resources Commission - Saluda CSBG/LIHEAP.
+
+## Hampton County, SC (wave 24 deep pass, 2026-12-10)
+
+Each entry's own `source` field in `seed_new/hampton-sc-deep.json` names its exact checked URL.
+
+- **addiction:** New Life Center - Hampton.
+- **childcare:** Hampton County First Steps, Estill Head Start.
+- **clothing:** Cancer Thrift Store Hampton.
+- **domestic_violence:** Hopeful Horizons - Hampton County.
+- **education:** Technical College of the Lowcountry Hampton Campus - H. Mungin Center, Jasper-Allendale-Hampton Adult Education - Hampton, Hampton County School District, Hampton County Library, Estill Public Library, Clemson Extension Hampton County.
+- **financial_help:** Hampton County Department of Social Services, The Salvation Army of the Lowcountry Rent and Utility Assistance (serves Hampton County), Palmetto Electric Cooperative Operation Round Up (serves Hampton County).
+- **food:** Lowcountry Food Bank Southern Regional Food Center - Early Branch, FoodShare Hampton Hub - Huspah Missionary Baptist Church, Hampton United Methodist Church Food Pantry, New Abundant Life Church Food Pantry - Varnville, Open Arms Fellowship Pantry and Soup Kitchen - Hampton.
+- **home_health:** Agape Hospice - Varnville, Amedisys Home Health Care - Walterboro (serves Hampton County).
+- **jobs:** SC Vocational Rehabilitation - Walterboro (serves Hampton County), SC Works Hampton Center - Varnville.
+- **legal_aid:** South Carolina Legal Services - Hampton County, Lowcountry Legal Volunteers (serves Hampton County), Hampton County Public Defender - 14th Circuit.
+- **medical:** Healthy Connections Medicaid - Hampton County Eligibility Office, Hampton Regional Medical Center - Varnville, Hampton Medical Center (Beaufort-Jasper-Hampton Comprehensive Health Services), Estill Medical Center (Beaufort-Jasper-Hampton Comprehensive Health Services), Varnville Medical Center (Beaufort-Jasper-Hampton Comprehensive Health Services), Estill Community Pharmacy LLC, Beaufort VA Clinic (serves Hampton County veterans).
+- **mental_health:** Hampton County Mental Health Clinic - Coastal Empire, SC Mobile Crisis - Hampton County.
+- **other:** SC 211 - Hampton County, Boys & Girls Clubs of the Lowcountry (serves Hampton County), Hampton County Council on Aging - Hampton Nutrition Site, Estill Nutrition Center, Yemassee Senior Center, Lowcountry Area Agency on Aging - Yemassee, Hampton County DSN Board, Hampton County Veterans Affairs, American Red Cross Lowcountry SC Chapter (serves Hampton County), Hampton County Emergency Management, SC Probation, Parole and Pardon Services - Hampton County, SC Department of Juvenile Justice - Hampton County, Hampton County Animal Shelter - Varnville.
+- **shelter:** Safe Haven Shelter - Walterboro (regional), Low Country Coalition Coordinated Entry (serves Hampton County), South Carolina Regional Housing Authority No. 3 - Barnwell (serves Hampton County), Beaufort, Jasper, Hampton Comprehensive Health Services HOPWA - Ridgeland.
+- **transport:** Palmetto Breeze / Lowcountry Regional Transportation Authority (serves Hampton County).
+- **utility_help:** Lowcountry Community Action Agency - Hampton, Lowcountry Community Action Agency Weatherization - Walterboro (serves Hampton County).
