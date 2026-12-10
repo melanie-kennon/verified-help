@@ -1569,3 +1569,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** City of Falls Church Housing and Human Services, Fairfax County Coordinated Services Planning, Falls Church Community Service Council - Emergency Assistance Program.
 - **home_health:** Home-Based Care for City of Falls Church Residents, Capital Caring Health.
 - **other:** Falls Church Senior Center, ENDependence Center of Northern Virginia.
+
+
+## Dec 10, 2026 Dickenson (VA) deep pass (seed_new/dickenson-va-deep.json, 49 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Dickenson County Social Services - SNAP, Dickenson County Food Bank, Dickenson County Health Department - WIC, Appalachian Agency for Senior Citizens - Home-Delivered Meals, Appalachian Agency for Senior Citizens - Farm Market Fresh, Binns-Counts Community Center - Emergency Food Pantry.
+- **clothing:** The Attic Thrift Store, Binns-Counts Community Center.
+- **shelter:** Family Crisis Support Services - Homelessness Services, People Incorporated - Homelessness Prevention and Rapid Rehousing, Dickenson County Rental Assistance (HUD).
+- **domestic_violence:** Family Crisis Support Services.
+- **mental_health:** Dickenson County Behavioral Health Services.
+- **addiction:** Dickenson County Behavioral Health Services - Substance Use.
+- **medical:** Dickenson County Health Department, Dickenson Community Hospital, Ballad Health Outpatient Rehabilitation - Clintwood, The Health Wagon - Clintwood, Stone Mountain Health Services - Haysi Clinic, Stone Mountain Health Services - Haysi Dental, Heritage Hall - Clintwood.
+- **utility_help:** Dickenson County Social Services - Fuel Assistance.
+- **childcare:** Dickenson County Child Development Center - Early Head Start, Kids Central Clintwood Head Start Center, Kids Central Head Start - Haysi, Dickenson County Public Schools - Pre-K and VPI.
+- **education:** Jonnie B. Deel Memorial Library, Haysi Community Library, Southwest Regional Adult Education, Southwest Virginia Community College, Mountain Empire Community College, Virginia Cooperative Extension - Dickenson County.
+- **legal_aid:** Southwest Virginia Legal Aid Society, Dickenson County Victim/Witness Program.
+- **transport:** Four County Transit.
+- **jobs:** Virginia Career Works - Clintwood Center, Virginia DARS - Norton DRS Office, Goodwill Industries of Tenneva - Community Employment Services.
+- **financial_help:** Dickenson County Social Services, Dickenson County Real Estate Tax Relief.
+- **home_health:** AASC AllCare for Seniors PACE, Dickenson County Home Health and Hospice.
+- **other:** Dickenson County Social Services - Adult Services, Dickenson County Behavioral Health Services - Developmental Services, Appalachian Agency for Senior Citizens - Care Coordination, AASC Senior Citizens Site - Clintwood, AASC Senior Citizens Site - Clinchco, Clinch Independent Living Services, Virginia Department of Veterans Services - Dickenson Outreach.

@@ -2374,3 +2374,38 @@ Current `seed_resources.json` at validation: 10,300 rows, 0 rows with county "Fa
 Programmatic check passed: JSON parses; 51 rows; exact 30-field schema matching nelson-va-deep on every row; category/audience codes valid against config.py; county/state/status/is_national correct; all dates 2026-12-10; every source contains a URL; intake_how only phone/walk_in; DV rows blank address/city/zip, hide_address=1, real hotlines; service_zips blank throughout (none published); no duplicates within or vs seed.
 
 Only the JSON and these notes were written; no seed/docs/code edits, commit, push, or Turso.
+
+
+## Dickenson (VA) deep pass (Dec 10, 2026) — 0 → 49 entries; what is still missing or flagged
+
+49 rows, all 16 categories: other 7, medical 7, food 6, education 6, childcare 4, shelter 3, jobs 3, financial_help 2, home_health 2, legal_aid 2, clothing 2, utility_help/mental_health/addiction/domestic_violence/transport 1 each. County exactly Dickenson, VA, verified, is_national 0, dates 2026-12-10. No national hotlines, no service_zips (none published in sources used).
+
+### Sources (exact URLs in JSON)
+Dickenson County official (DSS, Food Bank, Rental Assistance HUD), 211 Virginia, VDH (2026 directory, Heritage Hall licensure), Ballad Health, Stone Mountain, UVA Wise Upward Bound Resource Book 2024 (Health Wagon Clintwood, Attic, Binns-Counts), VSDV Alliance + FCSS, AASC + Senior/VirginiaNavigator, SVLAS, Virginia DOE VQB5 + adult ed, NCES, Lonesome Pine, SWCC, MECC, VT Extension, DARS, Goodwill Tenneva, Virginia DVS, DisabilityNavigator.
+
+### Key facts
+- DSS 1280 Browning Hollow Clintwood (276) 926-1661; Food Bank same address Tue 8-12 (276) 926-7136.
+- DCBHS is Dickenson's own CSB (not Cumberland Mountain, which is Buchanan/Russell/Tazewell) 440 Fox Town Rd (276) 926-1680; developmental 1019 Happy Valley (276) 926-1684.
+- DV: Family Crisis Support Services serves Dickenson, 24h (800) 572-2278 — row has NO address/city/zip, hide_address=1. FCSS homelessness row also hidden/blank address.
+- Coordinated entry: People Inc. Cumberland Plateau (833) 429-7754, funds limited; HUD vouchers NOT accepting applications, call list only.
+- AASC Clintwood/Clinchco senior sites, home meals, Farm Market Fresh, PACE; Four County Transit fare-free per listing.
+- Small layer: Binns-Counts McClure (clothing/furniture/school supplies/home repair help + emergency pantry), The Attic thrift (DCBHS supported employment).
+
+### Gaps / conflicts / excluded
+- No verified general homeless shelter physically in Dickenson; FCSS (Norton campus) + People Inc. coordinated entry carry it.
+- Thin: utility (DSS fuel only; Dollar Energy/Appalachian Neighbor-to-Neighbor local Dickenson intake not pinned), mental health/addiction (DCBHS only; Laurels is partner in Russell), transport (Four County only), immigrants (no verified local org), church pantries.
+- Twice as Nice Clintwood thrift: place listing Permanently Closed — EXCLUDED despite 2024 resource book.
+- Senior Life Solutions at Dickenson Community Hospital: Permanently Closed listing — excluded.
+- Clintwood Ministerial Association food: conflicting/old phones ((276) 926-6853 guide vs 276-935-8595 place) — left out, re-check live.
+- Binns-Counts: old 3728 Dante Mountain Rd place marked permanently closed, but 124 Ritter Cir active listing + 2025 church Christmas activity + UVA Wise 2024; used Ritter Cir, call-first, zip blank (not in source snippet).
+- DCBHS crisis after-hours numbers conflict (926-1650 sheriff dispatch vs 926-1653) — omitted, main number only. Attic old address 118 Park Place vs 5709 Dickenson Hwy — used latter (2024 book).
+- Hospice address conflict (Ballad Abingdon vs Clintwood Chase St) — address blank, SeniorNavigator phone.
+- Senior site street addresses not in Navigator snippets (only AASC HQ) — left blank rather than misassign HQ.
+- Haysi Head Start street address only in independent directory — used 211 phone, address blank.
+- Health Wagon Clintwood hours in resource book look copied (Tue 8-12) — hours blank.
+
+### 429s / collisions
+No 429s. No existing Dickenson seed rows; no duplicate (name,phone,county) within or vs seed_resources.json (key excludes state). No existing edits proposed.
+
+### Validation
+49 rows; exact 30-field Nelson schema; category/audience codes valid vs config.py; intake_how phone/walk_in only; DV hide rule pass; every source name + exact tool-returned URL; no dup keys. Only seed_new/dickenson-va-deep.json + this notes file written.
