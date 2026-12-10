@@ -1171,3 +1171,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Greene County Department of Social Services, JABA - Insurance Counseling Program (VICAP), GRACE - Greene Alliance of Church and Community Efforts (Emergency Financial Assistance).
 - **home_health:** Hospice of the Piedmont, Home Instead - Charlottesville (serving Greene County).
 - **other:** Region Ten Community Services Board - Developmental Disability Services (Stanardsville), JABA (Jefferson Area Board for Aging), Skyline CAP, Inc., Virginia Department of Veterans Services - Charlottesville Benefits Office, United Way of Greater Charlottesville.
+
+## Dec 10, 2026 Buchanan (VA) deep pass (seed_new/buchanan-va-deep.json, 48 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Buchanan County Health Department, Appalachian Agency for Senior Citizens - Home Delivered and Congregate Meals, Feeding Southwest Virginia - Abingdon Distribution Center, Hurley Community Development, Inc. - Food Pantry, Feeding Southwest Virginia - Mobile Food Pantry, Grundy Community Center.
+- **clothing:** Ritzy Ragz Consignment, Jess's This and That Thrift.
+- **shelter:** People Incorporated - Homelessness Prevention and Rapid Rehousing (Central Intake), Cumberland Plateau Regional Housing Authority, Mountain Mission School.
+- **domestic_violence:** People Incorporated - Domestic Violence Services (Buchanan County).
+- **mental_health:** Cumberland Mountain Community Services - Buchanan County Office (Grundy), Cumberland Mountain Community Services - Crisis Services.
+- **addiction:** Cumberland Mountain Community Services - Substance Use Services (Grundy), The Laurels Recovery Center - Cumberland Mountain Community Services.
+- **medical:** Buchanan County Health Department - Cumberland Plateau Health District, Buchanan General Hospital, Stone Mountain Health Services - Thompson Family Health Center (Vansant), Stone Mountain Health Services - Hurley Family Health Center, Stone Mountain Health Services - Council Family Health Center, Stone Mountain Health Services - Vansant Respiratory Care Center.
+- **utility_help:** Buchanan County Department of Social Services - Energy Assistance Program (LIHEAP), People Incorporated - Weatherization Assistance Program.
+- **childcare:** Buchanan County Department of Social Services - Child Care Subsidy Program, People Incorporated of Virginia - Buchanan County Child Day Center, Buchanan County Public Schools - Head Start, Pre-K and Kindergarten Registration.
+- **education:** Buchanan County Public Library, Buchanan County Public Schools, Southwest Virginia Community College, Southwest Regional Adult Education, Virginia Cooperative Extension - Buchanan County Office.
+- **legal_aid:** Southwest Virginia Legal Aid Society - Castlewood Field Office, Southwest Virginia Legal Aid Society - Centralized Intake Unit, Buchanan County Victim/Witness Assistance Program.
+- **transport:** Four County Transit.
+- **jobs:** Buchanan County Technology and Career Center, SWVA Works - Buchanan County (Virginia Career Works), Virginia DARS - Division of Rehabilitative Services, Pounding Mill Office.
+- **financial_help:** Buchanan County Department of Social Services, People Incorporated - Grundy Office, Buchanan General Hospital - Financial Assistance Program.
+- **home_health:** Appalachian Agency for Senior Citizens - In-Home Care Services, AllCare for Seniors PACE (AASC), Special Care Hospice and Home Health (Buchanan County Hospice, Inc.).
+- **other:** Cumberland Mountain Community Services Board - Main Office, Appalachian Agency for Senior Citizens (AASC), Clinch Independent Living Services, Virginia Department of Veterans Services - Grundy Service Schedule.

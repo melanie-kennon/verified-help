@@ -1539,3 +1539,20 @@ Feeding Greene pantry + weekend backpacks, Tuesday's Table (Stanardsville UMC, r
 
 ## Validation
 Schema keys identical to russell-va-deep.json; categories/audiences vs config.py; DV hide rule; unique (name, phone) keys; all sources have URLs; dates 2026-12-10 — all pass.
+
+## Buchanan (VA) deep pass (Dec 10, 2026) — 0 → 48 entries; what is still missing or flagged
+
+File: seed_new/buchanan-va-deep.json — 48 rows, all 16 categories.
+Counts: medical 6, food 5, education 5, other 4, financial_help 3, childcare 3, shelter 3, home_health 3, legal_aid 3, jobs 3, utility_help 2, mental_health 2, addiction 2, clothing 2, domestic_violence 1, transport 1.
+No existing Buchanan County rows in seed_resources or seed_new (GAPS "Buchanan" mentions are the town of Buchanan in Botetourt — distinct). Existing-edit flag: none.
+
+Sources: VA DSS/DHCD/DOE/DARS/DMAS/DVS, VDH WIC, 211 Virginia, VirginiaNavigator/disAbilityNavigator, VA DOC District 43, Library of Virginia, VA School Quality, Virginia Workforce Connection, VCE, CDC NPIN, official org sites (CSB, BGH, CPRHA, SVLAS, Four County Transit, SWCC, BCPS, Mountain Mission, ASL 2025 security report, Feeding SWVA). Weaker: Food-Banks.org verified-Oct-2026 pantry listings (no phones, confirm-first wording), County Commons HRSA-derived FQHC sites, hospice.io, Facebook/Meta thrift listings.
+
+Key: DSS Grundy 3174 Slate Creek (276) 935-8106; Health Dept 1051 Rosebud 935-4591, WIC 244-3115 (+Hurley WIC site); CSB Grundy 1014 Stillhouse 935-7154, crisis 1-800-286-0586, Laurels detox Lebanon; DV People Inc Buchanan hotline (276) 935-5485, address "" hide 1; Buchanan General Hospital + FAP; 4 Stone Mountain/St Charles FQHC sites (Thompson Vansant, Hurley, Council, Vansant Respiratory); AASC meals/in-home/AllCare PACE (DMAS ZIPs incl 24614/24620/24656); Four County Transit Grundy North/South fare-free; CPRHA public housing (explicitly Buchanan); People Inc Grundy office, licensed infant/toddler day center, weatherization (DHCD-listed), homeless central intake 1-833-429-7754; Mountain Mission School; Clinch Independent Living Grundy; DVS Grundy 3rd-Thu Town Hall schedule; SWVA Works Buchanan by appointment; DARS Pounding Mill; SVLAS Castlewood+intake; Victim/Witness.
+
+Gaps: NO verified year-round general homeless shelter in-county (People Inc central intake + Mountain Mission children only); no Habitat affiliate verified for Buchanan; no free clinic verified in-county (FQHCs carry it; Health Wagon Buchanan stop not verified); food pantry layer thin — church pantries (Rock Lick/Buchanan County Food Bank 2323 Bull Creek, Vansant 7657 Lover's Gap, Whitewood/Council mobiles) only in ~6.7-year-old directory, excluded as unverifiable; clothing only 2 commercial thrift, no clothes closet/Goodwill/Salvation Army verified; no adult day center in-county rowed (AASC Generations Cedar Bluff not separately rowed); Savida Grundy/Claypool Hill in DOC directory but current site listings show Cedar Bluff/Honaker with conflicting addresses — excluded.
+
+Conflicts: CSB after-hours 1-800-286-0586 (ASL 2025, Navigator; used) vs 211 crisis page 1-800-466-6719; WIC 244-3115 (VDH WIC page; used) vs main 935-4591 (noted in row); Hurley FQHC 566-7204 (CDC; used) vs 566-4675 (County Commons); Victim/Witness 1327 Lover's Gap Vansant (ASL 2025; used) vs 1031 Walnut St Grundy (ASAC); Ritzy Ragz 935-9390 listing vs 935-1990 in own description (both in row); schools central office 4447 Slate Creek (official; used) vs old 1124 Almarine in 211; SWCC Booth Center Grundy vs current "Southern Gap Center in Grundy" — rowed main campus only; ASL free law clinic historical (2019) not currently verifiable, not rowed.
+Closed/unverifiable: see gaps; Springwood Baptist pantry is Buchanan TOWN (Botetourt), correctly excluded. Center for Christian Action Pocahontas serving Buchanan per secondary guide only — not rowed.
+429s: none.
+Validation: schema keys = Russell, categories/audiences valid (all 10 audiences present), DV rule, no SAMHSA in mental_health, unique keys, no seed duplicates, dates 2026-12-10.
