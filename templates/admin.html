@@ -8,9 +8,24 @@
   {{ n }} {{ status }}{% if not loop.last %}, {% endif %}
   {% endfor %}
 </p>
+<h2>Daily check</h2>
+{% if check_state.is_running %}
+<p><strong>A daily check is running now:</strong> {{ check_state.checked }} of {{ check_state.total }} listings checked — {{ check_state.flagged }} flagged, {{ check_state.removed }} removed, {{ check_state.restored }} restored so far. It started at {{ check_state.started_at }}. Refresh this page to see the progress; you can keep using Verified Aid while it runs.</p>
+<p class="mb-4"><button class="btn btn-primary" type="button" disabled>Daily check already running</button></p>
+{% else %}
+{% if check_state.is_stale %}
+<p><strong>The last daily check was interrupted</strong> after {{ check_state.checked }} of {{ check_state.total }} listings, probably by a restart. It is safe to run it again.</p>
+{% elif check_state.status == 'failed' %}
+<p><strong>The last daily check stopped</strong> after {{ check_state.checked }} of {{ check_state.total }} listings.{% if check_state.last_error %} What happened: {{ check_state.last_error }}{% endif %} It is safe to try again.</p>
+{% elif check_state.status == 'finished' %}
+<p>Last daily check finished at {{ check_state.finished_at }}: {{ check_state.checked }} of {{ check_state.total }} listings checked — {{ check_state.flagged }} flagged, {{ check_state.removed }} removed, {{ check_state.restored }} restored.</p>
+{% else %}
+<p>No daily check is running.</p>
+{% endif %}
 <form action="{{ url_for('admin_run_check') }}" method="post" class="mb-4">
   <button class="btn btn-primary" type="submit">Run daily check now</button>
 </form>
+{% endif %}
 
 <h2>Access requests waiting for approval</h2>
 {% if pending %}

@@ -6,7 +6,10 @@ Uses a throwaway database file. Never touches the live site.
 
 import json
 import os
+import sqlite3
 import sys
+import threading
+import time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -527,13 +530,44 @@ client.get("/admin/logout")
 os.environ.pop("ALLOW_DEMO_LOGINS", None)
 
 # Run the daily check from the admin page (website check stubbed).
-check_resources._default_fetch = lambda url: True
+# The fake websites stay blocked until released below, proving the
+# button returns and Admin renders without waiting for the check.
+_check_entered = threading.Event()
+_check_release = threading.Event()
+
+
+def _blocked_fetch(url):
+    _check_entered.set()
+    _check_release.wait(timeout=120)
+    return True
+
+
+check_resources._default_fetch = _blocked_fetch
 r = client.post("/admin/login",
                 data={"password": "owner-test-password"},
                 follow_redirects=True)
 r = client.post("/admin/run-check", follow_redirects=True)
-check("run daily check from admin works",
-      b"Daily check done" in r.data)
+check("admin daily check returns while websites are still blocked",
+      _check_entered.wait(timeout=5)
+      and not _check_release.is_set()
+      and b"Daily check started in the background" in r.data)
+check("admin shows the running daily check and progress",
+      b"A daily check is running now" in r.data
+      and b"Daily check already running" in r.data)
+r = client.post("/admin/run-check", follow_redirects=True)
+check("a second admin click cannot start another daily check",
+      b"A daily check is already running" in r.data)
+_check_release.set()
+for _ in range(1200):
+    _state = check_resources.check_status(db_path=TEST_DB)
+    if not _state["is_running"]:
+        break
+    time.sleep(0.1)
+check("background daily check finishes and persists its outcome",
+      _state["status"] == "finished"
+      and _state["checked"] == _state["total"]
+      and _state["finished_at"])
+check_resources._default_fetch = lambda url: True
 with appmod.app.app_context():
     db = appmod.get_db()
     row = db.execute("SELECT * FROM resource_checks").fetchone()
@@ -683,7 +717,8 @@ def blip_only(url):
 
 
 # Day one: stale site dead once — flagged, still on the public list.
-result = check_resources.run_check(db_path=TEST_DB, fetch=stale_only)
+result = check_resources.run_check(db_path=TEST_DB, fetch=stale_only,
+                                   check_date="2026-12-11")
 check("first failed day flags but does not remove",
       result["flagged"] >= 1 and result["removed"] == 0)
 with appmod.app.app_context():
@@ -697,7 +732,8 @@ check("flagged listing is still visible after day one",
       r.status_code == 200)
 
 # Day two: still dead — off the public list, kept in the removed log.
-result = check_resources.run_check(db_path=TEST_DB, fetch=stale_only)
+result = check_resources.run_check(db_path=TEST_DB, fetch=stale_only,
+                                   check_date="2026-12-12")
 check("second failed day removes the listing", result["removed"] == 1)
 with appmod.app.app_context():
     db = appmod.get_db()
@@ -721,7 +757,9 @@ check("removed listing is not in search results",
       b"Stale Pantry" not in r.data)
 
 # The place reopens: its site answers again, and it comes back.
-result = check_resources.run_check(db_path=TEST_DB, fetch=lambda url: True)
+result = check_resources.run_check(db_path=TEST_DB,
+                                   fetch=lambda url: True,
+                                   check_date="2026-12-13")
 check("reopened listing is restored", result["restored"] >= 1)
 with appmod.app.app_context():
     db = appmod.get_db()
@@ -738,14 +776,17 @@ r = client.get("/resource/%d" % stale_id)
 check("restored listing is visible again", r.status_code == 200)
 
 # A one-day network blip never hides a good listing.
-result = check_resources.run_check(db_path=TEST_DB, fetch=blip_only)
+result = check_resources.run_check(db_path=TEST_DB, fetch=blip_only,
+                                   check_date="2026-12-14")
 with appmod.app.app_context():
     db = appmod.get_db()
     row = db.execute("SELECT status FROM resources WHERE id = ?",
                      (blip_id,)).fetchone()
     check("one failed day only flags the blip listing",
           row["status"] == "flagged")
-result = check_resources.run_check(db_path=TEST_DB, fetch=lambda url: True)
+result = check_resources.run_check(db_path=TEST_DB,
+                                   fetch=lambda url: True,
+                                   check_date="2026-12-15")
 with appmod.app.app_context():
     db = appmod.get_db()
     row = db.execute("SELECT status FROM resources WHERE id = ?",
@@ -766,7 +807,8 @@ with appmod.app.app_context():
     before = db.execute("SELECT status, consecutive_failures"
                         " FROM resources WHERE id = ?",
                         (blip_id,)).fetchone()
-check_resources.run_check(db_path=TEST_DB, fetch=_raise)
+check_resources.run_check(db_path=TEST_DB, fetch=_raise,
+                          check_date="2026-12-16")
 with appmod.app.app_context():
     db = appmod.get_db()
     after = db.execute("SELECT status, consecutive_failures"
@@ -1033,7 +1075,6 @@ check("logged-out resource page still redirects to log in",
 # db.connect() sets WAL mode and a 30s busy timeout, so a second
 # writer waits for the first one's transaction instead of raising.
 import tempfile  # noqa: E402
-import threading  # noqa: E402
 
 _lock_dir = tempfile.mkdtemp(prefix="verifiedhelp-lock-test-")
 _lock_db = os.path.join(_lock_dir, "lock.db")
@@ -1117,6 +1158,136 @@ r = client.get("/zip/27262")
 body = r.get_data(as_text=True)
 check("Open Door Ministries" in body and "High Point Transit" in body,
       "browse-by-ZIP page for 27262 lists the High Point layer")
+
+# --- Regression: batched daily check, shared lock, same-day safety -----
+# A tiny separate database makes the batch boundaries exact. The
+# website check is fake, so this never touches the internet.
+_daily_db = "/tmp/test_verifiedhelp_daily_check.db"
+for _suffix in ("", "-wal", "-shm"):
+    if os.path.exists(_daily_db + _suffix):
+        os.remove(_daily_db + _suffix)
+_daily = sqlite3.connect(_daily_db)
+_daily.executescript("""
+    CREATE TABLE resources (
+        id INTEGER PRIMARY KEY, name TEXT, website TEXT, status TEXT,
+        last_checked TEXT, consecutive_failures INTEGER DEFAULT 0
+    );
+    CREATE TABLE probe (x INTEGER);
+    INSERT INTO resources VALUES
+        (1, 'A', 'https://a.example', 'verified', '2026-12-09', 0),
+        (2, 'B', 'https://a.example', 'verified', '2026-12-09', 0),
+        (3, 'C', 'https://c.example', 'verified', '2026-12-09', 0),
+        (4, 'D', '', 'verified', '2026-12-09', 0);
+""")
+_daily.commit()
+_daily.close()
+
+_daily_calls = []
+_daily_seen = {}
+
+
+def _daily_fetch(url):
+    _daily_calls.append(url)
+    if "c.example" in url:
+        # This is the second batch's network work. The first batch
+        # and its progress must already be committed, and another
+        # connection must be able to write right now (a tenth of a
+        # second is not enough to wait out a held write lock).
+        other = sqlite3.connect(_daily_db, timeout=0.1)
+        other.row_factory = sqlite3.Row
+        _daily_seen["state"] = dict(other.execute(
+            "SELECT status, checked, total FROM resource_check_state"
+        ).fetchone())
+        _daily_seen["checked_dates"] = [row[0] for row in other.execute(
+            "SELECT last_checked FROM resources ORDER BY id")]
+        other.execute("INSERT INTO probe VALUES (1)")
+        other.commit()
+        other.close()
+        return False
+    return True
+
+
+result = check_resources.run_check(
+    db_path=_daily_db, fetch=_daily_fetch, check_date="2026-12-10",
+    batch_size=2, max_workers=1)
+check("daily check commits progress before the next batch is fetched",
+      _daily_seen["state"] == {"status": "running", "checked": 2,
+                               "total": 4}
+      and _daily_seen["checked_dates"][:2] == ["2026-12-10"] * 2
+      and _daily_seen["checked_dates"][2:] == ["2026-12-09"] * 2)
+_daily = sqlite3.connect(_daily_db)
+check("another connection could write between daily-check batches",
+      _daily.execute("SELECT COUNT(*) FROM probe").fetchone()[0] == 1)
+_daily.close()
+check("daily check fetches an exact URL only once per run",
+      _daily_calls.count("https://a.example") == 1)
+check("batched daily check persists the finished outcome",
+      result["status"] == "finished" and result["checked"] == 4
+      and result["flagged"] == 1
+      and check_resources.check_status(db_path=_daily_db)["checked"] == 4)
+
+# Clicking again today is not a second failed day.
+result = check_resources.run_check(
+    db_path=_daily_db, fetch=lambda url: "c.example" not in url,
+    check_date="2026-12-10", batch_size=2, max_workers=1)
+_daily = sqlite3.connect(_daily_db)
+_daily_row = _daily.execute(
+    "SELECT status, consecutive_failures FROM resources WHERE id = 3"
+).fetchone()
+_daily.close()
+check("same-day daily-check rerun cannot remove a listing",
+      result["removed"] == 0 and _daily_row == ("flagged", 1))
+
+# An internal failure is recorded and releases the shared run.
+_real_read_batch = check_resources._read_batch
+
+
+def _broken_read_batch(*args):
+    raise RuntimeError("simulated checker failure")
+
+
+check_resources._read_batch = _broken_read_batch
+try:
+    result = check_resources.run_check(
+        db_path=_daily_db, fetch=lambda url: True,
+        check_date="2026-12-11")
+finally:
+    check_resources._read_batch = _real_read_batch
+check("daily-check failure is recorded instead of leaving a lock",
+      result["status"] == "failed"
+      and "simulated checker failure" in result["error"]
+      and not check_resources.check_status(
+          db_path=_daily_db)["is_running"])
+result = check_resources.run_check(
+    db_path=_daily_db, fetch=lambda url: True, check_date="2026-12-11")
+check("daily check can run again after a failure",
+      result["started"] and result["status"] == "finished")
+
+# A fresh heartbeat is a real shared lock; an old one is an
+# interrupted run that may be claimed again.
+_daily = sqlite3.connect(_daily_db)
+_daily.execute(
+    "UPDATE resource_check_state SET status = 'running',"
+    " heartbeat_at = ?", (check_resources._stamp(),))
+_daily.commit()
+_daily.close()
+result = check_resources.run_check(
+    db_path=_daily_db, fetch=lambda url: True, check_date="2026-12-12")
+check("shared daily-check lock refuses a duplicate run",
+      not result["started"] and result["status"] == "running")
+_daily = sqlite3.connect(_daily_db)
+_daily.execute(
+    "UPDATE resource_check_state SET heartbeat_at = ?",
+    ("2026-01-01T00:00:00+00:00",))
+_daily.commit()
+_daily.close()
+result = check_resources.run_check(
+    db_path=_daily_db, fetch=lambda url: True, check_date="2026-12-12")
+check("stale daily-check run can be recovered",
+      result["started"] and result["status"] == "finished")
+for _suffix in ("", "-wal", "-shm"):
+    if os.path.exists(_daily_db + _suffix):
+        os.remove(_daily_db + _suffix)
 
 os.environ.pop("ADMIN_PASSWORD", None)
 os.remove(TEST_DB)

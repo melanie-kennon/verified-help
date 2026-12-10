@@ -80,6 +80,10 @@ class _Cursor:
     def lastrowid(self):
         return getattr(self._cursor, "lastrowid", None)
 
+    @property
+    def rowcount(self):
+        return getattr(self._cursor, "rowcount", -1)
+
     def _wrap(self, row):
         if row is None:
             return None
