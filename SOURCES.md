@@ -2826,3 +2826,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Housing Authority of Lancaster, SC, Habitat for Humanity of Lancaster County, SC, LACH Warming and Severe Weather Center, Lancaster Children's Home.
 - **transport:** Lancaster Area Ride Service (LARS).
 - **utility_help:** Carolina Community Actions - Lancaster LIHEAP, Carolina Community Actions Weatherization - Lancaster County.
+
+## Dec 10, 2026 Florence (SC) deep pass (seed_new/florence-sc-deep.json, 62 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Circle Park Behavioral Health Services - Florence, Circle Park Behavioral Health Services - Lake City, Chrysalis Center.
+- **childcare:** Florence County First Steps, R.N. Beck Head Start, Lake City Head Start, Johnsonville Head Start, Pamplico Head Start and Early Head Start, Timmonsville Head Start and Early Head Start, Boys & Girls Clubs of the Pee Dee Area - Florence Club, Boys & Girls Clubs of the Pee Dee Area - Lake City Club, Boys & Girls Clubs of the Pee Dee Area - Johnsonville Club.
+- **clothing:** Palmetto Goodwill - Beltline Florence, Hope Thrift - House of Hope, Greater Florence Habitat ReStore.
+- **domestic_violence:** CARE House of the Pee Dee.
+- **education:** Florence-Darlington Technical College, Florence One Adult Education, Florence County Library - Lake City, Florence County Library - Olanta, Florence County Library - Pamplico, Florence County Library - Timmonsville.
+- **financial_help:** Pee Dee Community Action Partnership - Florence County CSBG Emergency Assistance, United Way of Florence County.
+- **food:** St. Martin de Porres Food Pantry at St. Ann, Bethlehem Baptist Church Food Pantry - Timmonsville, Greater St. James AME Church Food Pantry, Savannah Grove Freewill Baptist Church Food Pantry, Help 4 Kids Florence, Senior Citizens Association Meals on Wheels - Florence County.
+- **home_health:** Amedisys Home Health Care - Florence.
+- **jobs:** SC Vocational Rehabilitation - Florence Area Office, SC Commission for the Blind - Florence, Palmetto Goodwill Florence Career Opportunity Center.
+- **legal_aid:** South Carolina Legal Services - Florence Office, Florence County Public Defender.
+- **medical:** Florence County Health Department, Lake City Health Department, HopeHealth Medical Plaza, HopeHealth Pediatrics in Florence, HopeHealth in Timmonsville, HopeHealth in Lake City, Mercy Medicine Free Clinic, Health Care Partners of South Carolina - Johnsonville, McLeod Regional Medical Center, MUSC Health Florence Medical Center, Florence VA Clinic.
+- **mental_health:** Pee Dee Mental Health Center - Florence, Pee Dee Mental Health Center - Lake City Clinic.
+- **other:** Florence County Veterans Affairs, Florence County Disabilities and Special Needs Board, Pee Dee/Vantage Point Area Agency on Aging - Florence County.
+- **shelter:** Courtney McGinnis Graham Community Shelter, Pee Dee Community Action Agency Shelter - Florence, The Naomi Project, Housing Authority of Florence, Housing Authority of Lake City, Greater Florence Habitat for Humanity.
+- **transport:** Pee Dee Regional Transportation Authority - Florence County, Senior Citizens Association Transportation - Florence County.
+- **utility_help:** Pee Dee Community Action Partnership - Florence County LIHEAP, Pee Dee Community Action Partnership - Lake City LIHEAP.

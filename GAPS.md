@@ -4189,3 +4189,38 @@ Dropped: Alston Wilkes at SC Works (guide phone unverified), Rainbow Promise Hea
 Gaps: pocket guide lists only a weather-based warming center under shelters, no year-round general shelter verified; Heath Springs has senior complex in file and KARE service zips include 29058; legal aid regional in Rock Hill.
 No 429s.
 
+
+
+## Florence (SC) deep pass (Dec 10, 2026) — 11 → 73 entries; what is still missing or flagged
+
+# Florence County, SC — Wave 22 notes (2026-12-10)
+
+New rows: 62. Existing SC Florence: 11. Total: 73. No provider 429.
+Validation: JSON parses; 30 exact fields each; allowed categories only; no duplicate (name,phone,county) within file or vs full seed (13,796 rows; only Florence-county rows in seed were the 11 SC ones); DV audit pass (1 new DV row, hide_address=1, address/zip/city blank, real phone). Naomi Project shelter row also redacted (confidential).
+
+## Counts by category (new)
+medical 11, childcare 9, shelter 6, food 6, education 6, addiction 3, jobs 3, clothing 3, other 3, utility_help 2, financial_help 2, mental_health 2, legal_aid 2, transport 2, domestic_violence 1, home_health 1. All 16 categories covered.
+Cities: Florence 38, Lake City 10, Timmonsville 4, Johnsonville 3, Pamplico 2, Coward 1, Olanta 1, Hartsville 1 (regional AAA serving Florence), blank 2 (redacted).
+
+## Anchors/sources
+Official/state: SC OEO (LIHEAP/CSBG), SC BHDD Pee Dee supports 2026-02, SC DPH, SC DMH, SC Legal Services, SC Indigent Defense, HUD PHA report, VA, GetCareSC, SC First Steps, SC Commission for the Blind, SC DVA, MUSC Health, HopeHealth locations (Lake City current = 148 Sauls St Ste A; old Kelley St superseded), Circle Park + CARF, PDRTA, Housing Authority of Florence, FDTC, Florence County Library, Senior Citizens Association (scaflorence.org; 600 Senior Way 29505), Habitat/ReStore, Palmetto Goodwill, House of Hope, St Ann parish, Boys & Girls Clubs Pee Dee, Amedisys, CARE House, Harvest Hope Get Help (partner pantries, Naomi), United Way of Florence, Health Care Partners SC. Head Start grantee/program official (peedeecap.org, SC Child Care collaboration office, phone 843-678-3414); center addresses from HeadStartPrograms directory — flag as directory-sourced centers under a verified grantee. McLeod via CMS hospital data. Mercy Medicine via Findhelp reviewed 2026-11-13 + local directory. Florence One Adult Ed via official-brand 2026-2027 posts.
+
+## Conflicts / closures / excluded
+- St Martin de Porres: old pantry building closed; reopened in Fr Foley Hall Nov 2026, moving to appointment Wednesdays Jan 2027 — row says call.
+- Church pantry days/times conflicted across map-derived sources (Bethlehem, Greater St James, Savannah Grove) — hours written as call-first, not invented.
+- Housing Authority of Florence: HUD still shows old Pine St; used official current West Palmetto. Lake City HA phones conflict in directories; used HUD 843-374-4048.
+- Naomi phone: Harvest Hope/BHDD 843-615-1548 used (one directory differed).
+- Excluded unverified/conflicting: Resurrection Restoration Center (4+ different phones), Family Promise of Florence (no current official affiliate), SNAC, Palmetto Center VR (aggregator-only), MUSC Bruce Hall (phone seen, program details unverified), Foster Care Closet, Red Cross/Nurse-Family/A Choice 2 M8k/Florence Area Literacy Council (local-directory only), PruittHealth/CenterWell/Coastal home health (no official page verified), Salvation Army thrift (2026 reports admin-only/no drop-off), many Harvest Hope map-only pantries without independent phone (Creative Hands, Elizabeth Baptist, Gospel Temple, Adam's Arms, Quality Life, St Peter AFU, Christ is the King, Friends United, Olive Grove, Believers Holiness, Victory Harvest, etc.).
+- Trimmed to stay in target (verified, available later): Florence + Johnsonville library branches, Goodwill 2nd Loop store row (career center at same site kept), extra Head Start/Boys & Girls/HopeHealth school-based sites.
+
+## Gaps
+No verified services physically in Scranton or Quinby; home_health thin (1 new + existing McLeod); DV beyond existing Pee Dee Coalition + CARE House child advocacy none distinct found; small pantries in Johnsonville/Pamplico/Scranton/Olanta with published phones not verified; financial help is CSBG + United Way referral only.
+
+## Existing-row conflicts NOT edited
+- Harvest Hope Pee Dee: own site says Florence branch has no on-site emergency food pantry; directs to partners.
+- House of Hope: existing 843-661-5013 (also in local directory; one older directory calls it fax); other sources 843-667-9000 main, BHDD men's shelter 843-661-5377. Needs live re-check.
+- Lighthouse Ministries: current 1416 W Evans/843-629-0830 supported; older Elm St listings stale.
+
+## Shared phones
+843-678-3400 PDCAP LIHEAP+CSBG; 843-669-6761 SCA meals+transport; 843-678-3414 Head Start enrollment (R.N. Beck, Lake City, Johnsonville).
+
