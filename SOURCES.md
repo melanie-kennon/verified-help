@@ -1468,3 +1468,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Williamsburg Department of Human Services, Williamsburg Human Services - Emergency Assistance, United Way of the Virginia Peninsula - Community Assistance Network, WJCC-CAA - Emergency Food and Shelter Assistance.
 - **home_health:** Hospice House of Williamsburg, Brookside Home Health Care.
 - **other:** City of Williamsburg Mobile Integrated Healthcare, Williamsburg House of Mercy - HOPE Pregnancy Services, Greater Williamsburg Child Assessment Center, Child Development Resources - Infant and Parent Program, Peninsula Agency on Aging - Williamsburg No Wrong Door, The Arc of Greater Williamsburg, Colonial CASA, Williamsburg United Methodist Church Respite Care.
+
+## Dec 10, 2026 Grayson (VA) deep pass (seed_new/grayson-va-deep.json, 50 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Grayson County Health Department - WIC, Food Independence, Hands of Grace Food Bank, Feeding Southwest Virginia - Old Providence School, Fries, Town of Fries - Food Cabinet, Willing Partners - Food Pantry, God's Storehouse - Food Box, God's Storehouse - Community Kitchen, Endless Possibilities Church / Loaves and Fishes - Food Boxes, District Three Senior Services - Home Delivered Meals, District Three - Friendship Cafe, VFW Post 7726 (Grayson County).
+- **clothing:** Goodwill Industries - Galax Store, Galax Community Services Center.
+- **shelter:** Open Door Community - Planning District 3 Crisis Assistance, Galax Hope House Ministries, Rooftop of Virginia CAP - Housing Choice Voucher Program, Rooftop of Virginia CAP - Essential Home Repair.
+- **domestic_violence:** Family Resource Center, Inc..
+- **mental_health:** Mount Rogers Community Services - Crisis Services, Mount Rogers Community Services - Grayson Youth and Family Services, Mount Rogers Community Services - Grayson House.
+- **addiction:** Mount Rogers Community Services - Substance Use Services (Grayson, Carroll, Galax).
+- **medical:** Grayson County Health Department, Tri-Area Community Health at Grayson Highlands, Tri-Area Community Health at Fries, Tri-Area Community Health - Medication Assistance Program (MAP), Ohlen R. Wilson Health Center (Free Clinic of the Twin Counties), Twin County Regional Healthcare.
+- **utility_help:** Grayson County Department of Social Services - Energy Assistance, Rooftop of Virginia CAP - Weatherization.
+- **childcare:** Rooftop of Virginia CAP - Independence Head Start, Grayson Highlands School - Pre-K (VPI).
+- **education:** Wythe-Grayson Regional Library - Grayson County Public Library, Fries Public Library, Wytheville Community College at the Crossroads Institute, Mount Rogers Regional Adult Education, Virginia Cooperative Extension - Grayson County Office.
+- **legal_aid:** Southwest Virginia Legal Aid Society - Marion Field Office.
+- **transport:** Mountain Lynx Transit - Grayson County.
+- **jobs:** Virginia Career Works / Virginia Employment Commission - Galax, Carroll, Grayson, People Inc. Workforce Programs - Carroll, Grayson, Galax, Virginia DARS - Wytheville Rehabilitative Services Office.
+- **financial_help:** Grayson County Department of Social Services, Rooftop of Virginia CAP - Community and Family Support Services, Rooftop of Virginia CAP - Volunteer Income Tax Assistance (VITA).
+- **home_health:** District Three Senior Services - Homemaker Services, Mountain Valley Hospice - Galax Office.
+- **other:** District Three Senior Services - Care Management, Appalachian Independence Center, Virginia Department of Veterans Services - Wytheville Benefits Office.

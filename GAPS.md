@@ -2086,3 +2086,50 @@ Closed/uncertain excluded: Bacon Street Youth and Family Services — own site r
 429: none.
 Existing-edit: none; seed had 0 Williamsburg rows, no duplicate (name,phone,county) in file or seed.
 Validation: 54 rows, exact 30 fields in Manassas Park order, config categories/audiences valid, fixed county/state/status/dates/is_national, DV address/zip blank + hide_address 1, every source has URL, no blank phones, no duplicates.
+
+## Grayson (VA) deep pass (Dec 10, 2026) — 0 → 50 entries; what is still missing or flagged
+
+Categories: food 11, medical 6, education 5, shelter 4, financial_help 3, mental_health 3, other 3, jobs 3, utility_help 2, childcare 2, home_health 2, clothing 2, addiction 1, domestic_violence 1, transport 1, legal_aid 1. All 16 config categories covered.
+
+Sources / key facts:
+- Grayson County DSS own apply page + 211 Virginia energy listing: 129 Davis St, Independence, (276) 773-2452; CommonHelp/paper/in-person, appointment system, SNAP/TANF interview; Energy Assistance FA/CA/CAP seasonal windows.
+- VDH Mount Rogers locations + 211 WIC: 186 West Main St, Independence, (276) 773-2961.
+- Mount Rogers Community Services own site (FAQ/counseling/residential): serves Grayson; 24/7 crisis 304-589-0265 (current primary site); Grayson Youth & Family 108 Bedwell St, Independence, 276-773-3515, Mon-Fri 8:30-5, walk-ins; Grayson House 110 Bedwell St, 276-773-3525, 24/7 adult mental-health home.
+- Family Resource Center own site: cost-free confidential DV/sexual violence help incl. shelter for Bland/Carroll/Grayson/Smyth/Wythe/Galax; 24h 1-800-613-6145; in-person by appointment only. Row has address/city/zip blank, hide_address 1, no location detail.
+- Virginia DHCD March 2024 crisis directory: Open Door Community is Planning District 3 crisis contact incl. Grayson, 276-200-1665. 211: Galax Hope House, 408 W Center St, Galax, (276) 236-7573, 5-day emergency + transitional for homeless men in Life Plan Recovery.
+- Rooftop of Virginia CAP own programs page (206 N Main St, Galax, (276) 236-7131): Housing Choice Voucher, Community & Family Support/emergency, VITA free under $65,000, Weatherization (DHCD list confirms Grayson provider), Essential Home Repair. VA DOE VQB5: Independence Head Start, 911 E. Main St, toddler/pre-K EHS+HS; Grayson Highlands pre-K VPI, 6459 Troutdale Hwy.
+- Wytheville Community College community resources (current): Food Independence (103 Hilltop St, 4th Tue 9-11), Hands of Grace Elk Creek (57 School Lane, 3rd Sun 3-5), Feeding SWVA Fries Old Providence (56 Bainbridge Rd, 1st Thu 2-4, 276-233-8747), Town of Fries 24/7 yellow food cabinet, Willing Partners Galax, God's Storehouse food box, Endless Possibilities/Loaves and Fishes, Mountain Lynx Grayson 276-236-3055, Career Works Galax/Carroll/Grayson, People Inc. workforce, MRCS Grayson/Carroll/Galax line 276-238-5600.
+- The Neighborly May 2026 local calendar: God's Storehouse Community Kitchen, 406 W. Oldtown St, Galax, Mon/Tue 4-6pm (used over older WCC soup-kitchen address/hours).
+- District Three own senior page + Senior Navigator: home-delivered meals, care management, homemaker sliding fee (Marion 276-783-8157); Friendship Cafe VFW Post 7726, 115 Klondike Rd, Independence, Tue 9-1, 60+.
+- Tri-Area Community Health own site: Grayson Highlands/Troutdale (6436 Troutdale Hwy, (276) 579-1235, free transport to clinic, behavioral health by technology, prescription delivery) and Fries (109 Carroll Dr, serving Carroll/Grayson, pharmacy), Medication Assistance Program for uninsured.
+- 211: Ohlen R. Wilson Health Center (Free Clinic of Twin Counties), Galax, low-income uninsured Carroll/Grayson/Galax. Twin County Regional Healthcare own site: Galax hospital, Twin Counties of Grayson and Carroll, 276-236-8181.
+- SVLAS own site (Grayson, intake 1-888-201-2772, Marion); DARS own directory (Wytheville covers Grayson); NCIL (Appalachian Independence Center main Abingdon serves Grayson); Virginia Navigator (DVS Wytheville incl. Grayson, free, 9-3:30).
+- 211 library, Town of Fries library page, WCC Crossroads own page, VA DOE adult-ed Region 3 incl. Grayson, Virginia Tech Extension Grayson/GATE Center.
+- Mountain Valley own locations + service-area map listing Elk Creek/Fries/Independence/Mouth of Wilson/Troutdale/Whitetop; Galax office.
+- VADOC District 16 directory clothing list: Goodwill Galax and Galax Community Services Center (Wed 9-noon).
+
+Gaps:
+- No verified general homeless shelter inside Grayson County; nearest verified are Galax Hope House (homeless men only per 211) and Open Door crisis line. No verified women/family general shelter in-county (DV shelter via FRC only).
+- No hospital inside Grayson; Twin County in Galax is the Twin County hospital.
+- Addiction thin: only Mount Rogers verified; no distinct local peer-recovery/MAT intake verified from primary/current source in this pass.
+- Clothing thin and Galax-based; Independence Free Market is current (Grayson LandCare/VDH events, 1173 N Independence Ave) but regular clothing service/hours/phone not verified clearly enough — excluded, good live re-check lead.
+- Salvation Army Grayson/Galax service unit ambiguous (old Galax PO Box/phone vs national-looking number) — excluded.
+- DSS childcare subsidy not given a separate row (Grayson DSS own page details SNAP/TANF/Medicaid); Head Start + VPI pre-K cover childcare.
+- Whitetop library, Mouth of Wilson pantry, Cornerstone Galax meal, Tri-Area school-based site: not verified to current primary standard / explicit access in this pass.
+
+Conflicts:
+- MRCS crisis: current own site 304-589-0265 vs older Virginia Navigator 866-589-0265 — used primary current, flag for live re-check (304 area code is unusual for VA).
+- MRCS Grayson office phone: own site 276-773-3515 vs 211 (276) 236-6194 — used own site.
+- Willing Partners: WCC Mon/Wed/Fri 10:30-3 with appointment, 972 E Stuart, 276-238-5500 vs 2026 local calendar Tue/Fri (except 3rd Fri) + 3rd Sat, no appointment; older VADOC 544 E Stuart / (276) 236-2072. Row omits hours and says call first.
+- God's Storehouse meal: WCC soup kitchen 227 S Main Mon/Tue 3:30 vs May 2026 calendar Community Kitchen 406 W Oldtown Mon/Tue 4-6 — used newer calendar.
+- Grayson library phone: 211 (276) 773-2761 vs directories (276) 773-3018 — used 211, flag.
+- Free clinic: 211 says will assist Medicare Part A/Medicaid vs Virginia Navigator says does not take Medicare/Medicaid, and intake fee appears in clinic application vs Navigator no fee — row follows 211 description, no cost/hours claimed.
+- Twin County hospital main 276-236-8181 (own site) vs CMS (276) 236-1650.
+- Open Door: DHCD 276-200-1665 vs secondary intake (276) 228-5610 / main 276-228-6280 — used DHCD crisis number only.
+- Adult ed phone: VA DOE 276-619-4396 vs 211 (276) 739-2547 — used DOE.
+
+Closed: none verified permanently closed in this pass; no closed org seeded. HOPE, Inc. rebranded Open Door Community in 2023 (own site); Free Clinic of the Twin Counties now Ohlen R. Wilson Health Center.
+
+429: none.
+Existing-edit: none (0 Grayson VA seed rows).
+Validation: 50 rows, exact 30 fields matching manassas-park-va-deep.json, config category/audience codes valid, county/state/status/is_national/dates fixed, DV blank address/city/zip + hide_address 1, source URL on every row, no duplicate (name,phone,county) in file or seed_resources.json, seed Grayson VA = 0.
