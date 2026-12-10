@@ -507,7 +507,7 @@
  },
  {
   "name": "Crisis Control Ministry - Winston-Salem",
-  "category": "financial",
+  "category": "financial_help",
   "audience": "everyone",
   "description": "Forsyth County's largest emergency assistance provider: short-term help with rent or mortgage, utility bills and heating fuel for residents of Forsyth and Stokes counties in a financial crisis, plus a free state-licensed pharmacy for people who cannot afford their medications (the pharmacy generally does not fill prescriptions for insured patients and never fills controlled substances). Its Client Choice Food Pantry is listed separately. This is also the main Duke Energy bill-help agency in Forsyth County.",
   "phone": "336-724-7453",
@@ -530,7 +530,7 @@
  },
  {
   "name": "Crisis Control Ministry - Kernersville",
-  "category": "financial",
+  "category": "financial_help",
   "audience": "everyone",
   "description": "Crisis Control Ministry's Kernersville office: the same crisis help (rent/mortgage, utilities, food, medications) for Forsyth and Stokes County residents, closer to Kernersville and Walkertown.",
   "phone": "336-996-5401",
@@ -553,7 +553,7 @@
  },
  {
   "name": "Sunnyside Ministry - Financial Assistance",
-  "category": "financial",
+  "category": "financial_help",
   "audience": "everyone",
   "description": "Crisis financial assistance at a Moravian Church agency in Southside Winston-Salem, alongside its food pantry and clothing center, plus the Gaining Control financial literacy class and a scholarship program. Apply in person during interview hours, or online from its website.",
   "phone": "336-724-7558",
@@ -576,7 +576,7 @@
  },
  {
   "name": "Experiment in Self-Reliance (ESR)",
-  "category": "financial",
+  "category": "financial_help",
   "audience": "everyone",
   "description": "Forsyth County's community action agency for the working poor: one-on-one Self-Sufficiency case management (up to two years), the New Century IDA savings program, home-ownership help, free tax preparation through Forsyth Free Tax, and a food pantry. ESR builds self-reliance over time - it does not pay emergency bills; for same-week bill help, see Crisis Control Ministry or Sunnyside Ministry.",
   "phone": "336-722-9400",
@@ -599,7 +599,7 @@
  },
  {
   "name": "Family Services, Inc. - Domestic Violence & Sexual Assault Crisis Line",
-  "category": "dv",
+  "category": "domestic_violence",
   "audience": "women_children,everyone",
   "description": "Forsyth County's domestic violence and sexual assault program: a 24-hour crisis line, emergency shelter for women and their children (location never published), safety planning, court and hospital advocacy, protective-order help, crisis counseling and support groups. Administrative line: 336-722-8173; toll-free: 1-800-316-5513.",
   "phone": "336-723-8125",
@@ -622,7 +622,7 @@
  },
  {
   "name": "Next Step Ministries - Domestic Violence Shelter",
-  "category": "dv",
+  "category": "domestic_violence",
   "audience": "women_children",
   "description": "A domestic violence shelter in Kernersville with abuse counseling and domestic violence support groups. The shelter's address is not published - call for intake and directions.",
   "phone": "336-413-5858",
@@ -645,7 +645,7 @@
  },
  {
   "name": "Bridges to Hope Family Justice Center",
-  "category": "dv",
+  "category": "domestic_violence",
   "audience": "everyone",
   "description": "A one-stop, walk-in center where survivors of domestic violence, sexual assault, human trafficking and other violent crimes in Forsyth County can get help from many agencies in one place - including filing for a protective order, advocacy and support services. (A public office, not a shelter.)",
   "phone": "336-776-3255",
@@ -783,7 +783,7 @@
  },
  {
   "name": "Legal Aid of North Carolina - Winston-Salem Office",
-  "category": "legal",
+  "category": "legal_aid",
   "audience": "everyone",
   "description": "Free civil legal help for low-income people in Forsyth County, including domestic / family violence legal services. Statewide helpline: 1-866-219-5262.",
   "phone": "336-725-9166",

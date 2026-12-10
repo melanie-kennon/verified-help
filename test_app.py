@@ -1074,7 +1074,7 @@ r = client.get("/search?category=shelter&county=Forsyth&state=NC")
 body = r.get_data(as_text=True)
 check("Coordinated Intake Center" in body and "Center of Hope" in body,
       "Forsyth shelter search finds coordinated intake and the family shelter")
-r = client.get("/search?category=dv&county=Forsyth&state=NC")
+r = client.get("/search?category=domestic_violence&county=Forsyth&state=NC")
 body = r.get_data(as_text=True)
 check("336-723-8125" in body,
       "Forsyth DV search finds the Family Services crisis line")
