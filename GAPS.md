@@ -3750,3 +3750,74 @@ county/state/status/dates/is_national correct on all 77; categories and
 audiences all valid; every row has phone, description, intake and a source
 URL; ZIPs five digits where present; DV row hidden with no location; no
 duplicate names or name+phone pairs; no collisions with the existing seven.
+
+
+## Loudoun (VA) deep pass (Dec 10, 2026) — 8 → 92 entries; what is still missing or flagged
+
+# Loudoun County, VA — wave 20 notes (2026-12-10)
+
+County is exactly `Loudoun`. 84 new rows in `loudoun-va-deep.json`; with the
+8 existing listings the county total is 92. Existing eight (Dulles South
+Food Pantry, LAWS shelter, county Department of Family Services, Loudoun
+Hunger Relief, Loudoun Workforce Resource Center, Seven Loaves, Tree of
+Life, Inova Home Health) excluded; no name collisions. Two distinct DFS
+program rows (Child Care Financial Assistance, Energy Assistance) share the
+existing DFS phone 703-777-0353, as published.
+
+New-row categories: food 15, shelter 7, medical 7, childcare 6, education 6,
+home_health 6, clothing 5, mental_health 5, jobs 5, other 5,
+financial_help 4, addiction 3, legal_aid 3, transport 3, utility_help 3,
+domestic_violence 1. All 16 categories covered; no national hotlines.
+
+Safety: LAWS Legal Services is the only domestic_violence row — blank
+address, city and ZIP, `hide_address: 1`, legal-line intake with the county
+hotline in the intake text. The existing LAWS shelter row was not duplicated.
+
+Current/corrected items:
+- Hypothermia Prevention Shelter uses the official 2026-27 site, 101 Blue
+  Seal Drive SE, Leesburg (different from previous years), Nov 15, 2026–
+  Mar 31, 2027, 7 p.m.–7 a.m., single adults 18+, no meals at the shelter;
+  ZIP not published in the county release, so blank.
+- Crisis Receiving and Stabilization Center: sheriff's current page lists
+  24-hour adult crisis care and phone; county said expected to open October
+  2026, so row says call first to confirm operations.
+- Crossroads Jobs uses its 2026 Wirt Street location, not 8 South Street.
+- Loudoun Cares ConnectLine 703-669-4636 (not office 703-669-2351);
+  current Leesburg address from GiveChoose. Leesburg Customer Assistance
+  Program is a separate town utility program on the same line.
+- Catholic Charities Loudoun relocated to Sterling (113 Executive Dr.);
+  older Leesburg pantry address/phone not used. Emergency assistance intake
+  is by email per town/county guides.
+- Inova Loudoun Hospital 44045 Riverside Parkway (Inova), not 44054 in an
+  older county guide. HealthWorks Sterling uses the official 703-443-2000.
+- DHCD: 211 lists the voucher waitlist currently closed — flagged in row.
+- County child-care fee-reduction program omitted: closed to new applicants
+  / funds to Oct 2026. State child care financial assistance listed instead.
+- Loudoun County Youth Shelter omitted: only older guide/place listings,
+  and its Meadowview site has been reused for other county shelters.
+- Blue Ridge Hospice Leesburg thrift omitted (510-A East Market vs 57
+  Catoctin conflict); Purcellville shop listed. LSNV street address blank
+  (older listings conflict); Loudoun Literacy suite omitted; transit office
+  ZIP blank (20176 vs 20177). ZIPs only where published.
+- YMCA, Brain Injury Services and LCPS Welcome Center rest on the county
+  Passport to Services guide; rows say call to confirm current site where
+  appropriate. JK Community Farm omitted (donates to pantries, not a direct
+  public pantry).
+
+Intake realism: homeless shelter rows route through Coordinated Entry
+703-777-0420 weekdays / Homeless Services Center after hours; free clinic
+is pre-registered only; dental clinic is by referring agency; paratransit
+needs ADA Ride approval first.
+
+Gaps: only one DV provider in-county (LAWS); addiction is thin for adults
+beyond county MHSADS and VASAP (North Spring is youth-only; private rehab
+directories were not used); legal aid thin beyond LSNV; western Loudoun
+transport is on-demand only; several church pantries publish phone only via
+Loudoun Feeds, so addresses are blank rather than guessed.
+
+Validation (2026-12-10): JSON parses; 30-field key set identical to Norton;
+county/state/status/dates/is_national correct on all 84; categories and
+audiences valid against config.py; every row has phone, description, intake
+and a source URL; ZIPs five digits where present; DV row hidden with no
+location; no duplicate names or name+phone pairs; no existing-name
+collisions (two intentional DFS program phone shares noted above).

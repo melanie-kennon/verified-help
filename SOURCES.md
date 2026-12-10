@@ -2493,3 +2493,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Eleanor Kennedy Shelter, Bailey's Crossroads Community Shelter, Embry Rucker Community Shelter, Katherine K. Hanley Family Shelter, Fair Ridge Shelter, The Lamb Center, Second Story for Teens in Crisis, Second Story Young Mothers Program, Fairfax County Housing and Community Development, Good Shepherd Housing and Family Services.
 - **transport:** Fairfax Connector, Fastran, Shepherd's Center of Annandale/Springfield, Shepherd's Center of Western Fairfax County.
 - **utility_help:** Fairfax County Energy Assistance, Committee for Helping Others (CHO).
+
+
+## Dec 10, 2026 Loudoun (VA) deep pass (seed_new/loudoun-va-deep.json, 84 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Loudoun County MHSADS Substance Abuse Services, Bull Run VASAP - Leesburg Branch, North Spring Behavioral Healthcare.
+- **childcare:** LCPS Head Start and Preschool, Loudoun County After-School Activities (CASA), Loudoun County Child Care Financial Assistance, Claude Moore Recreation and Community Center Preschool and Child Care, Loudoun Valley Community Center Preschool Programs, YMCA Loudoun County.
+- **clothing:** Women Giving Back, Hope's Treasures Ashburn, Hope's Treasures Sterling, Twice Is Nice Thrift Shop, Blue Ridge Hospice Purcellville Thrift Shop.
+- **domestic_violence:** LAWS Legal Services.
+- **education:** LCPS Adult Education, Loudoun Literacy Council, Northern Virginia Community College - Loudoun Campus, Rust Library - Loudoun County Public Library, LCPS Welcome Center, Virginia Cooperative Extension - Loudoun.
+- **financial_help:** Loudoun Cares ConnectLine, Middleburg FISH, Catholic Charities Loudoun Emergency Assistance, Loudoun County Department of Family Services - Sterling.
+- **food:** BetterALife, Inc., Catholic Charities Sterling Food Pantry, Hands of Compassion (New Life Church), LINK Food Pantry, Mobile Hope, Manna From Heaven Food Pantry, Reston Bible Church Pantry, Round Hill United Methodist Church Food Pantry, Sterling United Methodist Church Grace Ministries, Western Loudoun Food Pantry, Anna Sudha Community Kitchens, St. James Episcopal Church - Grace to Go, America's Soup Kitchen, Loudoun County Area Agency on Aging Home-Delivered Meals, Loudoun County WIC Program.
+- **home_health:** Capital Caring Health - Aldie, Loudoun Volunteer Caregivers, Interim HealthCare of Loudoun County, Leesburg Adult Day Center, Eastern Loudoun Adult Day Center, Mac Brownell Adult Day Center.
+- **jobs:** Crossroads Jobs, ECHO, Virginia Department for Aging and Rehabilitative Services - Leesburg, OAR NOVA - Loudoun County, Loudoun County MHSADS Employment and Day Support Services.
+- **legal_aid:** Legal Services of Northern Virginia - Loudoun, Loudoun County Victim and Witness Assistance Program, Loudoun County Office of the Public Defender.
+- **medical:** HealthWorks for Northern Virginia - Leesburg, HealthWorks for Northern Virginia - Sterling, Loudoun County Health Department Clinics, Loudoun Free Clinic, Northern Virginia Dental Clinic - Sterling, Inova Loudoun Hospital, StoneSprings Hospital Center.
+- **mental_health:** Loudoun County MHSADS Same Day Access, Loudoun County Crisis Intervention Team Assessment Center, Loudoun County Crisis Receiving and Stabilization Center, Friends of Loudoun Mental Health, Inova Kellar Center - Loudoun.
+- **other:** Loudoun County Area Agency on Aging, The Arc of Loudoun, Loudoun County Veterans Services, The Senior Center of Leesburg, Brain Injury Services - Leesburg.
+- **shelter:** Loudoun Homeless Services Center, Good Shepherd of Northern Virginia, Eastern Loudoun Drop-In Center, Loudoun County Hypothermia Prevention Shelter, Loudoun County Department of Housing and Community Development, Loudoun Habitat for Humanity, Loudoun County Information and Referral / Coordinated Entry.
+- **transport:** Loudoun County Transit, Loudoun County Paratransit Bus Service, Virginia Regional Transit - Western Loudoun On-Demand.
+- **utility_help:** Loudoun County Energy Assistance Program, Salvation Army Loudoun Corps, Leesburg Customer Assistance Program.
