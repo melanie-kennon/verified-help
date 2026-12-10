@@ -2596,3 +2596,12 @@ edits, no commit/push, no Turso.
 - Cornerstone FOCCUS pantry/clothing, Community Resource Services, Kenbridge UMC, People's Community Center, County Ministries, Healthy Food Boxes, STEPS Head Start, Greenglo, libraries, Victoria Place/Village Estates. Madeline's House via STEPS 1-866-297-1564 hidden.
 ### Gaps / conflicts / excluded
 - No in-county general shelter/hospital; STEPS emergency housing and VCU Community Memorial are pathways. Salvation Army Victoria phone not in service and superseded Hope Community Services excluded; regional without explicit support excluded. Conflicts Cornerstone phone, CRS site/hours, VEC Farmville 221/223 Sunchase, Crossroads addresses. No 429; zero collisions.
+
+
+## Northumberland (VA) deep pass (Dec 10, 2026) — 0 → 48 entries; what is still missing or flagged
+
+**Count:** 48; all 16: food 8, other 8, shelter 6, education 4, childcare/medical 3 each, addiction/clothing/financial/home_health/jobs/mental_health 2 each, DV/legal/transport/utility 1 each. Exact sources in JSON.
+### Key facts
+- DSS main/SNAP/energy/EnergyShare/child care/APS/CSA; VDH/WIC; Haven DV 1-800-224-2836 hidden; MPNN CSB and COPE 1-800-542-2673; free clinic medical/dental/behavioral; Bay Aging coordinated entry/vouchers/weatherization/meals/care/transit; Interfaith Service Council; Gleamers/Wicomico pantries, BackPack Buddies, church thrifts, Habitat, Legal Aid Works.
+### Gaps / conflicts / excluded
+- No general shelter in-county (Bay Aging 804-286-9563 route); no CIL; no current Head Start/VPI, Salvation Army, Reedville Manor contact; FY21 pantry partners excluded. Hospital/Master Center/YMCA/Riverside Hospice excluded where sources did not explicitly name county. Clothing 2. Conflicts Gleamers, St Stephen's (phone blank), CSB/Riverside/health hours. None confirmed closed. No 429; zero collisions.

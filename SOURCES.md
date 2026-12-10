@@ -1716,3 +1716,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Lunenburg County Department of Social Services, STEPS, Inc. - Whole Family Supportive Services.
 - **home_health:** Lunenburg County Social Services - Companion/Homemaker Services, VCU Health Community Memorial Hospital - Home Health and Hospice, Piedmont Senior Resources - In-Home and Personal Care Aide Services.
 - **other:** Lunenburg County Ministries, Crossroads Community Services Board - Developmental Disability Services, Crossroads Community Services Board - Veteran Peer Specialist, Piedmont Senior Resources Area Agency on Aging, Virginia Department of Veterans Services - South Hill Office, Virginia Cooperative Extension - Lunenburg County.
+
+
+## Dec 10, 2026 Northumberland (VA) deep pass (seed_new/northumberland-va-deep.json, 48 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Northumberland County DSS - SNAP, Northumberland County WIC, Bay Aging - Meals on Wheels, Lancaster-Northumberland Interfaith Service Council - Emergency Food Boxes, Lancaster-Northumberland Interfaith Service Council - Home Delivered Meals, Gleamers and Blenders Community Service Center, Wicomico United Methodist Church Food Pantry, Healthy Harvest Food Bank - BackPack Buddies.
+- **clothing:** St. Stephen's Trifles and Treasures Thrift Shop, St. Mary's Thrift Shop.
+- **shelter:** Bay Aging - Housing Crisis and Coordinated Entry, Bay Aging - Housing Choice Vouchers, Bay Aging - Weatherization and Home Repair, Tartan Village I and II (Bay Aging), Lancaster-Northumberland Interfaith Service Council - Housing Rehab, Lancaster/Northumberland Habitat for Humanity.
+- **domestic_violence:** The Haven Shelter and Services.
+- **mental_health:** Middle Peninsula Northern Neck Behavioral Health - Warsaw, Northern Neck-Middlesex Free Health Clinic - Behavioral Health.
+- **addiction:** Middle Peninsula Northern Neck Behavioral Health - Substance Use Services, COPE Crisis Hotline - Middle Peninsula Northern Neck.
+- **medical:** Northumberland County Health Department, Northern Neck-Middlesex Free Health Clinic - Medical, Northern Neck-Middlesex Free Health Clinic - Dental.
+- **utility_help:** Northumberland County DSS - Energy Assistance and Dominion EnergyShare.
+- **childcare:** Northumberland County DSS - Child Care Assistance, Boys and Girls Club of the Northern Neck, Infant and Toddler Connection of the Middle Peninsula - Northern Neck.
+- **education:** Northumberland Public Library, Rappahannock Community College Adult Education and High School Equivalency, Virginia Cooperative Extension - Northumberland County, Northumberland County Public Schools.
+- **legal_aid:** Legal Aid Works - Tappahannock Office.
+- **transport:** Bay Transit.
+- **jobs:** Northern Neck American Job Center (Bay Consortium), Virginia DARS - Fredericksburg DRS Office.
+- **financial_help:** Northumberland County Department of Social Services, Lancaster-Northumberland Interfaith Service Council - Financial Assistance.
+- **home_health:** Bay Aging - Home and Personal Care, Riverside Home Health - Northern Neck.
+- **other:** Northumberland County DSS - Adult Protective Services, Northumberland County Children's Services Act, Bay Aging - Options Counseling and Intake, Bay Aging - VICAP Medicare Counseling, Bay Aging - Caregiver Support and GUIDE Dementia Program, Lancaster-Northumberland Interfaith Service Council - Furniture and Household Goods, Habitat for Humanity ReStore - Kilmarnock, Virginia Department of Veterans Services - Fredericksburg Office.
