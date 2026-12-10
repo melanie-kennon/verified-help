@@ -1,4 +1,4 @@
-"""Seed loader for Verified Help.
+"""Seed loader for Verified Aid.
 
 Loads seed_resources.json (a JSON array of resources, same schema
 as the resources table minus id) into the database. Safe to run

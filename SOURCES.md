@@ -1,4 +1,4 @@
-# Verified Help — Sources
+# Verified Aid — Sources
 
 All entries in `seed_resources.json` were checked on 2026-12-09 against the sources below. Every phone number, address, website, and hours note in the seed file comes from one of these sources. No entry was invented. After the Dec 9, 2026 expansion pass the seed holds **1,055 resources** with **521 distinct source strings** — every entry's own `source` field names its exact source (organization site, county/state government page, 211 listing, or directory), so the full per-entry list lives in `seed_resources.json` itself. The families below are the sources the expansion pass used.
 

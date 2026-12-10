@@ -1,6 +1,6 @@
-# Verified Help — settings
+# Verified Aid — settings
 # Change the brand name here and it changes everywhere in the app.
-BRAND_NAME = "Verified Help"
+BRAND_NAME = "Verified Aid"
 
 # The categories a resource can belong to. The short value is what
 # is stored in the database; the display name is what people see.

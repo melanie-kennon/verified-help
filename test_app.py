@@ -1,4 +1,4 @@
-"""Tests for Verified Help. Run with:
+"""Tests for Verified Aid. Run with:
 python3 test_app.py
 
 Uses a throwaway database file. Never touches the live site.

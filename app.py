@@ -1,4 +1,4 @@
-"""Verified Help — one directory of social services, State ->
+"""Verified Aid — one directory of social services, State ->
 County -> City, every state, verified daily.
 
 Built by Melanie Kennon, Eden NC. For professionals only:
@@ -821,7 +821,7 @@ def admin_run_check():
 # ---------------------------------------------------------------------------
 
 def _site_url():
-    return (request.url_root or "https://verified-help.onrender.com"
+    return (request.url_root or "https://verified-aid.onrender.com"
             ).rstrip("/")
 
 

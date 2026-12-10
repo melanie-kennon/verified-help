@@ -1,4 +1,4 @@
-"""Daily resource check for Verified Help.
+"""Daily resource check for Verified Aid.
 
 Every day this script looks at every verified, flagged, or
 removed resource and keeps the directory honest:

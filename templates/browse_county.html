@@ -1,5 +1,5 @@
 {% extends "base.html" %}
-{% block title %}{{ county }}, {{ state_name(state) }} — Verified Help{% endblock %}
+{% block title %}{{ county }}, {{ state_name(state) }} — Verified Aid{% endblock %}
 {% block content %}
 <h1>{{ county }}, {{ state_name(state) }}</h1>
 <p><a href="{{ url_for('browse_state', state=state) }}">{{ state_name(state) }}</a></p>

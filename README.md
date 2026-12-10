@@ -1,4 +1,4 @@
-# Verified Help
+# Verified Aid
 
 One place for every social service, every county and city, every state — verified daily.
 
@@ -14,7 +14,7 @@ If you are in danger right now, call **911**. If you feel overwhelmed, call or t
 
 ## Who it is for
 
-Verified Help is for professionals only: social workers, addiction counselors, and other professionals who find help **for** a person they are trying to help. It is not for individuals to pull up themselves.
+Verified Aid is for professionals only: social workers, addiction counselors, and other professionals who find help **for** a person they are trying to help. It is not for individuals to pull up themselves.
 
 Professionals sign up with their name, organization, work email, and role. The owner (Melanie) reviews every request by hand and approves it in the admin page — no account can see the directory until it is approved. Everyone else sees only a landing page explaining who the directory is for and how to request access. No resources are ever shown to a logged-out visitor, and the sitemap lists public pages only.
 
@@ -53,7 +53,7 @@ Places in this field open, close, move, and change numbers all the time, so the 
 
 ## The name
 
-"Verified Help" was checked on the web and no exact product with this name exists as a US social-services directory. A web check is not a trademark check — that is still to be done before launch.
+"Verified Aid" was checked on the web and no exact product with this name exists as a US social-services directory. A web check is not a trademark check — that is still to be done before launch.
 
 ## Running it locally
 
@@ -89,7 +89,7 @@ This repo is deploy-ready but **not deployed**. To go live:
 
 1. Create the Turso database and set `TURSO_DATABASE_URL` + `TURSO_AUTH_TOKEN` in the Render dashboard.
 2. Set `ADMIN_PASSWORD` and `SECRET_KEY` in the Render dashboard (both `sync: false` in `render.yaml`, so Render never overwrites them).
-3. Deploy the `verified-help` service from `render.yaml` (free plan).
+3. Deploy the `verified-aid` service from `render.yaml` (free plan).
 
 No Stripe, no payments — this is a free directory.
 

@@ -1,4 +1,4 @@
-"""Database connections for Verified Help.
+"""Database connections for Verified Aid.
 
 Local work uses a plain SQLite file, exactly like the other
 Verified apps. When the two environment variables below are set

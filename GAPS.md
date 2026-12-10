@@ -1,4 +1,4 @@
-# Verified Help — Gaps
+# Verified Aid — Gaps
 
 Everything below is something that could NOT be verified on 2026-12-09, or a place where coverage is thin. These are jobs for the next research pass. Nothing here was put into `seed_resources.json` as a guess.
 
