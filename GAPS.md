@@ -55,7 +55,7 @@ Every category now has verified entries, but several are thin and uneven by stat
 
 ## Other states — partial coverage (after the Dec 9, 2026 expansion)
 
-- **Virginia: 5,277 entries, 112 of 133 counties + independent cities** (after wave 17, Dec 10, 2026 — the 12 largest previously uncovered jurisdictions were deep-passed: Falls Church, Dickenson, Madison, Martinsville, Amelia, Poquoson, Northampton, Lunenburg, Northumberland, Charlotte, Greensville and Lancaster). Still not covered: 21 jurisdictions. Next largest uncovered (wave 18 candidates, 2020 Census): Sussex (10,829), Middlesex (10,625), Essex (10,599), Cumberland (9,675), Richmond County (8,923; distinguish from Richmond city in county naming/key checks), Mathews (8,533), Franklin (city, 8,180; distinguish from Franklin County), Rappahannock (7,348), Lexington (city, 7,320), Charles City (6,773), Galax (city, 6,720) and Buena Vista (city, 6,641).
+- **Virginia: 5,873 entries, 124 of 133 counties + independent cities** (after wave 18, Dec 10, 2026 — Sussex, Middlesex, Essex, Cumberland, Richmond County, Mathews, Franklin city, Rappahannock, Lexington, Charles City, Galax and Buena Vista deep-passed). Still not covered: 9 jurisdictions — Bath, Bland, Craig, Highland, King and Queen, Surry, Covington city, Emporia city and Norton city.
 - **South Carolina: 122 entries, 29 of 46 counties.** 17 counties have no standalone entry. No verified clothing, childcare, or transport entry in SC yet.
 - **Tennessee: 127 entries, 24 of 95 counties.** 71 counties not covered. Only 1 addiction entry, 1 jobs entry, 1 clothing entry, and no transport entry.
 - **Georgia: 106 entries, 21 of 159 counties.** 138 counties uncovered. No verified addiction, childcare, or transport entry in GA yet.
