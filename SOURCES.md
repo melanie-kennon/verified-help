@@ -399,3 +399,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Food / shelter / help:** Nourish Up (own site), Roof Above (own site — shelter, day services, coordinated entry), Salvation Army Center of Hope, Crisis Assistance Ministry (own site — Free Store and financial-assistance line), Ada Jenkins Center, Matthews HELP Center.
 - **Health / behavioral health:** Alliance Health (own site — member services vs crisis line), Atrium Health Behavioral Health and Addiction Services, Anuvia and McLeod Centers (SAMHSA-derived listings), Care Ring and Charlotte Community Health Clinic (NCDHHS safety-net list), Camino Health Center, C.W. Williams, NC MedAssist.
 - **Orgs / state:** Legal Aid of North Carolina Charlotte office, Charlotte Center for Legal Advocacy, Child Care Resources Inc., Smart Start of Mecklenburg County, Central Piedmont Community College, CATS, Habitat Charlotte Region, INLIVIAN, Medicare Care Compare / agency location pages (BAYADA, Interim, CenterWell, All Ways Caring).
+
+## Dec 10, 2026 Lenoir County deep pass (seed_new/lenoir-deep.json, 42 rows)
+
+- **Food / shelter / help:** Mary's Kitchen (church's own page), Salvation Army Kinston (own site), Friends of the Homeless (place listing + org site), ICOR Ministries, Greene Lamp Community Action (Head Start, CSBG), Kinston Housing Authority (own site/HUD).
+- **Health:** Kinston Community Health Center (HRSA), UNC Health Lenoir, Caswell Developmental Center (NC DHHS), Easterseals PORT Health, Interim HealthCare Kinston.
+- **Orgs / state:** Legal Aid of North Carolina office map (Wilson office serves Lenoir), Lenoir Community College, Neuse Regional Library branches, NCWorks and NC DHHS EIPD listings, NC DMVA April 2025 insert, Lenoir County Transit.
