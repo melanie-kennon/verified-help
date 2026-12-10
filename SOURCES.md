@@ -2472,3 +2472,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Homeless Connection Line (Homeward), CARITAS Emergency Shelter, Salvation Army Chamberlayne Avenue Emergency and Inclement Weather Shelter, HomeAgain Richmond, Commonwealth Catholic Charities - Housing Resource Center, Commonwealth Catholic Charities - Youth Hub, City of Richmond Community Resource and Training Center, Housing Resource Line (Partnership for Housing Affordability), Daily Planet Health Services - Safe Haven.
 - **transport:** GRTC CARE Paratransit, The Span Center - Ride Connection.
 - **utility_help:** Uplift Community Action - Utility Assistance, Salvation Army of Central Virginia - Utility Assistance, Commonwealth Catholic Charities - HELP Program, project:HOMES - Weatherization.
+
+
+## Dec 10, 2026 Fairfax (VA) deep pass (seed_new/fairfax-va-deep.json, 77 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Fairfax Detoxification Center, A New Beginning.
+- **childcare:** Higher Horizons - Bailey's Crossroads, Fairfax County Public Schools Head Start / Early Head Start, Greater Mount Vernon Community Head Start, Fairfax County Early Head Start Family Child Care, Infant and Toddler Connection of Fairfax-Falls Church.
+- **clothing:** Clock Tower Thrift Shop, The Closet of the Greater Herndon Area, Bargain Loft.
+- **domestic_violence:** Artemis House.
+- **education:** English Empowerment Center, Fairfax County Public Schools Adult ESOL, Fairfax County Adult High School, Northern Virginia Community College - Annandale, Fairfax County Public Library.
+- **financial_help:** Fairfax County Coordinated Services Planning (CSP), Britepaths, The Salvation Army Fairfax Corps, Herndon-Reston FISH.
+- **food:** Cornerstones Assistance Services and Pantry Program, Western Fairfax Christian Ministries (WFCM) Free Food Market, ECHO, Inc., United Community - Cynthia Hull Food Pantry, Koinonia Foundation, Annandale Christian Community for Action (ACCA), Share of McLean, Food for Others, Fairfax County WIC - Annandale, Fairfax County Meals on Wheels, Rising Hope United Methodist Mission Church.
+- **home_health:** Capital Caring Health, BAYADA Home Health Care - Falls Church.
+- **jobs:** Virginia Career Works - Fairfax Annandale Center, MVLE, Virginia DARS Division of Rehabilitative Services - Fairfax Office, Centreville Immigration Forum.
+- **legal_aid:** Legal Services of Northern Virginia - Fairfax Office, Just Neighbors, Ayuda - Fairfax Office, Legal Aid Justice Center - Falls Church.
+- **medical:** Inova Fairfax Hospital, Inova Fair Oaks Hospital, Inova Mount Vernon Hospital, Reston Hospital Center, ADAMS Compassionate Healthcare Network, HealthWorks for Northern Virginia - Herndon, Neighborhood Health - Richmond Highway, Northern Virginia Dental Clinic - Fairfax, Fairfax County Health Department - Annandale Public Health Center, Culmore Clinic.
+- **mental_health:** Fairfax-Falls Church CSB Entry and Referral, HopeLink Behavioral Health, NAMI Northern Virginia, The Women's Center.
+- **other:** Fairfax Area Agency on Aging, The Arc of Northern Virginia, Brain Injury Services, Insight Memory Care Center, OAR NOVA, Rebuilding Together Arlington/Fairfax/Falls Church.
+- **shelter:** Eleanor Kennedy Shelter, Bailey's Crossroads Community Shelter, Embry Rucker Community Shelter, Katherine K. Hanley Family Shelter, Fair Ridge Shelter, The Lamb Center, Second Story for Teens in Crisis, Second Story Young Mothers Program, Fairfax County Housing and Community Development, Good Shepherd Housing and Family Services.
+- **transport:** Fairfax Connector, Fastran, Shepherd's Center of Annandale/Springfield, Shepherd's Center of Western Fairfax County.
+- **utility_help:** Fairfax County Energy Assistance, Committee for Helping Others (CHO).

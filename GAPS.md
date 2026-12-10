@@ -3693,3 +3693,60 @@ food 17, shelter 9, medical 8, other 5, mental_health 4, addiction 4, education 
 ## Gaps / follow-ups
 - clothing thin (2); childcare is referral/preschool/after-school, no subsidy row split from existing DSS; home_health 2 new + 1 existing.
 - Follow-ups: Virginia Career Works Richmond phone, SCAN phone, Little Hands, VCU Health financial assistance, Richmond Redevelopment and Housing Authority, more Feed More pantries (50+ exist), DSS program splits (SNAP/TANF/energy) if desired.
+
+
+## Fairfax (VA) deep pass (Dec 10, 2026) — 7 → 84 entries; what is still missing or flagged
+
+# Fairfax County, VA — wave 20 notes (2026-12-10)
+
+County is exactly `Fairfax` (the county, not Fairfax City). 77 new rows in
+`fairfax-va-deep.json`; with the 7 existing listings the county total is 84.
+The existing seven (Capital Area Food Bank NOVA, county Child Care Assistance
+and Referral, county Department of Family Services, county Domestic and
+Sexual Violence Services, CSB Emergency Mental Health Services, LCAC, Inova
+Home Health) were excluded and checked for name/phone collisions — none.
+
+New-row categories: food 11, shelter 10, medical 10, other 6, childcare 5,
+education 5, financial_help 4, mental_health 4, jobs 4, legal_aid 4,
+transport 4, clothing 3, utility_help 2, addiction 2, home_health 2,
+domestic_violence 1. All 16 categories covered; no national hotlines.
+
+Geography note: many county services carry Fairfax, Falls Church or
+Alexandria postal addresses while sitting in Fairfax County (e.g. Gallows
+Road, Arlington Boulevard, Richmond Highway, Bailey's Crossroads). Rows were
+chosen for county service/location, not postal city; city-only services were
+avoided.
+
+Safety: Artemis House is the only domestic_violence row — blank address,
+city and ZIP, `hide_address: 1`, 24/7 hotline intake in the row.
+
+Corrections and cautions applied:
+- Patrick Henry Family Shelter is NOT listed; Fair Ridge Shelter (opened
+  April 2025) replaced it. Published ZIPs for Fair Ridge conflict, so ZIP
+  is blank.
+- CSB Crossroads omitted: its South Van Dorn site is closed for renovations
+  and the program is temporarily elsewhere; Fairfax Detox and A New
+  Beginning cover addiction instead.
+- Koinonia: current listings disagree on the Franconia Road street number
+  (6037 vs 6107), so street/ZIP are blank and the row says call first.
+- Culmore Clinic: listings show different interim locations, so location is
+  blank; official enrollment page used for phone, eligibility and documents.
+- Committee for Helping Others uses 124 Park Street NE (official/211), not
+  the older 133 Park Street address.
+- Virginia DVS Fairfax office omitted: official pages conflict on suite and
+  phone (Suite 201/703-805-0177 vs Suite 202/703-359-1210).
+- Virginia Career Works Alexandria center omitted (phone conflict); Annandale
+  center listed. Tahirih, FAITH Social Services and Jeanie Schmidt Free
+  Clinic left out as not sufficiently/currently verified.
+- Transport volunteer rows and countywide phone programs have blank
+  addresses rather than invented ones. ZIPs only where published.
+
+Intake realism: Britepaths, Herndon-Reston FISH, ACCA and family shelters
+route through Fairfax County CSP (703-222-0880); rows say so instead of
+promising walk-in help.
+
+Validation (2026-12-10): JSON parses; key set identical to Norton format;
+county/state/status/dates/is_national correct on all 77; categories and
+audiences all valid; every row has phone, description, intake and a source
+URL; ZIPs five digits where present; DV row hidden with no location; no
+duplicate names or name+phone pairs; no collisions with the existing seven.
