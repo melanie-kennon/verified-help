@@ -1448,3 +1448,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Floyd County Department of Social Services, New River Community Action - Emergency Assistance, Floyd, New River Community Action - Volunteer Income Tax Assistance (VITA).
 - **home_health:** New River Valley Agency on Aging - Homemaker Services, Amedisys Hospice Care - Roanoke (serves Floyd).
 - **other:** New River Community Action - Virginia CARES, New River Valley Agency on Aging - Floyd Congregate Meal / Active Adults, New River Valley Disability Resource Center, Virginia Department of Veterans Services - West Region (VVFS).
+
+## Dec 10, 2026 Williamsburg (VA) deep pass (seed_new/williamsburg-va-deep.json, 54 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** Williamsburg House of Mercy - Food Mission, FISH, Inc. - Food Pantry, Grove Christian Outreach Center - The Gathering Place, Salvation Army Williamsburg Corps - Food Pantry, Williamsburg Area Meals On Wheels, Peninsula Health District - Williamsburg/James City County WIC, Peninsula Agency on Aging - Williamsburg Dining Center.
+- **clothing:** FISH, Inc. - Clothing Closet, Grove Christian Outreach Center - Emergency Services.
+- **shelter:** Williamsburg House of Mercy - Harbor Day Shelter, Williamsburg Redevelopment and Housing Authority, Housing Partnerships, Inc. - Emergency Home and Accessibility Repairs, Habitat for Humanity Peninsula and Greater Williamsburg - Home Repair, Greater Virginia Peninsula Regional Housing Crisis Hotline.
+- **domestic_violence:** Avalon Center.
+- **mental_health:** Colonial Behavioral Health - Williamsburg Main Campus, Colonial Behavioral Health - Crisis Services, Colonial Behavioral Health - Child and Adolescent Services.
+- **addiction:** Colonial Behavioral Health - Intensive Outpatient Substance Use Program, The Farley Center.
+- **medical:** Olde Towne Medical and Dental Center - Medical Care, Olde Towne Medical and Dental Center - Dental Care, Sentara Williamsburg Regional Medical Center.
+- **utility_help:** Williamsburg Human Services - Energy Assistance, Williamsburg House of Mercy - Outreach.
+- **childcare:** WJCC-CAA Head Start, Child Development Resources - Early Head Start, R.F. Wilkinson Family YMCA - Early Childhood.
+- **education:** WJCC-CAA Project Discovery, Williamsburg-James City County Public Schools - Central Office, Williamsburg Regional Library - Williamsburg Library, Literacy for Life - Williamsburg, Virginia Peninsula Community College - Historic Triangle Campus.
+- **legal_aid:** Legal Aid Society of Eastern Virginia - Williamsburg Access, Lewis B. Puller, Jr. Veterans Benefits Clinic.
+- **transport:** Williamsburg Area Transit Authority (WATA), WATA ADA Complementary Paratransit, Williamsburg Area Faith in Action.
+- **jobs:** Virginia Career Works - Williamsburg, Virginia DARS - Williamsburg Rehabilitative Services Office.
+- **financial_help:** Williamsburg Department of Human Services, Williamsburg Human Services - Emergency Assistance, United Way of the Virginia Peninsula - Community Assistance Network, WJCC-CAA - Emergency Food and Shelter Assistance.
+- **home_health:** Hospice House of Williamsburg, Brookside Home Health Care.
+- **other:** City of Williamsburg Mobile Integrated Healthcare, Williamsburg House of Mercy - HOPE Pregnancy Services, Greater Williamsburg Child Assessment Center, Child Development Resources - Infant and Parent Program, Peninsula Agency on Aging - Williamsburg No Wrong Door, The Arc of Greater Williamsburg, Colonial CASA, Williamsburg United Methodist Church Respite Care.
