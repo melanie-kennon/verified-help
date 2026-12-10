@@ -1989,3 +1989,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Project Horizon - Lisa's House Emergency Shelter, Rockbridge Area Relief Association (RARA) - Housing Support, Rockbridge Area Rental Assistance Office - Housing Choice Voucher Program (Section 8), The Village at Rockbridge, Valley Housing Crisis Hotline (Valley Homeless Connection), Lexington House Apartments, Windemere Apartments.
 - **transport:** Rockbridge Area Transportation System (RATS), Maury River Express (RADAR Transit).
 - **utility_help:** Rockbridge-Buena Vista-Lexington Area Department of Social Services - Energy Assistance Program (LIHEAP), Rockbridge Area Relief Association (RARA) - HelpLine Utilities Assistance, Total Action for Progress (TAP) - Weatherization for Lexington.
+
+
+## Dec 10, 2026 Charles City (VA) deep pass (seed_new/charles-city-va-deep.json, 52 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Henrico MHDS Providence Forge - Substance Use Services, Central Virginia Health Services - Medication Based Treatment.
+- **childcare:** WJCC-CAA Head Start, Charles City County Elementary School Pre-K.
+- **clothing:** Grace Village Thrift - Proclaiming Grace Outreach.
+- **domestic_violence:** Project Hope at Thrive Virginia, Bridges of Change DV Shelter.
+- **education:** Heritage Public Library - Charles City Branch, Charles City County Public Schools, Charles City County High School, Bridging Communities Regional Career & Technical Center, Brightpoint Community College - Chester Campus, Adult Education Region 15 - Community College Workforce Alliance, Project Discovery - Charles City County High School.
+- **financial_help:** Charles City County Department of Social Services, Thrive Virginia - Emergency Assistance, Charles City Commissioner of the Revenue - Real Estate Tax Relief.
+- **food:** Charles City County Food Pantry, The Storehouse, WIC - Charles City Health Department, The Span Center - Friendship Cafes, The Span Center - Home Delivered Meals.
+- **home_health:** Crater Community Hospice, James River Home Health & Hospice - Richmond, Sentara Home Care Services - Williamsburg.
+- **jobs:** Cypress Enterprises, Virginia Career Works - Henrico Center, Virginia DARS - DRS Greater Richmond Office.
+- **legal_aid:** Central Virginia Legal Aid Society - Petersburg Office, Legal Aid Justice Center - Richmond.
+- **medical:** Charles City Health Department, Central Virginia Health Services - Charles City Health Center, Mid-Atlantic Tribal Health Center, Chickahominy Family Physicians - Quinton, Bon Secours Richmond Community Hospital - Emergency Department.
+- **mental_health:** Henrico Area Mental Health & Developmental Services - Access Services, Henrico Area Mental Health & Developmental Services - Emergency Services, Henrico MHDS - Providence Forge Site.
+- **other:** Thrive Virginia - Healthy Families, Virginia Department of Veterans Services - Williamsburg Office, Charles City County Parks & Recreation / Social Center, Henrico MHDS - Developmental Services Intake, Henrico MHDS - Infant Toddler Connection, Chickahominy Indian Tribe, Chickahominy Indian Tribe - Eastern Division, Charles City County Sheriff's Office.
+- **shelter:** Homeless Connection Line - Greater Richmond Continuum of Care, Habitat for Humanity Peninsula and Greater Williamsburg.
+- **transport:** Bay Transit - Demand Response, The Span Center - Ride Connection.
+- **utility_help:** Charles City DSS - Dominion EnergyShare, Charles City DSS - Virginia Energy Assistance Program.

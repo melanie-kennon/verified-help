@@ -2891,3 +2891,31 @@ Gaps found in this pass: no general year-round homeless shelter in Lexington was
 
 Safety/format: Project Horizon and Lisa's House have no address/zip, hide_address=1, phone intake. No national hotlines. service_zips blank throughout (none published in checked sources). Every row has a source URL and phone.
 Validation: JSON parses; keys exactly match lancaster-va-deep.json; 0 collisions with seed_resources.json on (name, phone, county); 0 internal duplicates on that key; no bad category/county/state/date/phone/source rows.
+
+
+## Charles City (VA) deep pass (Dec 10, 2026) — 0 → 52 entries; what is still missing or flagged
+
+# Wave 18 — Charles City County, VA notes (2026-12-10)
+
+Very small rural county; many verified services are regional (Richmond/Henrico/New Kent/Petersburg/Williamsburg/Newport News) and explicitly serve Charles City, or are the nearest public option noted as such. No padding with national hotlines.
+
+## Gaps
+- No verified general homeless shelter physically in Charles City County found; Homeless Connection Line is the Greater Richmond coordinated-entry route.
+- No hospital in-county found; Bon Secours Richmond Community Hospital ED included as nearby.
+- Clothing thin: only Grace Village Thrift (nearby public thrift, Saturdays) verified strongly. Proclaiming Grace charitable eligibility is New Kent/upper James City, so row is framed as thrift shopping only. Matthew's Haven and Thrifts & Threads left out — current status/phone not firmly verified.
+- Childcare thin: Head Start + public Pre-K only. Tiny Little Children Day Care excluded as stale/unverified.
+- Habitat repair: source said fall repair period closed, next round Spring 2027; row does not claim applications open.
+
+## Conflicts / choices
+- Bridges of Change DV: used (804) 335-4019 (Virginia DOC + New Kent County). Virginia Sexual & Domestic Violence Action Alliance lists a different hotline/office number; flagged for live re-check. No address/city/ZIP in DV rows, hide_address=1.
+- Heritage Public Library: 10790 Courthouse Road (SeniorNavigator, FY2026 library filing, congressional notice) vs 10780 in some directories.
+- The Storehouse: 2401 Roxbury Road (site title/donation) vs 2410 in site footer; call for current times, old hours omitted.
+- Charles City High School grade span conflicts (7-12 vs 9-12); omitted.
+- Parks/Social Center mailing city/ZIP conflicts (Charles City 23030 vs Providence Forge 23140); county-page address used, call first.
+- Virginia Career Works Henrico: 804-952-6116 (CareerOneStop, updated 09/11/2026) vs older DOC number.
+- CVHS and county food pantry hours conflict across sources; county source preferred for pantry, CVHS hours omitted.
+- IHS tribal health and tribal offices: specific tribal eligibility stated, not general public.
+
+## Collision / rate limit
+- Pre-write scan of seed_new/*.json + seed_resources.json: 0 existing Charles City VA rows; no charles* seed file.
+- No 429/rate-limit response encountered.
