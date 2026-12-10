@@ -4338,3 +4338,15 @@ Caveats in rows: Harvest Hope physical Greenville/commodity rules; Salvation Arm
 Validation: exact 30 keys, phones, source URLs, SC/Laurens/2026-12-10, no dup name+phone+county vs seed or seed_new (state ignored), home_health audience seniors,adults,disabled.
 No shared files edited, no commit.
 
+
+
+## Kershaw (SC) deep pass (Dec 10, 2026) — 2 → 57 entries; what is still missing or flagged
+
+# Wave22 Kershaw County SC
+Existing 2 (ALPHA Behavioral Health addiction, PruittHealth @ Home Columbia home_health). New 55, total 57. All 16 categories in new file.
+Primary source: Kershaw County Library Resources directory (crawled 2026-12-04) plus SC DSS, SC DPH, SC DVA, DDSN, GetCareSC, county gov, CCTC, CDC, MUSC, SC Legal Services, SWRTA, United Way, Amedisys, SC First Steps.
+DV: Sistercare 803-765-9428 24/7, hide_address=1, no address/city/zip; SC DSS lists Kershaw among counties served.
+Geography note: town of Kershaw is in Lancaster County. K.A.R.E. (Kershaw town) kept only because library directory states it serves Westville, Bethune, Cassatt, Liberty Hill etc. Mt Pisgah listed Kershaw mailing. Be Great Academy dropped (Kershaw Elementary/Middle are Lancaster County schools, county service unclear). Sandhills Kershaw clinic skipped (Lancaster Co); Bethune Sandhills skipped (only weak aggregator phone sourcing). Concord Baptist/Saint Matthew/House of Prayer/Fort Clark Harvest Hope partners not rowed: partner names confirmed on Harvest Hope but phone/hours only on dubious aggregators, partner map not text-accessible. MUSC Health at Home Kershaw skipped (stale/weak address). No Salvation Army Camden found. Welvista/Lifeline/Insure SC statewide/national skipped. Access Kershaw folded into Community Medical Clinic row (same phone/address).
+Gaps: utility_help 1 (Wateree LIHEAP), home_health new 1 + existing Pruitt, addiction new 1 (youth residential) + existing ALPHA, Bethune thin (library; KARE serves it), no verified housing authority office in county (SC Housing Section 8 closed).
+No 429.
+

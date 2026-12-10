@@ -2965,3 +2965,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** C4 Ministries of Laurens County, The Open Door Christian Center - Clinton SC, SC Regional Housing Authority No. 1, Housing Authority of Laurens SC.
 - **transport:** Piedmont Agency on Aging Senior Transportation - Laurens.
 - **utility_help:** GLEAMNS Laurens CSBG and LIHEAP Office, LCWSC Coins that Care.
+
+## Dec 10, 2026 Kershaw (SC) deep pass (seed_new/kershaw-sc-deep.json, 55 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Three Rivers Midlands.
+- **childcare:** BabyNet - Sumter Office, Jackson Teen Center, Kershaw County First Steps, Kershaw County Head Start.
+- **clothing:** United Way Clothing Distribution - Kershaw County, K.A.R.E. The Exchange Thrift Store, Habitat for Humanity of Kershaw County ReStore.
+- **domestic_violence:** Sistercare.
+- **education:** Kershaw County Adult Education Center, Kershaw County Library - Camden Branch, Kershaw County Library - Elgin Branch, Kershaw County Library - Bethune Branch, Kershaw County School District, Kershaw County Clemson Extension, Central Carolina Technical College - Kershaw County Campus.
+- **financial_help:** Christian Assistance Bridge, Christian Community Ministries, Kershaw County DSS.
+- **food:** Blanketing Families, International Praise iREACH Center, K.A.R.E., Kershaw County Council on Aging, Mobile Nutrition Center - United Way of Kershaw County.
+- **home_health:** Amedisys Home Health Care - Camden.
+- **jobs:** AllStaff Employment - Camden, Goodwill Job Connections - Camden Career and Training Center, Kershaw County Vocational Rehabilitation, SC Works - Camden.
+- **legal_aid:** South Carolina Legal Services - Columbia Office, South Carolina Appleseed Legal Justice Center.
+- **medical:** MUSC Health Kershaw Medical Center, Sandhills Medical Foundation - Camden, Sandhills Medical Foundation - Lugoff, Community Medical Clinic of Kershaw County, Kershaw County Public Health Department, Hope for Life Pregnancy Center.
+- **mental_health:** Santee Wateree Community Mental Health Center - Camden, NAMI SC Kershaw County, Roads of Independence.
+- **other:** Family Resource Center - Camden, Mt. Pisgah Community Resource Center, United for Baby, Alston Wilkes Society, Fresh Start Mobile Shower and Laundry, Kershaw County Veterans Affairs Office, Kershaw County Board of Disabilities and Special Needs, Kershaw County Adult Day Care Center, Santee-Lynches Area Agency on Aging.
+- **shelter:** Food for the Soul, Habitat for Humanity of Kershaw County, New Day Transitional Housing and Homeless Outreach.
+- **transport:** Santee Wateree RTA - Kershaw County Demand Response and Camden Fixed Route, United Way of Kershaw County Dial-A-Ride.
+- **utility_help:** Wateree Community Actions, Inc. - Kershaw County Office.
