@@ -721,3 +721,8 @@ A county pass is NOT complete with only the major organizations and main numbers
 - **SOULS Ministry's coordinator phone (252-267-0298)** comes from a Feb 2021 Elizabeth City council statement — published, but flagged for a live re-check.
 - **Home health is thin:** only Amedisys Hospice Care (Plymouth; published service area includes Pasquotank, no phone published on its locations page) could be added beyond the two agencies already listed; other CMS-suggested agencies remain unverified after a 429 cutoff.
 - **Children & Parenting Services / a Pasquotank Smart Start referral office** could not be verified as currently operating (not confirmed closed) — no referral row; childcare is covered by Head Start and licensed centers. Goodwill / Habitat ReStore thrift and a Catholic Charities Elizabeth City office were left unverified (429). DV: no new provider beyond the already-listed Albemarle Hopeline.
+
+## Wilson County deep pass (Dec 10, 2026) — 10 → 61 entries; what is still missing or flagged
+
+- **Home health:** no additional Wilson home-health/hospice agency could be verified beyond the already-listed Home Health of Wilson, ECU Health Home Health and Hospice, and PruittHealth (research stopped on a 429) — follow-up candidate.
+- **Unverified and left out:** Wilson Literacy Council, a standalone Wilson County Schools Pre-K listing, and a Wilson-site-specific Head Start center (NEED, the regional provider, is rowed instead). Financial help is thin (Salvation Army rent assistance only), and no county-level transportation service was verifiable beyond the city RIDE system. The National DV Hotline was not re-rowed (national entry covers it).
