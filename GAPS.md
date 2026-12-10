@@ -2720,3 +2720,15 @@ Validation: JSON parses, exact Lancaster key order/set, categories/audiences val
 52 rows, all 16 categories. No existing Essex VA rows in seed_resources; no (name,phone,county) collisions.
 DV: The Haven (Essex in service area), hotline only, no city/address/zip, hide_address=1. No national hotlines. service_zips blank (none published in sources used).
 Gaps: no verified general year-round homeless shelter in Essex found — Bay Aging housing crisis/coordinated entry, HCV and 3 affordable properties carry shelter. Food thin beyond SDA pantry (Wed 12-3 in Oct 2026 notice; street omitted due to conflicting church/pantry addresses), Healthy Harvest partners, SNAP/WIC/Meals on Wheels. Clothing only Goodwill verified. First Baptist food distribution lead was a weak place listing with an unverified 703 phone — excluded. Salvation Army service unit / Essex Churches Together general aid not verified with a real local intake — excluded (Christmas Mother kept, 2026 notice). DARS Greater Richmond serves Essex but official/211 address conflict — omitted. COPE uses official MPNN 804-693-2673 (older directories show 800-542-2673). Foxchase zip and a few Tappahannock zips left blank where source did not publish them. No 429s.
+
+
+## Cumberland (VA) deep pass (Dec 10, 2026) — 0 → 50 entries; what is still missing or flagged
+
+# Wave 18 Cumberland County, Virginia (NOT NC)
+50 rows, verified 2026-12-10. Small rural county; regional Farmville providers included only where Cumberland service documented or District 24 local listing.
+Cross-state: seed_resources has 57 Cumberland NC rows; checked (name,phone,county) — zero tuple collisions and zero exact-name overlaps. VA DSS/schools/library/health/tax rows suffixed (Virginia) or distinct program names without falsifying.
+DV: Madeline's House 1-866-297-1564, hide_address=1, no address/city/zip. No national hotlines.
+Key corrections: Cumberland Health Dept relocated July 14 2025 from 15 Foster Rd to Farmville 111 South St (do not use old address); WIC now Luther P Jackson School 1696 Anderson Hwy. Cumberland Community Cares/Delma's combined (same address, guide lists both) to avoid padding. Cumberland Medical Center 1758 Anderson dropped — only older DOC, absent March 2026. Pregnancy Support Center dropped (address conflict). Heart of Virginia address 401 E 3rd (some older 1702 S Main) — flag recheck. VEC 221 vs 223 Sunchase noted in row. Clothes Closet phone-only.
+Gaps: no verified in-county general homeless shelter (STEPS line is route), no in-county hospital, clothing thin (1 phone-only), childcare centers in-county not verified beyond subsidy/Head Start/ITC, no verified in-county addiction residential.
+service_zips only Centra PACE (DMAS published list).
+No 429s. One county page fetch failed; not retried, used 211/county directory instead.

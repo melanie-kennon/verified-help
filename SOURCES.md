@@ -1863,3 +1863,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Bay Aging - Housing Crisis and Coordinated Entry, Bay Aging - Housing Choice Vouchers, Tappahannock Greens, Rappahannock Apartments, Foxchase Apartments.
 - **transport:** Bay Transit, Bay Transit Express - Rivah Ride Tappahannock.
 - **utility_help:** Essex Department of Social Services - Energy Assistance, Bay Aging Weatherization Assistance.
+
+
+## Dec 10, 2026 Cumberland (VA) deep pass (seed_new/cumberland-va-deep.json, 50 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Crossroads Community Services Board - Substance Use Services Cumberland, The Bridge Ministry - Buckingham Campus.
+- **childcare:** Cumberland County DSS (Virginia) - Child Care Subsidy, STEPS Head Start - Cumberland County, Infant & Toddler Connection of the Heartland.
+- **clothing:** Cumberland Clothes Closet (Virginia).
+- **domestic_violence:** Madeline's House (STEPS, Inc.) - Cumberland.
+- **education:** Cumberland County Public Schools (Virginia), Cumberland County Public Library (Virginia), Virginia Cooperative Extension - Cumberland County, Southside Virginia Community College Adult Education - Region 14.
+- **financial_help:** Cumberland County Department of Social Services (Virginia), Cumberland County Tax Relief for the Elderly and Disabled (Virginia).
+- **food:** Cumberland County DSS (Virginia) - SNAP, Cumberland County WIC - Luther P. Jackson School, Piedmont Health District Healthy Food Boxes - Cumberland, Cumberland Community Cares - Delma's Pantry, North Cumberland Food Pantry - Oakwood UMC, Curtis Rhoten Food Pantry - New Hope Church of God, Shiloh New Covenant Church Food Help, Cumberland County Community Food Bank (Virginia), Arvonia Christian Fellowship Food Pantry, FACES Food Pantry - Farmville, Piedmont Senior Resources Friendship Cafe - Payne Memorial Church, Piedmont Senior Resources Home-Delivered Meals - Cumberland.
+- **home_health:** Centra Home Health - Farmville, Centra Hospice - Farmville, Centra PACE - Farmville.
+- **jobs:** STEPS, Inc. Community-Based Employment Services - Cumberland, Virginia Workforce Center - Farmville, Virginia DARS Division of Rehabilitative Services - Farmville.
+- **legal_aid:** Piedmont Senior Resources Senior Legal Services, Virginia Legal Aid Society - Farmville Office.
+- **medical:** Cumberland County Health Department (Virginia), CVHS Buckingham Health Center - New Canton, Central Virginia Health Services - Health Center for Women and Families, Heart of Virginia Free Clinic, Centra Southside Community Hospital.
+- **mental_health:** Crossroads Community Services Board - Cumberland, Crossroads Community Services Board - Emergency Crisis Intervention, Clearview Counseling - Farmville.
+- **other:** Cumberland County Children's Services Act (Virginia), Piedmont Senior Resources Area Agency on Aging - Cumberland, Social Security Administration - Farmville.
+- **shelter:** STEPS, Inc. Emergency Homeless Housing Line - Cumberland, Piedmont Habitat for Humanity - Home Repairs Cumberland.
+- **transport:** Piedmont Senior Resources Non-Emergency Medical Transportation - Cumberland, Blackstone Area Bus System - Buckingham-Cumberland Line.
+- **utility_help:** Cumberland County DSS (Virginia) - Energy Assistance Program, project:HOMES Weatherization - Cumberland County.
