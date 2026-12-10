@@ -3483,3 +3483,35 @@ County official pages were the spine, including the February 2026 free-food flye
 
 ## DV
 Both Doorways rows have address "" and hide_address 1, with published hotline/court-advocacy intake.
+
+
+## Hampton (VA) deep pass (Dec 10, 2026) — 4 → 78 entries; what is still missing or flagged
+
+# Hampton city, VA — wave 20 notes (2026-12-10)
+
+New rows: 74 in `hampton-va-deep.json`. Existing Hampton seed rows: 4. Total if merged: 78.
+
+Categories (new): food 12, shelter 8, financial_help 6, other 6, mental_health 6, education 6, childcare 5, medical 4, addiction 4, clothing 4, utility_help 3, jobs 3, transport 3, home_health 2, legal_aid 1, domestic_violence 1. All 16 categories covered in the new file; existing rows add other/DV/food/home_health.
+
+Validation: JSON parses; every row exactly the 30 Norton fields in same order; no internal name duplicates; no name duplicates vs the 4 Hampton seed rows; DV row has address "" and hide_address 1; required name/category/county/state/phone/description/source/intake/eligibility present; county Hampton, VA, is_national 0, service_zips "", dates 2026-12-10, real source URL on every row. No national hotlines seeded (988/SAMHSA/national sexual assault lines seen in sources were not used). No 429s.
+
+## Important correction flag (existing row, NOT edited here)
+- Existing Transitions Family Violence Services phone is (757) 723-7744, but current City of Newport News, LINK, City of Hampton and disabilityNavigator sources all list the 24-hour hotline as **757-723-7774** (main office 757-722-2261). Parent should verify and correct the seed row; do not merge a duplicate.
+
+## Key local facts / closures
+- HELP, Inc. official site now lists Day Center/Food Pantry at 329 Buckroe Ave., Hampton 23664, 757-723-2242, and Dental Clinic 757-586-5107 with 12420 Warwick Blvd Suite 1A, Newport News — older city pages still show 1320 LaSalle / 757-727-2577. 211's A Night's Welcome row uses 329 Buckroe with 757-727-2577, kept as published.
+- Hampton Human Services moved to 400 Butler Farm Road Suite 200 (June 3, 2024); program rows use that address, not LaSalle.
+- Hampton LaSalle WIC office is closed (VDH); Wilsondale WIC and Victoria Center used.
+- Hampton Main Library temporarily closed since August 2025 for mold mitigation; only Northampton, Phoebus and Willow Oaks branches seeded, with a call-to-confirm note.
+- HRHA Section 8/HCV waiting list currently closed, not expected to open in near future (authority site); row states this plainly. Public housing is a separate application.
+- Goodwill 2165 Cunningham Dr listing shows permanently closed; Saville Row store/employment used instead.
+- Center for Child and Family Services is now 2021 Cunningham Dr Suite 400, Hampton (older pages show Thimble Shoals, Newport News).
+
+## Gaps / cautions
+- Shelter is referral-heavy and limited: HELP emergency beds via Housing Crisis Hotline 757-587-4202, seasonal A Night's Welcome (rotating churches) and PORT in Newport News, Menchville families by referral, Peninsula Rescue Mission adult men. No verified walk-in year-round general shelter in Hampton itself was found.
+- Legal aid is a single provider (LASEVA Hampton); DV in-city coverage rests on existing Transitions plus the regional sexual assault center (address hidden).
+- SEVHS FQHC Hampton site address conflicted between sources (300 vs 400 Medical Drive, and an old Victoria Boulevard listing), so it was left out rather than guessing — good live re-check candidate, as low-cost primary care is otherwise thin (health district, hospital, VA, HELP dental).
+- Small church pantries (Christ Church, Ambassadors, Immaculate Conception) rest on 211/LINK listings with differing or unpublished schedules; rows say call first. Bethel AME pantry was single-source/old and skipped.
+- Salvation Army utility $600/disconnect-notice detail comes from a city resource list; row warns funding/rules change.
+- Boys & Girls Club Citizens Unit and Alternatives youth programs had place-only or conflicting addresses; skipped.
+- Home health: Amedisys and Riverside added to existing Sentara; hospice-specific row not verified separately.

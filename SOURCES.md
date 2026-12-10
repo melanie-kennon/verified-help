@@ -2346,3 +2346,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Arlington County Centralized Access System (Community Assistance Bureau), PathForward - Homeless Services Center, PathForward - Housing Programs, Bridges to Independence - Sullivan House Family Shelter, Arlington County Housing Grant Program, Arlington County Housing Choice Voucher Program, Arlington Partnership for Affordable Housing (APAH), Affordable Homes & Communities (AHC), Susan's Place Safe Haven - New Hope Housing.
 - **transport:** Arlington Transit (ART), STAR Paratransit.
 - **utility_help:** Arlington County DHS - Energy Assistance, Community Housing Partners - Weatherization.
+
+
+## Dec 10, 2026 Hampton (VA) deep pass (seed_new/hampton-va-deep.json, 74 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** HNNCSB Addiction and Recovery Treatment Services (ARTS), HNNCSB OTP / Hampton Roads Methadone Clinic, South-Eastern Family Project - HNNCSB, Master Center for Addiction Medicine - Hampton.
+- **childcare:** Hampton Human Services - Child Care Assistance, HRCAP Mallory Head Start Center, Moton Early Childhood Center, Peake Childhood Center, Infant and Toddler Connection of Virginia - Peninsula.
+- **clothing:** Hope Center Inc. - Kingdom Clothing Closet, LINK of Hampton Roads Emergency Services, Get Out Prevails Foundation - Clothing and Diapers, Goodwill Saville Row Retail Store.
+- **domestic_violence:** The Center for Sexual Assault Survivors.
+- **education:** Virginia Peninsula Community College, Hampton City Schools Adult Education - ABE, GED and ESL, Peninsula Regional Education Program (PREP), Hampton Public Library - Northampton Branch, Hampton Public Library - Phoebus Branch, Hampton Public Library - Willow Oaks Branch.
+- **financial_help:** Hampton Human Services - TANF / TAPT Program, THRIVE Peninsula - Financial Assistance, United Way of the Virginia Peninsula - Community Assistance Network, Catholic Charities of Eastern Virginia - Rent and Utility Assistance, Hampton Roads Community Action Program (HRCAP) - Emergency Services, Social Security Administration - Hampton Office.
+- **food:** Hampton Human Services - SNAP, Hampton Health District - Wilsondale WIC Clinic, HELP, Inc. Day Center and Food Pantry, The Salvation Army Virginia Peninsula - Food Pantry, Hope Center Inc. - Food and Hot Meals, Christ Church Ministries Food Pantry, Ambassadors for Jesus Christ Food Pantry, SAME - So All May Eat, Hampton Baptist Church, Immaculate Conception Catholic Church Food Pantry, The Market at THRIVE Peninsula, Peninsula Agency on Aging - Hampton Dining Club, Peninsula Agency on Aging - Home Delivered Meals.
+- **home_health:** Amedisys Home Health Care - Hampton, Riverside Regional Home Health.
+- **jobs:** New Horizons Center for Apprenticeship and Adult Training, Virginia Career Works - Hampton Center, Goodwill of Central and Coastal Virginia - Hampton Employment Services.
+- **legal_aid:** Legal Aid Society of Eastern Virginia - Hampton Office.
+- **medical:** Hampton Health District - Victoria Center, Sentara CarePlex Hospital, Hampton VA Medical Center, HELP, Inc. Dental Clinic.
+- **mental_health:** Hampton-Newport News Community Services Board, BJ Roberts Behavioral Health Center, Hampton-Newport News CSB Crisis Line, CSB Children's Behavioral Health Urgent Care and Mobile Crisis, Riverside Mental Health and Recovery Center, Center for Child and Family Services.
+- **other:** Hampton Human Services - Adult and Protective Services, Hampton Healthy Families - HNNCSB, Virginia Department of Veterans Services - Hampton Office, Peninsula Center for Independent Living, American Red Cross of Coastal Virginia - Hampton Disaster Response, Hampton Senior Center.
+- **shelter:** HELP, Inc. Emergency and Transitional Shelter, A Night's Welcome - HELP Cold Weather Shelter, Regional Housing Crisis Hotline, Hampton Redevelopment and Housing Authority - Public Housing, Hampton Redevelopment and Housing Authority - Section 8/HCV, PORT Winter Shelter Program - LINK of Hampton Roads, Menchville House, Peninsula Rescue Mission.
+- **transport:** Hampton Roads Transit (HRT), Hampton Roads Transit Paratransit, Peninsula Agency on Aging - Transportation.
+- **utility_help:** Hampton Human Services - Energy Assistance, The Salvation Army Virginia Peninsula - Utility and Emergency Assistance, project:HOMES - Virginia Weatherization Assistance, Hampton.
