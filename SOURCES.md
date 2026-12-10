@@ -1968,3 +1968,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Foothills Housing Network - Central Entry, Foothills Housing Corporation.
 - **transport:** Rapp at Home, Regional Transportation Collaborative Mobility Center, RappConnect.
 - **utility_help:** Rappahannock County Social Services - Energy Assistance, Community Housing Partners Weatherization.
+
+
+## Dec 10, 2026 Lexington (VA) deep pass (seed_new/lexington-va-deep.json, 53 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Rockbridge Area Community Services (RACS) - Substance Use Services, Rockbridge Recovery - Peer Recovery Center.
+- **childcare:** Rockbridge-Buena Vista-Lexington Area Department of Social Services - Child Care Subsidy Program, Total Action for Progress (TAP) Head Start - Waddell Head Start Child Development Center, Yellow Brick Road Early Learning Center, Rockbridge YMCA Early Learning Center.
+- **clothing:** Rockbridge Area Habitat for Humanity ReStore - Lexington, Goodwill Industries of the Valleys - Lexington Store and Donation Center.
+- **domestic_violence:** Project Horizon.
+- **education:** Mountain Gateway Community College - Rockbridge Regional Center, Shenandoah Initiative for Adult Education (Region 6), Rockbridge Regional Library - Lexington Headquarters, Lexington City Schools, Rockbridge County High School (serving Lexington City), Washington and Lee University, Virginia Military Institute.
+- **financial_help:** Rockbridge-Buena Vista-Lexington Area Department of Social Services.
+- **food:** WIC - Lexington-Rockbridge Health Department, Rockbridge Area Relief Association (RARA) - Neighborhood Grocery, Lexington, Unity4Kids - Meal Delivery to Lexington, Campus Kitchen at Washington and Lee University (CKWL) - Meal Delivery and Backpack Program, Valley Program for Aging Services (VPAS) - Meals on Wheels, The Community Table of Rockbridge - Lexington Meals, United Rockbridge - Pay It Forward Meals.
+- **home_health:** ConnectionsPlus Healthcare + Hospice, Carilion Clinic Home Care - Lexington.
+- **jobs:** Virginia Career Works - Shenandoah Valley (serving Lexington), Virginia Department for Aging and Rehabilitative Services (DARS) - Fishersville Office.
+- **legal_aid:** Blue Ridge Legal Services - Lexington Office, Community Legal Practice Center - Washington and Lee University School of Law.
+- **medical:** Lexington-Rockbridge Health Department - Central Shenandoah Health District, Carilion Rockbridge Community Hospital, Rockbridge Area Health Center - Lexington (Northridge).
+- **mental_health:** Rockbridge Area Community Services (RACS) - Mental Health Services, Rockbridge Area Community Services (RACS) - 24-Hour Crisis Line.
+- **other:** Rockbridge Area Community Services (RACS) - Developmental Disability and Early Intervention Services, Valley Program for Aging Services (VPAS) - Maury River Senior Center, Valley Program for Aging Services (VPAS) - Regional Office, United Way of Rockbridge, Lexington & Buena Vista, Virginia Department of Veterans Services - Staunton Benefits Office, Blue Ridge CASA for Children (serving Lexington).
+- **shelter:** Project Horizon - Lisa's House Emergency Shelter, Rockbridge Area Relief Association (RARA) - Housing Support, Rockbridge Area Rental Assistance Office - Housing Choice Voucher Program (Section 8), The Village at Rockbridge, Valley Housing Crisis Hotline (Valley Homeless Connection), Lexington House Apartments, Windemere Apartments.
+- **transport:** Rockbridge Area Transportation System (RATS), Maury River Express (RADAR Transit).
+- **utility_help:** Rockbridge-Buena Vista-Lexington Area Department of Social Services - Energy Assistance Program (LIHEAP), Rockbridge Area Relief Association (RARA) - HelpLine Utilities Assistance, Total Action for Progress (TAP) - Weatherization for Lexington.

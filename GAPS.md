@@ -2865,3 +2865,29 @@ other seed_new files. No shared files edited, no commit, no Turso.
 - Flags: Skyline CAP says it extends many programs to Rappahannock and Head Start enrollment is open - row says call ext 210 to ask about local enrollment, no site address claimed. People Inc. row says call to ask what is available locally. Laurel Ridge Fauquier campus zip left blank (not in source). Extension/Sheriff city left blank.
 - Excluded: CHASS (Culpeper-only per 211), Piedmont CASA (does not serve Rappahannock; CASA CIS does), Infant & Toddler Connection of Rappahannock Area (Fredericksburg area, not this county), Rappahannock Area CSB/CASA (different region), Habitat Fauquier (current Rappahannock service not confirmed in sources seen), local home-health offices in Culpeper without explicit Rappahannock service area.
 - No 429s encountered. No shared edits/commit/Turso.
+
+
+## Lexington (VA) deep pass (Dec 10, 2026) — 0 → 53 entries; what is still missing or flagged
+
+# Wave 18 Lexington city, VA
+
+53 rows, county="Lexington", state VA, verified 2026-12-10. No 429 encountered.
+Categories: food 7, shelter 7, education 7, other 6, childcare 4, medical 3, utility_help 3, clothing 2, mental_health 2, addiction 2, jobs 2, legal_aid 2, transport 2, home_health 2, domestic_violence 1, financial_help 1. All 16 categories present.
+
+Method: inspected seed_new/lancaster-va-deep.json for exact keys/format and seed_new/rockbridge-va-deep.json as nearby leads. Retained nearby rows only where located in Lexington, open to all, or with explicit Lexington service in a checked source/record; e.g. RARA official site says it serves Rockbridge County and the cities of Buena Vista and Lexington; Valley Homeless Connection listing includes Lexington; Rockbridge Area Rental Assistance 211 listing says the voucher program covers the cities of Lexington and Buena Vista; DHCD weatherization list names Lexington with TAP (540) 283-4899.
+
+Excluded: Goshen/Natural Bridge/Buena Vista-only pantries and library branches, mobile-pantry stops outside Lexington, Rockbridge County Schools division row (replaced by Lexington City Schools and Rockbridge County High School, described as serving Rockbridge County and Lexington City), Buena Vista health-center/ReStore rows, HOPE House and Amedisys Staunton (Lexington service not explicit in checked records), Blue Ridge Area Food Bank regional row, and Rockbridge Area Habitat for Humanity housing. Habitat check showed a Lexington office/ReStore and a Habitat home just outside the Lexington City limits, but no explicit Lexington-city housing/repair service area, so only the Lexington ReStore (open to shoppers) was kept.
+
+New/local additions checked this pass: The Community Table of Rockbridge - Lexington Meals, United Rockbridge - Pay It Forward Meals, Lexington City Schools, Rockbridge County High School, Yellow Brick Road Early Learning Center, Rockbridge YMCA Early Learning Center, Washington and Lee University, Virginia Military Institute, Lexington House Apartments, Windemere Apartments, Blue Ridge CASA for Children (Lexington listed in areas served), TAP weatherization for Lexington, Carilion Clinic Home Care - Lexington.
+
+Corrections/flags:
+- Carilion Clinic Home Care - Lexington: 100 Spotswood Dr, (540) 464-1577 per Carilion location result; did not reuse the older Stonewall Jackson home-health row/address/phone from the Rockbridge file.
+- Lexington House Apartments: (540) 463-9212 per 211/SeniorNavigator results; Smart2Start showed (540) 463-3242 for Lexington House, so phone is flagged as conflicting across directories.
+- Rockbridge Area Rental Assistance: (804) 584-4724 per 211; Smart2Start showed 540-463-5303, flagged.
+- Rockbridge Area YMCA main branch not seeded: YMCA update said it would close December 13-15 and reopen December 16 at 88 E. Midland Trail, Lexington; the separate Early Learning Center at 40 Magnolia Square Suite 6 was seeded.
+- The Arc of Rockbridge excluded: checked sources showed conflicting phones, (540) 461-0074 and (540) 570-5408.
+
+Gaps found in this pass: no general year-round homeless shelter in Lexington was verified (Project Horizon DV shelter hidden, RARA housing support, Valley Housing Crisis Hotline); clothing is thrift/ReStore only, no free clothing closet verified; financial_help is mainly DSS.
+
+Safety/format: Project Horizon and Lisa's House have no address/zip, hide_address=1, phone intake. No national hotlines. service_zips blank throughout (none published in checked sources). Every row has a source URL and phone.
+Validation: JSON parses; keys exactly match lancaster-va-deep.json; 0 collisions with seed_resources.json on (name, phone, county); 0 internal duplicates on that key; no bad category/county/state/date/phone/source rows.
