@@ -248,3 +248,8 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 
 - **Orgs' own sites:** Homes of Hope / The Community Inn (704-982-3634), Esther House (estherhousecares.org — crisis 704-961-7500, office 704-961-7502), Stanly County Community Ministries (Albemarle and Norwood pantries, Community Tables, financial assistance, clothing vouchers, mobile pantry circuit), John P. Murray Community Care Clinic (published eligibility: Stanly/Anson/Montgomery residents 18–64, uninsured, ≤250% FPL), SCUSA Transit.
 - **State/federal:** CareerOneStop (NCWorks Stanly 704-982-2183, updated Oct 31, 2026), Vaya Partners' county list (Stanly walk-in center: Daymark Albemarle), Atrium Health's own site (Stanly main 980-323-4000), Medicare Care Compare (home-health agencies serving Stanly ZIPs).
+
+## Dec 10, 2026 Yadkin County deep pass (seed_new/yadkin-deep.json, 45 rows)
+
+- **County backbone:** NCWorks Yadkin Community Resource Assistance Guide (Mar 9, 2026 — Solus Christus, The Ark in Elkin, church pantries and closets) and Yadkin County's frequently-called numbers list.
+- **Orgs' own sites:** YVEDDI (yveddi.com — Family Violence & Sexual Assault Program, crisis 336-679-2072; Senior Services brochure), Daymark Recovery Services (daymarkrecovery.org — Yadkin Outpatient Center, 250 Service Rd), Yadkin Christian Ministries (Novant MyCommunity listing, reviewed Nov 27, 2026), Tri-County Christian Ministry (published ZIP-limited service area for Boonville/Hamptonville), Hands of Hope Medical Clinic (county 2025 Annual Report).
