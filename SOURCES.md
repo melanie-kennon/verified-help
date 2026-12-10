@@ -2577,3 +2577,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Salvation Army Greenville Emergency Shelter, Pendleton Place Youth Shelter, The Greenville Housing Authority, Greer Housing Authority, SHARE Homeless Services, Front Porch Housing, Soteria Community Development Corporation, St. Clare's Home.
 - **transport:** Greenlink Transit, Greenville Area Paratransit (GAP).
 - **utility_help:** SHARE LIHEAP - Greenville, St. Anthony of Padua Rent and Power Help.
+
+
+## Dec 10, 2026 Richland (SC) deep pass (seed_new/richland-sc-deep.json, 77 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Morris Village Alcohol and Drug Addiction Treatment Center, The Courage Center - Richland.
+- **childcare:** Richland County First Steps - Early Head Start, Vital Connections of the Midlands - Early Head Start, Boys & Girls Clubs of the Midlands, Epworth Children's Home.
+- **clothing:** The Cooperative Ministry - Clothing Bank, Catholic Charities Midlands - Clean of Heart.
+- **domestic_violence:** Pathways to Healing, The Hive Community Circle.
+- **education:** Richland Library Main, Midlands Technical College - Beltline Campus, Richland One Adult Education, Richland Two Adult Education, Literacy SC - Columbia.
+- **financial_help:** The Cooperative Ministry - Financial Empowerment, The Cooperative Ministry - VITA Free Tax Preparation.
+- **food:** The Cooperative Ministry - Food Vouchers and Emergency Food, The Salvation Army of the Midlands - Food Pantry, St. Joseph Catholic Church - St. Vincent de Paul Pantry, First Nazareth Baptist Church Food Pantry, St. John Baptist Church Food Pantry, Hope Baptist Church - Giving Hope Pantry, Virginia Wingard UMC Pantry, Round Top Baptist Food and Clothing Pantry, New Creation Baptist Church Food Pantry and Clothing Closet, Washington Street United Methodist Church - Soup Cellar, Senior Resources - Meals on Wheels, FoodShare - Richland Hub, Christian Assistance Bridge.
+- **home_health:** Amedisys Home Health Care - Columbia, Prisma Health Homecare - Columbia, Enhabit Home Health - Columbia.
+- **jobs:** SC Works Columbia Center (Midlands), Goodwill Resource and Opportunity Center - Columbia, Columbia Urban League, Midlands Fatherhood Coalition - Columbia.
+- **legal_aid:** Disability Rights South Carolina, SC Bar Lawyer Referral Service, Richland Library Ask an Attorney, USC Law Veterans Legal Clinic.
+- **medical:** The Free Medical Clinic - Columbia, Eau Claire Internal Medicine - Cooperative Health, Richland County Health Department, Welvista, WellPartners Dental and Eye - United Way of the Midlands, Clinica El Buen Samaritano - Columbia.
+- **mental_health:** Columbia Area Mental Health Center - Intake, Columbia Area Mental Health Center - Child and Family Services, Lower Richland Mental Health Clinic, Midlands Crisis Stabilization Center, MIRCI - Mental Illness Recovery Center.
+- **other:** Central Midlands Area Agency on Aging, Able South Carolina - Columbia, Family Connection of SC, American Red Cross - Central SC, Power In Changing Diaper Bank, Richland Library Social Work.
+- **shelter:** Homeless No More - Family Shelter, Homeless No More - St. Lawrence Place, The Women's Shelter - Columbia, Hannah House - Christ Central Ministries, Killingsworth Home for Women, Family Promise of the Midlands, Palmetto Place Children and Youth Services, Providence Home - Columbia, Columbia Housing, One80 Place - Midlands Office, Alston Wilkes Society - Columbia, Rapid Shelter Columbia.
+- **transport:** The COMET, The COMET - DART Paratransit, Senior Resources Transportation, ModivCare Medicaid Rides - Richland.
+- **utility_help:** Wateree Community Actions - LIHEAP Richland, The Salvation Army of the Midlands - Utility and Rent Assistance, Dominion Energy SC Customer Assistance.

@@ -3942,3 +3942,32 @@ Exclusions/gaps: Dream Center/Parenting Place (Easley, Pickens), Forrester/Butte
 Existing-row conflicts: none edited; note existing United Ministries/Place of Hope, Miracle Hill rows not duplicated. Habitat lists Place of Hope phone as 232-6463 vs existing 335-2605 — flag for live recheck.
 
 Validation: JSON ok, 30 fields, categories/audiences valid, no internal or full-seed (name,phone,county) dups ignoring state, no exact-name collisions, DV hidden, no SAMHSA word, home_health tagged seniors,disabled.
+
+
+## Richland (SC) deep pass (Dec 10, 2026) — 8 → 85 entries; what is still missing or flagged
+
+# Richland County, SC — Wave 21 notes (2026-12-10)
+
+New rows: 77. Existing SC Richland: 8. Total if merged: 85.
+Category counts (new): food 13, shelter 12, medical 6, other 6, mental_health 5, education 5, childcare 4, legal_aid 4, transport 4, jobs 4, utility_help 3, home_health 3, clothing 2, domestic_violence 2, addiction 2, financial_help 2. All 16 categories covered.
+
+Anchor sources: Midlands Resource Guide checked Nov 30, 2026 (https://insurancesolutionsbyisabel.com/midlands-resources/ — states numbers checked against org/official sites); SC BHDD CAMHC/Morris Village pages; City of Columbia Social Service Network Catalog; Richland County Sheriff victim directory; Cooperative Ministry, Salvation Army, Pathways to Healing, COMET, SC Works, Richland First Steps, Vital Connections, GetCareSC, CDC NPIN, SC OEO, Medicare Care Compare, Amedisys official pages. Every row source URL was seen in tool results.
+
+Validation: JSON parses; 30 fields in exact Roanoke order; categories/audiences valid; no duplicate (name,phone,county) within file or against full seed ignoring state; no exact-name existing collisions; DV rows blank address/city/zip, hide_address=1; phones all present; no banned word; home-health tagged seniors,disabled.
+
+Shared phones (distinct named programs): 803-799-3853 Cooperative Ministry food/clothing/financial coaching/VITA; 803-765-0260 Salvation Army pantry vs utility-rent; 803-252-7734 Senior Resources meals vs transport; 803-602-6379 Homeless No More Family Shelter vs St. Lawrence Place; 803-509-8371 Richland Library Ask an Attorney vs Social Work.
+
+Conflicts handled:
+- FoodShare ZIP: GetCareSC 29233 vs other listings 29223 — ZIP left blank.
+- Homeless No More: older 803-771-7040 / 803-256-3999 vs current 803-602-6379 — current used.
+- MIRCI: older 3809 Rosewood vs Nov 2026 guide 2750 Laurel St — newer used, clinical phone 803-939-2642.
+- Pathways to Healing: sheriff directory printed 803-790-3011 crisis; organization's own page says 24-hour hotline 803-771-7273 — official used.
+- Wateree: old Two Notch/Atlas addresses and 803-786-4250 vs SC OEO current 201 Columbia Mall Blvd Ste 91, 803-807-9811 — OEO used. Note a Nov 2026 caller report said rental applications paused for backlog; row is LIHEAP and says call first.
+- Catholic Charities: old 1427 Pickens vs Clean of Heart 809 Calhoun — Calhoun used.
+- Richland One Adult Ed ZIP: one state directory typo 29229 vs school's own 29204 — school used.
+
+Closures/exclusions: Christ Central 1711 Pendleton listed permanently closed (Hannah House Sumter St kept); St. Luke's Fresh Start no published phone found; Pierce Street Affordable Housing Foundation website down Nov 30, 2026 / no phone; Crossroads Treatment Columbia no local address verified; New Season is West Columbia (Lexington); Jewish Family Service current street address unclear; SC Vocational Rehabilitation Richland local phone conflicts across listings; Richland Library Eat Fresh Freely fridges no direct phone; national hotlines not re-rowed; Lexington/Fairfield/Kershaw-only orgs excluded.
+
+Existing-row conflicts (NOT edited): existing Transitions row is tagged audience "children" though its own description says adults 18+ only, no children; Oliver Gospel and Richland County DSS also tagged only "children" — coordinator may want to fix audiences. Existing Sistercare, Harvest Hope, LRADAC, SC Legal, PruittHealth rows consistent with sources seen; no duplicates created.
+
+Gaps: clothing and addiction thinnest (2 each new, LRADAC existing helps addiction); Eastover/lower Richland small pantries not phone-verified; no verified general walk-in shelter beyond Columbia core (Rapid Shelter is referral-only).
