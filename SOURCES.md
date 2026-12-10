@@ -461,3 +461,9 @@ All entries in `seed_resources.json` were checked on 2026-12-09 against the sour
 - **Food / help:** Reconciliation House (own site), Dig In! Yancey Community Garden, MANNA FoodBank partner listings, Yancey Long-Term Recovery Group, WAMY Community Action.
 - **Health:** Mountain Community Health Partnership (own site + HRSA — Celo, Burnsville, dental), Yancey County Health Department, NC DHHS WIC and Safety Net lists, Toe River Child Advocacy Center.
 - **Orgs / state:** habitat.org (Mitchell-Yancey Habitat), Northwestern Regional Housing Authority, NC DEQ weatherization provider list, Mayland Community College, NCWorks / CareerOneStop, NC State Extension (Yancey Center), Yancey County government pages.
+
+## Dec 10, 2026 Ashe County deep pass (seed_new/ashe-deep.json, 46 rows)
+
+- **Food / help:** AppHealthCare Ashe County food-access list (Ashe Food Pantry, Ashe Really Cares, Ashe Harvest Ministries, Phoenix Baptist, Jefferson UMC, Generations Ashe), Ashe Outreach Ministries' own site, Second Harvest Food Bank of Northwest NC partner lists, Blue Ridge Opportunity Commission (own site — food distributions, weatherization, Head Start), Salvation Army Jefferson listing, Wilkes Community College (Prowler Pantry), Habitat for Humanity Ashe (own site + habitat.org — ReStore's May 2025 move).
+- **Health:** Ashe Memorial Hospital (own site), AppHealthCare (own contact pages — health and dental centers), Mountain Community Health Partnership-derived clinic lists, NC DHSR licensed home-care list (06/2026 — Ashe Home Care, Home Instead/Goodman Care), AMOREM (own site).
+- **Orgs / state:** Wilkes Community College locations page, Ashe County Public Library, NC State Extension Ashe Center, Ashe County Schools / NC Pre-K, NCWorks and NC DHHS EIPD (Voc Rehab) listings, Ashe County Transportation Authority, Ashe County Veterans Services (NC DMVA guide + county).
