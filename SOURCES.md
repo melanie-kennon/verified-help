@@ -1905,3 +1905,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** College Green Apartments I, College Green Apartments II, Warsaw Manor Apartments, Bay Aging - Northern Neck/Middle Peninsula Housing Crisis Assistance, Essex ECHO.
 - **transport:** Bay Transit, Northern Neck Commuter Services (NeckRide).
 - **utility_help:** Richmond County Department of Social Services - EnergyShare, Bay Aging Weatherization Assistance.
+
+
+## Dec 10, 2026 Mathews (VA) deep pass (seed_new/mathews-va-deep.json, 51 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** MPNN Recovery Response Team, Master Center for Addiction Medicine - Gloucester.
+- **childcare:** Mathews Elementary School Pre-K, YMCA of the Virginia Peninsulas Preschool at Westville Baptist Church, Three Rivers Healthy Families, Infant & Toddler Connection of the Middle Peninsula - Northern Neck.
+- **clothing:** Hands Across Mathews Clothing and Household Help, Second Chance Thrift Store.
+- **domestic_violence:** Avalon Center.
+- **education:** Mathews Memorial Library, Mathews County Public Schools, Virginia Cooperative Extension - Mathews County, Rappahannock Community College - Glenns Campus, Middle Peninsula R.A.C.E..
+- **financial_help:** Mathews County Department of Social Services, United Way of the Virginia Peninsula Community Assistance Network, Hampton Roads Community Action Program (HRCAP).
+- **food:** Mathews County Social Services Food Closet, WIC - Mathews County Health Department, Hands Across Mathews, Living Waters Family Outreach, Virginia Peninsula Foodbank, Bay Aging Meals on Wheels.
+- **home_health:** Bay Aging Home and Personal Care Services, Riverside Walter Reed Hospice, Riverside Walter Reed Home Health.
+- **jobs:** Mathews County Social Services VIEW Employment Services, Bay Aging Senior Employment Training, Virginia DARS Hampton/Newport News, Virginia Career Works Bay Consortium.
+- **legal_aid:** Mathews County Victim/Witness Program, Legal Aid Society of Eastern Virginia.
+- **medical:** Mathews County Health Department, Gloucester-Mathews Care Clinic, Riverside Walter Reed Hospital.
+- **mental_health:** MPNN Behavioral Health COPE Crisis Hotline, MPNN Behavioral Health Gloucester Counseling Center, NAMI Mid-Tidewater.
+- **other:** Habitat for Humanity of Gloucester-Mathews, Rural Housing Partnership, Bay Aging, Mathews County Active Lifestyle Center, Riverside Lifelong Health & Rehabilitation Mathews, Mathews Family YMCA, Virginia Department of Veterans Services - Hampton Office, Insight Enterprises Peninsula Center for Independent Living - Middle Peninsula.
+- **shelter:** Gloucester United Emergency Shelter Team (GUEST), Bay Aging Housing Crisis.
+- **transport:** Bay Transit.
+- **utility_help:** Mathews County Social Services Energy Assistance and EnergyShare, The Salvation Army of Gloucester/Mathews.

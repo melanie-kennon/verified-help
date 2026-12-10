@@ -2743,3 +2743,42 @@ Gaps: no verified year-round general homeless shelter in-county (Essex ECHO seas
 Unverifiable/excluded: Quin Rivers/Thrive homeless prevention phone on school page (540-479-4363) not corroborated for current Richmond County service — excluded; Northern Neck Food Bank Gleaning place listing (likely Healthy Harvest alias) excluded; DARS Warsaw place listing not corroborated on DARS site — excluded; YMCA preschool phone conflicts in directories (761-5998 vs DOE 333-4117) — used Virginia DOE VQB5; Shoppe for Haven's Sake older VADOC address 5726 Richmond Rd superseded by 4314 Richmond Road / 333-6404; Riverside Home Health phone conflict place vs CMS-derived — used CMS-derived 443-6276, flag recheck; Mackey-Thompson phones vary (NCES 333-3560, DOE VQB5 333-6200) — used DOE.
 Closed: none confirmed closed in sources checked; YMCA Richmond County Preschool place listing said possibly temporarily closed but DOE VQB5 profile current — kept with DOE contact.
 DV: Haven only, no address/city/zip, hide_address=1, 24/7 hotline intake. No national hotlines. service_zips blank (none published). No 429 encountered.
+
+
+## Mathews (VA) deep pass (Dec 10, 2026) — 0 → 51 entries; what is still missing or flagged
+
+# Wave 18 — Mathews County, VA (2026-12-10)
+
+51 rows in `seed_new/mathews-va-deep.json`, all 16 categories: other 8, food 6, education 5, jobs 4, childcare 4, financial_help 3, medical 3, home_health 3, mental_health 3, utility_help 2, legal_aid 2, clothing 2, shelter 2, addiction 2, transport 1, domestic_violence 1. Intake 51/51. No 429 encountered.
+
+Small county (2020 Census 8,533, per GAPS.md); much coverage is honestly regional (Gloucester/Hayes/Saluda/Hampton) where service area explicitly includes Mathews or the provider is the designated regional body. No verified in-county general homeless shelter or hospital — GUEST (Gloucester) + Bay Aging Housing Crisis, and Riverside Walter Reed (Gloucester) carry those. The transport row is Bay Transit.
+
+## Excluded closed / wrong-area
+- Boys & Girls Club Mathews, 498 Church Street: CLOSED on org's own clubs page (bagclub.com/clubs/).
+- Gloucester-Mathews Care Clinic former Hayes site (2276 GW Memorial Hwy / 804-642-9515) permanently closed per GAPS.md; current Gloucester site used.
+- Virginia Career Works Hampton/Greater Peninsula does NOT serve Mathews — Mathews is Bay Consortium (rowed that).
+- VDVS Williamsburg excludes Mathews; Hampton office rowed.
+- The Haven Shelter excludes Mathews; DV is Avalon Center (no address/city/zip, hide_address=1).
+- Bacon Street Youth & Family Services Gloucester: recovery.com lists location CLOSED vs stale directories — excluded.
+- Insight CIL main Hampton service-area list omits Mathews, but NCIL lists Middle Peninsula satellite (Hayes) counties including Mathews — satellite rowed.
+
+## Conflicts logged (call-first / omitted field where unresolved)
+- Living Waters phone: (804) 725-1119 (Visit Mathews/place) vs (804) 752-1119 (HelpByState, likely transposition) — used 725.
+- Salvation Army: 7057 Linda Circle (DOC) vs 7059 in Gloucester seed/county guide — used DOC 7057.
+- Riverside Walter Reed Hospital address: 7547 Medical Drive (211/Gloucester seed) vs 7519 Hospital Drive/Road (Riverside/CMS) — street omitted.
+- Riverside Home Health address conflict (7542 Hospital Dr vs 7358 Main St) — street omitted.
+- MPNN COPE: 800-542-2673 (DOC/Navigator/CHKD) vs 804-693-2673 also published — used 800.
+- NAMI Mid-Tidewater PO Box zip 23062 vs 23061 — address/zip omitted.
+- Three Rivers Healthy Families: (804) 758-2042 (211) vs 804-758-2041 (VDH car-seat list) — used 211.
+- RCC Glenns: (804) 758-6730 header vs (804) 758-6700 body — used 6730.
+- MP RACE: (804) 769-1151 (211) vs 804-769-3434 ext 900 (VDOE) — used 211.
+- Mathews Memorial Library hours conflicted — hours omitted. Second Chance/YMCA Hudgins zip not in source — zip blank.
+- DARS Hampton now Suite 230 (Gloucester seed had Suite 105).
+
+## Weak/dropped leads (not rowed)
+- Little Lighthouse Head Start (9889 Buckley Hall Rd, 804-725-0627): only directory sites, no official grantee confirmation.
+- SEVHS Town Center Physicians Mathews (10980 Buckley Hall Rd Bldg 5, 804-725-9191): SEVHS FAQ says Mathews County office, but address rests on 2016 VDH list + place data — live re-check recommended.
+- Relevant Ministries childcare, Saluda Career Works place listing (address/phone are Middlesex DSS), Helping the Homeless Ministry food bus (Middle Peninsula, no verified Mathews stop), Resource Mothers (Mathews coverage unconfirmed), Chesapeake Counseling / AATC Hayes (DOC-only, count already sufficient), SSA Newport News / DMV Hayes (non-core).
+- HRCAP rowed with "call to ask what is available in Mathews" — VDSS report documents Middle Peninsula expansion incl. Mathews, current Mathews program list not independently confirmed.
+
+Validation: JSON parses, exact Lancaster key set all rows, allowed categories only, county/state/dates/status correct, source name+URL + phone + intake every row, DV clean, service_zips all blank (none published), no internal dupes, 0 collisions vs seed_resources.json (10,910 rows, 0 prior Mathews) by (name,phone,county). No national hotlines. No shared edits/commit/Turso.
