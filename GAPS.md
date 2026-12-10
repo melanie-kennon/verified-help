@@ -3392,3 +3392,31 @@ Corrections applied in the JSON itself (not just flagged):
 - Workforce center renamed Virginia Career Works - Charlottesville Center with CareerOneStop 10/20/2026 phone (434) 529-6828 and hours.
 
 Remaining gaps: Street Sheet detail for small pantries is ~1 year old, so most hours left blank with call-to-confirm; no-phone rows are Church of the Incarnation, First Church of the Brethren, Church of the Good Shepherd. DV: only new row SARA, address blank, hide_address 1. Excluded archived/closed items and national hotlines. Childcare/home_health thin; verified extras trimmed to stay in range (Sentara Martha Jefferson, MicroCAT, PATH, NAMI, Stepping Stone, Adoration, etc.).
+
+
+## Henry (VA) deep pass (Dec 10, 2026) — 3 → 75 entries; what is still missing or flagged
+
+# Henry County, VA — wave 20 notes (2026-12-10)
+
+New rows: 72 in `henry-va-deep.json`. With the 3 existing rows (Henry-Martinsville DSS general, McCabe Memorial Baptist community supper, Sovah Home Health), total = 75.
+
+Categories (new): food 17, medical 8, education 8, shelter 7, other 7, addiction 4, utility_help 3, childcare 3, mental_health 3, transport 3, financial_help 2, clothing 2, jobs 2, domestic_violence 1, home_health 1, legal_aid 1.
+
+## Anchors
+- VDH Martinsville–Henry County Community Resources, revised 2/2025 (all phones 276 unless noted) — main local layer: church meals/pantries, Grace Network, Community Storehouse/Dream Center, Warming Center, Connect Health, PATHS, PART, Career Works, Legal Aid.
+- Quality Insights Henry-Martinsville Community Assets Profile, April 2026 — Feeding SWVA Mobile Marketplace, PCS permanent supportive housing, county senior transportation.
+- Virginia DOC District 22 directory, March 2026 — Salvation Army emergency rent/utility help, STEP rapid rehousing.
+- 211 Virginia / VirginiaNavigator / DHCD / provider sites for DSS child-care subsidy, VERP, housing vouchers, PCCA weatherization, dental clinic, Ridgeway clinic, PCS crisis line.
+
+## Key decisions / caveats
+- Martinsville is a separate city; Martinsville-based rows are included only where the source is a joint Martinsville–Henry County guide/profile or explicitly shows Henry service (DSS, health department, PCS, Grace Network, Connect, etc.).
+- DV: Southside Survivor Response Center (successor to Citizens Against Family Violence — old CAFV name/632-8701 not rowed separately). Address/city/zip blank, hide_address=1, 24h helpline 877-934-3576, office (276) 403-4080 in description. No PO Box recorded.
+- No verified year-round general homeless shelter found: coverage is the seasonal Warming Center (≤38°, Oct–Mar, inside Salvation Army), Community Dream Center transitional home (men/families), Anchor youth shelter care, DV shelter, STEP prevention/rapid rehousing, United Way VERP, PCS supportive housing.
+- STEP's Martinsville storefront (6B Liberty St) is listed permanently closed in place data — rowed via Rocky Mount central office 540-483-5142, with that noted.
+- Housing Choice Vouchers: Danville Redevelopment now handles Martinsville/Henry; listing reported waitlist closed — flagged in row, call for status.
+- Peer Recovery Connection and Southern Area Agency on Aging: street addresses conflict across current directories, so address left blank with call-to-confirm.
+- Salvation Army meal days differ between 2025 guide (Wed/Thu) and later listings — row says call to confirm.
+- Trimmed to the 75 total target: additional verified church meals (Christ Episcopal, Pilgrim, Starling Ave, Jones Chapel, First Presbyterian, Greater Love, Grace Baptist Ridgeway), Branches of Home, Life Stages, Fuller Center, Crossroads, MHC Partners for Children were found but cut; they are candidates if depth is later raised.
+- Childcare is thin (childcare desert noted locally): DSS subsidy, Boys & Girls Clubs, YMCA early learning/after-school. PCCA Head Start in Henry was not confirmed with a current Henry site/phone in sources checked — left out.
+- Home health: existing Sovah Home Health plus Mountain Valley Hospice Martinsville only; no other agency confirmed with a local address/phone in paced search.
+- No national hotlines, no invented zips (service_zips all blank; zip blank where source did not publish it), no 429s encountered.

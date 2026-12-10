@@ -2283,3 +2283,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** The Haven, Salvation Army Emergency Shelter - Charlottesville, PACEM Cold Weather Shelter, Homeless Information Line - Charlottesville, MACAA Hope House Family Navigation, ReadyKids Runaway Emergency Services, Charlottesville Redevelopment and Housing Authority, City of Charlottesville Holiday Drive Shelter.
 - **transport:** JAUNT, Charlottesville Area Transit (CAT), Community Bikes Charlottesville.
 - **utility_help:** Community Resource Hotline - Charlottesville, Alliance for Interfaith Ministries (AIM), Dominion EnergyShare - Salvation Army Charlottesville.
+
+
+## Dec 10, 2026 Henry (VA) deep pass (seed_new/henry-va-deep.json, 72 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** Piedmont Community Services - Substance Use and Recovery, Peer Recovery Connection, Spero Health - Martinsville, Martinsville Treatment Services - Pinnacle.
+- **childcare:** Henry-Martinsville Social Services - Child Care Subsidy, Boys and Girls Clubs of the Blue Ridge, Martinsville-Henry County Family YMCA - Early Learning and After School.
+- **clothing:** Christ Church - Clothes Closet, Goodwill Store and Donation Center - Martinsville.
+- **domestic_violence:** Southside Survivor Response Center.
+- **education:** Henry County Public Schools, Henry County Adult Education, Patrick and Henry Community College, New College Institute, Spencer-Penn Centre, Blue Ridge Regional Library - Bassett Branch, Blue Ridge Regional Library - Collinsville Branch, Blue Ridge Regional Library - Ridgeway Branch.
+- **financial_help:** Salvation Army Martinsville - Emergency Assistance, United Way of Henry County and Martinsville.
+- **food:** Henry-Martinsville Social Services - SNAP, Grace Network of Martinsville and Henry County - Food Pantry, Henry County Food Pantry, Community Storehouse, Community Fellowship - Food Boxes and Clothes, Disaster Relief Food Ministries, Salvation Army Martinsville - Meals and Food Boxes, Chatham Heights Baptist Church - Community Meal, First United Methodist Church - Food Bank and Clothes Closet, Kearfott Memorial Baptist Church - Pantry, Clothes and Wood Ministry, Kingdom Point - Food Box, Pocahontas Baptist Church - Community Meal, Smith Memorial United Methodist Church - Community Meals, Temple of Christ Church - Food Pantry, Feeding Southwest Virginia - Mobile Marketplace, Martinsville, WIC - Henry County and Martinsville Health Department, Southern Area Agency on Aging - Home-Delivered Meals.
+- **home_health:** Mountain Valley Hospice - Martinsville.
+- **jobs:** Virginia Career Works - West Piedmont, Virginia DARS - Martinsville Rehabilitative Services.
+- **legal_aid:** Virginia Legal Aid Society - Danville.
+- **medical:** Sovah Health - Martinsville, Henry County and Martinsville Health Department, Connect Health + Wellness - Martinsville, Connect Health + Wellness - Bassett, Connect Health + Wellness - Ridgeway, MHC Community Dental Clinic, PATHS Community Medical Center, MedAssist of MHC.
+- **mental_health:** Piedmont Community Services - Martinsville, Piedmont Community Services - Crisis Services, Sovah Health Martinsville - Behavioral Health.
+- **other:** Pregnancy Care Center of Martinsville and Henry County, Southern Area Agency on Aging, Disability Rights and Resource Center, All Vets, Virginia Department of Veterans Services - Danville Office, FOCUS on Youth / CASA, Just Call Granny.
+- **shelter:** Community Dream Center, Warming Center of Martinsville and Henry County, Anchor Commission, STEP, Inc. - Homeless Prevention and Rapid Rehousing, United Way - Virginia Eviction Reduction Pilot (VERP), Martinsville Redevelopment and Housing - Housing Choice Vouchers, Piedmont Community Services - Permanent Supportive Housing.
+- **transport:** Southern Area Agency on Aging - Mobility Management, Henry County Senior Transportation Program, PART Public Transportation.
+- **utility_help:** Henry-Martinsville Social Services - Fuel and Energy Assistance, Grace Network - Rent, Electric and Fuel Assistance, PCCA - Weatherization Assistance Program.
