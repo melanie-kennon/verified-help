@@ -4324,3 +4324,17 @@ DV: Beyond Abuse hide_address=1, no address/city/ZIP in JSON or these notes. Hom
 
 Validation: JSON parses; exactly Dorchester 30 keys every row; allowed categories; Greenwood/SC/verified/2026-12-10/is_national 0; phone format; source+URL; no (name,phone,county) duplicates within file or vs full seed ignoring state; DV hidden; no errors.
 
+
+
+## Laurens (SC) deep pass (Dec 10, 2026) — 2 → 55 entries; what is still missing or flagged
+
+# Wave22 Laurens County SC notes (2026-12-10)
+53 new + 2 existing = 55. All 16 categories in new file.
+Existing kept, not duplicated: Laurens County Safe Home (DV), Prisma Health Home Health-Upstate.
+New DV Beyond Abuse hide_address=1, no address/city/ZIP despite public office in source.
+Geography: Laurens 23, Clinton 20, Gray Court, Joanna, Waterloo, plus Greenwood/Greenville regional genuinely serving Laurens, 2 phone/hidden. Cross Hill: no phone-bearing authoritative service verified (only blessing-box type leads) — gap, not padded.
+Exclusions/conflicts: SC Works Laurens moved to 291 Professional Park Rd but no current phone verified (old phone not combined); Wayside Baptist phone conflict 864-871-5085 vs 864-984-5386; Clinton CTC = former Clear Skye same address/phone, one row; C4 formerly Family Promise, one row; DSS old Human Services Rd and Clinton library old Jacobs Hwy rejected; SC Legal Greenwood street office possibly closed so phone-intake only; Golden Strip Laurens service only weak/secondary, excluded; Habitat Laurens merged with Greenville, no clear current local phone, excluded; Vertical Treatment single 2023 directory, excluded; Straight Street no verified phone.
+Caveats in rows: Harvest Hope physical Greenville/commodity rules; Salvation Army office Greenwood call first; Thornwell referral not drop-in childcare; HomeTown Pediatrics address per HRSA-derived gov.house (other listings older Clinton address) — flag live re-check; Prisma Parkview/Good Shepherd hours from SCQAP 2023.
+Validation: exact 30 keys, phones, source URLs, SC/Laurens/2026-12-10, no dup name+phone+county vs seed or seed_new (state ignored), home_health audience seniors,adults,disabled.
+No shared files edited, no commit.
+

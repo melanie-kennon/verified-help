@@ -2945,3 +2945,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** Greenwood Pathway House, Connie Maxwell Children's Ministries - Crisis Care, Connie Maxwell Children's Ministries - Family Care, United Housing Coalition - Greenwood Emergency Solutions.
 - **transport:** MAT TRANS - Greenwood County, SC Medicaid Non-Emergency Transportation - ModivCare Region 1, Piedmont Agency on Aging - Senior Transportation.
 - **utility_help:** GLEAMNS Human Resources Commission - Greenwood LIHEAP, Greater Greenwood United Ministry - Crisis Ministry.
+
+## Dec 10, 2026 Laurens (SC) deep pass (seed_new/laurens-sc-deep.json, 53 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** GateWay Counseling Center - Clinton SC, Clinton Comprehensive Treatment Center.
+- **childcare:** Sanders Head Start Center - Laurens SC, Laurens County First Steps, Thornwell, Laurens YMCA.
+- **clothing:** Christ Central Joanna, Hospice of Laurens County Thrift Store, Goodwill Laurens Store.
+- **domestic_violence:** Beyond Abuse - Laurens County.
+- **education:** Laurens County Public Library - Laurens Branch, Laurens County Public Library - Clinton Branch, Piedmont Technical College Laurens County Campus, Piedmont Technical College Center for Advanced Manufacturing, Laurens County Adult Education, Clemson Extension Laurens County Office.
+- **financial_help:** Laurens County DSS, United Ministries of Clinton, The Salvation Army of Greenwood - Laurens County Services.
+- **food:** Laurens Baptist Crisis Center, Holy Spirit Catholic Church Food Pantry - Laurens SC, First United Methodist Church Food Bank - Laurens SC, FoodShare Laurens Hub - SC Empowerment Centre, Harvest Hope Food Bank Upstate Emergency Food Pantry, Piedmont Agency on Aging Home-Delivered Meals - Laurens.
+- **home_health:** Amedisys Home Health Care - Clinton SC, Elite Home Care Day Centers and Transportation - Laurens, NHC HomeCare Laurens, VIA Health Partners - Laurens County Hospice.
+- **jobs:** Goodwill Laurens Career and Training Center, SC Vocational Rehabilitation Laurens Area Office.
+- **legal_aid:** South Carolina Legal Services - Laurens County Intake, Laurens County Public Defender.
+- **medical:** Prisma Health Laurens County Hospital, Laurens County Health Department, Good Shepherd Free Medical Clinic of Laurens County, Lakelands Family Practice and Pediatrics Center, HomeTown Family Medicine - Clinton SC, HomeTown Pediatrics - Laurens SC, Prisma Health Laurens Family Medicine - Parkview Drive.
+- **mental_health:** Beckman Center Laurens Mental Health Center, Carolina Health Centers at Laurens MHC.
+- **other:** Upper Savannah Area Agency on Aging, Laurens County Disabilities and Special Needs Board, Laurens County Veterans Affairs Office, United Way of Laurens County.
+- **shelter:** C4 Ministries of Laurens County, The Open Door Christian Center - Clinton SC, SC Regional Housing Authority No. 1, Housing Authority of Laurens SC.
+- **transport:** Piedmont Agency on Aging Senior Transportation - Laurens.
+- **utility_help:** GLEAMNS Laurens CSBG and LIHEAP Office, LCWSC Coins that Care.
