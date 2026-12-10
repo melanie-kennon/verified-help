@@ -1211,3 +1211,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Westmoreland County Department of Social Services, Bay Aging - Community Action.
 - **home_health:** Bay Aging - Home and Personal Care, Mary Washington Home Health, Hospice of Virginia - Tappahannock.
 - **other:** Middle Peninsula Northern Neck Behavioral Health - Developmental Disability and Early Intervention, Bay Aging - Area Agency on Aging, Bay Aging - Westmoreland Active Lifestyle Center, Virginia Cooperative Extension - Westmoreland County Office, Virginia Department of Veterans Services - Fredericksburg VA Health Care Center Office.
+
+## Dec 10, 2026 Colonial Heights (VA) deep pass (seed_new/colonial-heights-va-deep.json, 54 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Chesterfield County/Colonial Heights Health Department, Colonial Heights Food Pantry, Chesterfield-Colonial Heights Alliance for Social Ministry (CCHASM) - Food Assistance, Feed More, Feed More - Meals on Wheels, Colonial Heights Senior Citizen Center - Nutrition Program.
+- **clothing:** Chesterfield-Colonial Heights Alliance for Social Ministry (CCHASM) - Career Clothing, Goodwill - Colonial Heights.
+- **shelter:** Chesterfield-Colonial Heights Department of Social Services - Housing Choice Voucher Program, Homeless Services for Colonial Heights Residents, Homeward - Homeless Connection Line, Colonial Ridge Apartments, Dunlop Farms Senior Apartments.
+- **domestic_violence:** The James House.
+- **mental_health:** Greater Reach Community Services Board - Colonial Heights, Greater Reach Community Services Board - Crisis Services, Greater Reach Community Services Board - Youth Prevention Services.
+- **addiction:** Greater Reach Community Services Board - Substance Use Services, Greater Reach Community Services Board - Project LINK for Women.
+- **medical:** Chesterfield & Colonial Heights Health Department, Bon Secours Colonial Heights Emergency Care, Bon Secours Southside Medical Center, Appomattox Area Health & Wellness Center.
+- **utility_help:** Chesterfield-Colonial Heights Department of Social Services - Energy Assistance Program, Chesterfield-Colonial Heights Department of Social Services - EnergyShare, project:HOMES - Weatherization Assistance Program.
+- **childcare:** Chesterfield-Colonial Heights Department of Social Services - Child Care Assistance and Subsidy, Skipwith Academy @ Colonial Heights.
+- **education:** Colonial Heights Public Schools, Colonial Heights Public Schools - Parent Resource Center, Colonial Heights Public Library, Brightpoint Community College - Chester Campus, Southside Programs for Adult Continuing Education (SPACE).
+- **legal_aid:** Central Virginia Legal Aid Society - Petersburg Office, Legal Aid Justice Center - Petersburg Tenant Assistance.
+- **transport:** Colonial Heights Senior Transportation Services, Petersburg Area Transit (PAT) - Fixed-Route Bus Service, Petersburg Area Transit (PAT) - Paratransit Service.
+- **jobs:** Chesterfield-Colonial Heights Department of Social Services - Employment Services (VIEW), Virginia Career Works - Prince George Center (Crater Region), Virginia Department for Aging and Rehabilitative Services (DARS) - Petersburg Office.
+- **financial_help:** Chesterfield-Colonial Heights Department of Social Services, Chesterfield-Colonial Heights Department of Social Services - Assessment and Resource Team, Bon Secours Southside Medical Center - Health Care Financial Assistance, Chesterfield-Colonial Heights Alliance for Social Ministry (CCHASM) - Emergency Financial Assistance.
+- **home_health:** Crater Community Hospice, Enhabit Home Health - Richmond (serves Colonial Heights).
+- **other:** Crater District Area Agency on Aging, Colonial Heights Senior Citizen Center, Colonial Heights Public Schools - Family Resource Center, Colonial Heights Office on Youth and Human Services, Virginia Department of Veterans Services - Petersburg Office, Resources for Independent Living - Petersburg Satellite, Chesterfield-Colonial Heights Christmas Mother.

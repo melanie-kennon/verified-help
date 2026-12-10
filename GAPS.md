@@ -1608,3 +1608,46 @@ None. No existing rows with county "Westmoreland" in `seed_resources.json` or `s
 
 ## Validation
 Script-checked: exact 30-key Russell schema every row; county/state/status/dates; categories/audiences in config.py; DV address "" + hide_address 1 + real hotline; no SAMHSA mental_health; unique name+category; source URL and phone every row; no existing Westmoreland duplicates. OK 53.
+
+## Colonial Heights (VA) deep pass (Dec 10, 2026) — 0 → 54 entries; what is still missing or flagged
+
+54 listings, county exactly "Colonial Heights". All 16 categories, all audiences represented.
+Category counts: other 7, food 6, shelter 5, education 5, financial_help 4, medical 4, utility_help 3, jobs 3, mental_health 3, transport 3, childcare 2, addiction 2, clothing 2, legal_aid 2, home_health 2, domestic_violence 1.
+
+Sources summary: Chesterfield County DSS/housing/EnergyShare official pages (combined Chesterfield-Colonial Heights DSS), VDH Chesterfield Health District, DBHDS Greater Reach CSB (formerly District 19 — Colonial Heights is in Greater Reach, NOT Chesterfield CSB), 211 Virginia, VirginiaNavigator/disAbilityNavigator/SeniorNavigator, DARS, VDVS, DHCD weatherization list, VADOC resource directories, Bon Secours, City of Colonial Heights, Colonial Heights Public Schools, Brightpoint, VALRC, VDOE VQB5, CareerOneStop, VSDV Alliance, provider pages (Enhabit, Crater Community Hospice, Christmas Mother).
+
+Key local facts:
+- Health department: Colonial Heights location (200 Highland Ave) moved to Chesterfield 8/15/25 per VDH FY2025 impact report; current VDH contact page lists Chesterfield & Colonial Heights Health Department at 9501 Lucy Corr Circle, (804) 748-1691. Old 200 Highland / (804) 520-9380 NOT used.
+- CSB clinic in-city at 3660 Boulevard, (804) 520-7210 (VADOC District 27); ZIP not published in source, left blank.
+- DV: The James House, hotline (804) 458-2840, address "", hide_address 1.
+- Housing Choice Voucher waiting list closed per VirginiaNavigator — flagged in waitlist field.
+- Homeless services: dedicated Colonial Heights line (804) 722-1181 (≤2 weeks from losing housing) + Homeward Homeless Connection Line for supportive housing. No verified walk-in general homeless shelter physically in Colonial Heights.
+
+Conflicts / weaker sources:
+- WIC address: 211 Virginia lists 7501 Lucy Corr Circle (used) vs health department 9501 Lucy Corr Circle; phone (804) 748-1691 consistent.
+- Feed More address conflicts (8020 Villa Park Drive vs 1415 Rhoadmiller St) — address/ZIP blank, city Richmond, phone (804) 521-2500. Meals on Wheels cost not rowed (secondary source figures).
+- CCHASM emergency financial row rests partly on 2020 DSS resource guide + current VADOC listing of org/phone/address; career clothing from Homeward street sheet (Oct 2023 update). Hours Mon-Thu 8:30-1:30 consistent across sources.
+- Colonial Heights Food Pantry hours conflict (place listing weekday hours vs 2020 Thu/Fri) — hours blank, call to confirm.
+- PAT fixed-route address 309 Fairgrounds Road (SeniorNavigator) vs paratransit 100 West Washington Street; paratransit fare conflict (older city doc $1.75 vs SeniorNavigator no fee) — cost blank.
+- Legal Aid Justice Center Petersburg (804) 643-1086 (211) vs (804) 862-2205 elsewhere — 211 used, same flag as Hopewell.
+- Appomattox Area Health & Wellness: VDH Chesterfield district free/sliding clinic list, (804) 733-5591 (one secondary source typo 753-5591 ignored).
+- Parent Resource Center ZIP in source (23882) looked wrong — ZIP blank.
+- Career Works: CareerOneStop Prince George/Crater center explicitly lists Colonial Heights; note a workforce-board finder also places Colonial Heights in Capital Region board area — Crater center rowed on explicit service statement, Capital Region center not rowed.
+
+Gaps / not verified, not added:
+- No hospital in-city (Bon Secours freestanding ER in-city; Southside Medical Center Petersburg explicitly serves Colonial Heights). No FQHC/free clinic in-city.
+- CAPUP/Uplift Community Action: SeniorNavigator service area Dinwiddie/Hopewell/Petersburg/Richmond — Colonial Heights NOT included, excluded. No community action agency verified for Colonial Heights.
+- Head Start: no Colonial Heights Head Start center/operator verified (publicly funded slots are VPI/Mixed Delivery/subsidy per Thrive B-5); Skipwith Academy (Mixed Delivery/subsidy) + DSS subsidy rowed instead. Schools VPI pre-K not separately rowed (no distinct contact verified).
+- Tri-Cities Habitat for Humanity / ReStore (Petersburg): no source explicitly stating Colonial Heights service — excluded under regional rule. Richmond Habitat likewise not verified for Colonial Heights.
+- Salvation Army: no current source verifying Colonial Heights assistance/thrift (Tri-Cities search results were Washington state); excluded.
+- Chesterfield Food Bank: Colonial Heights service not explicitly verified — excluded.
+- Church pantries: Our Daily Bread (17111 Route 1) and Community United Ministries appeared only in place/directory listings with no hours/eligibility — excluded as unverifiable, follow-up candidates.
+- CARES Petersburg shelter: temporarily closed for renovations per Hopewell GAPS; also no Colonial Heights service source — excluded.
+- Goodwill hours from place listing not used.
+- Cooperative Extension, Boys & Girls Club, pregnancy center: no Colonial Heights-specific verified source found in this pass.
+
+Closed/moved: Colonial Heights Health Department physical site moved to Chesterfield 8/15/25 (above). HCV waitlist closed.
+429: none.
+Existing-edit flag: none — seed_resources.json has 0 Colonial Heights rows; no key collisions. Note Prince George file contains Colonial Heights Food Pantry under Prince George county (correct, it serves 23875) — distinct key, no edit needed.
+
+Validation: schema keys match hopewell-va-deep.json exactly; categories/audiences vs config.py; DV address ""/hide 1/phone present; unique (name,category,county); no SAMHSA in mental_health; dates 2026-12-10; VA/verified; source URL every row.
