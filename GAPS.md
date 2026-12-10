@@ -4150,3 +4150,8 @@ No general adult homeless shelter physically in Lexington County verified (Trans
 ## York (SC) deep pass (Dec 10, 2026) — 11 → 73 entries; what is still missing or flagged
 
 62 new + 11 existing = 73. All 16 categories overall (DV existing Safe Passage; no new DV). Anchors Catawba Area Coalition Pocket Guide 2025-08-24, Rock Hill Schools guide Nov 2025, Second Harvest York list, SC BHDD/OEO/SC Works and official pages. My Ride Rock Hill fixed route ended 2026-05-22, excluded; York County Access demand-response current. Existing flags not edited: Dorothy Day, Calvary Baptist, Pilgrims' Inn, Hope of Rock Hill phone/address conflicts. York VA collision check clean. Gaps: transport/utility/childcare thin, western towns sparse, service_zips blank where unpublished.
+
+
+## Berkeley (SC) deep pass (Dec 10, 2026) — 4 → 54 entries; what is still missing or flagged
+
+50 new + 4 existing = 54, all 16 categories. Anchors Berkeley CMHC, Helping Hands Goose Creek, Feed Berkeley, Jean's Angels, Lowcountry CoC, hidden DV providers, Fetter, DPH, Roper Berkeley, Palmetto CAP, TriCounty Link; small church/CSFP sites. Cautions: Dream Center residency call-confirm, Habitat ownership not open, Jean's Angels beds when available, Roper phone conflict. Excluded Salvation Army Berkeley permanently closed, Sumpter Free Clinic, phoneless pantries, unproven legal assignments. Gaps clothing/transport/utility thin, no guaranteed year-round in-county shelter beds, northern county sparse. Existing Kennedy Center phone conflict flagged.

@@ -2702,3 +2702,24 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **shelter:** The Haven Men's Shelter - Rock Hill, Family Promise of York County, The Life House Women's Shelter, Bethel Day Shelter - Pathways, Children's Attention Home - Crossroads, Her Place - Rock Hill, Tender Hearts - House of Hope, Tender Hearts - Men's Shelter, Fullife Beauty for Ashes, Housing Authority of Rock Hill, York Housing Authority, Fort Mill Housing Authority.
 - **transport:** York County Access.
 - **utility_help:** Carolina Community Actions - LIHEAP and CSBG, York County.
+
+
+## Dec 10, 2026 Berkeley (SC) deep pass (seed_new/berkeley-sc-deep.json, 50 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **addiction:** WakeUp Carolina - Berkeley County.
+- **childcare:** Berkeley County First Steps, Berkeley County School District Head Start.
+- **clothing:** Seacoast Dream Center - Hanahan and Goose Creek.
+- **domestic_violence:** My Sister's House - Berkeley County, Tri-County S.P.E.A.K.S. - Berkeley County, Dee Norton Child Advocacy Center - Berkeley County.
+- **education:** Berkeley County Adult Education, Berkeley County Library - Moncks Corner, Berkeley County Library - Goose Creek, Trident Literacy Association - Goose Creek.
+- **financial_help:** Palmetto Community Action Partnership - Berkeley County Emergency Assistance, Trident United Way Berkeley Center for Strong Families, Berkeley Electric Trust - Operation Round Up.
+- **food:** Helping Hands of Goose Creek, Blessed Hands Food Pantry & Resource Center, Feed Berkeley, Heart to Heart Berkeley - CSFP, St. Stephen SDA - CSFP, Tri-Community Center - CSFP Cross, Lord's Ladle at Goose Creek UMC, St. Francis Caracciolo Cafe - Immaculate Conception, Moncks Corner Baptist Church Soup Kitchen, Faith Assembly Church - Moncks Corner Food Distribution, Arise Church Food Pantry - Bonneau.
+- **home_health:** Amedisys Home Health Care - Berkeley County, Interim HealthCare - Berkeley County.
+- **jobs:** SC Vocational Rehabilitation - Berkeley-Dorchester.
+- **legal_aid:** Berkeley County Public Defender's Office, Center for Heirs' Property - Berkeley County.
+- **medical:** Fetter Health Care - Rose D. Gibbs MD Family Health Center, Elijah Wright Family Health Center, Berkeley County Health Department, Goose Creek Health Department, East Cooper Community Outreach - Berkeley County Medical, Roper St. Francis Berkeley Hospital.
+- **mental_health:** Berkeley Community Mental Health Center, NAMI Charleston Area - Berkeley County.
+- **other:** Berkeley Seniors, Berkeley County Veterans Affairs, Unity Bay - Berkeley Citizens, Trident Area Agency on Aging - Berkeley County, HALOS - Berkeley County Kinship Care.
+- **shelter:** Jean's Angels Unhoused Services, Habitat for Humanity of Berkeley County, South Carolina Regional Housing Authority No. 3 - Berkeley County, Lowcountry Continuum of Care Homeless Connection Line - Berkeley County, Operation Home - Berkeley County.
+- **transport:** TriCounty Link.
+- **utility_help:** Palmetto Community Action Partnership - Berkeley County LIHEAP.
