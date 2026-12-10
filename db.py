@@ -142,6 +142,13 @@ def connect(db_path=None):
         url, token = settings
         return _Connection(libsql.connect(database=url, auth_token=token))
     path = db_path or DEFAULT_DB_PATH
-    conn = sqlite3.connect(path)
+    conn = sqlite3.connect(path, timeout=30)
     conn.row_factory = sqlite3.Row
+    # WAL mode lets readers and one writer share the file without
+    # blocking each other, and the busy timeout makes a writer wait
+    # for a lock instead of failing with "database is locked" when
+    # two connections (two browser tabs, two processes) overlap.
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("PRAGMA busy_timeout=30000")
+    conn.execute("PRAGMA synchronous=NORMAL")
     return conn

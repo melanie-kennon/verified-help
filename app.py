@@ -967,4 +967,8 @@ def page_not_found(_exc):
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    # use_reloader=False: the auto-reloader restarts the server when a
+    # file changes, which can kill a request mid-click (and doubles
+    # the processes holding the SQLite file open). The debugger's
+    # error pages still work without it.
+    app.run(debug=True, use_reloader=False)

@@ -864,6 +864,60 @@ r = client.get("/resource/%d" % normal_id)
 check("logged-out resource page still redirects to log in",
       r.status_code == 302 and "/login" in r.headers["Location"])
 
+# --- Regression: overlapping SQLite connections must not fail with
+# "database is locked" (the admin Approve click hit exactly that).
+# db.connect() sets WAL mode and a 30s busy timeout, so a second
+# writer waits for the first one's transaction instead of raising.
+import tempfile  # noqa: E402
+import threading  # noqa: E402
+
+_lock_dir = tempfile.mkdtemp(prefix="verifiedhelp-lock-test-")
+_lock_db = os.path.join(_lock_dir, "lock.db")
+# connect() would reroute to Turso if these were set; make sure this
+# test always exercises the local SQLite path.
+_saved_turso_env = {}
+for _var in ("TURSO_DATABASE_URL", "TURSO_AUTH_TOKEN"):
+    if _var in os.environ:
+        _saved_turso_env[_var] = os.environ.pop(_var)
+try:
+    _c1 = dbmod.connect(_lock_db)
+    _c1.execute("CREATE TABLE t (x INTEGER)")
+    _c1.commit()
+    _mode = _c1.execute("PRAGMA journal_mode").fetchone()[0]
+    check("local SQLite connections use WAL journal mode",
+          str(_mode).lower() == "wal")
+    _c1.execute("BEGIN IMMEDIATE")
+    _c1.execute("INSERT INTO t VALUES (1)")
+    _lock_errors = []
+
+    def _second_write():
+        try:
+            _c2 = dbmod.connect(_lock_db)
+            _c2.execute("INSERT INTO t VALUES (2)")
+            _c2.commit()
+            _c2.close()
+        except Exception as exc:  # noqa: BLE001 - recorded, asserted below
+            _lock_errors.append(exc)
+
+    _worker = threading.Thread(target=_second_write)
+    _worker.start()
+    _worker.join(timeout=2)
+    check("second writer waits while the first holds the lock",
+          _worker.is_alive() and not _lock_errors)
+    _c1.commit()
+    _worker.join(timeout=35)
+    check("second writer succeeds after the first commits",
+          not _worker.is_alive() and not _lock_errors)
+    _row_count = _c1.execute("SELECT COUNT(*) FROM t").fetchone()[0]
+    check("both overlapping writes landed", _row_count == 2)
+    _c1.close()
+finally:
+    os.environ.update(_saved_turso_env)
+    for _suffix in ("", "-wal", "-shm"):
+        if os.path.exists(_lock_db + _suffix):
+            os.remove(_lock_db + _suffix)
+    os.rmdir(_lock_dir)
+
 os.environ.pop("ADMIN_PASSWORD", None)
 os.remove(TEST_DB)
 check("test database cleaned up", not os.path.exists(TEST_DB))
