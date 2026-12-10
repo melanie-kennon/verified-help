@@ -1111,3 +1111,23 @@ Every row carries its own source name and URL in the JSON. Rows by category:
 - **financial_help:** Lee County Department of Social Services, Appalachian Community Action and Development Agency (AppCAA), AppCAA VITA Tax Preparation - Jonesville Office.
 - **home_health:** Mountain Empire PACE, Ballad Health Homecare - Norton, Amedisys Home Health Care - Abingdon.
 - **other:** Frontier Health Developmental Services - Lee, Scott and Wise Counties, Mountain Empire Older Citizens (MEOC) - Area Agency on Aging, Appalachia Service Project - Jonesville Center, Junction Center for Independent Living, Virginia Department of Veterans Services - Big Stone Gap, Virginia Cooperative Extension - Lee County.
+
+## Dec 10, 2026 Prince Edward (VA) deep pass (seed_new/prince-edward-va-deep.json, 54 rows)
+
+Every row carries its own source name and URL in the JSON. Rows by category:
+- **food:** WIC - Prince Edward County Health Department, FACES Food Pantry, Farmville United Methodist Church - Food Resource, Biblical Baptist Church Food Pantry, St. Theresa Catholic Church - Food Voucher Help, Piedmont Senior Resources - Home-Delivered Meals, Piedmont Senior Resources - Friendship Cafes.
+- **clothing:** Piedmont Church of Christ - Clothing Help, New Life Church - Clothing Help, Heritage Baptist Church - Clothing Help, Biblical Baptist Church Clothes Closet.
+- **shelter:** Crossroads Community Services Board - Residential Services/Group Homes, STEPS, Inc. - Homeless Services, STEPS, Inc. - Homeless Prevention, Piedmont Habitat for Humanity, Parkview Gardens Apartments.
+- **domestic_violence:** Madeline's House (STEPS, Inc.).
+- **mental_health:** Crossroads Community Services Board - Farmville Mental Health Clinic, Crossroads Community Services Board - Emergency/Crisis Intervention, Crossroads Community Services Board - Prevention/Education Services.
+- **addiction:** Crossroads Community Services Board - Substance Use Disorder Services, Virginia Family Services - Farmville.
+- **medical:** Prince Edward County Health Department, Centra Southside Community Hospital, Central Virginia Health Services - Farmville Health Center, Heart of Virginia Free Clinic.
+- **utility_help:** Prince Edward County Department of Social Services - Energy Assistance Program, Dominion EnergyShare - Prince Edward County Intake.
+- **childcare:** STEPS Head Start / Early Head Start - Farmville, Prince Edward Elementary Pre-K Program, Southside Virginia Family YMCA.
+- **education:** Prince Edward County Public Schools, Central Virginia Regional Library - Farmville, Longwood University - Admissions, Hampden-Sydney College, Southside Virginia Community College - John H. Daniel Campus, Southside Virginia Community College Adult Education (Region 14), Virginia Cooperative Extension - Prince Edward County.
+- **legal_aid:** Virginia Legal Aid Society - Farmville Office.
+- **transport:** Piedmont Senior Resources - Senior Medical Transportation, Farmville Area Bus (FAB), Prince Edward County Transit (PERT).
+- **jobs:** STEPS, Inc. - Employment Services, Virginia Employment Commission Workforce Center - Farmville, Virginia DARS - Division of Rehabilitative Services, Farmville.
+- **financial_help:** Prince Edward County Department of Social Services.
+- **home_health:** Centra Home Health - Farmville, Centra Hospice - Farmville, Home Recovery Home Health - Farmville.
+- **other:** Crossroads Community Services Board - Case Management, Piedmont Senior Resources Area Agency on Aging, Pregnancy Support Center of Southside Virginia, Virginia Department of Veterans Services - Farmville Appointments, Infant and Toddler Connection - Longwood University.

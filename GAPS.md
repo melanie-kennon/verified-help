@@ -1456,3 +1456,24 @@ CMS-derived directories paired with official contact pages).
 No. Zero existing Lee/VA rows and no (name, phone, county) overlap with the seed. Note for merger:
 Hope House of Scott County now has a current VSDV Alliance listing serving Lee + Scott (hotline
 888-250-4325) — earlier Wise notes had it only in old/conflicting sources; Scott County work may want it.
+
+## Prince Edward (VA) deep pass (Dec 10, 2026) — 0 → 54 entries; what is still missing or flagged
+
+Count: 54 new rows (county previously 0 in seed_resources.json). File: seed_new/prince-edward-va-deep.json
+Category counts: food 7, education 7, other 5, shelter 5, medical 4, clothing 4, mental_health 3, transport 3, childcare 3, jobs 3, home_health 3, utility_help 2, addiction 2, financial_help 1, domestic_violence 1, legal_aid 1.
+Sources: VA DSS/county, VDH Piedmont (health/WIC/food/transport guides), 211 Virginia (Crossroads CSB, STEPS, legal aid, hospice, EnergyShare), STEPS Inc official, Town of Farmville, VirginiaNavigator, Piedmont Habitat, DARS, VA DOE, Library of Virginia, Longwood/Hampden-Sydney/SVCC, Virginia Tech Extension, FACES resource list, Centra/CDC NPIN, DVS.
+Gaps/conflicts:
+- No verified general walk-in homeless shelter building; STEPS homeless placement/referral (855-955-5501, leave message) + prevention carry it. Crossroads residential is eligibility-based, not walk-in.
+- DV: Madeline's House now under STEPS, current STEPS homepage hotline 1-866-297-1564 used; older Southside Center listings show 1-888-819-2926 / (434) 292-1077 — conflict flagged, no address rowed.
+- Crossroads addresses 214 vs 215 Bush River Drive across 211 program listings; kept per-program as listed. VADOC also shows crisis 434-392-1403 vs 211 800-548-1688 (used 211).
+- Heart of Virginia Free Clinic: 211/FACES/current 401 E 3rd St used; aggregators show older 1702 S Main / 201 N Main. Age 18-65 clinic site vs 18-64 blurb.
+- CVHS suite 200 (CDC) vs 300 (211); used 200. Hours conflicted, blank.
+- FACES old 314 N South St in VADOC vs current 482 Commerce Rd (211/VDH) — used current. Pantry hours varied, blank.
+- VEC Farmville 221 vs 223 Sunchase; used 223 (disability navigator), phone consistent (434) 392-8871. Part-time facility per SeniorNavigator.
+- Goodwill Farmville (1425-A S Main in old town business list) not verified on official current site — dropped. Salvation Army local unit unverified — dropped. United Way of Prince Edward listed in VADOC with STEPS phone (434) 315-5909 — suspicious, dropped. Hope Community Services stale/conflicting — dropped.
+- Habitat site: not currently accepting homeownership applications (noted in row).
+- Clothing churches from FACES list: no hours/ZIPs published — blank, call first. St Theresa voucher-only-from-DSS per VADOC.
+- Financial_help thin (DSS only; STEPS prevention filed shelter). Legal aid single provider. No CIL verified serving county in searches.
+- No 429s encountered.
+Existing row edits needed: none (no prior Prince Edward rows).
+Validation: JSON/schema keys match russell, categories/audiences valid, DV hide_address=1/address blank/phone present, no SAMHSA in mental_health, unique (name,phone,county), dates 2026-12-10.
