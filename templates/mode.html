@@ -1,6 +1,12 @@
 {% extends "base.html" %}{% block title %}{{ mode.title }} — Verified Aid{% endblock %}{% block content %}
 <h1>{{ mode.title }}</h1><p>{{ mode.who }}</p>
 <ol>{% for x in mode.steps %}<li>{{ x }}</li>{% endfor %}</ol>
+<h2>Printable forms</h2>
+<p>Blank paper only. Nothing you write on these sheets is stored in Verified Aid, and none of them is an official form. Your agency policy comes first.</p>
+<ul>{% for f in job_forms %}<li><a href="{{ url_for('mode_form', slug=mode.slug, form_slug=f.slug) }}">{{ f.title }}</a> · <a href="{{ url_for('mode_form', slug=mode.slug, form_slug=f.slug, large=1) }}">large print</a><br><small>{{ f.intro }}</small></li>{% endfor %}</ul>
+<h2>Official links</h2>
+{% if official_links %}<ul>{% for l in official_links %}<li><a href="{{ l.url }}" rel="noopener">{{ l.title }}</a><br><small>{{ l.note }}</small></li>{% endfor %}</ul>
+{% else %}<p>No current official form link is listed for this job yet. Use your agency's own official forms and protocol; Verified Aid will not invent one.</p>{% endif %}
 <form method="get" class="card p-3 mb-3 border-primary">{% set location_button="Show help here" %}{% include "_location_fields.html" %}</form>
 {% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
 {% if places %}<h2>Start with these — {{ label }}</h2>

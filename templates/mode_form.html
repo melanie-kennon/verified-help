@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}{{ form.title }} — {{ mode.title }} — Verified Aid{% endblock %}
+{% block content %}
+{% include "_print_style.html" %}
+{# Blank paper on purpose: no form element and no inputs, so there is
+   nothing to submit and nothing stored. The print CSS in base.html
+   also hides form elements, which would blank the printed sheet. #}
+<style>
+  .write-line { border-bottom: 1px solid #333; min-height: 1.9em; margin: .15em 0 1em; }
+  .check-box { display: inline-block; width: 1em; height: 1em; border: 2px solid #333; margin-right: .5em; vertical-align: -0.1em; }
+  .blank-sheet li { margin-bottom: .7em; }
+</style>
+<p class="no-print"><a href="{{ url_for('mode_detail', slug=mode.slug) }}">Back to {{ mode.title }}</a>
+{% if not large_print %} · <a href="{{ url_for('mode_form', slug=mode.slug, form_slug=form.slug, large=1) }}">Large print</a>{% endif %}</p>
+<div class="blank-sheet">
+<h1>{{ form.title }}</h1>
+<p><strong>{{ mode.title }}</strong> — {{ mode.who }}</p>
+<p class="alert alert-warning">{{ disclaimer }}</p>
+<p>{{ form.intro }}</p>
+{% if form.questions %}
+<h2>Ask out loud</h2>
+<ol>{% for q in form.questions %}<li>{{ q }}</li>{% endfor %}</ol>
+{% endif %}
+<h2>Write it here</h2>
+{% for field in form.fields %}
+<p><strong>{{ field }}</strong></p>
+<div class="write-line" aria-hidden="true"></div>
+{% endfor %}
+<h2>Before you hand it over</h2>
+<ul class="list-unstyled">
+{% for check in form.checks %}<li><span class="check-box" aria-hidden="true"></span>{{ check }}</li>{% endfor %}
+</ul>
+<p class="text-muted">Verified Aid · verifiedaid.org · Blank paper only — nothing on this sheet is stored in Verified Aid. Call before going anywhere. Danger now: 911. Suicide crisis: 988.</p>
+</div>
+{% endblock %}

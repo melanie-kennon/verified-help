@@ -838,8 +838,9 @@ MODES = {
         ],
     },
     "school": {
-        "slug": "school", "title": "School",
-        "who": "School social workers, counselors, family liaisons",
+        "slug": "school", "title": "Teachers / school",
+        "who": "Teachers, school social workers, counselors, "
+               "school nurses, family liaisons",
         "situation_slugs": ["suicidal-teen", "child-left-at-scene",
                             "homeless-at-2am"],
         "help_types": ["crisis_suicide_help", "youth_services",
@@ -884,6 +885,158 @@ MODES = {
             "promise a bed, funds, or eligibility.",
             "Route benefits to the official NC/VA door and local DSS.",
             "Print the plan so it survives a dead phone.",
+        ],
+    },
+    "peer-support": {
+        "slug": "peer-support", "title": "Peer support / recovery",
+        "who": "Certified peer support specialists, recovery coaches, "
+               "outreach workers",
+        "situation_slugs": ["overdose-survivor", "detox-wanted-now",
+                            "mental-health-crisis", "suicidal-adult",
+                            "homeless-at-2am"],
+        "help_types": ["detox", "addiction_treatment",
+                       "recovery_housing_support",
+                       "crisis_suicide_help", "mental_health",
+                       "support_groups", "emergency_shelter"],
+        "suggested_filters": {"referral": "agency", "barriers": [],
+                              "answers_24_7": False, "drop_off": False},
+        "filter_warning": _FILTER_WARNING,
+        "steps": [
+            "Danger or an overdose now means 911; a suicide crisis "
+            "means 988 and your agency policy.",
+            "Call first and ask about a bed today, intake hours, "
+            "withdrawal care, medicine, ID, and cost.",
+            "Do not promise a bed, a ride, or that a program will "
+            "say yes; write down what the place actually said.",
+            "Give a printed next step with no domestic-violence "
+            "address on it, and store no client record in Verified Aid.",
+        ],
+    },
+    "social-worker": {
+        "slug": "social-worker", "title": "Social worker / case manager",
+        "who": "DSS and nonprofit social workers, case managers, "
+               "family support workers",
+        "situation_slugs": ["family-with-kids", "evicted-today",
+                            "benefits-cut-no-income", "senior-alone",
+                            "no-id-documents"],
+        "help_types": ["family_support_case_management",
+                       "public_benefits", "rental_assistance",
+                       "power_bill_help", "id_documents",
+                       "emergency_shelter", "legal_aid",
+                       "food_benefits"],
+        "suggested_filters": {"referral": "agency", "barriers": [],
+                              "answers_24_7": False, "drop_off": False},
+        "filter_warning": _FILTER_WARNING,
+        "steps": [
+            "Danger now means 911; a suicide crisis means 988, "
+            "along with mandated reporting and agency policy.",
+            "Cover tonight first, then call each place and ask who "
+            "qualifies, what papers are needed, and the deadline.",
+            "Do not promise money, housing, benefits, or eligibility; "
+            "the place that runs the program decides.",
+            "Hand over a printed plan with no domestic-violence "
+            "address on it, and store no client record in Verified Aid.",
+        ],
+    },
+    "victim-advocate": {
+        "slug": "victim-advocate", "title": "Victim advocate",
+        "who": "Domestic-violence, sexual-assault, and court-based "
+               "victim advocates",
+        "situation_slugs": ["dv-fleeing-tonight",
+                            "dv-wont-go-to-shelter", "sexual-assault",
+                            "human-trafficking"],
+        "help_types": ["domestic_violence", "sexual_assault",
+                       "human_trafficking", "legal_aid",
+                       "emergency_shelter", "crisis_suicide_help",
+                       "emergency_financial_help"],
+        "suggested_filters": {"referral": "agency", "barriers": [],
+                              "answers_24_7": False, "drop_off": False},
+        "filter_warning": _FILTER_WARNING,
+        "steps": [
+            "Danger now means 911; a suicide crisis means 988. Ask "
+            "what contact is safe before calling or texting anyone.",
+            "Call the hotline or program first and let them say how "
+            "intake, transport, and a safe meeting place work.",
+            "Do not promise a bed, a protective order, compensation, "
+            "or a court outcome.",
+            "Never write a domestic-violence shelter address on "
+            "paper, and store no client record in Verified Aid.",
+        ],
+    },
+    "clergy": {
+        "slug": "clergy", "title": "Clergy / church office",
+        "who": "Pastors, clergy, church offices, benevolence teams",
+        "situation_slugs": ["homeless-at-2am", "stranded-traveler",
+                            "utility-cut-off", "no-food-today",
+                            "house-fire"],
+        "help_types": ["emergency_financial_help",
+                       "food_pantry_groceries", "hot_meals",
+                       "power_bill_help", "rental_assistance",
+                       "emergency_shelter", "clothing",
+                       "burial_funeral_help"],
+        "suggested_filters": {"referral": "agency", "barriers": [],
+                              "answers_24_7": False, "drop_off": False},
+        "filter_warning": _FILTER_WARNING,
+        "steps": [
+            "Danger now means 911; a suicide crisis means 988, even "
+            "when the person came in asking only for a bill or food.",
+            "Call the listing first, with the person there if they "
+            "agree, and ask what help is left and what papers to bring.",
+            "Do not promise church funds or another agency's money; "
+            "say who decides and when they will answer.",
+            "Give a printed plan with no domestic-violence address "
+            "on it, and store no client record in Verified Aid.",
+        ],
+    },
+    "veterans": {
+        "slug": "veterans", "title": "Veterans services",
+        "who": "County veteran service officers, veteran housing "
+               "and outreach workers",
+        "situation_slugs": ["veteran-homeless", "homeless-at-2am",
+                            "mental-health-crisis",
+                            "benefits-cut-no-income"],
+        "help_types": ["veterans_services", "emergency_shelter",
+                       "transitional_housing", "rental_assistance",
+                       "mental_health", "public_benefits",
+                       "employment", "legal_aid"],
+        "suggested_filters": {"referral": "agency", "barriers": [],
+                              "answers_24_7": False, "drop_off": False},
+        "filter_warning": _FILTER_WARNING,
+        "steps": [
+            "Danger now means 911; a suicide crisis means 988 and "
+            "your agency policy.",
+            "Sleep tonight first: call and ask about veteran beds, "
+            "discharge papers, ID, record, and last intake.",
+            "Do not promise VA benefits, a voucher, or housing; "
+            "the VA and the housing program decide.",
+            "Print the plan with no domestic-violence address on it, "
+            "and store no client record in Verified Aid.",
+        ],
+    },
+    "aging-disability": {
+        "slug": "aging-disability", "title": "Aging / disability",
+        "who": "Area agency on aging, senior center, disability, "
+               "and caregiver support workers",
+        "situation_slugs": ["older-person-no-heat", "senior-alone",
+                            "disabled-wheelchair", "no-medicine",
+                            "no-ride"],
+        "help_types": ["seniors_aging_services",
+                       "disability_services", "home_health",
+                       "caregiver_respite", "transportation",
+                       "pharmacy_prescription_help",
+                       "home_repair_weatherization", "medical_care"],
+        "suggested_filters": {"referral": "agency", "barriers": [],
+                              "answers_24_7": False, "drop_off": False},
+        "filter_warning": _FILTER_WARNING,
+        "steps": [
+            "Danger, no heat in dangerous cold, or a medical "
+            "emergency means 911; a suicide crisis means 988.",
+            "Call first and ask about wheelchair access, home visits, "
+            "rides, medicine, meals, and how long the wait is.",
+            "Do not promise home care, repairs, a ride, or benefits; "
+            "write down what each place actually said.",
+            "Leave a large-print plan with no domestic-violence "
+            "address on it, and store no client record in Verified Aid.",
         ],
     },
 }

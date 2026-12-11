@@ -219,7 +219,10 @@ class ModeTests(unittest.TestCase):
     def test_modes_use_real_slugs_and_codes(self):
         self.assertEqual(set(u.MODES), {"patrol", "ems", "jail-release",
                                         "er-discharge", "school",
-                                        "library"})
+                                        "library", "peer-support",
+                                        "social-worker",
+                                        "victim-advocate", "clergy",
+                                        "veterans", "aging-disability"})
         for mode in u.MODES.values():
             self.assertTrue(set(mode["situation_slugs"])
                             <= set(situations.SITUATIONS))

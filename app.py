@@ -79,6 +79,7 @@ import geo
 import onscene as osmod
 import search_quality as sqmod
 import upgrades as upmod
+import mode_tools as mtmod
 
 app = Flask(__name__)
 # A real site on the internet needs a long random secret key kept private.
@@ -2628,7 +2629,23 @@ def mode_detail(slug):
     return render_template("mode.html", mode=mode, places=places, label=label,
                            problem=problem, rows=rows, scope=scope, when=when,
                            origin_zip=loc["zip_code"], situations=sitmod.SITUATIONS,
+                           job_forms=mtmod.forms_for(mode["slug"]),
+                           official_links=mtmod.official_links_for(mode["slug"]),
                            county_options=_county_options(db), **loc)
+
+
+@app.route("/modes/<slug>/forms/<form_slug>")
+@approved_professional_required
+def mode_form(slug, form_slug):
+    """One blank printable sheet. Paper only: nothing is submitted
+    or stored, so this route only ever answers a GET."""
+    mode = upmod.mode_by_slug(slug)
+    form = mtmod.form_by_slug(slug, form_slug) if mode else None
+    if form is None:
+        return render_template("404.html"), 404
+    return render_template("mode_form.html", mode=mode, form=form,
+                           disclaimer=mtmod.DISCLAIMER,
+                           large_print=request.args.get("large") == "1")
 
 
 @app.route("/patrol-sheet/<state>/<county>")
