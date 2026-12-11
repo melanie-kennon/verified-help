@@ -70,7 +70,7 @@ import unicodedata
 __all__ = ["expand_query", "did_you_mean", "edit_distance",
            "KNOWN_CODES", "INTENTS"]
 
-# Verified against config.HELP_TYPES on 2026-12-10 (60 codes).
+# Verified against config.HELP_TYPES on 2026-12-10 (66 codes).
 # Embedded rather than imported so this module stays pure and
 # testable alone; test_search_quality.py re-checks the subset
 # against config.py's text when that file is beside it.
@@ -98,7 +98,10 @@ KNOWN_CODES = frozenset({
     "youth_services", "family_support_case_management",
     "disaster_relief", "holiday_school_supplies", "pet_help",
     "burial_funeral_help", "support_groups",
-    "information_referral", "other_help",
+    "information_referral", "second_chance_housing",
+    "grants_nonprofits_churches", "caregiver_respite",
+    "expungement", "childcare_subsidy", "fair_chance_employment",
+    "other_help",
 })
 
 INTENTS = ("tonight", "open_now", "24_7", "same_day", "winter",
@@ -109,6 +112,16 @@ INTENTS = ("tonight", "open_now", "24_7", "same_day", "winter",
 # labels alone.  Keep entries specific: a phrase that could mean
 # two different doors should usually be left unmapped.
 _PHRASES = {
+    "second chance housing": ("second_chance_housing",),
+    "grants for nonprofits": ("grants_nonprofits_churches",),
+    "grants for churches": ("grants_nonprofits_churches",),
+    "caregiver respite": ("caregiver_respite",),
+    "respite care": ("caregiver_respite",),
+    "record clearing": ("expungement",),
+    "child care subsidy": ("childcare_subsidy",),
+    "childcare subsidy": ("childcare_subsidy",),
+    "fair chance employment": ("fair_chance_employment",),
+    "second chance jobs": ("fair_chance_employment",),
     # Shelter / tonight / cold
     "sleep tonight": ("emergency_shelter",),
     "place to sleep": ("emergency_shelter",),
@@ -405,7 +418,7 @@ _WORDS = {
     "ssdi": "public_benefits", "dss": "public_benefits",
     "unemployment": "public_benefits", "benefits": "public_benefits",
     "legal": "legal_aid", "lawyer": "legal_aid",
-    "attorney": "legal_aid", "expungement": "legal_aid",
+    "attorney": "legal_aid", "expungement": "expungement",
     "custody": "legal_aid",
     "childcare": "childcare", "daycare": "childcare",
     "preschool": "childcare", "babysitter": "childcare",

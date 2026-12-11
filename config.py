@@ -145,6 +145,13 @@ HELP_TYPES = {
     "burial_funeral_help": "Burial / Funeral Help",
     "support_groups": "Support Groups",
     "information_referral": "Information / Referral",
+    # Added Dec 10, 2026: hard-to-find help Melanie named.
+    "second_chance_housing": "Second-Chance Housing",
+    "grants_nonprofits_churches": "Grants for Nonprofits / Churches",
+    "caregiver_respite": "Caregiver Respite",
+    "expungement": "Expungement / Record Clearing",
+    "childcare_subsidy": "Childcare Subsidy",
+    "fair_chance_employment": "Fair-Chance Employment",
     "other_help": "Other Help",
 }
 

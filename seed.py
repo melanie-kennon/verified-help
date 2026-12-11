@@ -156,8 +156,7 @@ def load_seed(db=None, seed_path=None):
                     # only real codes are kept. When it does not,
                     # types derive from the listing's own verified
                     # category, audience, name, and description.
-                    codes = (htmod.valid_help_types(value)
-                             or htmod.derive_help_types(entry))
+                    codes = htmod.help_type_list(entry)
                     value = ",".join(codes)
                 values.append(value)
             db.execute(

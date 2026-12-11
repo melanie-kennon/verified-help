@@ -141,9 +141,17 @@ def help_type_list(resource):
                         ("name", "description", "eligibility")).lower()
         if any(w in text for w in (
                 "winter", "warming", "white flag", "code blue",
-                "overflow", "cold", "hypothermia", "seasonal")):
+                "overflow", "cold", "hypothermia", "seasonal",
+                "second chance", "second-chance", "expungement",
+                "respite", "child care subsidy", "childcare subsidy",
+                "fair chance", "fair-chance", "nonprofit", "churches")):
             extra = [c for c in derive_help_types(resource)
-                     if c in ("winter_shelter", "warming_station")]
+                     if c in ("winter_shelter", "warming_station",
+                              "second_chance_housing",
+                              "grants_nonprofits_churches",
+                              "caregiver_respite", "expungement",
+                              "childcare_subsidy",
+                              "fair_chance_employment")]
             if extra:
                 return _ordered(set(stored) | set(extra))
         return stored
@@ -904,6 +912,35 @@ _RULES = {
         r"\bcall\s+for\s+(?:a\s+)?referrals?\b|\bcommunity\s+"
         r"referral\b|\bfinding\s+local\s+help\b",
     ),
+    "second_chance_housing": (
+        r"\bsecond[- ]chance\s*(?:/\s*reentry\s+)?(?:housing|apartments?|rentals?|landlords?)\b",
+        r"\b(?:housing|apartments?|rentals?)\b[^.;]{0,50}?\b(?:criminal record|felony|eviction history|bad credit)\b",
+        r"\b(?:accepts?|welcomes?)\b[^.;]{0,40}?\b(?:evictions?|felonies|criminal records?)\b[^.;]{0,30}?\b(?:housing|tenants?|renters?)\b",
+    ),
+    "grants_nonprofits_churches": (
+        r"\bgrants?\s+(?:for|to)\s+(?:nonprofits?|non-profits?|churches|faith[- ]based|community organizations?)\b",
+        r"\b(?:nonprofit|church|faith[- ]based)\s+grants?\b",
+        r"\bgrant\s+(?:funding|opportunities|programs?)\b[^.;]{0,50}?\b(?:nonprofits?|churches|organizations?)\b",
+    ),
+    "caregiver_respite": (
+        r"\brespite\s+(?:care|services?|program|for caregivers?)\b",
+        r"\bcaregiver\s+(?:respite|relief|break)\b",
+        r"\brespite\b[^.;]{0,40}?\bcaregivers?\b",
+    ),
+    "expungement": (
+        r"\bexpungement\b|\bexpunction\b|\bexpunge\b|\brecord\s+(?:clearing|sealing)\b",
+        r"\bclean\s+slate\s+(?:clinic|legal|expungement)\b",
+    ),
+    "childcare_subsidy": (
+        r"\bchild\s?care\s+(?:subsidy|subsidies|vouchers?|scholarships?)\b",
+        r"\bsubsidized\s+child\s?care\b|\bchild\s?care\s+assistance\s+(?:program|subsidy)\b",
+    ),
+    "fair_chance_employment": (
+        r"\bfair[- ]chance\s+(?:employment|hiring|employers?|jobs?)\b",
+        r"\bsecond[- ]chance\s+(?:employment|hiring|employers?|jobs?)\b",
+        r"\b(?:employers?|jobs?)\b[^.;]{0,50}?\b(?:criminal record|felony|formerly incarcerated|justice[- ]involved)\b",
+        r"\bemployment\b[^.;]{0,50}?\b(?:formerly incarcerated|justice[- ]involved)\b",
+    ),
 }
 
 # One combined pattern per type: the same rules, one scan of the
@@ -1228,6 +1265,12 @@ _SEARCH_RULES = {
     "burial_funeral_help": r"\bburial\b|\bfuneral\b|\bcremation\b|\bheadstone\b|\bgrave\s+marker\b",
     "support_groups": r"\bsupport\s+groups?\b|\bgrief\s+group\b",
     "information_referral": r"\b211\b|\b2-1-1\b|\binformation\s+and\s+referral\b|\breferral\s+(?:line|helpline|service)\b",
+    "second_chance_housing": r"\bsecond[- ]chance\s+(?:housing|apartment|rental)\b|\bbad credit\s+(?:housing|apartment)\b|\beviction\s+history\b",
+    "grants_nonprofits_churches": r"\bgrants?\s+(?:for\s+)?(?:nonprofits?|churches)\b|\bnonprofit\s+grants?\b|\bchurch\s+grants?\b",
+    "caregiver_respite": r"\brespite\b|\bcaregiver\s+(?:break|relief)\b",
+    "expungement": r"\bexpungement\b|\bexpunge\b|\bclear\s+(?:my\s+)?record\b|\brecord\s+clearing\b",
+    "childcare_subsidy": r"\bchild\s?care\s+(?:subsidy|voucher)\b|\bsubsidized\s+child\s?care\b",
+    "fair_chance_employment": r"\bfair[- ]chance\b|\bsecond[- ]chance\s+(?:jobs?|employment|hiring)\b|\bfelony[- ]friendly\s+jobs?\b",
 }
 
 _SEARCH_RE = {code: re.compile(p) for code, p in _SEARCH_RULES.items()}
