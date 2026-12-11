@@ -455,7 +455,7 @@ check("winter handout dated, large, honest",
       in body)
 
 # --- situations -----------------------------------------------------------
-check("43 situations", len(sitmod.SITUATIONS) == 43)
+check("73 situations", len(sitmod.SITUATIONS) == 73)
 for slug in sitmod.SITUATIONS:
     r = client.get("/situations/%s?zip=27288&at=2026-12-10T02:00" % slug)
     body = r.get_data(as_text=True)

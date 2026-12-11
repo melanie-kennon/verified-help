@@ -169,26 +169,34 @@ def help_type_list(resource):
     """
     stored = valid_help_types(_field(resource, "help_types"))
     if stored:
-        # Winter shelter and warming station codes are newer than
-        # many stored tags. A stored row whose own words plainly
-        # say winter / warming / white flag / code blue gains
-        # those two codes on read, so cold-weather help is findable
-        # before any re-tag runs. No other stored tag is changed.
+        # Winter, hard-to-find, and Dec 10 blanket/outreach/WiFi
+        # codes are newer than many stored tags. A stored row
+        # whose own words plainly carry one gains it on read, so
+        # that help is findable before any re-tag runs. No other
+        # stored tag is changed.
         text = " ".join(str(_field(resource, f) or "") for f in
-                        ("name", "description", "eligibility")).lower()
+                        ("name", "description", "eligibility",
+                         "intake_how")).lower()
         if any(w in text for w in (
                 "winter", "warming", "white flag", "code blue",
                 "overflow", "cold", "hypothermia", "seasonal",
                 "second chance", "second-chance", "expungement",
                 "respite", "child care subsidy", "childcare subsidy",
-                "fair chance", "fair-chance", "nonprofit", "churches")):
+                "fair chance", "fair-chance", "nonprofit", "churches",
+                "blanket", "sleeping bag", "tent", "tarp", "coat",
+                "hats", "gloves", "mittens", "scarves", "socks",
+                "hand warmer", "warm gear", "outreach",
+                "wi-fi", "wifi", "wireless internet", "computer",
+                "charging", "outlet")):
             extra = [c for c in derive_help_types(resource)
                      if c in ("winter_shelter", "warming_station",
                               "second_chance_housing",
                               "grants_nonprofits_churches",
                               "caregiver_respite", "expungement",
                               "childcare_subsidy",
-                              "fair_chance_employment")]
+                              "fair_chance_employment",
+                              "blankets_warm_gear", "street_outreach",
+                              "wifi_computers_charging")]
             if extra:
                 stored = _ordered(set(stored) | set(extra))
         extra = set()
@@ -421,6 +429,23 @@ _RULES = {
         r"\bwarm[- ]up\s+(?:center|centre|station|room|site)\b|"
         r"\bday\s+warming\b",
     ),
+    "street_outreach": (
+        # A team that goes to the person outside. Bare "outreach"
+        # (senior outreach, church outreach, a school outreach
+        # team) and a substance-use mobile team with no homeless
+        # context are deliberately not this.
+        r"\bstreet\s+(?:outreach|medic)\b|"
+        r"\bhomeless(?:ness)?\s+outreach\b|"
+        r"\bunsheltered\s+outreach\b|\bencampment\s+outreach\b",
+        r"\boutreach\s+(?:teams?|workers?|programs?|staff)\b"
+        r"[^.;]{0,60}?\b(?:homeless|unsheltered|living\s+outside|"
+        r"sleeping\s+outside|on\s+the\s+street|encampments?)\b",
+        r"\b(?:homeless|unsheltered|encampment)\b[^.;]{0,40}?"
+        r"\boutreach\s+(?:teams?|workers?|programs?)\b",
+        r"\boutreach\s+(?:to|for)\b[^.;]{0,40}?\b(?:homeless|"
+        r"unsheltered|living\s+outside|sleeping\s+outside|"
+        r"on\s+the\s+street)\b",
+    ),
     "transitional_housing": (
         r"\btransitional\s+(?:housing|homes?|living|program|"
         r"facility|residence)\b",
@@ -530,6 +555,32 @@ _RULES = {
         r"\bcomputer\s+and\s+internet\b|\bpublic\s+internet\b|"
         r"\bwi[- ]?fi\s+access\b",
         r"\bcell\s+phones?\s+for\b",
+    ),
+    "wifi_computers_charging": (
+        # Explicit words only (Melanie Dec 10, 2026). A library
+        # is not tagged for being a library, computer classes
+        # are not public computers, help paying an internet bill
+        # is phone_internet_help, and nothing here claims a
+        # charging outlet a listing never published.
+        r"\bwi[- ]?fi\b|\bwireless\s+internet\b",
+        r"\bpublic\s+(?:use\s+)?computers?\b|"
+        r"\bcomputers?\s+for\s+(?:public|job|work|online|"
+        r"internet)\b|\bcomputer\s+(?:lab|access|stations?|"
+        r"terminals?)\b|\bfree\s+computer\s+use\b",
+        r"\baccess\s+to\s+(?:free\s+)?computers\b|"
+        r"\bcomputers\s+available\b|"
+        r"\buse\s+(?:the\s+|our\s+|free\s+)?computers\b|"
+        r"\bcomputers\s+in\s+the\s+(?:lobby|library)\b",
+        r"\bcomputers\s*(?:,|and|/|&)\s*(?:free\s+)?"
+        r"(?:internet|printing|printers?)\b|"
+        r"\b(?:has|have|offers?|offering)\b"
+        r"[^.;]{0,30}?\bcomputers\b",
+        r"\bcharging\s+(?:stations?|outlets?|ports?|points?)\b|"
+        r"\b(?:phone|device|cell\s+phone)\s+charging\b|"
+        r"\bcharge\s+(?:your\s+|a\s+|their\s+)?"
+        r"(?:phones?|devices?|cell\s+phones?)\b|"
+        r"\b(?:electrical|power|usb)\s+outlets?\b|"
+        r"\boutlets?\s+for\s+charging\b",
     ),
     "emergency_financial_help": (
         r"\bemergency\s+(?:financial|assistance|funds?|aid|"
@@ -1011,6 +1062,27 @@ _RULES = {
         r"\b(?:employers?|jobs?)\b[^.;]{0,50}?\b(?:criminal record|felony|formerly incarcerated|justice[- ]involved)\b",
         r"\bemployment\b[^.;]{0,50}?\b(?:formerly incarcerated|justice[- ]involved)\b",
     ),
+    "household_maintenance_chores": (r"\b(?:chore services?|chore program|household maintenance|light housekeeping|housekeeping|yard work|mowing|lawn (?:care|mowing)|minor home repairs?|small home repairs?|critical home repairs?|home repair program|handyman program|ramp (?:build|building|program))\b",),
+    "errands_logistics": (r"\b(?:errands?|grocery (?:shopping|delivery) (?:help|service|for)|pharmacy (?:errands|pickup|pick-up)|shopping assistance|homebound delivery)\b",),
+    "moving_heavy_lifting": (r"\b(?:moving assistance|help moving|heavy lifting|furniture delivery|deliver(?:s|y)? (?:its |the )?furniture|hauling|junk removal program|appliance (?:pickup|removal))\b",),
+    "caregiving_support": (r"\b(?:caregiver support|caregiving support|crisis nursery|child respite|in-home aide|personal care services?|friendly (?:check|visit)|check-in calls?|telephone reassurance)\b",),
+    "device_troubleshooting": (r"\b(?:technology navigation|tech(?:nology)? (?:help|support|troubleshooting)|troubleshoot\w* (?:internet|wi-fi|devices?|phones?|computers?)|setting up (?:new )?devices?|one-on-one (?:tablet|computer|laptop|technology)|computer 1-on-1|device help)\b",),
+    "online_navigation_scams": (r"\b(?:digital literacy|computer (?:classes|training)|online (?:forms?|applications?) help|scam (?:help|prevention|counseling|hotline)|fraud (?:watch|prevention|hotline|help)|no scam|internet safety)\b",),
+    "administrative_paperwork": (r"\b(?:shiip|vicap|medicare (?:counseling|insurance counseling)|insurance counseling|bill pay(?:ing)? (?:help|service|assistance)|paperwork (?:help|system|assistance)|vita\b|tax preparation|interpretation services?|sight translation)\b",),
+    "job_career_prep": (r"\b(?:resumes?|cover letters?|practice interviewing|interview (?:practice|preparation|skills)|job lab|career prep)\b",),
+    "budgeting_bills": (r"\b(?:budgeting|financial counseling|credit counseling|money management|senior financial care|creditor negotiation|consumer services|utility (?:complaint|advocacy)|financial education|smart money|housing education)\b",),
+    "meal_prep_nutrition": (r"\b(?:meal prep|nutrition (?:program|education|classes|counseling)|cooking (?:classes|program|skills)|family nutrition|home-delivered meals?|meals on wheels|efnep|snap-ed)\b",),
+    "health_advocacy": (r"\b(?:patient navigat\w+|cancer navigators?|health advocacy|serious illness (?:clinic|team)|medication (?:management|assistance)|care coordination|guilford community care)\b",),
+    "major_life_changes": (r"\b(?:grief (?:support|counseling|groups?)|bereavement|death cafe|downsizing|life transitions?|when someone dies|widow\w* support)\b",),
+    "companionship": (r"\b(?:friendly caller|friendly voice|telecare|telephone reassurance|senior companion|companionship|warm ?line|congregate meals?|meals with friends|visitation program)\b",),
+    "accountability_motivation": (r"\b(?:quitline|quit now|diabetes prevention|self-management program|literacy (?:program|tutoring)|reading connections|group exercise|live well)\b",),
+    "decision_making_support": (r"\b(?:mediation|consumer protection|shiip|vicap|insurance counseling|homebuyer counseling|credit counseling)\b",),
+    "after_a_death": (r"\b(?:death certificates?|register of deeds|probate|estate administration|victim compensation|victims fund|survivor benefits|burial allowance|when someone dies|medical examiner|kids path|grief (?:support|counseling)|bereavement)\b",),
+    "no_insurance_help": (r"\b(?:uninsured|no insurance|sliding[- ](?:scale|fee)|free clinic|federally qualified|fqhc|charity care|financial assistance policy|medassist|340b|navigator|orange card|community care network|community care clinic)\b",),
+    "noise_crowd_buffers": (r"\b(?:sensory[- ]friendly|tsa cares|autism society|sunflower lanyard|crowd buffer)\b",),
+    "physical_stability_escort": (r"\b(?:wheelchair (?:assistance|help|escort)|escort (?:gate )?pass|independent living|mobility assistance|airport accessibility)\b",),
+    "audio_translation_hearing": (r"\b(?:deaf|hard of hearing|asl interpret|sign language interpret|relay (?:nc|virginia|service)|captioned telephone|hearing loss)\b",),
+    "color_visual_checks": (r"\b(?:be my eyes|aira\b|services for the blind|blind and vision|low vision|talking books?|visual interpret)\b",),
 }
 
 # One combined pattern per type: the same rules, one scan of the
@@ -1128,6 +1200,99 @@ def _utility_types(text, codes):
             or _generic_utility_counts(text)):
         codes.add("power_bill_help")
 
+# --- Blankets / warm gear, weighed per mention ---------------------------
+# Like utility bills above, this cannot be a plain phrase rule:
+# the same word is help ("gives blankets"), an appeal ("donate
+# blankets", "blanket donations accepted", a coat drive), a sale
+# (a thrift store selling coats -- clothing, not gear given out),
+# weatherization (a water-heater blanket), or where a person
+# already is ("living in tents"). Each mention is read in its own
+# clause, so a donation appeal in one sentence never hides gear
+# really given out in the next, and gear needs words saying it is
+# given/provided/available, not a bare mention.
+_WARM_GEAR = re.compile(
+    r"\b(?:blankets?|sleeping\s+bags?|tents?|tarps?|"
+    r"(?:winter\s+)?coats?|hand\s+warmers?|toe\s+warmers?|"
+    r"thermal\s+(?:underwear|socks?|clothing)|long\s+johns|"
+    r"(?:winter|cold[- ]weather|warm)\s+"
+    r"(?:gear|kits?|supplies|clothing|essentials|closet)|"
+    r"(?:winter\s+)?(?:hats|gloves|mittens|scarves|socks))\b")
+_WARM_NEVER_BEFORE = re.compile(
+    r"\b(?:water[- ]heater|heater|fire|hard|latex|nitrile|"
+    r"disposable|rubber|medical|living\s+in|sleeping\s+in|"
+    r"residing\s+in|camping\s+in|staying\s+in)\s*$")
+_WARM_SALE = re.compile(
+    r"\bthrift\b|\bresale\b|\bconsignment\b|\bfor\s+sale\b|"
+    r"\bsells\b|\bselling\b|\bsold\b|\bpriced\b")
+# "donated winter coats" being provided is real gear, so donated
+# is absent here on purpose; donate/donations/collection are the
+# appeal.
+_WARM_APPEAL_BEFORE = re.compile(
+    r"\b(?:donate|donating|donations?|collects?|collecting|"
+    r"collection|accepts?|accepting|seeking|needed|wanted|"
+    r"gathering|drop[- ]off|bring\s+(?:us|in))\b")
+_WARM_APPEAL_AFTER = re.compile(
+    r"\b(?:donations?|drive|collection|needed|wanted|accepted|"
+    r"welcome|drop[- ]off)\b")
+_WARM_GIVEN_AFTER = re.compile(
+    r"\b(?:distributed|given|provided|handed\s+out)\s+"
+    r"(?:to|for|at|during)\b")
+_WARM_BEFORE = re.compile(
+    r"\b(?:provid\w+|gives?|giving|given|distribut\w+|"
+    r"hand\w*\s+out|offers?|offering|suppl(?:y|ies|ied)|"
+    r"furnish\w+|available|free|including|includes|such\s+as|"
+    r"items|closet|kits?|plus|take|pick\s+up|receives?|"
+    r"ask\b[^.;]{0,25}?\bfor|stocked|stocks)\b")
+_WARM_AFTER = re.compile(
+    r"\b(?:available|on\s+request|distributed|given|provided|"
+    r"handed\s+out|ministry|programs?|closet|free|"
+    r"to\s+keep\s+warm|in\s+(?:cold|winter)|"
+    r"(?:for|to)\s+(?:people|guests|anyone|neighbors|residents|"
+    r"those|families|children|kids|babies|men|women|"
+    r"unsheltered|homeless|clients|individuals|veterans|"
+    r"seniors|the\s+homeless))\b")
+
+
+def _warm_gear(text):
+    """True when one gear mention says the gear is given out."""
+    for match in _WARM_GEAR.finditer(text):
+        if _negated(text, match):
+            continue
+        start = max(text.rfind(".", 0, match.start()),
+                    text.rfind(";", 0, match.start())) + 1
+        ends = [i for i in (text.find(".", match.end()),
+                            text.find(";", match.end())) if i != -1]
+        end = min(ends) if ends else len(text)
+        before, after = text[start:match.start()], text[match.end():end]
+        if (_WARM_NEVER_BEFORE.search(before)
+                or _WARM_SALE.search(before + after)):
+            continue
+        if ((_WARM_APPEAL_BEFORE.search(before[-50:])
+                or _WARM_APPEAL_AFTER.search(after[:40]))
+                and not _WARM_GIVEN_AFTER.search(after)):
+            continue
+        if ("closet" in match.group()
+                or _WARM_BEFORE.search(before[-100:])
+                or _WARM_AFTER.search(after[:80])):
+            return True
+    return False
+
+
+# The Dec 10, 2026 types, also read from intake words ("ask at
+# the desk for a blanket", "use the public computers") the way a
+# direct meal is. No other type is derived from intake: intake
+# routinely names referrals and papers, not help given here.
+_NEW_TYPES = ("blankets_warm_gear", "street_outreach",
+              "wifi_computers_charging")
+
+
+def _new_type_codes(text):
+    codes = {c for c in _NEW_TYPES[1:] if _has(text, _RULES_RE[c])}
+    if _warm_gear(text):
+        codes.add("blankets_warm_gear")
+    return codes
+
+
 # Veterans Affairs in the original, un-lowercased text: "VA
 # clinic", "VA benefits", never "Danville, VA" or "accepts VA".
 _VA_AFFAIRS = re.compile(
@@ -1228,6 +1393,10 @@ def derive_help_types(resource):
         if _has(text, pattern):
             codes.add(code)
     _utility_types(text, codes)
+    codes |= _new_type_codes(text)
+    intake = _field(resource, "intake_how")
+    if intake:
+        codes |= _new_type_codes(_prepare(str(intake)))
 
     if _VA_AFFAIRS.search(original):
         codes.add("veterans_services")
@@ -1320,7 +1489,10 @@ _SEARCH_RULES = {
     "employment": r"\bjobs?\b|\bemployment\b|\bcareer\s+center\b|\bresume\b|\bncworks\b|\bwork\b|\bunemployment\b",
     "transportation": r"\btransportation\b|\btransit\b|\bbus\b|\brides?\b|\bparatransit\b|\bgas\s+voucher\b|\bgetting\s+around\b",
     "furniture_household_goods": r"\bfurniture\b|\bhousehold\s+(?:goods|items)\b|\bappliances\b|\bmattress\b|\bbeds?\b|\brestore\b",
-    "hygiene_showers_laundry": r"\bhygiene\b|\bshowers?\b|\blaundry\b|\btoiletries\b|\bsoap\b|\bcleaning\s+supplies\b",
+    "hygiene_showers_laundry": r"\bhygiene\b|\bshowers?\b|\bbaths?\b|\bbathing\b|\blaundry\b|\btoiletries\b|\bsoap\b|\bcleaning\s+supplies\b",
+    "blankets_warm_gear": r"\bblankets?\b|\bsleeping\s+bags?\b|\btents?\b|\btarps?\b|\bcoats?\b|\bhand\s+warmers?\b|\bwarm\s+gear\b|\bwinter\s+(?:gear|clothing|coats?)\b|\bgloves\b|\bsocks\b|\bkeep\s+warm\b",
+    "street_outreach": r"\bstreet\s+outreach\b|\bhomeless\s+outreach\b|\boutreach\s+(?:teams?|workers?)\b|\bunsheltered\s+outreach\b|\bencampment\s+outreach\b|\bstaying\s+outside\b|\bwon'?t\s+go\s+to\s+a?\s*shelter\b",
+    "wifi_computers_charging": r"\bwi[- ]?fi\b|\bcomputers?\b|\bcharg\w*\b|\boutlets?\b|\bwireless\s+internet\b",
     "home_repair_weatherization": r"\bweatherization\b|\bhome\s+repairs?\b|\broof\s+repair\b|\binsulation\b|\bramp\b|\bplumbing\b",
     "car_repair": r"\bcar\s+repairs?\b|\bauto\s+repair\b|\bvehicle\s+repair\b|\bcar\s+help\b",
     "id_documents": r"\bid\b|\bidentification\b|\bbirth\s+certificate\b|\bdriver'?s?\s+license\b|\bdocuments\b|\bvital\s+records\b",
@@ -1333,7 +1505,7 @@ _SEARCH_RULES = {
     "holiday_school_supplies": r"\bchristmas\b|\bholiday\s+(?:help|toys|gifts|assistance)\b|\btoys\s+for\s+tots\b|\bschool\s+supplies\b|\bbackpacks?\b|\bthanksgiving\b",
     "pet_help": r"\bpets?\b|\bdog\s+food\b|\bcat\s+food\b|\bspay\b|\bneuter\b|\bveterinary\b|\banimal\s+shelter\b",
     "burial_funeral_help": r"\bburial\b|\bfuneral\b|\bcremation\b|\bheadstone\b|\bgrave\s+marker\b",
-    "support_groups": r"\bsupport\s+groups?\b|\bgrief\s+group\b",
+    "support_groups": r"\bsupport\s+groups?\b|\bgrief\s+group\b|\baa\s+meeting\b|\bna\s+meeting\b|\bal-anon\b|\b12[- ]step\b|\bsmart recovery\b|\bcelebrate recovery\b|\bmeetings?\b",
     "information_referral": r"\b211\b|\b2-1-1\b|\binformation\s+and\s+referral\b|\breferral\s+(?:line|helpline|service)\b",
     "second_chance_housing": r"\bsecond[- ]chance\s+(?:housing|apartment|rental)\b|\bbad credit\s+(?:housing|apartment)\b|\beviction\s+history\b",
     "grants_nonprofits_churches": r"\bgrants?\s+(?:for\s+)?(?:nonprofits?|churches)\b|\bnonprofit\s+grants?\b|\bchurch\s+grants?\b",
@@ -1341,6 +1513,27 @@ _SEARCH_RULES = {
     "expungement": r"\bexpungement\b|\bexpunge\b|\bclear\s+(?:my\s+)?record\b|\brecord\s+clearing\b",
     "childcare_subsidy": r"\bchild\s?care\s+(?:subsidy|voucher)\b|\bsubsidized\s+child\s?care\b",
     "fair_chance_employment": r"\bfair[- ]chance\b|\bsecond[- ]chance\s+(?:jobs?|employment|hiring)\b|\bfelony[- ]friendly\s+jobs?\b",
+    "household_maintenance_chores": r"\b(?:leaky faucet|mowing|lawn|cleaning|chores?|furniture assembly|household maintenance)\b",
+    "errands_logistics": r"\b(?:errands?|groceries picked up|packages?|returns?|repair technician)\b",
+    "moving_heavy_lifting": r"\b(?:moving|heavy lifting|hauling|yard waste|old appliances?)\b",
+    "caregiving_support": r"\b(?:watch (?:my )?kids|walk (?:my )?dog|check on (?:my )?neighbor|caregiving|crisis nursery)\b",
+    "device_troubleshooting": r"\b(?:phone setup|wi-fi|malware|lost password|device help|tech help)\b",
+    "online_navigation_scams": r"\b(?:online forms?|scams?|fraud|book online|digital forms?)\b",
+    "administrative_paperwork": r"\b(?:paperwork|insurance help|taxes|translate|organize bills)\b",
+    "job_career_prep": r"\b(?:resume|cover letter|interview practice)\b",
+    "budgeting_bills": r"\b(?:budget|bills help|utility rates?|expenses)\b",
+    "meal_prep_nutrition": r"\b(?:meal prep|nutrition|cooking classes|kitchen skills)\b",
+    "health_advocacy": r"\b(?:health advocate|doctor visit|medications? organized|post-surgery|patient navigator)\b",
+    "major_life_changes": r"\b(?:downsizing|new neighborhood|after a loss|life changes?)\b",
+    "companionship": r"\b(?:lonely|isolation|companionship|friendly caller|someone to talk to)\b",
+    "accountability_motivation": r"\b(?:workout partner|study buddy|accountability|motivation|stay on track)\b",
+    "decision_making_support": r"\b(?:second opinion|major purchase|mediation|dilemma|decision)\b",
+    "after_a_death": r"\b(?:after a death|someone died|death certificate|probate|grief|burial help|funeral help)\b",
+    "no_insurance_help": r"\b(?:no insurance|uninsured|free clinic|sliding scale|charity care|medicaid)\b",
+    "noise_crowd_buffers": r"\b(?:loud stores?|crowds?|sensory|noise|airport help)\b",
+    "physical_stability_escort": r"\b(?:ice|gravel|stairs|escort|arm to hold|stability)\b",
+    "audio_translation_hearing": r"\b(?:hard of hearing|deaf|asl|repeat what|relay|captioned)\b",
+    "color_visual_checks": r"\b(?:colorblind|matching socks|meat cooked|bruise|low vision|be my eyes)\b",
 }
 
 _SEARCH_RE = {code: re.compile(p) for code, p in _SEARCH_RULES.items()}
@@ -1427,7 +1620,8 @@ def backfill_help_types(db, batch_size=1000):
             "WHERE help_types IS NULL OR help_types = '' "
             "LIMIT ?", (batch_size,)).fetchall()
         if not rows:
-            return updated + _retag_winter(db) + _retag_meals(db)
+            return (updated + _retag_winter(db) + _retag_meals(db)
+                    + _retag_new_types(db))
         by_tags = {}
         for row in rows:
             tags = ",".join(derive_help_types(row))
@@ -1502,6 +1696,45 @@ def _retag_meals(db):
             " COALESCE(intake_how,'')) LIKE '%breakfast%'"
             " OR lower(COALESCE(description,'') || ' ' ||"
             " COALESCE(intake_how,'')) LIKE '%sandwich%')"
+        ).fetchall()
+    except Exception:
+        return 0
+    changed = 0
+    for row in rows:
+        tags = help_type_list(row)
+        if tags != valid_help_types(row["help_types"]):
+            db.execute("UPDATE resources SET help_types = ?"
+                       " WHERE id = ?", (",".join(tags), row["id"]))
+            changed += 1
+    if changed:
+        db.commit()
+    return changed
+
+
+def _retag_new_types(db):
+    """Persist the Dec 10 blanket/outreach/WiFi codes on stored
+    rows whose own words plainly carry them (incl. intake), so
+    counts match the on-read tags. Candidate rows only, only
+    codes help_type_list already adds on read, idempotent."""
+    text = ("lower(COALESCE(name,'') || ' ' ||"
+            " COALESCE(description,'') || ' ' ||"
+            " COALESCE(eligibility,'') || ' ' ||"
+            " COALESCE(intake_how,''))")
+    words = ("blanket", "sleeping bag", "tent", "tarp", "coat",
+             "hats", "gloves", "mittens", "scarves", "socks",
+             "hand warmer", "warm gear", "outreach", "wi-fi",
+             "wifi", "wireless internet", "computer", "charging",
+             "outlet")
+    try:
+        rows = db.execute(
+            "SELECT id, name, category, description, audience,"
+            " eligibility, intake_how, help_types FROM resources"
+            " WHERE help_types IS NOT NULL AND help_types != ''"
+            " AND NOT (help_types LIKE '%blankets_warm_gear%'"
+            " AND help_types LIKE '%street_outreach%'"
+            " AND help_types LIKE '%wifi_computers_charging%')"
+            " AND (" + " OR ".join(
+                "%s LIKE '%%%s%%'" % (text, w) for w in words) + ")"
         ).fetchall()
     except Exception:
         return 0

@@ -83,6 +83,13 @@ HELP_TYPES = {
     "hot_meals": "Meals / Hot Meals / Bag Lunches",
     "food_benefits": "SNAP / WIC / Food Benefits",
     "clothing": "Clothing",
+    # Added Dec 10, 2026 (Melanie: blankets to keep warm, and
+    # people who do not want shelter and stay outside). Gear a
+    # place really gives out -- blankets, sleeping bags, tents,
+    # tarps, coats, hats/gloves/socks, hand warmers. A donation
+    # appeal or a thrift store selling coats is not this; the
+    # listing's own words must say the gear is given/provided.
+    "blankets_warm_gear": "Blankets / Coats / Warm Gear",
     "emergency_shelter": "Emergency Shelter",
     # Added Dec 10, 2026 (Melanie: "it is cold and getting
     # colder"). Seasonal help is its own type so it can be found
@@ -92,6 +99,12 @@ HELP_TYPES = {
     # current.
     "winter_shelter": "Winter / Cold-Weather Shelter",
     "warming_station": "Warming Station / Center",
+    # Street / homeless outreach teams: help that comes to the
+    # person outside, no shelter stay required. Its own type so
+    # a referral-only team is never tagged as giving out gear,
+    # and a person who will not go to a shelter is not only
+    # offered shelter.
+    "street_outreach": "Street Outreach / Outreach Teams",
     "transitional_housing": "Transitional Housing",
     "permanent_affordable_housing": "Permanent / Affordable Housing",
     "rental_assistance": "Rental Assistance",
@@ -101,6 +114,14 @@ HELP_TYPES = {
     "gas_heating_cooling_help": "Gas / Heating / Cooling Help",
     "water_sewer_bill_help": "Water / Sewer Bill Help",
     "phone_internet_help": "Phone / Internet Help",
+    # A place to get online or charge a device, as opposed to
+    # help paying a phone/internet bill above. Only explicit
+    # WiFi, public-computer, or charging words in the listing
+    # earn this tag: most libraries publish WiFi/computers and
+    # publish nothing about charging outlets, so the listing's
+    # own words -- never this umbrella label -- say which of
+    # the three a place really has.
+    "wifi_computers_charging": "WiFi / Computers / Charging",
     "emergency_financial_help": "Emergency Financial Help",
     "public_benefits": "Public Benefits",
     "veterans_services": "Veterans Services",
@@ -152,7 +173,41 @@ HELP_TYPES = {
     "expungement": "Expungement / Record Clearing",
     "childcare_subsidy": "Childcare Subsidy",
     "fair_chance_employment": "Fair-Chance Employment",
+    # Everyday help, after a death, no insurance, sensory needs
+    # (Melanie, Dec 11, 2026). Transportation above is hers too.
+    # Free/low-cost nonprofit, government, library, church or
+    # volunteer help only; never commercial paid placement.
+    "household_maintenance_chores": "Household Maintenance / Chores",
+    "errands_logistics": "Errands and Logistics",
+    "moving_heavy_lifting": "Moving and Heavy Lifting",
+    "caregiving_support": "Caregiving Support",
+    "device_troubleshooting": "Device Troubleshooting",
+    "online_navigation_scams": "Online Navigation / Scam Help",
+    "administrative_paperwork": "Administrative Tasks / Paperwork",
+    "job_career_prep": "Job and Career Prep",
+    "budgeting_bills": "Budgeting and Bills",
+    "meal_prep_nutrition": "Meal Prep and Nutrition",
+    "health_advocacy": "Health Advocacy",
+    "major_life_changes": "Major Life Changes",
+    "companionship": "Companionship",
+    "accountability_motivation": "Accountability and Motivation",
+    "decision_making_support": "Decision Making Support",
+    "after_a_death": "After a Death",
+    "no_insurance_help": "No Insurance Help",
+    "noise_crowd_buffers": "Noise and Crowd Buffers",
+    "physical_stability_escort": "Physical Stability / Escort",
+    "audio_translation_hearing": "Audio Translation / Hearing Help",
+    "color_visual_checks": "Color and Visual Checks",
     "other_help": "Other Help",
+}
+
+# Melanie's everyday headings, for grouped dropdowns/pages.
+EVERYDAY_HELP_GROUPS = {
+    "Home and everyday tasks": ["household_maintenance_chores","errands_logistics","transportation","moving_heavy_lifting","caregiving_support"],
+    "Technology and paperwork": ["device_troubleshooting","online_navigation_scams","administrative_paperwork","job_career_prep"],
+    "Health, finances, and life transitions": ["budgeting_bills","meal_prep_nutrition","health_advocacy","major_life_changes","after_a_death","no_insurance_help"],
+    "Social and emotional support": ["companionship","accountability_motivation","decision_making_support"],
+    "Sensory and accessibility needs": ["noise_crowd_buffers","physical_stability_escort","audio_translation_hearing","color_visual_checks"],
 }
 
 # US state names, for the browse-by-state pages.

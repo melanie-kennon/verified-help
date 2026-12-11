@@ -49,7 +49,8 @@ SITUATIONS = {
                    "front of you has nowhere safe to sleep.",
         "first_types": ["emergency_shelter", "winter_shelter",
                         "warming_station"],
-        "backup_types": ["crisis_suicide_help",
+        "backup_types": ["blankets_warm_gear", "street_outreach",
+                         "crisis_suicide_help",
                          "emergency_financial_help",
                          "information_referral"],
         "tomorrow_types": ["food_pantry_groceries", "hot_meals",
@@ -394,7 +395,8 @@ SITUATIONS.update({
                    "about to be towed.",
         "first_types": ["emergency_shelter", "winter_shelter",
                         "warming_station"],
-        "backup_types": ["hot_meals", "hygiene_showers_laundry",
+        "backup_types": ["blankets_warm_gear", "street_outreach",
+                         "hot_meals", "hygiene_showers_laundry",
                          "emergency_financial_help"],
         "tomorrow_types": ["family_support_case_management",
                            "car_repair", "id_documents",
@@ -728,6 +730,1418 @@ SITUATIONS.update({
         ],
         "notes": "A service animal is not a pet, and accessibility "
                  "fields show only what is published. Call and ask.",
+    },
+    "after-a-death": {
+        "group": "Home, money, and food",
+        "title": "After a death — no idea what to do",
+        "who": "Police, EMS, hospital and hospice staff, clergy, case workers",
+        "summary": "Someone has died and the family does not know the first step, or has no money for burial.",
+        "first_types": ["after_a_death", "burial_funeral_help"],
+        "backup_types": ["support_groups", "hospice", "legal_aid", "public_benefits", "veterans_services", "information_referral"],
+        "tomorrow_types": ["major_life_changes", "administrative_paperwork", "pet_help", "companionship", "mental_health"],
+        "tonight": [
+            "First 24 hours: unexpected or unattended death, call 911 and do not move or clean things up until responders say you can. If hospice was involved, call the hospice number the team gave you. A medical examiner in some deaths is routine, not an accusation.",
+            "Call close family and ask one person to tell everyone else. Tonight: who has the children, dependent adults, pets, medicines and keys? Secure home and car if lawful; throw no papers away.",
+            "No funeral package has to be bought today. FTC Funeral Rule: buy only what you want, get prices by phone, keep a written itemized General Price List, and get the total in writing before paying. No casket is required by law for cremation. consumer.ftc.gov/articles/ftc-funeral-rule",
+            "No money: say so plainly and ask the lowest-cost lawful option, itemized, before signing. Check VA for a veteran, victim compensation after a violent crime, and call county DSS/locality about unclaimed or unable-to-pay rules - NC and VA laws are not a promise to pay a family funeral. Ask 211, hospice and hospital social workers what local help exists right now.",
+            "Words to use: My person died. I do not know what to do. What is the first step, what do I bring, and what does it cost? Please put that in writing.",
+        ],
+        "tomorrow": [
+            "First week: certified death certificates - NC Register of Deeds where the death took place is usually fastest; NC state search is $24 with one copy, $15 each extra from same search (vitalrecords.nc.gov). Virginia local health department; fees differ by page, call and confirm before going (vdh.virginia.gov). Bring photo ID.",
+            "Social Security: report the death, ask survivor benefits and the $255 lump sum for an eligible spouse or child (apply within 2 years); do not spend the month-of-death payment without asking SSA. ssa.gov/personal-record/when-someone-dies",
+            "Veteran: report to VA, ask survivor and burial allowance (amounts and deadlines change - read va.gov/burials-memorials/veterans-burial-allowance). Employer HR for final pay, insurance and pension; each insurer; bank and cards - ask what court papers are needed.",
+            "Court: NC clerk of superior court for wills and estates; Virginia circuit court clerk where the person lived. Clerks explain procedure, not legal advice. Do not pay their debts from your money or sign estate papers you do not understand until you talk to the clerk or an attorney.",
+            "First month: mail needs proof you are executor/administrator, not only a death certificate. Notify credit bureaus, cancel subscriptions one at a time, keep certificates and Social Security number private, watch obituary scams. Nothing must be emptied this week unless a lease or court says so in writing. Pets, school counselor, grief and kids grief - hospice bereavement is often open even if hospice was never used. Suicide loss: ask listings and call or text 988 in crisis.",
+        ],
+        "notes": "Official information only, not legal advice. Costs, deadlines and local burial help change; call the listing. No funeral home is recommended or paid to be here. Print this handout for the family.",
+    },
+    "no-insurance": {
+        "group": "Health and crisis",
+        "title": "No insurance, no idea where to start",
+        "who": "Clinic, hospital, school, library, shelter and county staff, clergy",
+        "summary": "Sick, in pain, out of medicine, or needing care with no insurance and no idea where to go.",
+        "first_types": ["no_insurance_help", "medical_care"],
+        "backup_types": ["public_benefits", "dental_care", "vision_care", "pharmacy_prescription_help", "mental_health", "addiction_treatment", "information_referral"],
+        "tomorrow_types": ["health_advocacy", "administrative_paperwork", "transportation", "budgeting_bills", "pregnancy_maternal", "disability_services"],
+        "tonight": [
+            "Emergency: 911. Mental health crisis: call or text 988. Emergency departments must screen and stabilize emergencies; that is not free ongoing care, so ask financial counseling too.",
+            "Apply for Medicaid even if you think you make too much - NC ePASS.nc.gov, Virginia commonhelp.virginia.gov. Kids and pregnant people often qualify at higher income; ask about presumptive eligibility. Free navigators in the listings help with Medicaid and Marketplace.",
+            "At the same time call a community health center (FQHC) or free clinic. Ask: uninsured sliding fee, proof of income or no income, dental, eyes, medicines, and how soon. County health department for vaccines, testing, pregnancy, child health and cancer screening.",
+            "Medicines: ask the clinic about in-house or 340B pricing, MedAssist, discount generics and drug-company help. Mental health or addiction: NC LME-MCO or Virginia Community Services Board, ask uninsured intake.",
+            "Bring ID, address and income proof, medicine list and bills if you have them; if not, ask what they accept instead. Do not wait for an insurance card if care is needed now.",
+        ],
+        "tomorrow": [
+            "Hospital bill: call financial counseling right away - Medicaid screening, charity care, itemized bill, and a collections pause while applying. Keep every letter and name.",
+            "Cancer screening and navigation, equipment reuse, rides (Medicaid transport is different from uninsured rides), dental and glasses in the listings. Dialysis without insurance is hard and no center is promised here; hospital social worker and ESRD Medicare questions first.",
+            "Call 211 for rides, equipment, food and local help. Script: I have no insurance and no idea where to start. What will this cost me, what do I bring, and who helps me apply?",
+        ],
+        "notes": "Sliding fees and eligibility change and are only printed where published; call to ask. Official information only, not medical or legal advice. Print this handout.",
+    },
+    "everyday-help": {
+        "group": "Rides, pets, and everyday needs",
+        "title": "Everyday help at home — chores, errands, paperwork, company",
+        "who": "Aging, library, clergy, clinic, school and case workers",
+        "summary": "The small thing is the whole problem: a faucet, a form, a resume, a ride, a lonely week.",
+        "first_types": ["household_maintenance_chores", "errands_logistics", "administrative_paperwork", "companionship"],
+        "backup_types": ["transportation", "moving_heavy_lifting", "caregiving_support", "device_troubleshooting", "online_navigation_scams", "job_career_prep", "information_referral"],
+        "tomorrow_types": ["budgeting_bills", "meal_prep_nutrition", "health_advocacy", "accountability_motivation", "decision_making_support", "major_life_changes"],
+        "tonight": ["Name the exact task and deadline, then call the listing and ask who qualifies, cost, and wait. Many chore and errand programs are age, disability or income based.", "Honest gap: nobody verified here waits for a repair tech, does returns, or offers general free movers, mowing, deep cleaning, malware removal or password recovery. Do not promise it; call 211 and churches."],
+        "tomorrow": ["Library tech help, taxes and insurance counseling, resume and interview practice, budgeting, cooking, friendly calls and mediation are in the categories."],
+        "notes": "Free or low-cost nonprofit, government, library, church and volunteer help only. No commercial handyman, mover or cleaner is paid to be here.",
+    },
+    "sensory-accessibility": {
+        "group": "Rides, pets, and everyday needs",
+        "title": "Sensory and accessibility needs — crowds, hearing, vision, balance",
+        "who": "Disability, aging, library, clinic, transit and case workers",
+        "summary": "Loud stores, stairs, not hearing the cashier, or not seeing colors and labels.",
+        "first_types": ["noise_crowd_buffers", "physical_stability_escort", "audio_translation_hearing", "color_visual_checks"],
+        "backup_types": ["disability_services", "vision_care", "transportation", "companionship", "information_referral"],
+        "tomorrow_types": ["seniors_aging_services", "device_troubleshooting", "health_advocacy"],
+        "tonight": ["Ask what the person actually needs: quiet hours, a wheelchair or escort at an airport, relay or interpreter, or a visual check app. Centers for independent living are the first local call.", "Safety: a thermometer, not an app, says meat is cooked; a worrying bruise needs a clinician. Interpreters are usually arranged by the venue or agency, not free store help."],
+        "tomorrow": ["Deaf and blind services, talking books, assistive tech loans, captioned phones and autism resources in the listings."],
+        "notes": "Honest gap: no verified local program publishes a crowd-buffer person, grocery arm, cashier repeater or sock checks as a named service. Closest real answers are labeled with their limits.",
+    },
+    "flood-storm-disaster": {
+        "group": "Tonight and safety",
+        "title": "Flood, tornado, or storm — home is unlivable",
+        "who": "Fire, police, EMS, dispatch, county and school "
+               "staff, clergy, outreach",
+        "summary": "Water, wind, or a fallen tree made the home "
+                   "unsafe, and the family may have left with "
+                   "almost nothing.",
+        "first_types": ["disaster_relief", "emergency_shelter"],
+        "backup_types": ["emergency_financial_help", "hot_meals",
+                         "clothing", "information_referral",
+                         "pet_help"],
+        "tomorrow_types": ["id_documents", "legal_aid",
+                           "rental_assistance",
+                           "home_repair_weatherization",
+                           "furniture_household_goods",
+                           "family_support_case_management"],
+        "tonight": [
+            "Danger right now means 911. Follow evacuation orders "
+            "from local officials, and never walk or drive through "
+            "flood water or around a barricade — water hides washed "
+            "out roads, debris, and live wires.",
+            "Nobody goes back until local officials say the area is "
+            "safe. A road reopening is not proof a home is safe: "
+            "gas smell, standing water, downed lines, or a shifted "
+            "roof or wall means stay out and ask officials. Never "
+            "run a generator or grill indoors or in a garage.",
+            "Check medicine, glasses, baby supplies, medical "
+            "equipment and its power, and pets. Call disaster relief "
+            "and shelter listings, then 211, and ask which shelter "
+            "is really open for this storm, not just listed.",
+            "Papers if you have them: photo ID, proof of the address "
+            "such as a lease or utility bill, insurance papers, and "
+            "benefit or medicine cards. No papers is common after a "
+            "storm — ask what else each place accepts.",
+            "Warn about scams plainly: real federal disaster help "
+            "does not charge a fee to apply or inspect, and nobody "
+            "can promise a grant for cash up front. Ask any worker "
+            "for official photo ID before giving personal details.",
+        ],
+        "tomorrow": [
+            "Report the damage the way local officials ask, tell an "
+            "insurer or landlord soon if there is one, and ask "
+            "whether state or federal disaster help has been opened "
+            "for this county and this storm. Photograph damage and "
+            "keep receipts only when officials say it is safe.",
+            "ID and documents, legal aid for landlord, insurance, or "
+            "contractor questions, then rental, repair, and "
+            "furniture help. Get repair work and price in writing; "
+            "do not pay for a whole job in advance.",
+        ],
+        "notes": "Honest gaps: disaster help depends on the storm, "
+                 "the county, and whether aid is declared at all, and "
+                 "it does not replace insurance or cover every loss. "
+                 "Listed places may be flooded, without power, or "
+                 "closed themselves, and an everyday shelter is not "
+                 "always the shelter opened for this event. Call 211 "
+                 "and follow local officials over any listing.",
+    },
+    "extreme-heat-cold": {
+        "group": "Tonight and safety",
+        "title": "Dangerous heat or freezing cold, inside or out",
+        "who": "Police, EMS, fire, dispatch, outreach, clergy, "
+               "aging and shelter staff",
+        "summary": "A heat wave or a freezing night, and the person "
+                   "is outside or in a home that is not a safe "
+                   "temperature.",
+        "first_types": ["warming_station", "emergency_shelter",
+                        "street_outreach"],
+        "backup_types": ["winter_shelter", "blankets_warm_gear",
+                         "gas_heating_cooling_help", "power_bill_help",
+                         "wifi_computers_charging", "medical_care"],
+        "tomorrow_types": ["home_repair_weatherization",
+                           "seniors_aging_services",
+                           "family_support_case_management",
+                           "hot_meals", "transportation"],
+        "tonight": [
+            "Check the person, not just the weather. Confusion, "
+            "slurred speech, fainting, seizures, very hot skin, "
+            "shivering that stops, or numb white skin can mean "
+            "medical danger — call 911 and follow your protocol. "
+            "This page is not medical advice.",
+            "Get the person to a safer temperature first. Call "
+            "warming, shelter, and outreach listings and ask the "
+            "real question for today: open now, heated or cooled, "
+            "last intake, ride, pets, wheelchair access, and "
+            "whether a person can just sit inside.",
+            "At home, check power, oxygen and medical equipment, "
+            "babies, older people, medicine that must stay cold, "
+            "and water. Never a grill, oven, or generator for heat "
+            "indoors. If the home cannot be made safe, move the "
+            "person and call 211.",
+            "Papers if you have them: photo ID, a utility bill or "
+            "cut-off notice, proof of address, and benefit or "
+            "medicine cards. A person outside with no papers still "
+            "needs the call made.",
+            "If the person will not come in, leave what your policy "
+            "allows — water, blankets and warm gear, dry socks, a "
+            "meal, and a printed handout — and ask outreach to "
+            "check again. Dry clothes matter in the cold.",
+        ],
+        "tomorrow": [
+            "Heating and cooling help, weatherization, and a bill "
+            "plan before the next extreme day, not during it.",
+            "Aging or case management contact, meals, and a ride "
+            "plan for someone who was alone in an unsafe home.",
+        ],
+        "notes": "Honest gaps: warming stations open on season and "
+                 "temperature rules, and a winter warming listing is "
+                 "not proof of a summer cooling place. A daytime "
+                 "computer or charging place may be cool and open, or "
+                 "may not — call and ask. Never promise a bed, a "
+                 "ride, or that a place is open tonight.",
+    },
+    "condemned-home": {
+        "group": "Home, money, and food",
+        "title": "Home condemned or unlivable, or locked out by a "
+                 "landlord",
+        "who": "Police, fire, inspectors, court and county staff, "
+               "clergy, case workers",
+        "summary": "An inspector posted the home unsafe, the roof or "
+                   "sewage failed, or the landlord changed the locks "
+                   "without a court eviction the person knows of.",
+        "first_types": ["emergency_shelter", "legal_aid"],
+        "backup_types": ["emergency_financial_help",
+                         "rental_assistance", "hot_meals",
+                         "information_referral"],
+        "tomorrow_types": ["legal_aid", "second_chance_housing",
+                           "home_repair_weatherization",
+                           "id_documents",
+                           "furniture_household_goods",
+                           "family_support_case_management"],
+        "tonight": [
+            "Work out which one this is, because the plan differs: "
+            "a government condemnation or unsafe-home notice, a "
+            "court eviction, or a landlord lockout, utility cut, or "
+            "removed door. Read the posted notice and photograph it "
+            "if it is safe.",
+            "Do not send anyone into a condemned or unsafe home, "
+            "and do not force a lock or start a fight at the door. "
+            "Danger, a child or pet trapped inside, or medical "
+            "danger means 911.",
+            "A bed first. Call shelters with the real picture: kids, "
+            "pets, ID, medicine and papers left inside, and how long "
+            "the home may be closed. Call 211 if shelters are full.",
+            "Call legal aid as early as it opens, and sooner if a "
+            "listing publishes urgent intake. Ask about getting "
+            "back in lawfully, belongings and medicine, rent and "
+            "deposit, repairs, and any short deadline. Do not give "
+            "legal advice yourself.",
+            "Papers if you have them: the posted notice or court "
+            "papers, lease, rent receipts, utility bills, photos of "
+            "the condition, and messages with the landlord. Keep "
+            "copies somewhere the landlord cannot reach.",
+        ],
+        "tomorrow": [
+            "Legal aid first, then the inspector or county office "
+            "that posted the home: who ordered it, what must be "
+            "fixed, and how belongings are retrieved lawfully.",
+            "Rental and second-chance housing, ID, furniture, and "
+            "one case manager if the home is not coming back soon.",
+        ],
+        "notes": "Honest gaps: this is not the evicted-today page "
+                 "and not legal advice. Whether a lockout was lawful, "
+                 "who pays for a motel, and what rent or deposit is "
+                 "owed depend on the state, the lease, and the facts "
+                 "— a lawyer decides, not this page. Relocation money "
+                 "may not exist in the county at all.",
+    },
+    "car-towed-impounded": {
+        "group": "Rides, pets, and everyday needs",
+        "title": "Car towed or impounded — home, medicine, or job "
+                 "in it",
+        "who": "Police, dispatch, outreach, clergy, case workers, "
+               "shelter staff",
+        "summary": "The car is gone, and with it may be the bed, "
+                   "medicine, papers, child seats, tools, or the "
+                   "only way to work.",
+        "first_types": ["emergency_shelter",
+                        "emergency_financial_help", "transportation"],
+        "backup_types": ["legal_aid", "pharmacy_prescription_help",
+                         "hot_meals", "information_referral"],
+        "tomorrow_types": ["legal_aid", "car_repair", "id_documents",
+                           "family_support_case_management",
+                           "employment"],
+        "tonight": [
+            "Find out who has the car and why before anyone pays: "
+            "police tow, parking lot tow, court or ticket hold, or a "
+            "lender taking it back are different problems with "
+            "different rules. If it may be stolen, or a child or pet "
+            "is inside, call 911.",
+            "Ask the lot or agency, in plain words: total to get it "
+            "out today, what the daily storage charge is, what ID "
+            "and ownership proof they accept, hours, and whether "
+            "medicine, papers, or a child seat can be retrieved "
+            "without paying the whole bill. Get names and answers "
+            "in writing where you can.",
+            "Sleep, medicine, and food cannot wait for the car. Call "
+            "shelters and prescription help tonight, and call 211 if "
+            "the first listings do not answer.",
+            "Papers if you have them: photo ID or license, title or "
+            "registration, insurance card, loan or court papers, and "
+            "the tow notice. Photograph the car and the lot paperwork "
+            "when it is seen.",
+            "Do not break into a lot, drive a car out without "
+            "release, or hand cash to someone who only promises to "
+            "get it back. Ask legal aid before signing the car away.",
+        ],
+        "tomorrow": [
+            "Legal aid on fees, holds, tickets, a lender, or a tow "
+            "that looks wrong — early, because storage charges and "
+            "sale deadlines can run while a person waits.",
+            "A ride plan for work, school, and appointments, ID "
+            "help, and car repair only once the car is really back.",
+        ],
+        "notes": "Honest gaps: emergency funds may not pay tow, "
+                 "storage, ticket, or loan bills at all, and no listing "
+                 "here can order a lot to release a car. Fees and "
+                 "rules differ by lot, town, and reason for the tow. "
+                 "Never promise the car back or a fee waived.",
+    },
+    "lost-job-no-money": {
+        "group": "Home, money, and food",
+        "title": "Job lost today and no money at all",
+        "who": "Case workers, clergy, county and school staff, "
+               "librarians, outreach",
+        "summary": "Fired, laid off, or hours cut to nothing today, "
+                   "with rent, food, and bills already due.",
+        "first_types": ["food_pantry_groceries", "hot_meals",
+                        "public_benefits"],
+        "backup_types": ["emergency_financial_help",
+                         "wifi_computers_charging", "power_bill_help",
+                         "information_referral"],
+        "tomorrow_types": ["employment", "job_training",
+                           "rental_assistance", "legal_aid",
+                           "food_benefits",
+                           "family_support_case_management"],
+        "tonight": [
+            "Food today first, then the bills with a date on them: "
+            "rent, cut-off notice, car, medicine. Call food and "
+            "emergency funds listings and call 211; ask what is open "
+            "today, not only what exists.",
+            "Help the person start the state unemployment claim as "
+            "soon as possible, in the state where the work was done. "
+            "Waiting can cost weeks, and the claim usually needs "
+            "weekly follow-up after it is filed. A computer and "
+            "charging listing can be the office for this.",
+            "Ask the employer, in writing where possible, about the "
+            "last paycheck, unused leave, separation papers, and "
+            "when health coverage ends. Keep every letter; do not "
+            "sign away a claim in a hurry without legal aid.",
+            "Papers if you have them: photo ID, recent pay stubs or "
+            "tax wage forms, employer name and address, work dates, "
+            "separation letter, lease, and utility bills. Missing "
+            "papers should not stop the first call or claim.",
+            "Call the landlord and utility before a deadline passes "
+            "and ask what payment plan or hold they really offer. "
+            "Write down who said what. A promise on the phone is not "
+            "a plan in writing.",
+        ],
+        "tomorrow": [
+            "Benefits and food benefits, rental and power bill help, "
+            "and legal aid if pay is withheld or the firing looks "
+            "unlawful.",
+            "Employment and job training with a real next step: a "
+            "booked appointment, a working phone and email, and a "
+            "ride plan.",
+        ],
+        "notes": "Honest gaps: unemployment is not same-day money, "
+                 "not everyone qualifies, and why the job ended, past "
+                 "wages, and being able and available for work all "
+                 "matter. This page does not decide eligibility or "
+                 "give legal advice. Emergency funds run out; call "
+                 "before promising rent or a bill is covered.",
+    },
+    "stranded-no-phone-id": {
+        "group": "Tonight and safety",
+        "title": "Stranded in town with no phone, no ID, and no "
+                 "money",
+        "who": "Police, dispatch, clergy, librarians, outreach, "
+               "station and motel staff",
+        "summary": "Everything at once: no phone to call with, no "
+                   "ID to show, no money, and maybe nobody who knows "
+                   "where the person is.",
+        "first_types": ["emergency_shelter", "winter_shelter",
+                        "warming_station"],
+        "backup_types": ["street_outreach", "hot_meals",
+                         "wifi_computers_charging",
+                         "emergency_financial_help",
+                         "information_referral"],
+        "tomorrow_types": ["id_documents", "phone_internet_help",
+                           "transportation",
+                           "family_support_case_management",
+                           "public_benefits", "clothing"],
+        "tonight": [
+            "Safety first: medical danger, a child alone, or someone "
+            "being followed or controlled means 911. Ask privately "
+            "whether the person is fleeing someone before calling "
+            "family or handing over paper.",
+            "Make the calls with the person, not for a phone they do "
+            "not have. Say the whole picture out loud on every call: "
+            "no ID, no money, no phone, kids or pets, medicine, "
+            "wheelchair, and last intake. Do not send them to a door "
+            "that will turn them away.",
+            "If shelters say no, work down outreach, meals, and "
+            "emergency funds, then call 211 together and ask what "
+            "takes a person with no ID tonight.",
+            "Papers if you have them: anything at all with a name on "
+            "it — benefit or medicine card, court or hospital paper, "
+            "old mail, a photo of an ID. No papers is the starting "
+            "point here, not a reason to stop.",
+            "Print the handout with addresses, hours, and the order "
+            "to try them, and check the person can read it and get "
+            "there. A charged phone later does not help tonight.",
+        ],
+        "tomorrow": [
+            "ID and documents in the right order, a phone or a "
+            "reliable message number, and a mailing address the "
+            "person can really use — most other help needs one of "
+            "these.",
+            "A ride home or to family if that is safe and wanted, "
+            "case management if it is not, plus food, clothes, and "
+            "benefits.",
+        ],
+        "notes": "Honest gaps: some shelters, motels, and voucher "
+                 "programs may require ID, and replacement ID has "
+                 "its own proof and waiting rules and may cost money. 'Call to ask' on an "
+                 "ID field means call. No domestic violence address "
+                 "is ever shown here, including print.",
+    },
+    "scam-account-emptied": {
+        "group": "Papers, records, and coming home",
+        "title": "Scam or identity theft — account or benefits "
+                 "emptied",
+        "who": "Police, case workers, clergy, aging services, "
+               "librarians, county staff",
+        "summary": "A scam call, a stolen card, or copied card "
+                   "details took the rent, the paycheck, or the "
+                   "month's food benefits.",
+        "first_types": ["food_pantry_groceries", "hot_meals",
+                        "legal_aid"],
+        "backup_types": ["emergency_financial_help", "public_benefits",
+                         "wifi_computers_charging",
+                         "information_referral"],
+        "tomorrow_types": ["legal_aid", "id_documents",
+                           "rental_assistance", "power_bill_help",
+                           "family_support_case_management",
+                           "seniors_aging_services"],
+        "tonight": [
+            "Stop the loss first. End contact with the scammer, then "
+            "call the bank, card company, or benefit office using a "
+            "number from the card, a statement, or an official site "
+            "— never a number in the scam message. Ask them to freeze "
+            "or close what was hit and open a fraud claim.",
+            "Change passwords and card PINs from a safe device, "
+            "starting with email and banking. Do not use a device or "
+            "link the scammer touched until it is checked.",
+            "Food and medicine today cannot wait for a fraud claim. "
+            "Call food listings and 211, and tell the landlord and "
+            "utility early if rent or a bill will miss.",
+            "Papers if you have them: statements showing the charges, "
+            "benefit letters, the scam texts or emails, and photo ID. "
+            "Save screenshots and write down dates, amounts, and who "
+            "was called. Do not delete the evidence out of shame.",
+            "Say plainly that scams are built to fool careful people. "
+            "Nobody real needs gift cards, wire money, or a fee to get "
+            "stolen money back — a second caller offering recovery "
+            "may be the same scam.",
+        ],
+        "tomorrow": [
+            "A federal identity theft report and recovery plan if "
+            "personal details were used, a free credit freeze or "
+            "fraud alert, and a police report where your policy or a "
+            "creditor needs one. Legal aid can sort the letters.",
+            "Benefit office follow-up in writing, replacement card "
+            "and new PIN, ID help, and rental or power bill help "
+            "while claims are decided.",
+        ],
+        "notes": "Honest gaps: recovery is not guaranteed for stolen "
+                 "cash, gift cards, or wired money, bank and benefit "
+                 "repayment "
+                 "rules differ and change, and replaced benefits are "
+                 "never guaranteed. This page is not legal or financial "
+                 "advice. Never promise money back or a claim approved.",
+    },
+    "disaster-with-pets": {
+        "group": "Rides, pets, and everyday needs",
+        "title": "Evacuating a disaster with pets",
+        "who": "Fire, police, EMS, dispatch, animal and county "
+               "staff, clergy, outreach",
+        "summary": "The family must leave now and will not, or "
+                   "cannot, leave the dog, cat, or other animals "
+                   "behind.",
+        "first_types": ["disaster_relief", "pet_help",
+                        "emergency_shelter"],
+        "backup_types": ["emergency_financial_help", "transportation",
+                         "hot_meals", "information_referral"],
+        "tomorrow_types": ["pet_help", "rental_assistance",
+                           "id_documents",
+                           "family_support_case_management",
+                           "legal_aid"],
+        "tonight": [
+            "People and animals leave together when officials say "
+            "evacuate, if it can be done safely. Danger right now "
+            "means 911. Nobody goes back into flood water, fire, or "
+            "an unsafe home for an animal — tell responders exactly "
+            "where the animal is instead.",
+            "Call before traveling and ask the pet rule out loud: "
+            "animals with the family, animals housed nearby, service "
+            "animals only, or no animals. Say the kind, size, and "
+            "number of animals, and ask about crates, leashes, and "
+            "shot records. Then call 211 if the first places say no.",
+            "A service animal is not a pet. Say so on the call, and "
+            "do not make the person prove a disability to get out of "
+            "danger.",
+            "Papers if you have them: photo ID, shot or vet records, "
+            "a photo of the person with each animal, and medicine "
+            "lists for people and pets. Collars, leashes, carriers, "
+            "food, and water matter more than perfect papers.",
+            "If no shelter takes the animals, work the backups in "
+            "order: family or friends out of the area, pet help "
+            "listings, emergency funds for a motel that really "
+            "accepts pets, and a ride that fits the crates. Never "
+            "leave an animal in a hot or flooding car.",
+        ],
+        "tomorrow": [
+            "Pet food, vet care, and a safe place that lasts past "
+            "the first night, with the animal's whereabouts written "
+            "down if the family was split up.",
+            "Rental help that accepts the animals, ID and documents, "
+            "and legal aid if a landlord or insurer is the barrier.",
+        ],
+        "notes": "Honest gaps: many public shelters take only "
+                 "service animals, pet space in a disaster may fill fast, "
+                 "and large, farm, or unusual animals may have no "
+                 "listed place in the county at all. A pet-friendly "
+                 "listing from an ordinary week is not proof for this "
+                 "storm. Never promise the family and pets stay "
+                 "together.",
+    },
+    "child-removed-cps": {
+        "group": "Children, family, and older people",
+        "title": "Parent whose child was just removed",
+        "who": "Social workers, police, clergy, school and court staff",
+        "summary": "The child is gone, papers may be in the "
+                   "parent's hand, and nobody has explained the "
+                   "next step in plain words.",
+        "first_types": ["legal_aid",
+                        "family_support_case_management"],
+        "backup_types": ["crisis_suicide_help", "mental_health",
+                         "information_referral"],
+        "tomorrow_types": ["legal_aid", "public_benefits",
+                           "addiction_treatment", "mental_health",
+                           "transportation", "id_documents"],
+        "tonight": [
+            "Slow it down and get the exact facts: which county, "
+            "which court, the case or petition number if there is "
+            "one, the worker's name, and the date, time, and place "
+            "of the first hearing. That hearing can come within "
+            "days, so do not let the parent guess at it.",
+            "Tell the parent to ask the court right away about a "
+            "lawyer, including a court-appointed lawyer if they "
+            "cannot pay. Legal aid listings below are a second "
+            "call, not a replacement for the lawyer in the case.",
+            "Ask the worker, in writing where possible, how visits "
+            "or calls with the child work, what the child needs "
+            "tonight, and which relatives or trusted adults can be "
+            "looked at for kinship care. Placement belongs to "
+            "child protective services and the court, not to this "
+            "page or to you.",
+            "Do not promise the child is coming home, and do not "
+            "give legal advice yourself. A lawyer can explain "
+            "papers the parent does not understand before they "
+            "agree to anything.",
+            "Check the parent, too: a mental health crisis means "
+            "988, and danger right now means 911. Your mandated "
+            "reporting duty and agency policy still apply.",
+            "Papers if you have them: every paper handed over at "
+            "removal, photo ID, the child's birth certificate, "
+            "medicine and school information, names and phone "
+            "numbers for relatives, and proof of housing or income. "
+            "Missing papers are a job for tomorrow, not a reason "
+            "to miss court.",
+        ],
+        "tomorrow": [
+            "A lawyer the parent has really spoken to, a ride to "
+            "court, and the hearing date written on paper.",
+            "Whatever the case plan is likely to ask about — "
+            "treatment, counseling, housing, benefits, ID — "
+            "started, not just listed, with proof of each step kept.",
+        ],
+        "notes": "Honest gaps: deadlines, visit rules, and lawyer "
+                 "rules differ by state and by case, and a removal "
+                 "at night can leave a parent with almost no "
+                 "information until offices open. The court papers "
+                 "and the parent's own lawyer are the real source. "
+                 "This page is not legal advice.",
+    },
+    "dementia-wandering": {
+        "group": "Children, family, and older people",
+        "title": "Person with dementia missing, wandering, or "
+                 "found confused",
+        "who": "Police, dispatch, EMS, aging services, clergy, "
+               "caregivers' callers",
+        "summary": "Someone who cannot find their way home is out "
+                   "there, or has just been found and cannot say "
+                   "who they are.",
+        "first_types": ["seniors_aging_services", "medical_care"],
+        "backup_types": ["home_health", "caregiver_respite",
+                         "information_referral"],
+        "tomorrow_types": ["seniors_aging_services", "home_health",
+                           "caregiver_respite", "public_benefits",
+                           "legal_aid", "support_groups"],
+        "tonight": [
+            "Missing means call 911 now, not after a family search "
+            "fails. Law enforcement decides whether a state "
+            "missing-person alert fits, and that decision needs a "
+            "report first.",
+            "Give dispatch the real picture: last place and time "
+            "seen, clothes, a recent photo, car and tag if they "
+            "may be driving, medicine they cannot miss, and places "
+            "from their past they may head for.",
+            "Found and confused is a medical question first. Cold, "
+            "heat, a fall, infection, or missed medicine can sit "
+            "on top of dementia. Call 911 for medical danger and "
+            "follow protocol; this page is not medical advice.",
+            "Keep it calm and simple: one person talking, plain "
+            "words, no arguing about what year it is. Check "
+            "pockets, a wallet, jewelry, or a phone for a name or "
+            "a caregiver, as policy allows.",
+            "If home may not be safe, or nobody is really caring "
+            "for this person, adult protective concerns follow "
+            "your mandated reporting duty and agency policy.",
+            "Papers if you have them: a recent photo, ID, a "
+            "medicine list, the caregiver's phone number, and any "
+            "guardianship or power-of-attorney papers. A family "
+            "with none of these still calls 911 first.",
+        ],
+        "tomorrow": [
+            "A medical check, aging services, and home help so "
+            "the next walk out the door is caught early.",
+            "Caregiver respite and support. Wandering often means "
+            "the caregiver is past what one person can carry.",
+        ],
+        "notes": "Honest gaps: alert rules have age and diagnosis "
+                 "tests and differ by state, so never promise an "
+                 "alert will go out. Night, weather, water, and "
+                 "roads make minutes matter more than paperwork.",
+    },
+    "elder-abuse-neglect": {
+        "group": "Children, family, and older people",
+        "title": "Elder abuse, neglect, or money being taken",
+        "who": "EMS, fire, police, aging and home-health staff, "
+               "clergy, bank and clinic staff",
+        "summary": "Bruises, no food or medicine, a house that is "
+                   "not safe, or someone taking an older person's "
+                   "money.",
+        "first_types": ["seniors_aging_services", "medical_care"],
+        "backup_types": ["domestic_violence", "legal_aid",
+                         "emergency_shelter",
+                         "emergency_financial_help"],
+        "tomorrow_types": ["legal_aid", "home_health",
+                           "food_pantry_groceries", "public_benefits",
+                           "caregiver_respite", "transportation"],
+        "tonight": [
+            "Danger or medical harm right now means 911. Then "
+            "report to adult protective services in the county or "
+            "city where the adult lives, as your mandated "
+            "reporting duty and agency policy require. This page "
+            "never replaces that report.",
+            "Talk with the person alone if it is safe, never "
+            "through the caregiver or family member you are "
+            "worried about. Use a real interpreter where one is "
+            "needed.",
+            "Do not investigate it yourself or confront anyone. "
+            "Write down what you saw and heard, with dates, and "
+            "give it to the people whose job it is.",
+            "Money being taken moves fast. With the person's "
+            "agreement where they can give it, legal aid and their "
+            "own bank are same-day calls; ask what can be frozen "
+            "or watched and what papers are needed.",
+            "Check the basics tonight: food, medicine, heat, "
+            "water, and a safe place to sleep. No domestic "
+            "violence address is ever shown here.",
+            "Papers if you have them: ID, a medicine list, benefit "
+            "or bank letters, any power-of-attorney papers, and "
+            "the names of people who come into the home. Do not "
+            "take originals away from the person.",
+        ],
+        "tomorrow": [
+            "Legal aid, home health, food, and benefits, with one "
+            "named person checking back in.",
+            "Caregiver help where neglect is really a caregiver "
+            "who has collapsed under the job.",
+        ],
+        "notes": "Honest gaps: who adult protective services can "
+                 "serve, and what they can make happen, differs by "
+                 "state, and an adult who can decide for themselves "
+                 "may refuse some help. Report anyway where your "
+                 "duty says report, and never promise an outcome. "
+                 "This page is not legal advice.",
+    },
+    "oxygen-power-outage": {
+        "group": "Health and crisis",
+        "title": "Oxygen or powered medical equipment and the "
+                 "power is out",
+        "who": "EMS, fire, dispatch, home-health and aging staff, "
+               "clergy",
+        "summary": "The concentrator, ventilator, pump, or powered "
+                   "chair has only the battery or tank that is "
+                   "left.",
+        "first_types": ["home_health", "medical_care"],
+        "backup_types": ["disaster_relief", "warming_station",
+                         "emergency_shelter", "transportation"],
+        "tomorrow_types": ["home_health", "public_benefits",
+                           "power_bill_help", "disability_services",
+                           "emergency_financial_help"],
+        "tonight": [
+            "If the person depends on the equipment to stay alive, "
+            "or has trouble breathing or other medical danger, "
+            "call 911 now. Do not wait to see how long a battery "
+            "lasts. This page is not medical advice.",
+            "Call the equipment supplier and the power company. "
+            "Say plainly what the equipment is, how much battery "
+            "or tank is left, and ask about backup tanks, a swap, "
+            "and any medical-need list. A list is not a promise "
+            "the power comes back first.",
+            "No candles, gas lights, or smoking near oxygen — "
+            "battery lights only. Never run a generator inside a "
+            "home, basement, or garage, or outside an open window "
+            "or door where exhaust can come in.",
+            "Ask before moving anyone: does the shelter or warming "
+            "place really have power, outlets, and room for the "
+            "equipment, and does the ride fit it? Call 211 if the "
+            "first listings do not answer.",
+            "Papers if you have them: the supplier's number from "
+            "the equipment, a medicine and equipment list, "
+            "coverage cards, and the prescriber's name. No papers "
+            "never delays 911.",
+        ],
+        "tomorrow": [
+            "A written outage plan with the supplier and care "
+            "team: backup tanks or batteries, how long they last, "
+            "and where the person goes when they run out.",
+            "Power-bill and benefits help if a cut-off, not a "
+            "storm, is the real problem.",
+        ],
+        "notes": "Honest gaps: battery and tank time depends on "
+                 "the device and its settings, shelters may have no "
+                 "power either, and a widespread outage can swamp "
+                 "every supplier at once. When the equipment keeps "
+                 "someone alive, emergency services come first.",
+    },
+    "medical-equipment-broke": {
+        "group": "Health and crisis",
+        "title": "Wheelchair or medical equipment broke and the "
+                 "person is stranded",
+        "who": "Police, EMS, disability and home-health staff, "
+               "transit and shelter staff",
+        "summary": "A chair, lift, brace, or other equipment "
+                   "stopped working, and the person cannot move, "
+                   "get home, or get out of bed.",
+        "first_types": ["disability_services", "home_health"],
+        "backup_types": ["transportation", "medical_care",
+                         "emergency_financial_help",
+                         "information_referral"],
+        "tomorrow_types": ["disability_services", "public_benefits",
+                           "legal_aid", "home_repair_weatherization",
+                           "family_support_case_management"],
+        "tonight": [
+            "Ask the person what they need and what is safe. They "
+            "know their equipment and their body. Medical danger, "
+            "a fall, or being stuck somewhere unsafe means 911.",
+            "Do not lift, transfer, or take equipment apart in a "
+            "way the person says is unsafe, and do not leave "
+            "someone in a chair or bed with no way to reach food, "
+            "water, medicine, or a bathroom.",
+            "Call the supplier who provided the equipment first, "
+            "then the coverage plan if there is one. Ask about "
+            "after-hours repair, warranty, a loaner, and who pays "
+            "— rented and owned equipment can follow different "
+            "rules.",
+            "Call disability listings and ask about loan closets "
+            "and repair help, saying the real size and kind. A "
+            "borrowed chair that does not fit can injure someone.",
+            "Book only a ride that fits the person and the broken "
+            "equipment, and say so out loud on the call.",
+            "Papers if you have them: the supplier's name from the "
+            "equipment, coverage cards, the prescriber's name, and "
+            "any warranty or delivery papers. A photo of the "
+            "broken part helps a repair call.",
+        ],
+        "tomorrow": [
+            "Repair or replacement started in writing, benefits "
+            "help if coverage is the wall, and legal aid if a "
+            "denial needs answering.",
+            "A backup plan: a charged battery, a loaner source, "
+            "and a person who can be called at night.",
+        ],
+        "notes": "Honest gaps: parts, prior approval, and repair "
+                 "shops can take days or longer, custom chairs "
+                 "rarely have a same-day twin, and many counties "
+                 "have no loan closet at all. Never promise a "
+                 "repair date or that coverage will pay.",
+    },
+    "pregnant-no-care": {
+        "group": "Children, family, and older people",
+        "title": "Pregnant with no prenatal care and no insurance",
+        "who": "Clinic and school staff, clergy, case workers, "
+               "food and shelter staff",
+        "summary": "The person may have a place to sleep, but has "
+                   "had no prenatal visits and no way to pay for "
+                   "them. For no bed tonight, use the pregnant "
+                   "with nowhere to sleep plan as well.",
+        "first_types": ["pregnancy_maternal", "medical_care"],
+        "backup_types": ["public_benefits", "food_benefits",
+                         "information_referral"],
+        "tomorrow_types": ["food_benefits", "public_benefits",
+                           "diapers_baby_supplies", "transportation",
+                           "dental_care",
+                           "family_support_case_management"],
+        "tonight": [
+            "Labor, bleeding, bad pain, or other medical danger "
+            "means 911, insurance or not. This page is not "
+            "medical advice.",
+            "Call pregnancy and clinic listings, including the "
+            "local health department, and ask for the first real "
+            "prenatal appointment, what it costs with no "
+            "insurance, and how late in pregnancy they take "
+            "someone new.",
+            "Start the coverage application the same day. Ask "
+            "whether temporary coverage for prenatal care exists "
+            "while an application is decided, and whether "
+            "pregnancy changes the income rules — it often does, "
+            "but only the benefits office can say for this person.",
+            "Ask privately about safety at home, food, medicine, "
+            "and substance use, without judgment, and follow "
+            "mandated reporting and agency policy.",
+            "Papers if you have them: photo ID, proof of address "
+            "and income, any pregnancy test or medical papers, "
+            "and a medicine list. A person with no papers should "
+            "still call and ask what to bring instead.",
+        ],
+        "tomorrow": [
+            "Food benefits, a ride plan for every visit, baby "
+            "supplies, and one named contact who knows the due "
+            "date.",
+            "Coverage followed to a real answer, not left as an "
+            "application nobody checks.",
+        ],
+        "notes": "Honest gaps: some counties have no prenatal "
+                 "provider taking new uninsured patients, waits are "
+                 "real, and coverage rules differ by state, income, "
+                 "and immigration status. A listing is not an "
+                 "appointment, and nobody here can promise coverage.",
+    },
+    "miscarriage-stillbirth": {
+        "group": "Children, family, and older people",
+        "title": "Miscarriage or stillbirth",
+        "who": "Hospital and clinic staff, clergy, counselors, "
+               "school and case workers",
+        "summary": "A baby has died before or during birth. "
+                   "Medical care, grief, and hard practical "
+                   "questions all arrive at once.",
+        "first_types": ["pregnancy_maternal", "medical_care"],
+        "backup_types": ["crisis_suicide_help", "mental_health",
+                         "support_groups"],
+        "tomorrow_types": ["mental_health", "support_groups",
+                           "burial_funeral_help", "public_benefits",
+                           "emergency_financial_help", "legal_aid"],
+        "tonight": [
+            "Heavy bleeding, bad pain, fever, fainting, or other "
+            "medical danger means 911 or emergency care now. This "
+            "page is not medical advice, and only the care team "
+            "can say what medical care is needed.",
+            "Use the words the family uses, including the baby's "
+            "name if there is one. Do not explain why it happened, "
+            "assign blame, or hurry anyone past the first hours.",
+            "Ask the care team what choices really exist — time "
+            "with the baby, photos or keepsakes, testing, and "
+            "burial or cremation — and which choices have a "
+            "deadline. Write the answers down for the family.",
+            "A mental health crisis means 988. Partners, other "
+            "children, and grandparents grieve too, and may need "
+            "their own call.",
+            "Papers if you have them: photo ID, coverage cards, "
+            "any medical papers, and the name of the clinic or "
+            "hospital contact. Paperwork can wait behind medical "
+            "care.",
+        ],
+        "tomorrow": [
+            "A follow-up medical appointment really booked, grief "
+            "support the family chooses, and burial or funeral "
+            "help where money is the wall.",
+            "Benefits, emergency funds, and legal aid for work "
+            "leave, bills, or records questions, at the family's "
+            "pace.",
+        ],
+        "notes": "Honest gaps: many counties have no pregnancy-loss "
+                 "support group, funeral and burial money is small "
+                 "and rules differ, and testing does not always find "
+                 "a cause. Never promise an answer, a payment, or "
+                 "that grief will follow a schedule.",
+    },
+    "cancer-no-insurance": {
+        "group": "Health and crisis",
+        "title": "Cancer diagnosis with no insurance",
+        "who": "Hospital and clinic staff, social workers, clergy, "
+               "case workers",
+        "summary": "The diagnosis is real, treatment cannot wait "
+                   "forever, and there is no coverage to pay for it.",
+        "first_types": ["medical_care", "public_benefits"],
+        "backup_types": ["emergency_financial_help",
+                         "pharmacy_prescription_help",
+                         "information_referral"],
+        "tomorrow_types": ["transportation", "food_pantry_groceries",
+                           "legal_aid", "support_groups",
+                           "home_health",
+                           "family_support_case_management"],
+        "tonight": [
+            "Medical danger means 911. This page is not medical "
+            "advice and does not judge how fast treatment must "
+            "start — the care team does, so ask them plainly.",
+            "Get a named hospital social worker or financial "
+            "counselor into the case today. Ask about charity or "
+            "reduced-cost care, payment plans, and who helps with "
+            "coverage applications.",
+            "Apply for public coverage right away and ask whether "
+            "disability, income, or the kind of cancer opens a "
+            "door. Breast and cervical cancer can have special "
+            "treatment coverage, with strict rules about where "
+            "and how the diagnosis was made, so ask before "
+            "assuming either way.",
+            "Ask the care team about medicine help and whether a "
+            "clinical trial is a real option for this person. A "
+            "trial is a medical decision, never a promise of free "
+            "treatment.",
+            "Papers if you have them: photo ID, diagnosis and test "
+            "records, proof of address and income, bank or benefit "
+            "letters, and a medicine list. Records travel badly, "
+            "so help the person keep one folder.",
+        ],
+        "tomorrow": [
+            "Coverage followed to a real answer, rides and food "
+            "for treatment days, and prescription help.",
+            "Legal aid for work, disability, or debt questions, "
+            "and support the person actually wants.",
+        ],
+        "notes": "Honest gaps: charity care, coverage, and drug "
+                 "help each have their own tests and can still leave "
+                 "bills, rural treatment can mean long rides and "
+                 "nights away, and funds open and close. Never "
+                 "promise coverage, a start date, or an outcome.",
+    },
+    "deaf-blind-crisis": {
+        "group": "Health and crisis",
+        "title": "Deaf, blind, or no English in a crisis",
+        "who": "Police, EMS, dispatch, hospital, shelter and "
+               "school staff, clergy",
+        "summary": "Help may be in the room, but the person cannot "
+                   "hear it, see it, or understand the language it "
+                   "is offered in.",
+        "first_types": ["disability_services",
+                         "immigrant_refugee_services"],
+        "backup_types": ["crisis_suicide_help", "medical_care",
+                         "legal_aid", "information_referral"],
+        "tomorrow_types": ["disability_services",
+                           "immigrant_refugee_services",
+                           "vision_care", "legal_aid",
+                           "family_support_case_management",
+                           "phone_internet_help"],
+        "tonight": [
+            "Danger right now means 911, and tell dispatch the "
+            "communication need in the same breath. A mental "
+            "health crisis means 988; ask how that call can be "
+            "made in the person's own way of communicating.",
+            "Ask the person how they communicate best, and believe "
+            "the answer: sign language, writing, captions, large "
+            "print, Braille, a reader, touch, a communication "
+            "device, or another spoken language.",
+            "Get a qualified interpreter for anything medical, "
+            "legal, or about safety — in person or by video or "
+            "phone where that really works. Never use a child, "
+            "and never the family member, partner, or driver you "
+            "may be worried about. A translation app alone is not "
+            "enough where a mistake can harm someone.",
+            "Telephone relay services let deaf, hard of hearing, "
+            "deaf-blind, and speech-disabled people make and take "
+            "calls through a trained go-between. Accept relay "
+            "calls like any other call, and speak to the person, "
+            "not to the interpreter.",
+            "Say the need out loud on every shelter, hospital, and "
+            "ride call, and ask what will really be there on "
+            "arrival. A service animal stays with the person. "
+            "Mandated reporting and agency policy still apply, in "
+            "a language and form the person can understand.",
+            "Papers if you have them: ID, a communication card, "
+            "coverage cards, a medicine list, and the name of a "
+            "trusted contact. No papers never delays an "
+            "interpreter or 911.",
+        ],
+        "tomorrow": [
+            "Disability or immigrant services with the interpreter "
+            "booked before the appointment, not chased after it.",
+            "Legal aid where communication was refused, and a "
+            "written or recorded plan in the form the person uses.",
+        ],
+        "notes": "Honest gaps: qualified interpreters, especially "
+                 "at night, in rural counties, and for less common "
+                 "languages or deaf-blind communication, can take "
+                 "real time to find, and video interpreting fails "
+                 "without a screen, signal, or sight. Never promise "
+                 "one is on the way until someone has really booked "
+                 "it. This page is not legal advice about access "
+                 "rights.",
+    },
+    "detox-no-bed-tonight": {
+        "group": "Health and crisis",
+        "title": "Wants detox, but every bed is full tonight",
+        "who": "EMS, police, peer coaches, counselors, ER staff, clergy",
+        "summary": "The person is asking for detox now, every place "
+                   "called is full, and waiting may not be medically safe.",
+        "first_types": ["detox", "medical_care"],
+        "backup_types": ["crisis_suicide_help", "addiction_treatment",
+                         "emergency_shelter", "information_referral"],
+        "tomorrow_types": ["detox", "addiction_treatment",
+                           "recovery_housing_support", "public_benefits",
+                           "transportation"],
+        "tonight": [
+            "Medical danger decides first, not bed space. Alcohol "
+            "withdrawal can be severe and can kill, and other "
+            "withdrawal can need medical care too. A seizure, "
+            "confusion, seeing things that are not there, chest "
+            "pain, trouble breathing, repeated vomiting, or thoughts "
+            "of suicide mean 911 or emergency care now. Follow "
+            "clinical protocol; this page is not medical advice.",
+            "Do not give the person alcohol, drugs, or someone "
+            "else's medicine, and do not make up a taper plan. Only "
+            "a clinician can say whether waiting at home or in a "
+            "shelter is safe.",
+            "Keep calling together and widen the map. Ask each place "
+            "about a cancellation list, the next assessment time, "
+            "no-insurance rules, pregnancy, medicine for withdrawal "
+            "or cravings, and who they call when they are full. "
+            "Call 211 and crisis listings too.",
+            "If a clinician says tonight can be waited out, make a "
+            "real plan: a safe indoor place, a person who will check "
+            "in, a charged phone, the first call to make in the "
+            "morning, and a ride. A shelter bed is not detox and "
+            "shelter staff may not be able to watch withdrawal.",
+            "Papers if you have them: photo ID, coverage card, a "
+            "medicine list, and treatment or discharge papers. "
+            "Missing papers should not stop the calls.",
+        ],
+        "tomorrow": [
+            "Call again as soon as intake opens; a bed that was full "
+            "last night may open, and a promised callback may not "
+            "come. Book treatment after detox and the ride together.",
+            "Coverage, benefits, and recovery housing, so money and "
+            "nowhere to go do not close the window again.",
+        ],
+        "notes": "There is no live detox bed board here. 'Full' is "
+                 "an answer for that hour, not a plan, and no listing "
+                 "promises a bed, a start date, or safe withdrawal.",
+    },
+    "veteran-crisis": {
+        "group": "Health and crisis",
+        "title": "Veteran in crisis",
+        "who": "Police, EMS, dispatch, veterans workers, clergy, "
+               "hospital and shelter staff",
+        "summary": "A veteran is in a mental health or suicide "
+                   "crisis, with or without a home, coverage, or papers.",
+        "first_types": ["crisis_suicide_help", "veterans_services"],
+        "backup_types": ["mental_health", "medical_care",
+                         "emergency_shelter"],
+        "tomorrow_types": ["veterans_services", "mental_health",
+                           "public_benefits",
+                           "permanent_affordable_housing",
+                           "id_documents"],
+        "tonight": [
+            "Danger right now, a weapon, or a plan the person may "
+            "act on means 911. Do not handle a weapon yourself; "
+            "follow your agency's policy and stay only if it is safe.",
+            "Call 988 together and press 1 for responders trained "
+            "to help veterans. That help is for veterans whether or "
+            "not they are enrolled in veterans health care.",
+            "For a suicide crisis, the nearest emergency room is a "
+            "real door, veterans facility or not. Tell staff as soon "
+            "as possible that the person is a veteran and ask about "
+            "emergency suicide-care coverage. Do not promise it will "
+            "be free; service and medical rules decide.",
+            "Check pain, sleep, medicine, alcohol or drugs, and "
+            "whether the person has a safe place after the crisis. "
+            "Do not make them retell their service or prove a "
+            "discharge status to get crisis help.",
+            "Papers if you have them: photo ID, discharge papers, "
+            "coverage card, and a medicine list. No papers does not "
+            "close 988 or an emergency room.",
+        ],
+        "tomorrow": [
+            "A booked mental health appointment and a named person "
+            "who will check in, not just a phone number.",
+            "Veterans benefits, health care, housing, and discharge "
+            "papers, in the order the veteran can face.",
+        ],
+        "notes": "Discharge and service rules differ by program, "
+                 "and a crisis line is not a bed. Never decide "
+                 "eligibility yourself or promise care will be paid for.",
+    },
+    "death-no-money": {
+        "group": "Home, money, and food",
+        "title": "Someone died and there is no money for burial or cremation",
+        "who": "Hospital and hospice staff, clergy, police, county "
+               "and case workers",
+        "summary": "A death has happened, the family cannot pay a "
+                   "funeral home, and nobody knows who is supposed to help.",
+        "first_types": ["burial_funeral_help", "public_benefits"],
+        "backup_types": ["emergency_financial_help", "veterans_services",
+                         "information_referral", "legal_aid"],
+        "tomorrow_types": ["legal_aid", "public_benefits",
+                           "support_groups",
+                           "family_support_case_management",
+                           "id_documents"],
+        "tonight": [
+            "An unexpected death, or a person found dead, means 911 "
+            "first. Follow law enforcement and the medical examiner; "
+            "their release may have to come before any arrangements.",
+            "Do not let grief sign a contract in a hurry. A family "
+            "can ask funeral homes for prices by phone and for a "
+            "written, itemized price list, and can compare direct "
+            "cremation or immediate burial with only the goods and "
+            "services they choose.",
+            "Ask county social services or the local government "
+            "where the person lived and where they died what help, "
+            "if any, exists for a family who cannot pay, and ask "
+            "before signing. County help and unclaimed-body rules "
+            "are not the same thing, and they differ by place.",
+            "Say the hard part plainly: an unclaimed-body process is "
+            "not a free funeral grant. It may take away the family's "
+            "choice of burial or cremation, the timing, or the "
+            "return of ashes. Ask exactly what would happen, and by "
+            "what deadline, before anyone decides not to claim.",
+            "Papers if you have them: the person's ID, death "
+            "certificate when it exists, discharge papers, marriage "
+            "papers, insurance or prepaid-funeral papers, a will, "
+            "and proof of income or estate. Keep originals safe.",
+        ],
+        "tomorrow": [
+            "Ask benefits listings about survivor and veterans "
+            "burial help; both have narrow rules and neither should "
+            "be promised. Keep every receipt.",
+            "Legal aid for the estate, debts, and who may make "
+            "decisions, plus grief support and practical family help.",
+        ],
+        "notes": "Many counties publish no burial fund for a "
+                 "claimed body, charity money runs out, and a listing "
+                 "is not payment. Call before promising a cremation, "
+                 "a grave, ashes, or a dollar amount.",
+    },
+    "suicide-loss": {
+        "group": "Health and crisis",
+        "title": "Family after a suicide",
+        "who": "Police, EMS, clergy, hospital, school and case workers",
+        "summary": "Someone has died by suicide and the people left "
+                   "behind need safety, practical help, and no blame.",
+        "first_types": ["crisis_suicide_help", "support_groups"],
+        "backup_types": ["mental_health", "burial_funeral_help",
+                         "family_support_case_management"],
+        "tomorrow_types": ["mental_health", "support_groups",
+                           "legal_aid", "public_benefits",
+                           "food_pantry_groceries"],
+        "tonight": [
+            "If anyone else may act on thoughts of suicide, call 911 "
+            "for danger right now and call or text 988 together. "
+            "Follow your agency's policy and mandated reporting.",
+            "Let law enforcement and the medical examiner lead the "
+            "scene. Do not move or clean anything until they say the "
+            "place is released, and warn the family before anyone "
+            "goes back in.",
+            "Do not guess why it happened, assign blame, or repeat "
+            "method or scene details to family, school, work, or "
+            "social media. Children need plain, age-right truth "
+            "from a trusted adult, not details and not a lie that "
+            "will break later.",
+            "Do the practical things: one contact person, food, "
+            "children cared for, medicine, a safe place to sleep, "
+            "and help telling school or work only what they need.",
+            "Papers if you have them: ID, insurance or prepaid-"
+            "funeral papers, discharge papers, and a will. The death "
+            "certificate and most paperwork can wait until tomorrow.",
+        ],
+        "tomorrow": [
+            "Ask whether a grief group is really for suicide loss "
+            "or for grief in general, and let the family choose. "
+            "Book counseling for anyone who wants it.",
+            "Funeral money, survivor benefits, legal aid, and a "
+            "school or work contact, one step at a time.",
+        ],
+        "notes": "Suicide-specific support is scarce in many "
+                 "counties and a general grief listing should not be "
+                 "sold as the same thing. This page does not assess "
+                 "anyone's risk.",
+    },
+    "missing-person": {
+        "group": "Tonight and safety",
+        "title": "Adult or child missing — the first hours",
+        "who": "Police, dispatch, school and county staff, clergy, "
+               "shelter and hospital staff",
+        "summary": "Someone cannot be found. The first report and "
+                   "the first facts matter more than a perfect search plan.",
+        "first_types": ["family_support_case_management",
+                        "youth_services"],
+        "backup_types": ["human_trafficking", "crisis_suicide_help",
+                         "seniors_aging_services",
+                         "information_referral"],
+        "tomorrow_types": ["family_support_case_management", "legal_aid",
+                           "mental_health", "human_trafficking"],
+        "tonight": [
+            "Call 911 or local law enforcement now. Do not wait a "
+            "day to report a child, an older person, or anyone who "
+            "may be in danger, and do not assume an adult must be "
+            "gone a set number of hours first.",
+            "While one person calls, check the immediate dangerous "
+            "places if it is safe: water, cars, closets, sheds, and "
+            "the last place the person was seen. Then leave their "
+            "room, devices, and belongings as law enforcement directs.",
+            "Give exact facts: a recent photo, age, height, clothes, "
+            "medicine or disability, phone and car, last time and "
+            "place seen, and who they may be with. Say plainly about "
+            "suicide, dementia, trafficking, or violence at home.",
+            "Ask for the case number, the investigator's contact, "
+            "whether the report has been entered in the missing-"
+            "person databases, and whether an alert fits the rules. "
+            "An alert is never promised; each kind has criteria.",
+            "Papers if you have them: a recent clear photo, ID or "
+            "school papers, medicine list, phone and car details, "
+            "and custody papers for a child.",
+        ],
+        "tomorrow": [
+            "One family contact, a written timeline, and updates "
+            "through law enforcement before public posts. Ask what "
+            "should and should not be shared.",
+            "Family support, counseling, legal aid, and trafficking "
+            "advocacy where the facts call for it.",
+        ],
+        "notes": "An adult may have left to be safe. If a person "
+                 "is found, their location is not automatically the "
+                 "reporter's to know, and no domestic violence "
+                 "address is ever shown here.",
+    },
+    "sex-offender-housing": {
+        "group": "Papers, records, and coming home",
+        "title": "Housing with sex-offender registration and residency rules",
+        "who": "Probation and reentry staff, police, clergy, case workers",
+        "summary": "A person who must register needs a lawful "
+                   "address, and a wrong address can be a new crime.",
+        "first_types": ["reentry", "second_chance_housing"],
+        "backup_types": ["transitional_housing", "emergency_shelter",
+                         "legal_aid", "information_referral"],
+        "tomorrow_types": ["legal_aid", "id_documents",
+                           "fair_chance_employment", "public_benefits",
+                           "family_support_case_management"],
+        "tonight": [
+            "Supervision and registration come before housing. Get "
+            "the person's exact written conditions and reporting "
+            "deadlines from the supervising officer or registry "
+            "office; this page cannot read them from a charge name.",
+            "Residency and presence rules depend on the state, the "
+            "offense, its date, local rules, and supervision "
+            "conditions, which may be stricter than state law. Have "
+            "the officer or registry office clear the exact address "
+            "before a lease, a deposit, or a move-in. A map guess "
+            "about a school or child care center is not clearance.",
+            "Never use another person's address, hide where the "
+            "person sleeps, coach them to lie to a landlord or an "
+            "officer, or help them evade registration or supervision. "
+            "If there is no lawful bed tonight, tell supervision that "
+            "plainly and ask what to do.",
+            "Ask every shelter and program its registration rule out "
+            "loud, including children on site and approved-address "
+            "rules, before anyone travels. Subsidized housing may "
+            "have strict bars; ask, do not assume either way.",
+            "Papers if you have them: supervision conditions, "
+            "registration proof, photo ID, income proof, and any "
+            "written address approval.",
+        ],
+        "tomorrow": [
+            "Reentry and second-chance housing with the written "
+            "conditions in hand, and legal aid if a rule or record "
+            "is unclear or wrong.",
+            "ID, work that fits the conditions, benefits, and a "
+            "reporting calendar so a deadline is not missed.",
+        ],
+        "notes": "This is not legal advice and Verified Aid cannot "
+                 "clear an address. Lawful beds are scarce and many "
+                 "programs say no; a listing is never approval.",
+    },
+    "record-eviction-big-dog": {
+        "group": "Papers, records, and coming home",
+        "title": "Record, eviction, and a big or banned-breed dog",
+        "who": "Case workers, reentry and shelter staff, clergy, "
+               "housing navigators",
+        "summary": "Each barrier alone gets a no. Together, "
+                   "application fees can drain the money before a door opens.",
+        "first_types": ["second_chance_housing", "reentry",
+                        "family_support_case_management"],
+        "backup_types": ["emergency_shelter", "pet_help",
+                         "rental_assistance", "legal_aid"],
+        "tomorrow_types": ["legal_aid", "expungement", "pet_help",
+                           "fair_chance_employment", "id_documents"],
+        "tonight": [
+            "Put all three barriers on the table before any fee is "
+            "paid: which offense and how old, whether the eviction "
+            "was a filing or a judgment and what is still owed, and "
+            "the dog's real weight, breed, and behavior. Ask for "
+            "the screening rules in writing.",
+            "Do not pay a non-refundable application fee until the "
+            "place says this record, this eviction, and this dog can "
+            "pass. 'Pet friendly' often still means a weight cap, a "
+            "breed list, or an insurance rule.",
+            "Work two plans at once: housing that takes the dog, and "
+            "short foster or boarding if a bed opens first. A service "
+            "or assistance animal is not a pet; legal aid can explain "
+            "the rules. Never fake papers for a dog.",
+            "If tonight has no door, call shelters with the whole "
+            "picture and call 211. Do not send the person to a place "
+            "that will turn them or the dog away at intake.",
+            "Papers if you have them: photo ID, income proof, court "
+            "and eviction papers, proof of payment or completion, "
+            "references, and the dog's vet and shot records.",
+        ],
+        "tomorrow": [
+            "Legal aid for record errors, expungement or record "
+            "clearing, and what an eviction record really shows.",
+            "Second-chance landlords, rental help, vet help, and "
+            "work, with fees spent only where the rules fit.",
+        ],
+        "notes": "There may be no verified place in the county "
+                 "that takes all three. Say so plainly, widen the map "
+                 "with the person, and never promise a landlord, a "
+                 "breed exception, or a cleared record.",
+    },
+    "couple-pet-intoxicated": {
+        "group": "Tonight and safety",
+        "title": "Couple with a pet, one or both intoxicated",
+        "who": "Police, EMS, outreach, shelter and hospital staff, clergy",
+        "summary": "Two adults, a pet, and alcohol or drugs — the "
+                   "hardest placement to make before intake closes.",
+        "first_types": ["emergency_shelter", "winter_shelter",
+                        "warming_station"],
+        "backup_types": ["pet_help", "detox",
+                         "emergency_financial_help",
+                         "information_referral"],
+        "tomorrow_types": ["family_support_case_management",
+                           "addiction_treatment", "pet_help",
+                           "rental_assistance", "hot_meals"],
+        "tonight": [
+            "Medical danger first for both people, and do not assume "
+            "it is only alcohol or drugs. Head injury, diabetes, "
+            "cold, and withdrawal can look the same. Follow protocol, "
+            "call 911 where there is danger, and nobody intoxicated drives.",
+            "Speak with each person alone if it is safe. A couple is "
+            "not automatically safe together, and one person may want "
+            "a different door. Violence or fear means a hotline and "
+            "your agency's policy, not a shared placement.",
+            "Ask every rule on one call before anyone travels: "
+            "couples in the same room or building, pet size and crate, "
+            "sobriety or intoxication rule, last intake, ID, and "
+            "wheelchair or medical needs.",
+            "If no place takes all three, work the backups in the "
+            "order the people choose: warming place, emergency funds, "
+            "short pet boarding or foster, detox if wanted, or "
+            "separate beds only with real consent. Call 211 before "
+            "the street or a car becomes the plan.",
+            "Papers if you have them: photo ID for both, marriage "
+            "papers only if a place asks, medicine lists, and the "
+            "pet's vet and shot records.",
+        ],
+        "tomorrow": [
+            "One case manager for the household, a meal, pet help, "
+            "and treatment or detox if either person wants it.",
+            "Rental help that takes the pet, started while last "
+            "night's no answers are still written down.",
+        ],
+        "notes": "Many counties have no bed that takes a couple, a "
+                 "pet, and intoxication together. No domestic "
+                 "violence address is ever shown here, and no motel "
+                 "or bed should be promised before the call.",
+    },
+    "psychosis-family": {
+        "group": "Health and crisis",
+        "title": "Family: a loved one is psychotic and refusing help",
+        "who": "Police, EMS, crisis and case workers, clergy, "
+               "hospital staff",
+        "summary": "The family can see the person getting worse, "
+                   "the person says nothing is wrong, and voluntary help is refused.",
+        "first_types": ["crisis_suicide_help", "mental_health"],
+        "backup_types": ["medical_care",
+                         "family_support_case_management", "legal_aid"],
+        "tomorrow_types": ["mental_health", "support_groups",
+                           "pharmacy_prescription_help",
+                           "family_support_case_management",
+                           "public_benefits"],
+        "tonight": [
+            "Danger to anyone right now means 911. Call or text 988 "
+            "and ask about mobile crisis even when suicide is not "
+            "mentioned. Infection, head injury, missed medicine, and "
+            "drugs can look like psychosis, so medical danger comes first.",
+            "Keep it quiet and simple: one person talking, plain "
+            "words, room to move, children somewhere safe. Do not "
+            "argue about beliefs, corner, or restrain the person, "
+            "and do not handle a weapon yourself.",
+            "Try voluntary help first and say exactly what is being "
+            "offered: a crisis worker, a clinic, or an emergency "
+            "room, and who would go along. Refusing medicine or "
+            "acting strangely, by itself, may not meet the legal "
+            "test for forcing an examination.",
+            "In North Carolina and Virginia, family can ask a "
+            "magistrate, or a clerk in North Carolina, about a sworn "
+            "petition for custody for an examination. The rules "
+            "differ, but recent facts matter: danger to self or "
+            "others, or serious harm from not meeting basic needs. "
+            "An examiner then decides; release is possible. This is "
+            "general information, not legal advice.",
+            "Papers if you have them: a dated timeline with exact "
+            "words and acts, medicine list, provider and hospital "
+            "names the family already knows, insurance card, and any "
+            "advance directive or guardianship papers.",
+        ],
+        "tomorrow": [
+            "A booked appointment or crisis follow-up, medicine "
+            "help, and a family support group, whether or not the "
+            "person was held.",
+            "Case management, benefits, and legal aid for "
+            "guardianship or advance-directive questions, at a pace "
+            "the family can keep.",
+        ],
+        "notes": "This page is not a diagnosis and cannot say "
+                 "whether the legal test is met. Beds, examiners, and "
+                 "mobile crisis hours differ by county, and a family "
+                 "may be told no tonight. Write the facts down anyway.",
     },
 })
 
@@ -1266,7 +2680,8 @@ SITUATIONS.update({
         "who": "Shelter, library, school, clinic and county staff, clergy",
         "summary": "No phone means no intake calls, no job calls, "
                    "and no way for help to call back.",
-        "first_types": ["phone_internet_help"],
+        "first_types": ["phone_internet_help",
+                        "wifi_computers_charging"],
         "backup_types": ["information_referral",
                          "family_support_case_management",
                          "emergency_financial_help"],
@@ -1335,6 +2750,103 @@ def _rule(key, chip, title, types, slugs, words, urgent=False):
 # shelter section and a meal section of its own, so a need here
 # does not have to repeat them.
 KEYWORD_RULES = [
+
+    _rule("disaster", "flood or storm disaster", "Disaster relief",
+          ["disaster_relief", "emergency_shelter"],
+          ["flood-storm-disaster", "disaster-with-pets"],
+          ["flood", "flooded", "tornado", "hurricane", "storm damage",
+           "tree fell", "evacuated", "evacuation", "disaster"]),
+    _rule("extreme-weather", "dangerous heat or cold",
+          "Warm or cool safe place",
+          ["warming_station", "winter_shelter", "blankets_warm_gear"],
+          ["extreme-heat-cold"],
+          ["heat wave", "too hot", "freezing outside", "frostbite",
+           "heat stroke", "cooling center", "dangerous cold"]),
+    _rule("condemned", "condemned or unlivable home", "Housing and legal help",
+          ["legal_aid", "emergency_shelter"], ["condemned-home"],
+          ["condemned", "unlivable", "landlord locked", "locks changed",
+           "code enforcement", "no running water or heat"]),
+    _rule("towed", "car towed", "Towed car help",
+          ["transportation", "emergency_financial_help"],
+          ["car-towed-impounded"],
+          ["towed", "impounded", "impound", "car was taken"]),
+    _rule("scam", "scam or account emptied", "Scam and identity help",
+          ["legal_aid", "public_benefits", "food_pantry_groceries"],
+          ["scam-account-emptied"],
+          ["scammed", "scam", "identity theft", "account emptied",
+           "benefits stolen", "card stolen", "fraud"]),
+    _rule("cps", "child removed", "Family and legal help",
+          ["legal_aid", "family_support_case_management"],
+          ["child-removed-cps"],
+          ["child taken", "kids taken", "child removed", "cps took",
+           "dss took", "foster care removal"]),
+    _rule("dementia", "dementia or wandering", "Aging and safety help",
+          ["seniors_aging_services", "caregiver_respite"],
+          ["dementia-wandering"],
+          ["dementia", "alzheimers", "wandering", "wandered off",
+           "found confused"]),
+    _rule("elder-abuse", "elder abuse", "Elder safety help",
+          ["seniors_aging_services", "legal_aid"],
+          ["elder-abuse-neglect"],
+          ["elder abuse", "elder neglect", "stealing from grandma",
+           "exploiting", "older person abused"]),
+    _rule("oxygen", "oxygen or medical power", "Medical power help",
+          ["medical_care", "home_health", "power_bill_help"],
+          ["oxygen-power-outage"],
+          ["oxygen", "ventilator", "medical equipment power",
+           "power outage oxygen", "cpap"]),
+    _rule("equipment-broke", "medical equipment broke",
+          "Equipment help",
+          ["disability_services", "home_health"],
+          ["medical-equipment-broke"],
+          ["wheelchair broke", "broken wheelchair", "equipment broke",
+           "walker broke", "hospital bed broke"]),
+    _rule("pregnant-no-care", "pregnant with no care",
+          "Pregnancy care",
+          ["pregnancy_maternal", "medical_care"], ["pregnant-no-care"],
+          ["pregnant no doctor", "no prenatal", "pregnant no insurance",
+           "havent seen a doctor pregnant"]),
+    _rule("pregnancy-loss", "miscarriage or stillbirth",
+          "Pregnancy loss help",
+          ["medical_care", "support_groups"], ["miscarriage-stillbirth"],
+          ["miscarriage", "stillbirth", "lost the baby", "baby died"]),
+    _rule("cancer", "cancer with no insurance", "Cancer and coverage help",
+          ["medical_care", "public_benefits", "emergency_financial_help"],
+          ["cancer-no-insurance"],
+          ["cancer", "chemo", "oncology", "tumor"]),
+    _rule("communication", "deaf, blind, or no English",
+          "Communication help",
+          ["disability_services", "immigrant_refugee_services"],
+          ["deaf-blind-crisis"],
+          ["deaf", "blind", "sign language", "asl", "cant hear",
+           "cannot hear", "low vision"]),
+    _rule("detox-full", "detox full tonight", "Detox help",
+          ["detox", "addiction_treatment", "crisis_suicide_help"],
+          ["detox-no-bed-tonight"],
+          ["detox full", "no detox bed", "detox said no",
+           "withdrawal tonight"]),
+    _rule("death", "death with no money", "Burial and grief help",
+          ["burial_funeral_help", "support_groups"], ["death-no-money"],
+          ["someone died", "funeral money", "burial help", "cremation",
+           "cant afford a funeral", "died no money"]),
+    _rule("suicide-loss", "lost someone to suicide", "Grief help",
+          ["support_groups", "crisis_suicide_help"], ["suicide-loss"],
+          ["suicide loss", "killed himself", "killed herself",
+           "died by suicide", "lost him to suicide"]),
+    _rule("missing", "missing person", "Missing person help",
+          ["information_referral", "crisis_suicide_help"],
+          ["missing-person"],
+          ["missing person", "missing child", "missing adult",
+           "cant find my", "hasnt come home", "disappeared"]),
+    _rule("psychosis", "loved one psychotic", "Mental health crisis help",
+          ["crisis_suicide_help", "mental_health"], ["psychosis-family"],
+          ["psychosis", "psychotic", "hearing voices", "voices telling",
+           "refusing treatment", "wont take medicine"]),
+
+    _rule("after_death", "after a death", "After a death", ["after_a_death","burial_funeral_help"], ["after-a-death"], ["someone died","after a death","death certificate","funeral help","burial help","probate","grief"]),
+    _rule("no_insurance", "no insurance", "No insurance help", ["no_insurance_help","medical_care"], ["no-insurance"], ["no insurance","uninsured","free clinic","sliding scale"]),
+    _rule("everyday", "everyday help", "Everyday help", ["household_maintenance_chores","errands_logistics","administrative_paperwork","companionship"], ["everyday-help"], ["chores","errands","paperwork","lonely","leaky faucet","mowing"]),
+    _rule("sensory", "sensory needs", "Sensory and accessibility", ["noise_crowd_buffers","audio_translation_hearing","color_visual_checks"], ["sensory-accessibility"], ["sensory","hard of hearing","colorblind","low vision","loud store"]),
     _rule("suicide", "suicide or self-harm", "Crisis help now",
           ["crisis_suicide_help", "mental_health"], ["suicidal-adult"],
           ["suicidal", "suicide", "kill himself", "kill herself",
@@ -1583,14 +3095,20 @@ KEYWORD_RULES = [
           ["needs a job", "need a job", "looking for work",
            "employment", "job training", "resume", "hiring"]),
     _rule("phone", "no phone", "Phone and internet help",
-          ["phone_internet_help"], ["no-phone"],
+          ["phone_internet_help", "wifi_computers_charging"],
+          ["no-phone"],
           ["no phone", "phone stolen", "dead phone", "lost phone",
            "lost his phone", "lost her phone", "no internet",
-           "cell phone", "needs a phone", "phone help"]),
+           "cell phone", "needs a phone", "phone help",
+           "charging", "charge his phone", "charge her phone",
+           "wifi", "wi fi", "computer"]),
     _rule("clothing", "clothes needed", "Clothing",
-          ["clothing", "hygiene_showers_laundry"], ["homeless-at-2am"],
+          ["clothing", "blankets_warm_gear", "street_outreach",
+           "hygiene_showers_laundry"], ["homeless-at-2am"],
           ["no clothes", "clothes", "clothing", "shoes", "coat",
-           "blanket", "hygiene", "clean clothes"]),
+           "blanket", "no blanket", "tent", "tarp", "sleeping bag",
+           "staying outside", "wont go to a shelter",
+           "hygiene", "clean clothes"]),
 ]
 
 _NEGATIONS = {"no", "not", "never", "without", "dont", "doesnt",
