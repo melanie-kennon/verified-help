@@ -3,18 +3,21 @@
 <h1>{{ t("Real help right now") }}</h1>
 <p class="lead">Search by ZIP or county, or tap the help you need.</p>
 
+{% include "_place_datalist.html" %}
+<datalist id="help-list">{% for name in help_types.values() %}<option value="{{ name }}"></option>{% endfor %}{% for name in categories.values() %}<option value="{{ name }}"></option>{% endfor %}</datalist>
 <h2 id="search">Find help near you</h2>
 <form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
   <div class="row g-2 align-items-end">
-    <div class="col-md-6"><label class="form-label" for="q">What do you need?</label><input class="form-control" id="q" name="q" maxlength="300" placeholder="Shelter tonight, food stamps, lights cut off"></div>
-    <div class="col-md-3"><label class="form-label" for="zip">ZIP, city, or county</label><input class="form-control" id="zip" name="location" placeholder="27288, Eden, or Rockingham"></div>
-    <div class="col-md-3"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+    <div class="col-md-5"><label class="form-label" for="q">What do you need?</label><input class="form-control" id="q" name="q" list="help-list" autocomplete="off" maxlength="300" placeholder="Shelter tonight, food stamps, lights cut off"></div>
+    <div class="col-md-3"><label class="form-label" for="zip">Type a ZIP, city, or county</label><input class="form-control" id="zip" name="location" list="place-list" autocomplete="off" placeholder="27288, Eden, or Rockingham"></div>
+    <div class="col-md-4">{% set picker_id = 'search-choice' %}{% set picker_name = 'location_choice' %}{% set picker_bare = false %}{% set picker_value = '' %}{% set picker_states = none %}{% set picker_label = 'Or choose a county from the list' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = '' %}{% include "_county_picker.html" %}</div>
+    <div class="col-12"><button class="btn btn-primary w-100" type="submit">Search</button></div>
   </div>
-  <details class="mt-2"><summary>Narrow it down</summary>
+  <details class="mt-2"><summary>Narrow it down — state, county, city, kind of help</summary>
   <div class="row g-2 mt-1">
     <div class="col-md-3"><label class="form-label" for="state">State</label><select class="form-select" id="state" name="state"><option value="">Any state</option>{% for code, name in states.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
-    <div class="col-md-3"><label class="form-label" for="county">County</label><input class="form-control" id="county" name="county"></div>
-    <div class="col-md-3"><label class="form-label" for="city">City</label><input class="form-control" id="city" name="city"></div>
+    <div class="col-md-3">{% set picker_id = 'county' %}{% set picker_name = 'county' %}{% set picker_bare = true %}{% set picker_value = '' %}{% set picker_states = none %}{% set picker_label = 'County' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = '' %}{% include "_county_picker.html" %}</div>
+    <div class="col-md-3">{% set picker_id = 'city' %}{% set picker_name = 'city' %}{% set picker_label = 'City' %}{% include "_city_picker.html" %}</div>
     <div class="col-md-3"><label class="form-label" for="category">Kind of help</label><select class="form-select" id="category" name="category"><option value="">All kinds</option>{% for code, name in categories.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
     <div class="col-md-6"><label class="form-label" for="help-type">Type of help</label><select class="form-select" id="help-type" name="help_type"><option value="">All types of help</option>{% for code, name in help_types.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
     <div class="col-md-6"><label class="form-label" for="audience">Who it is for</label><select class="form-select" id="audience" name="audience"><option value="">Anyone</option>{% for code, name in audiences.items() %}{% if code != 'everyone' %}<option value="{{ code }}">{{ name }}</option>{% endif %}{% endfor %}</select></div>
@@ -24,8 +27,9 @@
 <h2>Quick help — one tap</h2>
 <form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
   <div class="row g-2 align-items-end mb-2">
-    <div class="col-md-4"><label class="form-label" for="quick-zip">ZIP, city, or county (optional)</label><input class="form-control" id="quick-zip" name="location" placeholder="27288, Eden, or Rockingham"></div>
-    <div class="col-md-8 text-muted">Add a place for local first, or just tap what you need.</div>
+    <div class="col-md-4"><label class="form-label" for="quick-zip">Type a ZIP, city, or county (optional)</label><input class="form-control" id="quick-zip" name="location" list="place-list" autocomplete="off" placeholder="27288, Eden, or Rockingham"></div>
+    <div class="col-md-4">{% set picker_id = 'quick-choice' %}{% set picker_name = 'location_choice' %}{% set picker_bare = false %}{% set picker_value = '' %}{% set picker_states = none %}{% set picker_label = 'Or choose a county from the list' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = '' %}{% include "_county_picker.html" %}</div>
+    <div class="col-md-4 text-muted">Add a place for local first, or just tap what you need.</div>
   </div>
   <div class="row g-2">
     <div class="col-6 col-md-4"><button class="btn btn-danger big-choice w-100" name="help_type" value="domestic_violence">Domestic Violence</button></div>

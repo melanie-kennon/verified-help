@@ -44,3 +44,22 @@ document.addEventListener("input", function (event) {
   var none = document.querySelector("[data-situation-filter-none]");
   if (none) none.hidden = shown !== 0;
 });
+
+// A picked county sets the same form's state box, so Rockingham
+// in Virginia never searches North Carolina by mistake. The
+// dropdowns themselves are plain native selects and work with
+// this script off; the server reads the picked place either way.
+document.addEventListener("change", function (event) {
+  var picker = event.target.closest("select[data-sync-state]");
+  if (!picker || !picker.form) return;
+  var option = picker.options[picker.selectedIndex];
+  var state = picker.form.querySelector("select[name='state']");
+  if (option && option.getAttribute("data-state") && state) {
+    state.value = option.getAttribute("data-state");
+  }
+  var fills = picker.getAttribute("data-fills");
+  if (fills && picker.value) {
+    var box = document.getElementById(fills);
+    if (box) box.value = picker.value;
+  }
+});

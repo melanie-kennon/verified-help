@@ -3,6 +3,7 @@
 {% block content %}
 <h1>Admin</h1>
 <p><a class="btn btn-outline-primary" href="{{ url_for('admin_data_quality') }}">Data quality, corrections, and action log</a></p>
+<p><a class="btn btn-primary" href="{{ url_for('admin_questions') }}">Questions others asked{% if questions_waiting %} &mdash; {{ questions_waiting }} waiting for you{% endif %}</a></p>
 <p>Database: <strong>{{ "Turso (live database)" if using_turso else "Local SQLite file" }}</strong></p>
 <p>
   {% for status, n in counts.items() %}
@@ -198,15 +199,16 @@
 </table>
 {% endif %}
 
+{% include "_place_datalist.html" %}
 <h2>New candidates</h2>
 <p>Possible new listings found during research — new 211 entries, new food bank partners, small outfits found in community guides. Check each one, add it to the directory if it is real, then mark it reviewed.</p>
 <form action="{{ url_for('admin_candidate_add') }}" method="post" class="card p-3 mb-3">
   <div class="row g-2">
     <div class="col-md-4"><input class="form-control" type="text" name="name" placeholder="Name" required></div>
-    <div class="col-md-2"><input class="form-control" type="text" name="category" placeholder="Category" value="other"></div>
-    <div class="col-md-2"><input class="form-control" type="text" name="city" placeholder="City"></div>
-    <div class="col-md-2"><input class="form-control" type="text" name="county" placeholder="County"></div>
-    <div class="col-md-2"><input class="form-control" type="text" name="state" placeholder="State"></div>
+    <div class="col-md-2"><label class="visually-hidden" for="candidate-category">Category</label><select class="form-select" id="candidate-category" name="category">{% for code, name in categories.items() %}<option value="{{ code }}"{% if code == "other" %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><input class="form-control" type="text" name="city" list="city-list" autocomplete="off" placeholder="City"></div>
+    <div class="col-md-2"><input class="form-control" type="text" name="county" list="county-list" autocomplete="off" placeholder="County"></div>
+    <div class="col-md-2"><label class="visually-hidden" for="candidate-state">State</label><select class="form-select" id="candidate-state" name="state"><option value="">Choose a state…</option>{% for code, name in states.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
   </div>
   <div class="row g-2 mt-2">
     <div class="col-md-6"><input class="form-control" type="text" name="source_url" placeholder="Source URL"></div>

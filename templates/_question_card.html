@@ -1,0 +1,5 @@
+<div class="card mb-3"><div class="card-body">
+  <h3 class="h5">{{ qrow.question }}</h3>
+  <p class="mb-1" style="white-space: pre-line;">{{ qrow.answer }}</p>
+  <p class="text-muted mb-0">{% if qrow.category and categories.get(qrow.category) %}{{ categories[qrow.category] }} · {% endif %}Answered {{ (qrow.published_at or '')[:10] }}</p>
+</div></div>

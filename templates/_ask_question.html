@@ -1,0 +1,23 @@
+{% include "_place_datalist.html" %}
+<form method="post" action="{{ url_for('questions_ask') }}" class="card p-3 mb-4 no-print">
+  <h2 class="h5">Ask a question that is not answered here</h2>
+  <p class="mb-2"><strong>No names, no client details, no addresses.</strong> Just the plain question, like &ldquo;Can they bring their pet to the shelter?&rdquo; We first show what already answers it. If you send it, it is not posted right away and your name is never stored with it &mdash; Melanie cleans it up in her own words and adds what to do.</p>
+  <label class="form-label" for="ask-question-{{ ask_id|default('main') }}"><strong>Your question</strong></label>
+  <textarea class="form-control mb-2" id="ask-question-{{ ask_id|default('main') }}" name="question" rows="2" maxlength="500" required placeholder="Plain words only. No names or client details."></textarea>
+  <input type="hidden" name="situation" value="{{ ask_situation|default('') }}">
+  {% if ask_full|default(false) %}
+  <div class="row g-2 mb-2">
+    <div class="col-md-5"><label class="form-label" for="ask-category">Kind of help (optional)</label>
+      <select class="form-select" id="ask-category" name="category"><option value="">Not sure</option>
+      {% for code, label in categories.items() %}<option value="{{ code }}">{{ label }}</option>{% endfor %}</select></div>
+    <div class="col-md-5"><label class="form-label" for="ask-county">General county (optional)</label>
+      <input class="form-control" id="ask-county" name="county" list="county-list" autocomplete="off" maxlength="60" value="{{ ask_county|default('') }}" placeholder="Rockingham"></div>
+    <div class="col-md-2"><label class="form-label" for="ask-state">State</label>
+      <select class="form-select" id="ask-state" name="state"><option value="">Choose…</option>{% for code, name in states.items() %}<option value="{{ code }}"{% if ask_state|default('') == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select></div>
+  </div>
+  {% else %}
+  <input type="hidden" name="county" value="{{ ask_county|default('') }}">
+  <input type="hidden" name="state" value="{{ ask_state|default('') }}">
+  {% endif %}
+  <p class="mb-0"><button class="btn btn-primary" type="submit">Check what already answers it</button></p>
+</form>

@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Questions others asked — Verified Aid{% endblock %}
+{% block content %}
+<h1>Questions others asked</h1>
+<p>Real questions from professionals, cleaned up with no names and no client details, with what to do. They also live inside <a href="{{ url_for('situations_index') }}">Situations</a>, under the situation they belong to. A listing or answer here is not a promise a place can take this person &mdash; call first, and ask the place itself about any rule it does not publish.</p>
+<form method="get" class="card p-3 mb-4 no-print">
+  <div class="row g-2">
+    <div class="col-md-6"><label class="form-label" for="questions-q"><strong>Search these questions</strong></label>
+      <input class="form-control" type="search" id="questions-q" name="q" maxlength="100" value="{{ q }}" placeholder="Try pet, shelter, insulin"></div>
+    <div class="col-md-4"><label class="form-label" for="questions-category">Kind of help</label>
+      <select class="form-select" id="questions-category" name="category"><option value="">Choose a kind of help&hellip;</option>
+      {% for code, label in categories.items() %}<option value="{{ code }}"{% if category == code %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="col-md-2 d-flex align-items-end"><button class="btn btn-primary w-100" type="submit">Search</button></div>
+  </div>
+</form>
+{% for qrow in rows %}{% include "_question_card.html" %}
+{% else %}
+{% if q or category %}<p><strong>No answered question here matches that yet.</strong> Clear the search, check <a href="{{ url_for('situations_index') }}">Situations</a>, or ask it below.</p>
+{% else %}<p><strong>No questions have been answered here yet.</strong> This fills in with real questions professionals send &mdash; nothing here is made up. Check <a href="{{ url_for('situations_index') }}">Situations</a> first, and if your question is not answered there, ask it below.</p>{% endif %}
+{% endfor %}
+{% set ask_full = true %}{% set ask_situation = '' %}{% set ask_county = prefill_county %}{% set ask_state = prefill_state %}
+{% include "_ask_question.html" %}
+{% endblock %}

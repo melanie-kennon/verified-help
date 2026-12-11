@@ -21,7 +21,10 @@
     :focus-visible { outline: 3px solid #b45309; outline-offset: 2px; }
     .skip-link { position: absolute; left: -9999px; }
     .skip-link:focus { left: 1rem; top: 1rem; z-index: 1000; background: #fff; padding: .5rem 1rem; }
-    .btn, .nav-link, .form-control, .form-select { min-height: 44px; }
+    .btn, .nav-link, .form-control, .form-select { min-height: 48px; }
+    /* 16px stops an iPhone zooming in on a box; the strong border
+       and Bootstrap's down arrow make every dropdown obvious. */
+    .form-control, .form-select { font-size: 16px; border: 2px solid #5b6b7f; }
     summary { min-height: 44px; padding: .6rem 0; cursor: pointer; }
     .big-choice { display:block; min-height:56px; padding:1rem; font-size:1.1rem; }
     main { max-width: 960px; }

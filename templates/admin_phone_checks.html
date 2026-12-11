@@ -1,8 +1,8 @@
 {% extends "base.html" %}{% block title %}Phone checks — Verified Aid{% endblock %}{% block content %}
 <h1>Phone-check queue</h1><p>Tonight layer first, oldest first. This page makes no calls. Call, then record the real date.</p>
 <form method="get" class="card p-3 mb-3"><div class="row g-2 align-items-end">
-<div class="col-md-3"><label class="form-label" for="a-state">State</label><input class="form-control" id="a-state" name="state" maxlength="2" value="{{ state }}"></div>
-<div class="col-md-6"><label class="form-label" for="a-county">County (optional)</label><input class="form-control" id="a-county" name="county" value="{{ county }}"></div>
+<div class="col-md-3"><label class="form-label" for="a-state">State</label><select class="form-select" id="a-state" name="state"><option value="">Any state</option>{% for code, names in place_options().counties %}<option value="{{ code }}"{% if state == code %} selected{% endif %}>{{ states[code] }}</option>{% endfor %}</select></div>
+<div class="col-md-6">{% set picker_id = 'a-county' %}{% set picker_name = 'county' %}{% set picker_bare = true %}{% set picker_value = county %}{% set picker_states = none %}{% set picker_label = 'County (optional)' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = state %}{% include "_county_picker.html" %}</div>
 <div class="col-md-3"><button class="btn btn-primary w-100">Show queue</button></div></div></form>
 {% for e in queue %}<div class="card mb-2"><div class="card-body">
 <span class="badge bg-primary">{{ e.priority_reason }}</span> <strong>{{ e.name }}</strong> · {{ e.city }}, {{ e.county }}, {{ e.state }}

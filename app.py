@@ -407,6 +407,18 @@ def init_db():
             summary TEXT,
             detected_at TEXT
         );
+        CREATE TABLE IF NOT EXISTS community_questions (
+            id INTEGER PRIMARY KEY,
+            question TEXT NOT NULL,
+            answer TEXT,
+            category TEXT,
+            situation TEXT,
+            county TEXT,
+            state TEXT,
+            status TEXT NOT NULL DEFAULT 'pending',
+            created_at TEXT,
+            published_at TEXT
+        );
     """)
     db.commit()
     # Migration for databases created before the intake fields
@@ -465,7 +477,9 @@ def init_db():
             "CREATE INDEX IF NOT EXISTS idx_saved_searches_pro"
             " ON saved_searches (professional_id)",
             "CREATE INDEX IF NOT EXISTS idx_listing_changes_place"
-            " ON listing_changes (state, county, detected_at)"):
+            " ON listing_changes (state, county, detected_at)",
+            "CREATE INDEX IF NOT EXISTS idx_community_questions_status"
+            " ON community_questions (status, published_at)"):
         db.execute(statement)
     db.commit()
     count = db.execute("SELECT COUNT(*) FROM resources").fetchone()[0]
@@ -569,6 +583,8 @@ def inject_helpers():
         "correction_sla": upmod.CORRECTION_SLA,
         "contact_email": contact_email(),
         "call_script": call_script,
+        "place_options": place_options,
+        "place_datalist_once": place_datalist_once,
     }
 
 
@@ -1836,7 +1852,10 @@ def search():
     county = (request.args.get("county") or "").strip()
     city = (request.args.get("city") or "").strip()
     zip_code = (request.args.get("zip") or "").strip()
-    location = (request.args.get("location") or "").strip()
+    location = ((request.args.get("location_choice") or "").strip()
+                or (request.args.get("location") or "").strip())
+    if (request.args.get("location_choice") or "").strip():
+        zip_code, county, city = "", "", ""
     loc_text = ""
     if location and not zip_code and not county and not city:
         if len(location) == 5 and location.isdigit():
@@ -2184,7 +2203,11 @@ def _location_args():
         return (request.form.get(name) if request.method == "POST"
                 else request.args.get(name)) or request.args.get(name) or ""
     zip_code, county = _get("zip").strip(), _get("county").strip()
-    location = _get("location").strip()
+    # The visible place dropdown: a picked place wins over the
+    # typing box, so nobody has to clear one to use the other.
+    location = _get("location_choice").strip() or _get("location").strip()
+    if _get("location_choice").strip():
+        zip_code, county = "", ""
     if location and not zip_code and not county:
         if len(location) == 5 and location.isdigit():
             zip_code = location
@@ -2203,6 +2226,60 @@ def _county_options(db):
         "SELECT DISTINCT state, county FROM resources"
         " WHERE is_national = 0 AND county != '' AND "
         + public_where() + " ORDER BY state, county").fetchall()
+
+_place_cache = {"at": 0, "data": None}
+
+
+def place_options():
+    """Every county and city really covered, for visible dropdowns.
+
+    Melanie, Dec 10, 2026: some people will not know to click
+    inside a box to get the full list of places, so every place
+    box gets an obvious dropdown with a down arrow, and typing
+    still works. Counties are coverage, the same thing the public
+    county-proof page asks about; the city list is for approved
+    professionals and the owner only. Domestic-violence and
+    hidden-address listings never add a city. Cached ten minutes
+    so a page never re-reads the whole directory for a picker.
+    """
+    now = time.time()
+    if _place_cache["data"] is None or now - _place_cache["at"] > 600:
+        db = get_db()
+        counties = {}
+        for r in _county_options(db):
+            if r["state"] in STATES:
+                counties.setdefault(r["state"], []).append(r["county"])
+        cities = {}
+        for r in db.execute(
+                "SELECT DISTINCT state, city FROM resources"
+                " WHERE is_national = 0 AND city != ''"
+                " AND category != 'domestic_violence'"
+                " AND COALESCE(hide_address, 0) = 0 AND "
+                + public_where() + " ORDER BY state, city").fetchall():
+            if r["state"] in STATES:
+                cities.setdefault(r["state"], []).append(r["city"])
+        order = [c for c in ("NC", "VA", "SC", "TN", "GA", "WV")
+                 if c in counties] + sorted(
+                     c for c in counties
+                     if c not in ("NC", "VA", "SC", "TN", "GA", "WV"))
+        _place_cache.update(at=now, data={
+            "counties": [(c, counties[c]) for c in order],
+            "cities": [(c, cities.get(c, [])) for c in order
+                       if cities.get(c)]})
+    data = _place_cache["data"]
+    if pro_can_use_directory(current_professional()) or session.get("is_admin"):
+        return data
+    return {"counties": [], "cities": []}
+
+
+def place_datalist_once():
+    """True the first time a page asks, so the shared place list
+    is printed once however many place boxes the page has."""
+    if g.get("place_datalist_done"):
+        return False
+    g.place_datalist_done = True
+    return True
+
 
 
 @app.route("/right-now")
@@ -2324,13 +2401,178 @@ def _situation_listings(db, situation, places, when, origin_zip=""):
             "nothing": not first}
 
 
+# ---------------------------------------------------------------------------
+# Questions others asked (Melanie, Dec 10, 2026)
+#
+# A professional whose question is not already answered -- "can
+# they bring their pet to the shelter?" -- can send it in, so the
+# cleaned-up question and what to do can help the next person.
+# Safety, by design:
+# - Approved + paid professionals only, same gate as the directory.
+# - The record holds NO asker identity at all: no name, no email,
+#   no account id. There is no column to put one in.
+# - Nothing is auto-published. A question sits pending until
+#   Melanie rewrites it in her own words and writes the answer in
+#   Admin, or deletes it. Tonight's typed describe box is still
+#   never stored; only this explicit Send button stores anything.
+# - Before sending, the asker sees similar published answers and
+#   the matching situation plans and searches, so they get help
+#   right now instead of only a queue.
+# ---------------------------------------------------------------------------
+
+QUESTION_MAX = 500
+QUESTION_ANSWER_MAX = 2000
+
+
+def _question_fields(form, require_answer=False):
+    """Clean, bounded question fields, or (None, plain problem)."""
+    question = " ".join((form.get("question") or "").split())
+    answer = (form.get("answer") or "").strip()
+    county = " ".join((form.get("county") or "").split())
+    state = (form.get("state") or "").strip().upper()
+    category = (form.get("category") or "").strip()
+    situation = (form.get("situation") or "").strip()
+    if len(question) < 5:
+        return None, "Please write the question in a few plain words."
+    if len(question) > QUESTION_MAX:
+        return None, ("Please keep the question under %d characters, "
+                      "with no client details." % QUESTION_MAX)
+    if require_answer and not answer:
+        return None, "Write the answer -- what to do -- before publishing."
+    if len(answer) > QUESTION_ANSWER_MAX:
+        return None, ("Please keep the answer under %d characters."
+                      % QUESTION_ANSWER_MAX)
+    if len(county) > 60 or not re.fullmatch(r"[A-Za-z .'-]*", county):
+        return None, "County is just a general county name, like Rockingham."
+    if state and state not in STATES:
+        return None, "State is just two letters, like NC or VA."
+    return {"question": question, "answer": answer, "county": county,
+            "state": state,
+            "category": category if category in CATEGORIES else "",
+            "situation": situation if situation in sitmod.SITUATIONS else ""}, ""
+
+
+def _published_questions(db):
+    return db.execute(
+        "SELECT * FROM community_questions WHERE status = 'published'"
+        " ORDER BY published_at DESC, id DESC").fetchall()
+
+
+def _questions_by_situation(db):
+    """Published answers grouped under their situation, so they
+    live inside the Situations section where people look. The
+    empty key holds answers that fit no one situation."""
+    grouped = {}
+    for row in _published_questions(db):
+        slug = row["situation"] if row["situation"] in sitmod.SITUATIONS else ""
+        grouped.setdefault(slug, []).append(row)
+    return grouped
+
+
+def _question_matches(rows, text, limit=None):
+    """Published answers sharing real words with the text, best
+    first. The same plain token rules as directory search; a hit
+    in the question itself counts double."""
+    tokens = set(query_tokens(text))
+    if not tokens:
+        return []
+    scored = []
+    for row in rows:
+        in_question = tokens & set(query_tokens(row["question"]))
+        in_rest = tokens & set(query_tokens(
+            "%s %s" % (row["answer"] or "",
+                       CATEGORIES.get(row["category"], ""))))
+        score = 2 * len(in_question) + len(in_rest - in_question)
+        if score:
+            scored.append((score, row))
+    scored.sort(key=lambda x: -x[0])
+    rows_out = [row for _score, row in scored]
+    return rows_out[:limit] if limit else rows_out
+
+
+def _question_help_now(db, fields):
+    """What already exists for these words: similar published
+    answers, situation plans, and directory searches, through the
+    existing fixed keyword rules -- not AI, nothing invented."""
+    matched = sitmod.match_situation_text(fields["question"])
+    searches, seen = [], set()
+    for need in matched["needs"]:
+        for code in need["types"]:
+            if code in HELP_TYPES and code not in seen:
+                seen.add(code)
+                searches.append((code, HELP_TYPES[code]))
+    return {"similar": _question_matches(
+                _published_questions(db), fields["question"], limit=5),
+            "situations": [(slug, sitmod.SITUATIONS[slug]["title"])
+                           for slug in matched["slugs"]],
+            "searches": searches[:6], "chips": matched["chips"]}
+
+
+@app.route("/questions")
+@approved_professional_required
+def questions_index():
+    db = get_db()
+    q = (request.args.get("q") or "").strip()[:100]
+    category = (request.args.get("category") or "").strip()
+    category = category if category in CATEGORIES else ""
+    rows = _published_questions(db)
+    if category:
+        rows = [r for r in rows if r["category"] == category]
+    if q:
+        rows = _question_matches(rows, q)
+    state = (request.args.get("state") or "").strip().upper()
+    return render_template(
+        "questions.html", rows=rows, q=q, category=category,
+        prefill_county=(request.args.get("county") or "").strip()[:60],
+        prefill_state=state if state in STATES else "")
+
+
+@app.route("/questions/ask", methods=["POST"])
+@approved_professional_required
+def questions_ask():
+    """Check what already answers it first; store only on the
+    explicit second Send, and store no identity with it."""
+    db = get_db()
+    fields, problem = _question_fields(request.form)
+    if problem:
+        flash(problem)
+        return redirect(url_for("questions_index"))
+    help_now = _question_help_now(db, fields)
+    if not fields["situation"] and help_now["situations"]:
+        # A starting guess from the fixed word rules only; the
+        # asker can change it below and Melanie has the final say.
+        fields["situation"] = help_now["situations"][0][0]
+    sent = request.form.get("step") == "send"
+    if sent:
+        db.execute(
+            "INSERT INTO community_questions"
+            " (question, answer, category, situation, county, state,"
+            "  status, created_at, published_at)"
+            " VALUES (?, '', ?, ?, ?, ?, 'pending', datetime('now'), NULL)",
+            (fields["question"], fields["category"], fields["situation"],
+             fields["county"], fields["state"]))
+        db.commit()
+    return render_template("question_check.html", fields=fields,
+                           sent=sent, help_now=help_now,
+                           situation_options=sitmod.SITUATIONS)
+
+
 @app.route("/situations")
 @approved_professional_required
 def situations_index():
+    # The visible situation dropdown: picking one opens it, with
+    # the place already chosen carried along.
+    go = (request.args.get("go") or "").strip()
+    if go in sitmod.SITUATIONS:
+        loc = _location_args()
+        return redirect(url_for("situation_detail", slug=go,
+                                zip=loc["zip_code"], county=loc["county"],
+                                state=loc["state"]))
     return render_template(
         "situations.html", situations=sitmod.SITUATIONS,
         groups=sitmod.grouped_situations(),
         county_options=_county_options(get_db()),
+        questions_by_situation=_questions_by_situation(get_db()),
         disclaimer=sitmod.DISCLAIMER, **_location_args())
 
 
@@ -2356,6 +2598,7 @@ def situation_detail(slug):
             db, found["first"] + found["backups"], places) if found else []),
         script=situation_call_script(
             situation, found["first"][0] if found and found["first"] else None),
+        situation_questions=_questions_by_situation(db).get(slug, []),
         county_options=_county_options(db), **loc)
 
 
@@ -2601,6 +2844,17 @@ def border():
                            + " AND " + clause, params).fetchall()
         found = [r for r in found if zip_tier(r, zip_code, places, nearby) is not None]
         rows = distance_sort_rows(filter_by_help_type(found, help_type), zip_code)[:50]
+    elif (request.args.get("location_choice") or "").strip():
+        # Or a county picked from the dropdown: that county and the
+        # counties linked to it, across the state line, no distance
+        # claimed without a ZIP.
+        places, _label, _problem = resolve_location(
+            db, "", "", (request.args.get("location_choice") or "").strip())
+        if places:
+            found, scope, _nearby = listings_for_places(db, places)
+            rows = sorted(filter_by_help_type(found, help_type),
+                          key=lambda r: (scope.get(r["id"], 2),
+                                         (r["name"] or "").lower()))[:50]
     return render_template("border.html", zip_code=zip_code, origin_zip=zip_code,
                            rows=rows, help_type=help_type, when=when, places=places)
 
@@ -2950,7 +3204,8 @@ def pro_signup():
         name = (request.form.get("name") or "").strip()
         organization = (request.form.get("organization") or "").strip()
         work_email = (request.form.get("work_email") or "").strip().lower()
-        role = (request.form.get("role") or "").strip()
+        role = ((request.form.get("role") or "").strip()
+                or (request.form.get("role_choice") or "").strip())
         password = request.form.get("password") or ""
         if not name or not organization or not work_email or not role \
                 or not password:
@@ -3090,12 +3345,16 @@ def admin():
     candidates = db.execute(
         "SELECT * FROM new_candidates ORDER BY reviewed, created_at DESC"
         ).fetchall()
+    questions_waiting = db.execute(
+        "SELECT COUNT(*) FROM community_questions"
+        " WHERE status = 'pending'").fetchone()[0]
     return render_template(
         "admin.html", resources=resources, reports=reports,
         checks=checks, counts={row["status"]: row["n"] for row in counts},
         pending=pending, approved_pros=approved_pros,
         removed=removed, removed_log=removed_log,
         candidates=candidates, check_state=check_state,
+        questions_waiting=questions_waiting,
         using_turso=dbmod.using_turso())
 
 
@@ -3235,6 +3494,86 @@ def admin_report_handled(report_id):
     db.commit()
     return redirect(url_for("admin"))
 
+
+
+@app.route("/admin/questions")
+@admin_required
+def admin_questions():
+    """Melanie's question queue: clean each one up in her own
+    words, write what to do, then publish -- or delete it."""
+    db = get_db()
+    pending = db.execute(
+        "SELECT * FROM community_questions WHERE status = 'pending'"
+        " ORDER BY created_at, id").fetchall()
+    return render_template("questions_admin.html", pending=pending,
+                           published=_published_questions(db),
+                           situation_options=sitmod.SITUATIONS)
+
+
+@app.route("/admin/questions/add", methods=["POST"])
+@admin_required
+def admin_question_add():
+    """A question and answer Melanie adds herself, published."""
+    fields, problem = _question_fields(request.form, require_answer=True)
+    if problem:
+        flash(problem)
+        return redirect(url_for("admin_questions"))
+    db = get_db()
+    cur = db.execute(
+        "INSERT INTO community_questions"
+        " (question, answer, category, situation, county, state,"
+        "  status, created_at, published_at) VALUES (?, ?, ?, ?, ?, ?,"
+        "  'published', datetime('now'), datetime('now'))",
+        (fields["question"], fields["answer"], fields["category"],
+         fields["situation"], fields["county"], fields["state"]))
+    audit(db, "question_added", cur.lastrowid)
+    db.commit()
+    flash("Question and answer published.")
+    return redirect(url_for("admin_questions"))
+
+
+@app.route("/admin/questions/<int:question_id>/publish", methods=["POST"])
+@admin_required
+def admin_question_publish(question_id):
+    """Publish the cleaned-up question with Melanie's answer.
+    The edited words replace what was sent in, so client details
+    someone typed by mistake do not stay in the record."""
+    fields, problem = _question_fields(request.form, require_answer=True)
+    if problem:
+        flash(problem)
+        return redirect(url_for("admin_questions"))
+    db = get_db()
+    row = db.execute("SELECT * FROM community_questions WHERE id = ?",
+                     (question_id,)).fetchone()
+    if row is None:
+        flash("That question is no longer there.")
+        return redirect(url_for("admin_questions"))
+    db.execute(
+        "UPDATE community_questions SET question = ?, answer = ?,"
+        " category = ?, situation = ?, county = ?, state = ?,"
+        " status = 'published',"
+        " published_at = COALESCE(published_at, datetime('now'))"
+        " WHERE id = ?",
+        (fields["question"], fields["answer"], fields["category"],
+         fields["situation"], fields["county"], fields["state"],
+         question_id))
+    audit(db, "question_published", question_id)
+    db.commit()
+    flash("Published. Professionals can see it now.")
+    return redirect(url_for("admin_questions"))
+
+
+@app.route("/admin/questions/<int:question_id>/reject", methods=["POST"])
+@admin_required
+def admin_question_reject(question_id):
+    """Reject means delete: the words do not stay in the database."""
+    db = get_db()
+    db.execute("DELETE FROM community_questions WHERE id = ?",
+               (question_id,))
+    audit(db, "question_deleted", question_id)
+    db.commit()
+    flash("Question deleted.")
+    return redirect(url_for("admin_questions"))
 
 
 @app.route("/admin/data-quality")

@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block title %}Questions — Admin — Verified Aid{% endblock %}
+{% block content %}
+{% macro question_fields(row, prefix) %}
+  <label class="form-label" for="{{ prefix }}-question"><strong>Question, cleaned up in your own words</strong></label>
+  <textarea class="form-control mb-2" id="{{ prefix }}-question" name="question" rows="2" maxlength="500" required>{{ row.question if row else '' }}</textarea>
+  <label class="form-label" for="{{ prefix }}-answer"><strong>Answer &mdash; what to do</strong></label>
+  <textarea class="form-control mb-2" id="{{ prefix }}-answer" name="answer" rows="4" maxlength="2000" required placeholder="Plain steps. Where a place does not publish its rule, say call to confirm &mdash; never guess a policy.">{{ row.answer if row else '' }}</textarea>
+  <div class="row g-2 mb-2">
+    <div class="col-md-5"><label class="form-label" for="{{ prefix }}-situation">Situation it belongs under</label>
+      <select class="form-select" id="{{ prefix }}-situation" name="situation"><option value="">Choose a situation&hellip;</option>
+      {% for slug, sit in situation_options.items() %}<option value="{{ slug }}"{% if row and row.situation == slug %} selected{% endif %}>{{ sit.title }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label" for="{{ prefix }}-category">Kind of help</label>
+      <select class="form-select" id="{{ prefix }}-category" name="category"><option value="">Choose&hellip;</option>
+      {% for code, label in categories.items() %}<option value="{{ code }}"{% if row and row.category == code %} selected{% endif %}>{{ label }}</option>{% endfor %}</select></div>
+    <div class="col-md-3"><label class="form-label" for="{{ prefix }}-county">General county (your note only)</label>
+      <input class="form-control" id="{{ prefix }}-county" name="county" list="county-list" autocomplete="off" maxlength="60" value="{{ row.county if row else '' }}"></div>
+    <div class="col-md-1"><label class="form-label" for="{{ prefix }}-state">State</label>
+      <select class="form-select" id="{{ prefix }}-state" name="state"><option value="">Choose…</option>{% for code, name in states.items() %}<option value="{{ code }}"{% if row and row.state == code %} selected{% endif %}>{{ code }}</option>{% endfor %}</select></div>
+  </div>
+{% endmacro %}
+{% include "_place_datalist.html" %}
+<h1>Questions others asked</h1>
+<p><a href="{{ url_for('admin') }}">&larr; Back to Admin</a></p>
+<p class="alert alert-warning">No asker name or account is stored with any question. Before publishing, take out any name, client detail, or address someone typed by mistake &mdash; <strong>never a domestic violence shelter address</strong>. Where a place does not publish its rule (pets, couples, ID), the answer says <strong>call to confirm</strong>; we never guess a policy.</p>
+
+<h2>Waiting for you ({{ pending|length }})</h2>
+{% for row in pending %}
+<div class="card p-3 mb-3 border-primary">
+  <p class="text-muted mb-2">Sent {{ (row.created_at or '')[:10] }}{% if row.county or row.state %} · general place given: {{ row.county }} {{ row.state }}{% endif %} · no name stored</p>
+  <form method="post" action="{{ url_for('admin_question_publish', question_id=row.id) }}">
+    {{ question_fields(row, 'pending-' ~ row.id) }}
+    <button class="btn btn-primary" type="submit">Publish cleaned-up question and answer</button>
+  </form>
+  <form method="post" action="{{ url_for('admin_question_reject', question_id=row.id) }}" class="mt-2">
+    <button class="btn btn-outline-danger" type="submit">Reject and delete</button>
+  </form>
+</div>
+{% else %}<p>No questions waiting.</p>{% endfor %}
+
+<h2 class="mt-4">Add one yourself</h2>
+<div class="card p-3 mb-4">
+  <form method="post" action="{{ url_for('admin_question_add') }}">
+    {{ question_fields(none, 'add') }}
+    <button class="btn btn-primary" type="submit">Publish this question and answer</button>
+  </form>
+</div>
+
+<h2 class="mt-4">Published ({{ published|length }})</h2>
+{% for row in published %}
+<details class="card p-3 mb-3"><summary><strong>{{ row.question }}</strong> <span class="text-muted">· {{ (row.published_at or '')[:10] }}{% if row.situation and situation_options.get(row.situation) %} · {{ situation_options[row.situation].title }}{% endif %}</span></summary>
+  <form method="post" action="{{ url_for('admin_question_publish', question_id=row.id) }}" class="mt-3">
+    {{ question_fields(row, 'published-' ~ row.id) }}
+    <button class="btn btn-primary" type="submit">Save changes</button>
+  </form>
+  <form method="post" action="{{ url_for('admin_question_reject', question_id=row.id) }}" class="mt-2">
+    <button class="btn btn-outline-danger" type="submit">Delete</button>
+  </form>
+</details>
+{% else %}<p>Nothing published yet.</p>{% endfor %}
+{% endblock %}

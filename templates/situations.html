@@ -6,12 +6,23 @@
 <p class="card p-3 border-primary"><strong>More than one thing going on?</strong>
 <a href="{{ url_for('tonight', zip=zip_code, state=state, county=county) }}#describe"><strong>Describe the situation in plain words</strong></a>
 — like "mom with two kids and a dog, evicted today, no car" — and tonight's plan will add each need. Simple keyword matching, not AI. Nothing you type is stored.</p>
+<form method="get" class="card p-3 mb-3 border-primary">{% set location_button = "Use this place" %}{% include "_location_fields.html" %}</form>
 <p class="alert alert-warning">{{ disclaimer }}</p>
+<p class="card p-3"><strong>Question not answered here?</strong> Answered questions live under the situation they belong to, below.
+<a class="btn btn-outline-primary" href="{{ url_for('questions_index', county=county, state=state) }}">Questions others asked</a>
+<a class="btn btn-primary" href="#ask-question">Ask a question</a></p>
 <nav aria-label="Situation groups" class="mb-3 no-print">
 {% for group, items in groups %}<a class="btn btn-outline-primary mb-1" href="#situation-group-{{ loop.index }}">{{ group }} ({{ items|length }})</a> {% endfor %}
 </nav>
 <div class="mb-4 no-print">
-  <label class="form-label" for="situation-filter"><strong>Filter these situations</strong> — try evicted, dog, insulin, veteran</label>
+  <form method="get" class="row g-2 align-items-end mb-2">
+    <input type="hidden" name="zip" value="{{ zip_code }}"><input type="hidden" name="county" value="{{ county }}"><input type="hidden" name="state" value="{{ state }}">
+    <div class="col-md-8"><label class="form-label" for="situation-go"><strong>Choose a situation from the list</strong></label>
+    <select class="form-select" id="situation-go" name="go"><option value="">Choose a situation…</option>
+    {% for group, items in groups %}<optgroup label="{{ group }}">{% for slug, sit in items %}<option value="{{ slug }}">{{ sit.title }}</option>{% endfor %}</optgroup>{% endfor %}</select></div>
+    <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">Open that situation</button></div>
+  </form>
+  <label class="form-label" for="situation-filter"><strong>Or filter these situations by typing</strong> — try evicted, dog, insulin, veteran</label>
   <input class="form-control" type="search" id="situation-filter" data-situation-filter autocomplete="off" placeholder="Type a word">
   <p class="text-muted mb-0" data-situation-filter-none hidden>No situation here matches that word. Clear the box, or <a href="{{ url_for('tonight', zip=zip_code, state=state, county=county) }}#describe">describe the situation</a> instead.</p>
 </div>
@@ -23,9 +34,19 @@
 <div class="col-md-6 mb-3" data-situation-card data-situation-search="{{ (sit.title ~ ' ' ~ sit.summary ~ ' ' ~ sit.who ~ ' ' ~ group)|lower }}"><div class="card h-100"><div class="card-body">
   <h3 class="h5"><a href="{{ url_for('situation_detail', slug=slug, zip=zip_code, state=state, county=county) }}">{{ sit.title }}</a></h3>
   <p class="mb-1">{{ sit.summary }}</p><p class="text-muted mb-0">For: {{ sit.who }}</p>
+  {% if questions_by_situation.get(slug) %}<details class="mt-2"><summary><strong>Questions others asked ({{ questions_by_situation[slug]|length }})</strong></summary>
+  <div class="mt-2">{% for qrow in questions_by_situation[slug] %}{% include "_question_card.html" %}{% endfor %}</div></details>{% endif %}
 </div></div></div>
 {% endfor %}
 </div>
 </section>
 {% endfor %}
+{% if questions_by_situation.get('') %}
+<h2 class="mt-4">More questions others asked</h2>
+{% for qrow in questions_by_situation[''] %}{% include "_question_card.html" %}{% endfor %}
+{% endif %}
+<div id="ask-question">
+{% set ask_situation = '' %}{% set ask_county = county %}{% set ask_state = state %}{% set ask_id = 'situations' %}
+{% include "_ask_question.html" %}
+</div>
 {% endblock %}

@@ -10,6 +10,7 @@
   <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="tonight-large" name="large" value="1"{% if large_print %} checked{% endif %}> <label class="form-check-label" for="tonight-large">Large print</label></div>
   <button class="btn btn-primary" type="submit">Make tonight's plan from these words</button>
   <a class="btn btn-outline-primary" href="{{ url_for('situations_index', zip=zip_code, state=state, county=county) }}">Or pick a situation</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('questions_index', county=county, state=state) }}">Questions others asked</a>
 </div>
 </form>
 {% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}

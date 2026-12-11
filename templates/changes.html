@@ -2,9 +2,9 @@
 <h1>{% if show_all %}What changed{% else %}What changed this week{% endif %}</h1>
 <p>Listing changes Verified Aid detected. No client information, no email alerts yet.</p>
 <form method="get" class="card p-3 mb-3"><div class="row g-2 align-items-end">
-<div class="col-md-3"><label class="form-label" for="c-state">State</label><input class="form-control" id="c-state" name="state" maxlength="2" value="{{ state }}" placeholder="NC"></div>
-<div class="col-md-4"><label class="form-label" for="c-county">County</label><input class="form-control" id="c-county" name="county" value="{{ county }}"></div>
-<div class="col-md-2"><label class="form-label" for="c-days">Days</label><input class="form-control" id="c-days" name="days" inputmode="numeric" value="{{ days }}"></div>
+<div class="col-md-3"><label class="form-label" for="c-state">State</label><select class="form-select" id="c-state" name="state"><option value="">Any state</option>{% for code, names in place_options().counties %}<option value="{{ code }}"{% if state == code %} selected{% endif %}>{{ states[code] }}</option>{% endfor %}</select></div>
+<div class="col-md-4">{% set picker_id = 'c-county' %}{% set picker_name = 'county' %}{% set picker_bare = true %}{% set picker_value = county %}{% set picker_states = none %}{% set picker_label = 'County' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = state %}{% include "_county_picker.html" %}</div>
+<div class="col-md-2"><label class="form-label" for="c-days">How far back</label><select class="form-select" id="c-days" name="days">{% for n in [7,14,30,90,365] %}<option value="{{ n }}"{% if days == n %} selected{% endif %}>{{ n }} days</option>{% endfor %}</select></div>
 <div class="col-md-3"><button class="btn btn-primary w-100">Show changes</button></div></div></form>
 {% for r in rows %}<div class="card mb-2"><div class="card-body py-2"><span class="badge bg-secondary">{{ r.kind }}</span> {{ r.summary }}<br><span class="text-muted">Detected {{ r.detected_at }}</span></div></div>
 {% else %}<p><strong>No changes recorded for this choice.</strong> A baseline may still need to be saved by the owner.</p>{% endfor %}

@@ -2,7 +2,7 @@
 <h1>Season calendar</h1><p>Published dates and temperature rules. Call before sending anyone.</p>
 <form method="get" class="card p-3 mb-3"><div class="row g-2 align-items-end">
 <div class="col-md-3"><label class="form-label" for="s-state">State</label><select class="form-select" id="s-state" name="state">{% for c in ['NC','VA','SC','TN','GA','WV'] %}<option value="{{ c }}" {% if state==c %}selected{% endif %}>{{ states[c] }}</option>{% endfor %}</select></div>
-<div class="col-md-6"><label class="form-label" for="s-county">County (optional)</label><input class="form-control" id="s-county" name="county" value="{{ county }}"></div>
+<div class="col-md-6">{% set picker_id = 's-county' %}{% set picker_name = 'county' %}{% set picker_bare = true %}{% set picker_value = county %}{% set picker_states = none %}{% set picker_label = 'County (optional)' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = state %}{% include "_county_picker.html" %}</div>
 <div class="col-md-3"><button class="btn btn-primary w-100">Show season</button></div></div></form>
 {% if calendar %}<p class="text-muted">As of {{ calendar.as_of }}. {{ calendar.note }}</p>
 {% for key,title in [('winter_confirmed','Winter — this season confirmed'),('winter_call_to_confirm','Winter — call to confirm'),('cooling','Cooling — call to confirm'),('summer_meals','Summer meals — call to confirm')] %}

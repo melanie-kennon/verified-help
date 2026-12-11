@@ -1,0 +1,12 @@
+{# Obvious visible dropdown of every covered county, with the
+   down arrow people can see. picker_bare sends the bare county
+   name for routes that read county and state separately; picking
+   one also sets the form's state box (static/app.js). #}
+<label class="form-label" for="{{ picker_id }}">{{ picker_label|default('Or choose a county') }}</label>
+<select class="form-select" id="{{ picker_id }}" name="{{ picker_name|default('location_choice') }}" data-sync-state>
+  <option value="">{{ picker_empty|default('Choose a county…') }}</option>
+  {% for code, names in place_options().counties %}{% if not picker_states|default(none) or code in picker_states %}
+  <optgroup label="{{ states[code] }}">{% for name in names %}{% set value = name if picker_bare|default(false) else name ~ ', ' ~ code %}
+    <option value="{{ value }}" data-state="{{ code }}"{% if picker_value|default('') == value and (not picker_bare|default(false) or not picker_state|default('') or picker_state == code) %} selected{% endif %}>{{ name }}{% if not picker_bare|default(false) %}, {{ code }}{% endif %}</option>{% endfor %}
+  </optgroup>{% endif %}{% endfor %}
+</select>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}Your question — Verified Aid{% endblock %}
+{% block content %}
+{% if sent %}
+<h1>Question sent</h1>
+<p class="alert alert-success"><strong>Sent for review &mdash; not posted yet.</strong> Your name was not stored with it. Melanie will clean it up in her own words and add what to do before anyone else sees it. What already helps right now is below.</p>
+{% else %}
+<h1>First, what already answers it</h1>
+<p>Simple keyword matching, not AI. If this covers it, you are done. If not, send the question at the bottom.</p>
+{% endif %}
+<p class="card p-3"><strong>Your question:</strong> {{ fields.question }}</p>
+
+<h2 class="h4 mt-4">Questions others asked</h2>
+{% for qrow in help_now.similar %}{% include "_question_card.html" %}
+{% else %}<p>No answered question here matches those words yet.</p>{% endfor %}
+
+{% if help_now.situations %}
+<h2 class="h4 mt-4">Situation plans</h2>
+<p>{% for slug, title in help_now.situations %}<a class="btn btn-outline-primary mb-1" href="{{ url_for('situation_detail', slug=slug, county=fields.county, state=fields.state) }}">{{ title }}</a> {% endfor %}</p>
+{% endif %}
+{% if help_now.searches %}
+<h2 class="h4 mt-4">Search the real listings</h2>
+<p>{% for code, label in help_now.searches %}<a class="btn btn-outline-primary mb-1" href="{{ url_for('search', help_type=code, county=fields.county, state=fields.state) }}">{{ label }}</a> {% endfor %}</p>
+<p class="text-muted">On every call, ask the place itself about any rule it does not publish &mdash; pets, couples, ID, medicine. We never guess a place&rsquo;s policy.</p>
+{% endif %}
+
+{% if not sent %}
+<form method="post" action="{{ url_for('questions_ask') }}" class="card p-3 mt-4 border-primary">
+  <h2 class="h5">Still not answered?</h2>
+  <p><strong>No names, no client details, no addresses.</strong> It goes to Melanie only, with no name stored. She cleans it up and adds what to do before it shows in Situations.</p>
+  <input type="hidden" name="step" value="send">
+  <input type="hidden" name="question" value="{{ fields.question }}">
+  <input type="hidden" name="category" value="{{ fields.category }}">
+  <input type="hidden" name="county" value="{{ fields.county }}">
+  <input type="hidden" name="state" value="{{ fields.state }}">
+  <label class="form-label" for="send-situation">Which situation does it belong under?</label>
+  <select class="form-select mb-3" id="send-situation" name="situation">
+    <option value="">Choose a situation&hellip;</option>
+    {% for slug, sit in situation_options.items() %}<option value="{{ slug }}"{% if fields.situation == slug %} selected{% endif %}>{{ sit.title }}</option>{% endfor %}
+  </select>
+  <p class="mb-0"><button class="btn btn-primary" type="submit">Send this question</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('situations_index') }}">Back to Situations</a></p>
+</form>
+{% else %}
+<p class="mt-4"><a class="btn btn-primary" href="{{ url_for('situations_index') }}">Back to Situations</a>
+<a class="btn btn-outline-primary" href="{{ url_for('questions_index') }}">Questions others asked</a></p>
+{% endif %}
+{% endblock %}

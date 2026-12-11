@@ -60,7 +60,7 @@ with appmod.app.app_context():
 client.post("/login",data={"work_email":"pro@test.gov","password":"pro-test-password"})
 r=client.get("/");b=r.get_data(as_text=True)
 check("calm four choice nav",all(x in b for x in ("Tonight","Search","Situations","More")) and "On scene" not in b.split("</nav>")[0])
-check("big targets mobile","min-height: 44px" in b and "big-choice" in b)
+check("big targets mobile","min-height: 48px" in b and "big-choice" in b)
 check("authenticated no-store",r.headers.get("Cache-Control")=="private, no-store")
 # distance / border / DV
 r=client.get("/search?zip=27288&sort=distance");b=r.get_data(as_text=True)

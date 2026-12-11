@@ -3,7 +3,7 @@
 <form method="get" class="card p-3 mb-3"><div class="row g-2 align-items-end">
 <div class="col-md-3"><label class="form-label" for="be-state">State</label><select class="form-select" id="be-state" name="state"><option value="NC" {% if state=='NC' %}selected{% endif %}>North Carolina</option><option value="VA" {% if state=='VA' %}selected{% endif %}>Virginia</option></select></div>
 <div class="col-md-3"><label class="form-label" for="be-topic">Need</label><select class="form-select" id="be-topic" name="topic"><option value="">Everything</option>{% for v,n in [('snap','Food / SNAP'),('medicaid','Medicaid'),('energy','Power and heat'),('cash','Cash help'),('childcare','Child care')] %}<option value="{{ v }}" {% if topic==v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
-<div class="col-md-3"><label class="form-label" for="be-county">County (optional)</label><input class="form-control" id="be-county" name="county" value="{{ county }}"></div>
+<div class="col-md-3">{% set picker_id = 'be-county' %}{% set picker_name = 'county' %}{% set picker_bare = true %}{% set picker_value = county %}{% set picker_states = ['NC','VA'] %}{% set picker_label = 'County (optional)' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = state %}{% include "_county_picker.html" %}</div>
 <div class="col-md-3"><button class="btn btn-primary w-100">Show the door</button></div></div></form>
 {% for d in doors %}<div class="card mb-2"><div class="card-body">
 <h2 class="h5"><a href="{{ d.url }}" target="_blank" rel="noopener">{{ d.name }}</a></h2><p>{{ d.routing }}</p>

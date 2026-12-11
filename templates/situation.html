@@ -41,4 +41,9 @@
 {% endif %}
 <details class="no-print"><summary><strong>What to say when you call</strong></summary><ol>{% for line in script %}<li>{{ line }}</li>{% endfor %}</ol><p>No client information is stored.</p></details>
 <p class="text-muted">{{ situation.notes }}</p>
+<h2 class="mt-4">Questions others asked</h2>
+{% for qrow in situation_questions %}{% include "_question_card.html" %}
+{% else %}<p>No answered question under this situation yet. If yours is not covered above, ask it below &mdash; the cleaned-up question and what to do will show here for the next person.</p>{% endfor %}
+{% set ask_situation = slug %}{% set ask_county = county %}{% set ask_state = state %}{% set ask_id = 'situation' %}
+{% include "_ask_question.html" %}
 {% endblock %}

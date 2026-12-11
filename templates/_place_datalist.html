@@ -1,0 +1,8 @@
+{# The full covered place lists, printed once a page. Typing boxes
+   point at these; the visible county dropdown beside each box is
+   what people who do not know to click inside will see. #}
+{% if place_datalist_once() %}{% set places_all = place_options() %}
+<datalist id="place-list">{% for code, names in places_all.counties %}{% for name in names %}<option value="{{ name }}, {{ code }}"></option>{% endfor %}{% endfor %}{% for code, names in places_all.cities %}{% for name in names %}<option value="{{ name }}, {{ code }}"></option>{% endfor %}{% endfor %}</datalist>
+<datalist id="county-list">{% for code, names in places_all.counties %}{% for name in names %}<option value="{{ name }}"></option>{% endfor %}{% endfor %}</datalist>
+<datalist id="city-list">{% for code, names in places_all.cities %}{% for name in names %}<option value="{{ name }}"></option>{% endfor %}{% endfor %}</datalist>
+{% endif %}

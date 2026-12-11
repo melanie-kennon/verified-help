@@ -8,7 +8,7 @@
   <div class="mb-3"><label class="form-label" for="organization">Organization</label><input class="form-control" id="organization" name="organization" required maxlength="200"></div>
   <div class="row">
     <div class="col-md-6 mb-3"><label class="form-label" for="county">County</label><input class="form-control" id="county" name="county" maxlength="80"></div>
-    <div class="col-md-3 mb-3"><label class="form-label" for="state">State</label><input class="form-control" id="state" name="state" maxlength="2" placeholder="NC"></div>
+    <div class="col-md-3 mb-3"><label class="form-label" for="state">State</label><select class="form-select" id="state" name="state"><option value="">Choose a state…</option>{% for code, name in states.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
   </div>
   <div class="mb-3"><label class="form-label" for="contact_email">Your work email</label><input class="form-control" type="email" id="contact_email" name="contact_email" maxlength="200"></div>
   <div class="mb-3"><label class="form-label" for="correction">What should change?</label><textarea class="form-control" id="correction" name="correction" rows="5" required maxlength="3000"></textarea></div>

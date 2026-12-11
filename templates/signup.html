@@ -17,8 +17,10 @@
     <input class="form-control" type="email" id="work_email" name="work_email" required>
   </div>
   <div class="mb-3">
-    <label class="form-label" for="role">Your role</label>
-    <input class="form-control" type="text" id="role" name="role" placeholder="Social worker, deputy, dispatcher, EMT, discharge planner, school counselor, pastor..." required>
+    <label class="form-label" for="role-choice">Your role — choose from the list</label>
+    <select class="form-select mb-2" id="role-choice" name="role_choice" data-sync-state data-fills="role"><option value="">Choose your role…</option><option value="Social worker / case manager">Social worker / case manager</option><option value="Law enforcement / deputy">Law enforcement / deputy</option><option value="Dispatcher">Dispatcher</option><option value="EMS / fire">EMS / fire</option><option value="Hospital discharge / ER staff">Hospital discharge / ER staff</option><option value="School counselor / school staff">School counselor / school staff</option><option value="Clergy / church office">Clergy / church office</option><option value="Victim advocate">Victim advocate</option><option value="Addiction / mental health counselor">Addiction / mental health counselor</option><option value="Peer support / recovery">Peer support / recovery</option><option value="Probation / jail / reentry">Probation / jail / reentry</option><option value="Veterans services">Veterans services</option><option value="Aging / disability staff">Aging / disability staff</option><option value="Child / adult protective services">Child / adult protective services</option><option value="Public defender / court staff">Public defender / court staff</option><option value="Librarian / front desk">Librarian / front desk</option><option value="Shelter / outreach staff">Shelter / outreach staff</option><option value="">Something else — type it below</option></select>
+    <label class="form-label" for="role">Or type your exact role</label>
+    <input class="form-control" type="text" id="role" name="role" placeholder="Social worker, deputy, dispatcher, EMT, discharge planner, school counselor, pastor...">
   </div>
   <div class="mb-3">
     <label class="form-label" for="password">Choose a password</label>

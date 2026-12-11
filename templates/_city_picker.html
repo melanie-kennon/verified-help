@@ -1,0 +1,8 @@
+<label class="form-label" for="{{ picker_id }}">{{ picker_label|default('City') }}</label>
+<select class="form-select" id="{{ picker_id }}" name="{{ picker_name|default('city') }}" data-sync-state>
+  <option value="">Choose a city…</option>
+  {% for code, names in place_options().cities %}
+  <optgroup label="{{ states[code] }}">{% for name in names %}
+    <option value="{{ name }}" data-state="{{ code }}">{{ name }}</option>{% endfor %}
+  </optgroup>{% endfor %}
+</select>
