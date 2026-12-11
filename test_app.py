@@ -531,6 +531,48 @@ check("demo login works with ALLOW_DEMO_LOGINS=1", b"Admin" in r.data)
 client.get("/admin/logout")
 os.environ.pop("ALLOW_DEMO_LOGINS", None)
 
+# Built-in local test client: absent without the flag, seeded
+# approved + paid (idempotently) with it, never on Turso.
+with appmod.app.app_context():
+    db = appmod.get_db()
+    check("demo client seeding does nothing without the flag",
+          appmod.ensure_demo_client(db) is False
+          and db.execute("SELECT id FROM professionals"
+                         " WHERE work_email = 'test@test.com'"
+                         ).fetchone() is None)
+r = client.post("/login", data={"work_email": "test@test.com",
+                                "password": "test123"},
+                follow_redirects=True)
+check("demo client cannot log in without the flag",
+      b"Wrong email or password." in r.data)
+os.environ["ALLOW_DEMO_LOGINS"] = "1"
+with appmod.app.app_context():
+    db = appmod.get_db()
+    appmod.ensure_demo_client(db)
+    appmod.ensure_demo_client(db)
+    rows = db.execute("SELECT * FROM professionals"
+                      " WHERE work_email = 'test@test.com'").fetchall()
+    check("demo client seeded exactly once, approved and paid",
+          len(rows) == 1 and rows[0]["approved"] == 1
+          and rows[0]["paid"] == 1)
+    # Even with the flag, Turso (live) refuses demo logins.
+    os.environ["TURSO_DATABASE_URL"] = "libsql://example.invalid"
+    os.environ["TURSO_AUTH_TOKEN"] = "not-a-real-token"
+    try:
+        check("demo logins are refused on Turso even with the flag",
+              appmod.demo_logins_enabled() is False
+              and appmod.ensure_demo_client(db) is False)
+    finally:
+        os.environ.pop("TURSO_DATABASE_URL", None)
+        os.environ.pop("TURSO_AUTH_TOKEN", None)
+r = client.post("/login", data={"work_email": "test@test.com",
+                                "password": "test123"},
+                follow_redirects=True)
+check("demo client logs in and sees the directory",
+      b"Find help near you" in r.data)
+client.get("/logout")
+os.environ.pop("ALLOW_DEMO_LOGINS", None)
+
 # Run the daily check from the admin page (website check stubbed).
 # The fake websites stay blocked until released below, proving the
 # button returns and Admin renders without waiting for the check.

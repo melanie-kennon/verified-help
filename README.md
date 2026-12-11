@@ -100,7 +100,7 @@ python3 check_resources.py
 
 ## Admin login
 
-The owner password comes from the `ADMIN_PASSWORD` environment variable, set on the host. There is no password in this repo and no demo admin login on a live site. For local testing only, set `ALLOW_DEMO_LOGINS=1` and the demo password `admin123` works. The session key comes from `SECRET_KEY`.
+The owner password comes from the `ADMIN_PASSWORD` environment variable, set on the host. There is no password in this repo and no demo admin login on a live site. For local testing only, set `ALLOW_DEMO_LOGINS=1` and the demo password `admin123` works. That same local-only flag also seeds a built-in test client -- `test@test.com` / `test123`, already approved and paid -- so a fresh local copy can be viewed as a client right away without making an account. Demo logins require the local SQLite file and are refused against Turso, so they can never exist on the live site. The session key comes from `SECRET_KEY`.
 
 ## Deploying (not done yet)
 

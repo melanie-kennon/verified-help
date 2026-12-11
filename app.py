@@ -99,8 +99,9 @@ app.config.update(
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 DB_PATH = os.path.join(BASE_DIR, "verifiedhelp.db")
 
-# Demo admin login, local testing only. It is never used on a live
-# site unless ALLOW_DEMO_LOGINS=1 is set on the host.
+# Demo logins, local testing only: ALLOW_DEMO_LOGINS=1 AND the
+# local SQLite file. They can never exist against Turso (the live
+# database), even if the flag were set on the host by mistake.
 DEMO_ADMIN_PASSWORD = "admin123"
 
 CATEGORIES = config.CATEGORIES
@@ -109,9 +110,50 @@ AUDIENCES = config.AUDIENCES
 HELP_TYPES = config.HELP_TYPES
 
 
+DEMO_CLIENT_EMAIL = "test@test.com"
+DEMO_CLIENT_PASSWORD = "test123"
+
+
 def demo_logins_enabled():
-    """True only when demo logins are turned on for local testing."""
-    return os.environ.get("ALLOW_DEMO_LOGINS") == "1"
+    """True only for local testing: the explicit flag is set and
+    the app is on the local SQLite file, never Turso/live."""
+    return (os.environ.get("ALLOW_DEMO_LOGINS") == "1"
+            and not dbmod.using_turso())
+
+
+def ensure_demo_client(db):
+    """Seed Melanie's built-in local test client, idempotently.
+
+    Fresh local zips build a fresh database, so her hand-made test
+    account kept vanishing. With ALLOW_DEMO_LOGINS=1 (local SQLite
+    only) this creates -- or repairs -- one approved + paid test
+    professional so she can log in as a client right away. Without
+    the flag, or on Turso, it does nothing at all. Returns True
+    when the account is in place.
+    """
+    if not demo_logins_enabled():
+        return False
+    fields = ("Test Client", "Test", DEMO_CLIENT_EMAIL,
+              "Social worker", generate_password_hash(
+                  DEMO_CLIENT_PASSWORD))
+    row = db.execute(
+        "SELECT id FROM professionals WHERE work_email = ?",
+        (DEMO_CLIENT_EMAIL,)).fetchone()
+    if row is None:
+        db.execute(
+            "INSERT INTO professionals (name, organization,"
+            " work_email, role, password_hash, approved, paid,"
+            " created_at) VALUES (?, ?, ?, ?, ?, 1, 1,"
+            " datetime('now'))", fields)
+    else:
+        db.execute(
+            "UPDATE professionals SET name = ?, organization = ?,"
+            " role = ?, password_hash = ?, approved = 1, paid = 1"
+            " WHERE work_email = ?",
+            (fields[0], fields[1], fields[3], fields[4],
+             DEMO_CLIENT_EMAIL))
+    db.commit()
+    return True
 
 
 # ---------------------------------------------------------------------------
@@ -437,6 +479,7 @@ def init_db():
     # Turso is over the network, so its backfill runs in a
     # background thread in committed batches — a web request
     # never waits on it, and re-running it changes nothing.
+    ensure_demo_client(db)
     if dbmod.using_turso():
         _start_help_type_backfill()
     else:
