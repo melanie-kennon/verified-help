@@ -2680,6 +2680,63 @@ def county_cheat_sheet(state, county):
         large_print=request.args.get("large") == "1")
 
 
+def _statewide_rows(db, states):
+    """Blank-county statewide rows listings_for_places() misses."""
+    states = sorted(states)
+    if not states:
+        return []
+    return db.execute(
+        "SELECT * FROM resources WHERE " + public_where()
+        + " AND is_national = 0 AND COALESCE(county,'') = ''"
+        + " AND state IN (%s) ORDER BY state, name"
+        % ",".join("?" * len(states)), states).fetchall()
+
+
+@app.route("/meetings/handout")
+@approved_professional_required
+def meetings_handout():
+    """Printable official meeting finders for one county/ZIP.
+    Finders only -- no copied schedule, no open-now claim, no DV
+    listing or address ever, dated with a 30-day expiry."""
+    db = get_db()
+    loc = _location_args()
+    places, label, problem = resolve_location(
+        db, loc["zip_code"], loc["state"], loc["county"])
+    if places:
+        rows, scope, _nearby = listings_for_places(
+            db, places, origin_zip=loc["zip_code"])
+        statewide = _statewide_rows(db, {s for _c, s in places})
+    else:  # honest problem + national finders still help
+        rows = db.execute("SELECT * FROM resources WHERE "
+            + public_where() + " AND is_national = 1").fetchall()
+        scope, statewide = {r["id"]: 2 for r in rows}, []
+    seen, sections = set(), []
+
+    def take(candidates):
+        out = []
+        for r in filter_by_help_type(candidates, "support_groups"):
+            if r["id"] in seen or r["category"] == "domestic_violence":
+                continue
+            seen.add(r["id"])
+            out.append(r)
+        return sorted(out, key=lambda r: r["name"].lower())
+
+    for title, cand in (
+        ("Start here today — your state", statewide),
+        ("Local support groups in Verified Aid",
+         [r for r in rows if scope.get(r["id"]) == 0]),
+        ("Nearby counties", [r for r in rows if scope.get(r["id"]) == 1]),
+        ("National official finders",
+         [r for r in rows if scope.get(r["id"]) == 2])):
+        sections.append((title, take(cand)))
+    printed = idmod.now_eastern()
+    return render_template(
+        "handout_meetings.html", label=label, problem=problem,
+        sections=sections, disclaimer=sitmod.DISCLAIMER,
+        printed=printed, expires=print_expiry(printed),
+        large_print=request.args.get("large") == "1", **loc)
+
+
 
 # ---------------------------------------------------------------------------
 # Calm P0/P1: Tonight first, everything else one tap behind More
@@ -3795,7 +3852,7 @@ def robots_txt():
     # Public pages only. The directory, situations, handouts,
     # saved lists, and admin are never for search engines.
     private = ("search", "browse", "zip", "resource", "right-now",
-               "situations", "cheat-sheet", "saved", "saved-searches",
+               "situations", "cheat-sheet", "meetings", "saved", "saved-searches",
                "admin", "subscription", "tonight", "more", "border",
                "modes", "patrol-sheet", "season-calendar", "benefits",
                "changes", "on-scene", "wellness")

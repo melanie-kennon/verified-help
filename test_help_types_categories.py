@@ -138,6 +138,39 @@ class WifiComputersCharging(unittest.TestCase):
 
 
 class SearchWords(unittest.TestCase):
+    def test_meeting_fellowships_classify_as_support_groups(self):
+        # Dec 11, 2026: fellowship names with meeting/group
+        # context tag the listing a support group.
+        for text in (
+                "Alcoholics Anonymous Area 51 meeting list.",
+                "Narcotics Anonymous meeting search.",
+                "Al-Anon meeting locator for families.",
+                "SMART Recovery meeting finder.",
+                "Celebrate Recovery locator.",
+                "GriefShare group finder.",
+                "NAMI Connection support group.",
+                "DBSA peer-run support groups.",
+                "12-step meeting every Tuesday."):
+            with self.subTest(text=text):
+                self.assertIn("support_groups", derive(text))
+
+    def test_treatment_center_referring_to_aa_is_not_a_group(self):
+        # A treatment center that merely refers clients to AA
+        # does not run a support group itself.
+        self.assertNotIn("support_groups", derive(
+            "Inpatient rehab. We refer clients to AA meetings "
+            "after discharge.", category="addiction"))
+
+    def test_meeting_synonyms_in_search_fallback(self):
+        for query in ("Alcoholics Anonymous", "GriefShare",
+                      "twelve step", "alateen", "NAMI Connection",
+                      "GA meeting"):
+            with self.subTest(query=query):
+                self.assertIn("support_groups",
+                              ht.search_help_types(query))
+        self.assertNotIn("support_groups",
+                         ht.search_help_types("GA"))
+
     def test_precise_search(self):
         cases = {
             "shower": ["hygiene_showers_laundry"],

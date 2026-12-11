@@ -1514,6 +1514,123 @@ for _suffix in ("", "-wal", "-shm"):
     if os.path.exists(_daily_db + _suffix):
         os.remove(_daily_db + _suffix)
 
+# --- printable meetings handout -------------------------------------------
+# Dec 11, 2026: official finders only, no copied schedule, no
+# open-now claim, no DV listing or address ever, 30-day expiry.
+
+local_group_id = add_resource(
+    name="Eden AA Support Group", category="addiction",
+    description="Weekly peer support group.",
+    phone="336-555-0142", website="https://example.org/aa-eden",
+    address="10 Group Ln", city="Eden", county="Rockingham",
+    state="NC", zip="27288")
+statewide_group_id = add_resource(
+    name="North Carolina AA Support Group Finder", category="addiction",
+    description="Statewide official AA meeting finder.",
+    website="https://example.org/aa-nc",
+    city="", county="", state="NC", zip="")
+flagged_group_id = add_resource(
+    name="Flagged AA Support Group", category="addiction",
+    description="Weekly peer support group.",
+    phone="336-555-0143", website="https://example.org/aa-flagged",
+    city="Eden", county="Rockingham", state="NC", zip="27288",
+    status="flagged")
+removed_group_id = add_resource(
+    name="Closed AA Support Group", category="addiction",
+    description="Weekly peer support group.",
+    city="Eden", county="Rockingham", state="NC", zip="27288",
+    status="removed")
+dv_group_id = add_resource(
+    name="Safe Haven Support Group", category="domestic_violence",
+    description="Support group for survivors.",
+    phone="336-555-0199", address="123 Secret St", city="Eden",
+    county="Rockingham", state="NC", zip="27288")
+# A VA listing sharing Eden's ZIP makes 27288 a border ZIP.
+va_group_id = add_resource(
+    name="Martinsville AA Support Group", category="addiction",
+    description="Weekly peer support group.",
+    city="Martinsville", county="Henry", state="VA", zip="27288")
+
+anon = appmod.app.test_client()
+r = anon.get("/meetings/handout?zip=27288")
+check("meetings handout requires login",
+      r.status_code in (301, 302, 303, 308))
+
+r = client.get("/meetings/handout?state=NC&county=Rockingham")
+check("meetings handout loads for a county", r.status_code == 200)
+check("meetings handout shows the local group",
+      b"Eden AA Support Group" in r.data)
+check("meetings handout shows the NC statewide finder",
+      b"North Carolina AA Support Group Finder" in r.data)
+check("meetings handout shows the national AA finder",
+      b"Alcoholics Anonymous (AA) - Find A.A. Near You" in r.data)
+check("meetings handout hides the VA statewide finder for NC",
+      b"Virginia Alcoholics Anonymous - Area 71" not in r.data)
+check("meetings handout shows the full finder URL as text",
+      b"https://example.org/aa-eden" in r.data)
+check("meetings handout shows the phone in bold",
+      b"336-555-0142" in r.data)
+check("meetings handout flags a flagged listing",
+      b"Re-check pending" in r.data)
+check("meetings handout excludes a removed listing",
+      b"Closed AA Support Group" not in r.data)
+check("meetings handout never shows a DV group",
+      b"Safe Haven Support Group" not in r.data)
+check("meetings handout never shows a DV address",
+      b"123 Secret St" not in r.data)
+check("meetings handout never claims a meeting is open now",
+      b"open now" not in
+      r.data.split(b"<body", 1)[1].lower())
+# (The site-wide meta description in <head> says "open now" about
+# the directory as a whole; the sheet itself must never say it.)
+check("meetings handout says check today, finders not a schedule",
+      b"not a schedule" in r.data)
+check("meetings handout shows the DV hotline, not an address",
+      b"1-800-799-7233" in r.data)
+check("meetings handout shows 988 and 911",
+      b"988" in r.data and b"911" in r.data)
+check("meetings handout lists each group once",
+      r.data.count(b"Eden AA Support Group") == 1)
+
+import datetime as _dt
+_expected_expiry = (_dt.date.today()
+                    + _dt.timedelta(days=30)).strftime("%Y-%m-%d")
+check("meetings handout expires 30 days after printing",
+      ("Do not use after %s." % _expected_expiry).encode() in r.data)
+
+r = client.get("/meetings/handout?zip=27288")
+check("meetings handout resolves a ZIP to its county",
+      r.status_code == 200 and b"Eden AA Support Group" in r.data)
+check("border ZIP handout shows both states' finders",
+      b"North Carolina AA Support Group Finder" in r.data
+      and b"Virginia Alcoholics Anonymous - Area 71" in r.data)
+check("border ZIP handout shows the VA local group",
+      b"Martinsville AA Support Group" in r.data)
+
+r = client.get("/meetings/handout?zip=27288&large=1")
+check("meetings large print uses the large style",
+      b"font-size: 1.35rem" in r.data)
+check("meetings large print keeps the location",
+      b"Eden AA Support Group" in r.data)
+
+r = client.get("/meetings/handout?zip=99999")
+check("unknown ZIP handout is honest about the gap",
+      r.status_code == 200
+      and b"cannot be read from the data" in r.data)
+check("unknown ZIP handout still shows national finders",
+      b"Alcoholics Anonymous (AA) - Find A.A. Near You" in r.data)
+
+r = client.get("/meetings/handout?state=NC&county=Anson")
+check("county with no local group is honest about the gap",
+      r.status_code == 200
+      and b"gap in our data" in r.data)
+check("county gap handout still shows state finders",
+      b"North Carolina AA Support Group Finder" in r.data)
+
+r = client.get("/robots.txt")
+check("robots.txt disallows the meetings handout",
+      b"Disallow: /meetings" in r.data)
+
 os.environ.pop("ADMIN_PASSWORD", None)
 os.remove(TEST_DB)
 check("test database cleaned up", not os.path.exists(TEST_DB))

@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Meetings &amp; support groups — {{ label or "official finders" }}{% endblock %}
+{% block content %}
+{% include "_print_style.html" %}
+<h1>Meetings &amp; support groups — {{ label or "official finders" }}</h1>
+<p class="no-print"><a href="{{ url_for('meetings_handout', zip=zip_code, state=state, county=county, large=1) }}">Large-print version</a></p>
+<p><strong>Check today before sending or bringing anyone — meetings, rooms, links and contacts change. This page lists official finders, not a schedule, and is not a live board.</strong></p>
+<p>In danger, call 911. For a mental-health crisis, call or text 988. For local help by phone, call 211.</p>
+{% if problem %}<p><strong>{{ problem }}</strong></p>{% endif %}
+<p><strong>Open</strong> = visitors/support people may usually attend; each fellowship defines it. <strong>Closed</strong> = only people who identify with that fellowship's problem/purpose. Professionals do not attend closed meetings to observe, recruit or verify attendance. Al-Anon/Nar-Anon/NAMI Family have their own audience rules; Alateen is closed except certified sponsors. Ask what the person wants: 12-step, secular (SMART), faith-based (Celebrate Recovery, GriefShare), family, grief, mental-health peer support; in-person/online/phone. Anonymity: never disclose attendance or client details; online anonymity cannot be guaranteed. Attendance/court cards not guaranteed — ask the group first.</p>
+<p><strong>What to tell the person:</strong> "These are free or low-cost peer meetings, not treatment or a bed. You can just listen. Let's check today's listing together and pick one that fits — and a backup. If the room is empty or it doesn't fit, that's the listing, not you; try the next one."</p>
+<p>These meetings are peer support, not detox, treatment, crisis care or a bed. No domestic violence address is ever printed on this page; hand over paper only if safe to carry. National Domestic Violence Hotline: 1-800-799-7233.</p>
+{% for title, rows in sections %}<h2>{{ title }}</h2>
+{% for r in rows %}<div class="card mb-2"><div class="card-body py-2">
+ <h3 class="h6 mb-1">{{ r.name }}
+  {% if r.status == 'flagged' %}<span class="badge bg-warning text-dark">Re-check pending — call first</span>{% endif %}</h3>
+ {% if r.description %}<p class="mb-1">{{ r.description }}</p>{% endif %}
+ <ul class="mb-0">
+  {% if r.phone %}<li><strong>Phone: {{ r.phone }}</strong></li>{% endif %}
+  {% if safe_url(r.website) %}<li><strong>Official finder: {{ safe_url(r.website) }}</strong></li>{% endif %}
+  <li>Who it is for: {{ r.eligibility or "Call to ask" }}</li>
+  <li>Cost: {{ r.cost or "Call to ask" }}</li>
+  {% if can_show_address(r) %}<li>Address: {{ r.address }}, {{ r.city }}, {{ r.state }} {{ r.zip }}</li>{% endif %}
+ </ul><p class="mb-0 text-muted">{{ source_date_label(r) }}</p>
+</div></div>{% else %}<p>{% if title == "Local support groups in Verified Aid" %}No verified local support-group listing in Verified Aid for this county — that is a gap in our data, not proof nothing exists. Use the state/national finders above or call 211.{% else %}None verified in Verified Aid here — use the finders above or call 211.{% endif %}</p>{% endfor %}
+{% endfor %}
+<p class="text-muted">{{ disclaimer }} Printed {{ printed.strftime('%Y-%m-%d %I:%M %p') }} Eastern. <strong>Do not use after {{ expires.strftime('%Y-%m-%d') }}.</strong> Check today — meetings change. verifiedaid.org</p>
+{% endblock %}

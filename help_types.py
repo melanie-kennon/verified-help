@@ -1021,6 +1021,15 @@ _RULES = {
     "support_groups": (
         r"\bsupport\s+groups?\b|\bpeer\s+support\s+group\b|"
         r"\bgrief\s+(?:support\s+)?groups?\b",
+        # Fellowship names only with meeting/group/finder context,
+        # so a treatment center merely referring to AA is not
+        # tagged a support group (Dec 11, 2026).
+        r"\b(?:alcoholics|narcotics|gamblers|overeaters|"
+        r"codependents)\s+anonymous\b|\bal-anon\b|\bnar-anon\b|"
+        r"\bsmart recovery\b|\bcelebrate recovery\b|"
+        r"\bgriefshare\b|\b12[- ]step\s+(?:meeting|group|"
+        r"fellowship)\b|\bnami\s+(?:connection|family\s+support)\b|"
+        r"\bdbsa\b",
     ),
     "information_referral": (
         r"\binformation\s+(?:and|&)\s+(?:referral|assistance)\b",
@@ -1505,7 +1514,7 @@ _SEARCH_RULES = {
     "holiday_school_supplies": r"\bchristmas\b|\bholiday\s+(?:help|toys|gifts|assistance)\b|\btoys\s+for\s+tots\b|\bschool\s+supplies\b|\bbackpacks?\b|\bthanksgiving\b",
     "pet_help": r"\bpets?\b|\bdog\s+food\b|\bcat\s+food\b|\bspay\b|\bneuter\b|\bveterinary\b|\banimal\s+shelter\b",
     "burial_funeral_help": r"\bburial\b|\bfuneral\b|\bcremation\b|\bheadstone\b|\bgrave\s+marker\b",
-    "support_groups": r"\bsupport\s+groups?\b|\bgrief\s+group\b|\baa\s+meeting\b|\bna\s+meeting\b|\bal-anon\b|\b12[- ]step\b|\bsmart recovery\b|\bcelebrate recovery\b|\bmeetings?\b",
+    "support_groups": r"\bsupport\s+groups?\b|\bgrief\s+group\b|\baa\s+meeting\b|\bna\s+meeting\b|\bal-anon\b|\b12[- ]step\b|\btwelve\s+step\b|\bsmart recovery\b|\bcelebrate recovery\b|\bmeetings?\b|\b(?:alcoholics|narcotics|gamblers|overeaters|codependents)\s+anonymous\b|\bnar-anon\b|\bgriefshare\b|\bgrief\s+share\b|\balateen\b|\bnarateen\b|\bcoda\b|\bnami\s+(?:connection|family\s+support|support\s+group)\b|\bdbsa\b|\boa\s+meeting\b|\bga\s+meeting\b|\bcoda\s+meeting\b|\baca\s+meeting\b|\ba\s+a\s+meeting\b|\brecovery\s+meetings?\b|\bgrief\s+support\b|\bfamily\s+support\s+group\b|\bdepression\s+and\s+bipolar\s+support\b|\badult\s+children\s+of\s+alcoholics\b|\bgambling\s+meeting\b",
     "information_referral": r"\b211\b|\b2-1-1\b|\binformation\s+and\s+referral\b|\breferral\s+(?:line|helpline|service)\b",
     "second_chance_housing": r"\bsecond[- ]chance\s+(?:housing|apartment|rental)\b|\bbad credit\s+(?:housing|apartment)\b|\beviction\s+history\b",
     "grants_nonprofits_churches": r"\bgrants?\s+(?:for\s+)?(?:nonprofits?|churches)\b|\bnonprofit\s+grants?\b|\bchurch\s+grants?\b",

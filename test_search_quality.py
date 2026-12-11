@@ -61,6 +61,39 @@ class PlainLanguage(unittest.TestCase):
         self.assertEqual(self.codes("wheelchair ramp"),
                          ["home_repair_weatherization"])
 
+    def test_meeting_fellowship_names_find_support_groups(self):
+        # Dec 11, 2026: pros type fellowship names, not directory
+        # labels. Every one of these must find support groups.
+        for q in ("AA meeting", "A.A. meeting", "AA meetings",
+                  "NA meeting", "Al-Anon", "Nar-Anon", "12-step",
+                  "twelve step", "GriefShare", "grief share",
+                  "SMART Recovery", "Celebrate Recovery",
+                  "Alcoholics Anonymous", "Narcotics Anonymous",
+                  "Codependents Anonymous", "Overeaters Anonymous",
+                  "Gamblers Anonymous", "gambling meeting",
+                  "Adult Children of Alcoholics", "ACA meeting",
+                  "NAMI Connection", "NAMI support group",
+                  "family support group", "grief support",
+                  "depression and bipolar support",
+                  "recovery meeting", "OA meeting", "GA meeting",
+                  "CoDA meeting", "alateen", "narateen", "coda",
+                  "dbsa"):
+            with self.subTest(q=q):
+                self.assertEqual(self.codes(q), ["support_groups"])
+
+    def test_meeting_words_do_not_overreach(self):
+        # Bare GA is Georgia as often as Gamblers Anonymous; a
+        # bare "meeting" could be anything; SMART Recovery is a
+        # support group, never recovery housing, and "smart" is
+        # never typo-corrected to "start".
+        self.assertEqual(self.codes("GA"), [])
+        self.assertEqual(self.codes("meeting"), [])
+        self.assertEqual(self.codes("Georgia"), [])
+        r = expand_query("SMART Recovery")
+        self.assertEqual(r["codes"], ["support_groups"])
+        self.assertNotIn("start", r["tokens"])
+        self.assertNotIn("smart", r["corrections"])
+
     def test_ambiguous_bare_words_are_not_guessed(self):
         for q in ("gas", "housing", "help", "home", "support",
                   "money", "bill"):
