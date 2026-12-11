@@ -1,36 +1,7 @@
 {% extends "base.html" %}
 {% block content %}
 <h1>{{ t("Real help right now") }}</h1>
-<p class="lead">Where is the person? Start with tonight.</p>
-<form action="{{ url_for('tonight') }}" method="get" class="card p-3 mb-3 border-primary">
-  {% set zip_code = '' %}{% set county = '' %}{% set state = 'NC' %}{% set location_button = "Make tonight's plan" %}
-  {% include "_location_fields.html" %}
-  <p class="text-muted mb-0 mt-2">Warm place, hot meal, crisis help, who to call first, and weather — on one calm page. Call first: no live bed or funds board.</p>
-</form>
-<div class="row g-2 mb-4">
-  <div class="col-md-4"><a class="btn btn-outline-primary big-choice" href="#search">Search</a></div>
-  <div class="col-md-4"><a class="btn btn-outline-primary big-choice" href="{{ url_for('situations_index') }}">Situations</a></div>
-  <div class="col-md-4"><a class="btn btn-outline-primary big-choice" href="{{ url_for('more') }}">More</a></div>
-</div>
-
-<details class="mb-4"><summary><strong>What do I do right now?</strong> Nine situation guides · {{ t("Right Now") }}</summary>
-<form action="{{ url_for('right_now') }}" method="get" class="card p-3 mb-3">
-  {% set zip_code = '' %}{% set county = '' %}{% set state = 'NC' %}{% set location_button = "Show real help right now" %}
-  {% include "_location_fields.html" %}
-  <div class="row g-2 mt-1">
-    <div class="col-md-6"><label class="form-label" for="rn-situation">Situation (optional)</label>
-      <select class="form-select" id="rn-situation" name="situation"><option value="">Everything right now — open, 24/7, winter help</option>
-      {% for slug, sit in situations.items() %}<option value="{{ slug }}">{{ sit.title }}</option>{% endfor %}</select></div>
-    <div class="col-md-6"><label class="form-label" for="rn-help">Or one kind of help</label>
-      <select class="form-select" id="rn-help" name="help_type"><option value="">All kinds</option>
-      <option value="winter_shelter">Winter / Cold-Weather Shelter</option><option value="warming_station">Warming Station / Center</option>
-      {% for code, name in help_types.items() %}{% if code not in ('winter_shelter','warming_station') %}<option value="{{ code }}">{{ name }}</option>{% endif %}{% endfor %}</select></div>
-  </div>
-  <p class="text-muted mb-0 mt-2">Open now comes only from published hours, Eastern time. <strong>hours not published — call</strong>, never hidden.</p>
-</form>
-<div class="row">{% for slug, sit in situations.items() %}
-<div class="col-md-4 mb-2"><div class="card h-100"><div class="card-body py-2"><a href="{{ url_for('situation_detail', slug=slug) }}"><strong>{{ sit.title }}</strong></a><p class="text-muted mb-0">{{ sit.who }}</p></div></div></div>{% endfor %}</div>
-</details>
+<p class="lead">Search by ZIP or county, or tap the help you need.</p>
 
 <h2 id="search">Find help near you</h2>
 <form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
@@ -49,6 +20,46 @@
     <div class="col-md-6"><label class="form-label" for="audience">Who it is for</label><select class="form-select" id="audience" name="audience"><option value="">Anyone</option>{% for code, name in audiences.items() %}{% if code != 'everyone' %}<option value="{{ code }}">{{ name }}</option>{% endif %}{% endfor %}</select></div>
   </div>{% include "_filters.html" %}</details>
 </form>
+
+<h2>Quick help — one tap</h2>
+<form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
+  <div class="row g-2 align-items-end mb-2">
+    <div class="col-md-4"><label class="form-label" for="quick-zip">ZIP code (optional)</label><input class="form-control" id="quick-zip" name="zip" inputmode="numeric" placeholder="27288"></div>
+    <div class="col-md-8 text-muted">Add a ZIP for local first, or just tap what you need.</div>
+  </div>
+  <div class="row g-2">
+    <div class="col-6 col-md-4"><button class="btn btn-danger big-choice w-100" name="help_type" value="domestic_violence">Domestic Violence</button></div>
+    <div class="col-6 col-md-4"><button class="btn btn-primary big-choice w-100" name="help_type" value="hot_meals">Meals / Bag Lunches</button></div>
+    <div class="col-6 col-md-4"><button class="btn btn-primary big-choice w-100" name="help_type" value="winter_shelter">Shelter Tonight</button></div>
+    <div class="col-6 col-md-4"><button class="btn btn-outline-primary big-choice w-100" name="help_type" value="crisis_suicide_help">Crisis Help</button></div>
+    <div class="col-6 col-md-4"><button class="btn btn-outline-primary big-choice w-100" name="help_type" value="food_pantry_groceries">Food Pantry</button></div>
+    <div class="col-6 col-md-4"><button class="btn btn-outline-primary big-choice w-100" name="help_type" value="power_bill_help">Power Bill Help</button></div>
+  </div>
+</form>
+<div class="row g-2 mb-4">
+  <div class="col-md-4"><a class="btn btn-outline-primary big-choice" href="{{ url_for('tonight') }}">Tonight's Plan</a></div>
+  <div class="col-md-4"><a class="btn btn-outline-primary big-choice" href="{{ url_for('situations_index') }}">Situations</a></div>
+  <div class="col-md-4"><a class="btn btn-outline-primary big-choice" href="{{ url_for('more') }}">More</a></div>
+</div>
+
+<details class="mb-4"><summary><strong>What do I do right now?</strong> Situation guides · {{ t("Right Now") }}</summary>
+<form action="{{ url_for('right_now') }}" method="get" class="card p-3 mb-3">
+  {% set zip_code = '' %}{% set county = '' %}{% set state = 'NC' %}{% set location_button = "Show real help right now" %}
+  {% include "_location_fields.html" %}
+  <div class="row g-2 mt-1">
+    <div class="col-md-6"><label class="form-label" for="rn-situation">Situation (optional)</label>
+      <select class="form-select" id="rn-situation" name="situation"><option value="">Everything right now — open, 24/7, winter help</option>
+      {% for slug, sit in situations.items() %}<option value="{{ slug }}">{{ sit.title }}</option>{% endfor %}</select></div>
+    <div class="col-md-6"><label class="form-label" for="rn-help">Or one kind of help</label>
+      <select class="form-select" id="rn-help" name="help_type"><option value="">All kinds</option>
+      <option value="winter_shelter">Winter / Cold-Weather Shelter</option><option value="warming_station">Warming Station / Center</option>
+      {% for code, name in help_types.items() %}{% if code not in ('winter_shelter','warming_station') %}<option value="{{ code }}">{{ name }}</option>{% endif %}{% endfor %}</select></div>
+  </div>
+  <p class="text-muted mb-0 mt-2">Open now comes only from published hours, Eastern time. <strong>hours not published — call</strong>, never hidden.</p>
+</form>
+<p><a class="btn btn-outline-primary" href="{{ url_for('situations_index') }}">See all situation guides</a></p>
+</details>
+
 
 <details class="mb-4"><summary><strong>Help lines that work anywhere</strong></summary>
 {% for r in national %}{% include "_resource_card.html" %}{% endfor %}</details>

@@ -1,17 +1,45 @@
 {% extends "base.html" %}{% block title %}Tonight's plan — Verified Aid{% endblock %}{% block content %}
 {% if plan %}{% include "_print_style.html" %}{% endif %}
 <h1>{{ t("Tonight plan") }}{% if label %} — {{ label }}{% endif %}</h1>
-<form method="get" class="card p-3 mb-3 border-primary no-print">
-{% set location_button = "Make tonight's plan" %}{% include "_location_fields.html" %}</form>
+<form method="post" action="{{ url_for('tonight') }}" class="card p-3 mb-3 border-primary no-print">
+{% set location_button = "Make tonight's plan" %}{% include "_location_fields.html" %}
+<div class="mt-3" id="describe">
+  <label class="form-label" for="situation-text"><strong>Describe the situation (optional)</strong> — plain words, like "mom with two kids and a dog, evicted today, no car"</label>
+  <textarea class="form-control" id="situation-text" name="situation_text" rows="2" maxlength="500" placeholder="Kids? A dog? Evicted? Insulin? No ride? Say it plainly.">{{ situation_text }}</textarea>
+  <p class="text-muted mb-2"><strong>This is simple keyword matching — a fixed word list, not AI.</strong> It only finds needs whose words you typed, so check the "We heard" chips and add any word it missed. <strong>Do not type names or other client details.</strong> Nothing you type is stored or logged, it is not put in the web address, and it is thrown away after this page. Leave the box empty for the standard tonight plan.</p>
+  <div class="form-check mb-2"><input class="form-check-input" type="checkbox" id="tonight-large" name="large" value="1"{% if large_print %} checked{% endif %}> <label class="form-check-label" for="tonight-large">Large print</label></div>
+  <button class="btn btn-primary" type="submit">Make tonight's plan from these words</button>
+  <a class="btn btn-outline-primary" href="{{ url_for('situations_index', zip=zip_code, state=state, county=county) }}">Or pick a situation</a>
+</div>
+</form>
 {% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
-{% if not plan %}<p class="lead">Pick a ZIP or county. One page will show a warm place, a hot meal, crisis help, who to call first, and the weather.</p>
+{% if described and described.needs %}
+<div class="card p-3 mb-3">
+  <p class="mb-2"><strong>We heard:</strong> {% for chip in described.chips %}<span class="badge bg-primary">{{ chip }}</span> {% endfor %}</p>
+  <p class="mb-1">Keyword matching only, not AI — if a need is missing, add its plain word above. On every call, say the real needs out loud: kids and ages, pets, wheelchair, couples, ID, medicine, record. A listing here is not a promise it can take this person.</p>
+  {% if 'dv-fleeing-tonight' in described.slugs %}<p class="alert alert-warning mb-1"><strong>Domestic violence:</strong> no address is ever shown. Only print or hand over paper if the person says it is safe to carry.</p>{% endif %}
+  <p class="mb-0"><strong>Matching situation plans:</strong>
+  {% for slug in described.slugs %}<a href="{{ url_for('situation_detail', slug=slug, zip=zip_code, state=state, county=county) }}">{{ situations[slug].title }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+</div>
+{% elif described %}
+<p class="alert alert-warning"><strong>We did not recognize a need in those words.</strong> This is simple keyword matching, not AI, so try plain words like kids, dog, evicted, insulin, veteran, or no ride — or <a href="{{ url_for('situations_index', zip=zip_code, state=state, county=county) }}">pick a situation</a>. {% if plan %}The standard tonight plan is below.{% endif %}</p>
+{% endif %}
+{% if not plan %}<p class="lead">Pick a ZIP or county. One page will show a warm place, a hot meal, crisis help, who to call first, and the weather.{% if described and described.needs %} Your words are matched above — add a place to see the real listings.{% endif %}</p>
 {% else %}
 <p><strong>Call first.</strong> This is a plan, not a live bed, meal, or funds board. Printed {{ printed.strftime('%Y-%m-%d %I:%M %p') }} Eastern. <strong>Do not use after {{ expires.strftime('%Y-%m-%d') }}.</strong> verifiedaid.org</p>
-<p class="no-print"><a class="btn btn-outline-primary" href="{{ url_for('tonight', zip=zip_code, state=state, county=county, large=1) }}">{{ t("Large print") }}</a>
+<p class="no-print">{% if not described %}<a class="btn btn-outline-primary" href="{{ url_for('tonight', zip=zip_code, state=state, county=county, large=1) }}">{{ t("Large print") }}</a> {% endif %}<button class="btn btn-outline-primary" type="button" data-print>Print</button>
 <a class="btn btn-outline-primary" href="{{ url_for('right_now', zip=zip_code, state=state, county=county) }}">See everything in Right Now</a></p>
 {% set weather = plan.weather %}{% include "_weather.html" %}
 {% set ce_banners = plan.ce_banners %}{% include "_ce.html" %}
 {% set scope = plan.scope %}
+{% if plan.sections %}
+<p><a class="btn btn-danger" href="tel:911">911 — danger</a> <a class="btn btn-primary" href="tel:988">988 — crisis</a> <a class="btn btn-outline-primary" href="tel:211">211 — live specialist</a></p>
+{% for section in plan.sections %}
+<h2>{{ loop.index }}. {{ section.title }}</h2>
+{% for r in section.rows %}{% include "_compact_card.html" %}{% if section.shelter and plan.thresholds.get(r.id) %}<p><strong>{{ plan.thresholds[r.id].label }}</strong></p>{% endif %}
+{% else %}<p><strong>{% if section.shelter %}No verified warm place in Verified Aid for this place.{% else %}No other verified listing for this need in this county or its linked counties in Verified Aid.{% endif %}</strong> Check the sections above, then call <a href="tel:211">211</a> for a live specialist.</p>{% endfor %}
+{% endfor %}
+{% else %}
 <h2>1. Warm place</h2>
 {% for r in plan.warm %}{% include "_compact_card.html" %}<p><strong>{{ plan.thresholds[r.id].label }}</strong></p>
 {% else %}<p><strong>No verified warm place in Verified Aid for this place.</strong> Call <a href="tel:211">211</a> now.</p>{% endfor %}
@@ -20,6 +48,7 @@
 <h2>3. Crisis help</h2>
 <p><a class="btn btn-danger" href="tel:911">911 — danger</a> <a class="btn btn-primary" href="tel:988">988 — crisis</a></p>
 {% for r in plan.crisis %}{% include "_compact_card.html" %}{% endfor %}
+{% endif %}
 <details class="mb-3"><summary><strong>What to bring and documents</strong></summary>
 {% if plan.bring %}<ul>{% for name, text in plan.bring %}<li><strong>{{ name }}:</strong> {{ text }}</li>{% endfor %}</ul>
 {% else %}<p>These listings do not publish what to bring. Ask on the call — and ask what happens if the person has nothing.</p>{% endif %}

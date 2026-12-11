@@ -13,7 +13,11 @@
       &middot; {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}</p>
     <p class="mb-1 text-muted">For: {{ audience_names(r) | join(', ') }}</p>
     <p class="mb-1">Help offered: {{ help_type_names(r) | join(', ') }}</p>
-    {% if r.description %}<details><summary>More about this place</summary><p>{{ r.description }}</p></details>{% endif %}
+    {% if r.category == 'domestic_violence' %}
+      {% if r.phone %}<p class="mb-1 fs-5"><strong>Hotline / call first: <a href="tel:{{ tel_link(r.phone) }}">{{ r.phone }}</a></strong>{% if r.hours %} — {{ r.hours }}{% endif %}</p>{% endif %}
+      {% if r.description %}<p class="mb-1">{{ r.description }}</p>{% endif %}
+      {% if r.intake_how %}<p class="mb-1"><strong>How to get help:</strong> {{ r.intake_how }}</p>{% endif %}
+    {% elif r.description %}<details><summary>More about this place</summary><p>{{ r.description }}</p></details>{% endif %}
     <p class="mb-1">
       {% if r.phone %}
         {% if tel_link(r.phone) %}

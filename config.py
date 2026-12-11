@@ -80,7 +80,7 @@ AUDIENCES = {
 #   rule in help_types.py to match.
 HELP_TYPES = {
     "food_pantry_groceries": "Food Pantry / Groceries",
-    "hot_meals": "Hot Meals",
+    "hot_meals": "Meals / Hot Meals / Bag Lunches",
     "food_benefits": "SNAP / WIC / Food Benefits",
     "clothing": "Clothing",
     "emergency_shelter": "Emergency Shelter",

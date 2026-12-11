@@ -336,7 +336,7 @@ check("centerpiece has ZIP, county, situation, winter",
                               "Winter / Cold-Weather Shelter",
                               "Warming Station",
                               "hours not published — call")))
-check("all nine situations prominent",
+check("all situations prominent",
       all(s["title"] in body for s in sitmod.SITUATIONS.values()))
 check("full directory still accessible", "Browse by State" in body
       and "Type of help" in body)
@@ -455,7 +455,7 @@ check("winter handout dated, large, honest",
       in body)
 
 # --- situations -----------------------------------------------------------
-check("nine situations", len(sitmod.SITUATIONS) == 9)
+check("43 situations", len(sitmod.SITUATIONS) == 43)
 for slug in sitmod.SITUATIONS:
     r = client.get("/situations/%s?zip=27288&at=2026-12-10T02:00" % slug)
     body = r.get_data(as_text=True)

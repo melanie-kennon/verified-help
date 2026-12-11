@@ -122,6 +122,43 @@ def valid_help_types(raw):
     return _ordered(codes)
 
 
+# Direct-meal phrases only (not "supplies partner meal
+# programs"), used to rescue stored rows whose meal lives in
+# intake text or in words the old rules missed ("a meal",
+# "bag lunch"). Melanie Dec 10, 2026.
+_MEAL_DIRECT = re.compile(
+    r"\b(?:bag|sack|boxed|brown[- ]bag|grab[- ]and[- ]go|"
+    r"grab[- ]go|to[- ]go|take[- ]?out|carry[- ]?out|packaged)"
+    r"\s+(?:lunches|lunch|meals?|dinners?|breakfasts?|"
+    r"sandwich\w*)\b|\b(?:soup|meal)\s+(?:truck|van|bus)\b|"
+    r"\bmobile\s+(?:meals?|kitchen|soup|lunch|dinner)\b|"
+    r"\bsandwich\s+(?:ministry|program|distribution|outreach)\b|"
+    r"\b(?:a|an|one|free|hot|evening|morning|daily|nightly|"
+    r"fellowship|community)\s+(?:hot\s+)?meal\b|"
+    r"\bmeal\s+(?:is\s+)?(?:served|provided|offered|included|"
+    r"distribution|ministry)\b|\bhot\s+meals?\b|"
+    r"\bsoup\s+kitchen\b|\bcommunity\s+(?:meals?|table|"
+    r"kitchen|dining|lunch|dinner)\b|"
+    r"\b(?:free\s+)?(?:hot\s+)?(?:lunch|dinner|supper|"
+    r"breakfast)\s+(?:is\s+)?(?:served|provided|offered|daily|"
+    r"every|monday|tuesday|wednesday|thursday|friday|saturday|"
+    r"sunday|at \d)\b|\bserv\w+\s+(?:a\s+|the\s+)?"
+    r"(?:free\s+)?(?:hot\s+)?(?:monday\s+|tuesday\s+|"
+    r"wednesday\s+|thursday\s+|friday\s+|saturday\s+|"
+    r"sunday\s+)?(?:lunch|dinner|supper|breakfast|meal)\b|"
+    r"\b(?:lunch|dinner|breakfast)\s+(?:service|ministry|"
+    r"program)\b|\bfree\s+(?:meals|lunch|dinner|breakfast)\b")
+
+
+def _direct_meal(resource):
+    if _211_NAME.search(str(_field(resource, "name") or "")):
+        return False
+    text = " ".join(str(_field(resource, f) or "") for f in
+                    ("name", "description", "eligibility",
+                     "intake_how", "intake_process")).lower()
+    return bool(text) and _has(_prepare(text), _MEAL_DIRECT)
+
+
 def help_type_list(resource):
     """The help types to show for a resource.
 
@@ -153,8 +190,15 @@ def help_type_list(resource):
                               "childcare_subsidy",
                               "fair_chance_employment")]
             if extra:
-                return _ordered(set(stored) | set(extra))
-        return stored
+                stored = _ordered(set(stored) | set(extra))
+        extra = set()
+        if "hot_meals" not in stored and _direct_meal(resource):
+            extra.add("hot_meals")
+        # A domestic-violence row is always findable as domestic
+        # violence, even if stored tags only said sexual assault.
+        if (_field(resource, "category") or "") == "domestic_violence":
+            extra.add("domestic_violence")
+        return _ordered(set(stored) | extra) if extra else stored
     return derive_help_types(resource)
 
 
@@ -305,6 +349,32 @@ _RULES = {
         r"supper)\b",
         r"\bmeals\b",
         r"\bdining\s+(?:room|hall)\b|\bfeeding\s+program\b",
+        # Melanie Dec 10, 2026: any meal in any form counts --
+        # bag/sack lunch, soup truck, mobile, grab-and-go.
+        r"\b(?:bag|sack|boxed|brown[- ]bag|grab[- ]and[- ]go|"
+        r"grab[- ]go|to[- ]go|take[- ]?out|carry[- ]?out|packaged)"
+        r"\s+(?:lunches|lunch|meals?|dinners?|breakfasts?|"
+        r"sandwich\w*)\b",
+        r"\b(?:soup|meal)\s+(?:truck|van|bus)\b|"
+        r"\bmobile\s+(?:meals?|kitchen|soup|lunch|dinner)\b|"
+        r"\bsandwich\s+(?:ministry|program|distribution|"
+        r"outreach)\b|\bpeanut butter\b[^.;]{0,30}"
+        r"\b(?:sandwich|lunch)\b",
+        r"\b(?:a|an|one|free|hot|evening|morning|daily|nightly|"
+        r"fellowship|community)\s+(?:hot\s+)?meal\b|"
+        r"\bmeal\s+(?:is\s+)?(?:served|provided|offered|"
+        r"included|distribution|ministry)\b",
+        r"\b(?:free\s+)?(?:hot\s+)?(?:lunch|dinner|supper|"
+        r"breakfast)\s+(?:is\s+)?(?:served|provided|offered|"
+        r"daily|every|monday|tuesday|wednesday|thursday|friday|"
+        r"saturday|sunday|at \d)\b",
+        r"\bserv\w+\s+(?:a\s+|the\s+)?(?:free\s+)?"
+        r"(?:hot\s+)?(?:monday\s+|tuesday\s+|wednesday\s+|"
+        r"thursday\s+|friday\s+|saturday\s+|sunday\s+)?"
+        r"(?:lunch|dinner|supper|breakfast|meal)\b",
+        r"\b(?:lunch|dinner|breakfast)\s+"
+        r"(?:service|ministry|program)\b|"
+        r"\bcommunity\s+table\b",
     ),
     "food_benefits": (
         r"\bsnap\b(?![- ]eligible)|\bfood\s+stamps\b",
@@ -1207,7 +1277,7 @@ def derive_help_types(resource):
 
 _SEARCH_RULES = {
     "food_pantry_groceries": r"\bfood\b|\bgroceries\b|\bpantry\b|\bhungry\b|\bfood\s+bank\b",
-    "hot_meals": r"\bhot\s+meals?\b|\bmeals?\b|\bsoup\s+kitchen\b|\bdinner\b|\blunch\b|\bbreakfast\b|\bmeals\s+on\s+wheels\b",
+    "hot_meals": r"\bhot\s+meals?\b|\bmeals?\b|\bsoup\s+(?:kitchen|truck|van)\b|\bdinner\b|\blunch\b|\bbreakfast\b|\bmeals\s+on\s+wheels\b|\bbag\s+lunch\b|\bsack\s+lunch\b|\bsandwich\w*\b|\bgrab[- ]and[- ]go\b|\bmobile\s+(?:meals?|kitchen)\b",
     "food_benefits": r"\bsnap\b|\bwic\b|\bfood\s+stamps\b|\bebt\b",
     "clothing": r"\bcloth\w*\b|\bshoes\b|\bcoats?\b|\bthrift\b|\buniforms?\b",
     "emergency_shelter": r"\bshelter\b|\bhomeless\w*\b|\bnowhere\s+to\s+(?:sleep|stay|go)\b|\bplace\s+to\s+sleep\b|\bwarming\b",
@@ -1239,7 +1309,7 @@ _SEARCH_RULES = {
     "addiction_treatment": r"\baddiction\b|\bsubstance\s+(?:use|abuse)\b|\bdrug\s+(?:treatment|help|rehab)\b|\balcohol\s+(?:treatment|help|rehab)\b|\brehab\b|\bopioid\b",
     "detox": r"\bdetox\w*\b|\bwithdrawal\b",
     "recovery_housing_support": r"\brecovery\b|\bsober\s+living\b|\bhalfway\s+house\b|\bnarcan\b|\bnaloxone\b|\bharm\s+reduction\b|\bpeer\s+support\b",
-    "domestic_violence": r"\bdomestic\s+(?:violence|abuse)\b|\babused?\b|\bpartner\s+violence\b|\bfamily\s+violence\b",
+    "domestic_violence": r"\bdomestic\s+(?:violence|abuse)\b|\babused?\b|\bbattered\b|\bdv\b|\bintimate\s+partner\b|\bpartner\s+violence\b|\bfamily\s+violence\b|\bbeing\s+(?:hit|beaten|hurt)\b",
     "sexual_assault": r"\bsexual\s+(?:assault|violence|abuse)\b|\brape\b",
     "human_trafficking": r"\btrafficking\b|\btrafficked\b",
     "legal_aid": r"\blegal\b|\blawyer\b|\battorney\b|\bcourt\s+help\b|\bexpungement\b|\bprotective\s+order\b|\bcustody\b",
@@ -1357,7 +1427,7 @@ def backfill_help_types(db, batch_size=1000):
             "WHERE help_types IS NULL OR help_types = '' "
             "LIMIT ?", (batch_size,)).fetchall()
         if not rows:
-            return updated + _retag_winter(db)
+            return updated + _retag_winter(db) + _retag_meals(db)
         by_tags = {}
         for row in rows:
             tags = ",".join(derive_help_types(row))
@@ -1397,6 +1467,44 @@ def _retag_winter(db):
         " COALESCE(description, '')) LIKE '%overflow%'"
         " OR lower(COALESCE(name, '') || ' ' ||"
         " COALESCE(description, '')) LIKE '%cold%')").fetchall()
+    changed = 0
+    for row in rows:
+        tags = help_type_list(row)
+        if tags != valid_help_types(row["help_types"]):
+            db.execute("UPDATE resources SET help_types = ?"
+                       " WHERE id = ?", (",".join(tags), row["id"]))
+            changed += 1
+    if changed:
+        db.commit()
+    return changed
+
+
+def _retag_meals(db):
+    """Persist hot_meals on stored rows with a direct meal in
+    their own words (incl. intake), so counts match search.
+    Candidate rows only; idempotent."""
+    try:
+        rows = db.execute(
+            "SELECT id, name, category, description, audience,"
+            " eligibility, intake_how, help_types FROM resources"
+            " WHERE help_types IS NOT NULL AND help_types != ''"
+            " AND help_types NOT LIKE '%hot_meals%'"
+            " AND (lower(COALESCE(name,'') || ' ' ||"
+            " COALESCE(description,'') || ' ' ||"
+            " COALESCE(intake_how,'')) LIKE '%meal%'"
+            " OR lower(COALESCE(description,'') || ' ' ||"
+            " COALESCE(intake_how,'')) LIKE '%lunch%'"
+            " OR lower(COALESCE(description,'') || ' ' ||"
+            " COALESCE(intake_how,'')) LIKE '%soup%'"
+            " OR lower(COALESCE(description,'') || ' ' ||"
+            " COALESCE(intake_how,'')) LIKE '%dinner%'"
+            " OR lower(COALESCE(description,'') || ' ' ||"
+            " COALESCE(intake_how,'')) LIKE '%breakfast%'"
+            " OR lower(COALESCE(description,'') || ' ' ||"
+            " COALESCE(intake_how,'')) LIKE '%sandwich%')"
+        ).fetchall()
+    except Exception:
+        return 0
     changed = 0
     for row in rows:
         tags = help_type_list(row)

@@ -111,3 +111,17 @@ backfill, and researched patches should go through
 the delta loader must include the new columns, because seed
 insert-only loading refreshes in-depth fields but a custom delta
 script may not.
+
+## Meals in any form — standing rule (Melanie, Dec 10, 2026 19:44)
+
+Every county pass must list ANY spot offering lunch/dinner (or
+breakfast) for people experiencing homelessness, in any form:
+soup kitchen, church meal, bag/sack/boxed lunch (even a peanut
+butter sandwich), soup truck/van, mobile meal, grab-and-go,
+sandwich ministry, shelter meal open to non-residents. Record
+days, hours, location/door, and who can get it; residents-only
+meals say so. All carry `hot_meals` ("Meals / Hot Meals / Bag
+Lunches"); the classifier and search match bag/sack/boxed lunch,
+soup truck, mobile meals, grab-and-go, sandwich, and direct
+meal phrases in description or intake text, never a food bank
+that only supplies partner meal programs.

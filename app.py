@@ -2081,10 +2081,15 @@ def report_resource(resource_id):
 # ---------------------------------------------------------------------------
 
 def _location_args():
+    # Tonight's describe form posts (typed words never belong in a
+    # web address); every other page still reads its query string.
+    def _get(name):
+        return (request.form.get(name) if request.method == "POST"
+                else request.args.get(name)) or request.args.get(name) or ""
     return {
-        "zip_code": (request.args.get("zip") or "").strip(),
-        "state": (request.args.get("state") or "").strip().upper(),
-        "county": (request.args.get("county") or "").strip(),
+        "zip_code": _get("zip").strip(),
+        "state": _get("state").strip().upper(),
+        "county": _get("county").strip(),
     }
 
 
@@ -2219,6 +2224,7 @@ def _situation_listings(db, situation, places, when, origin_zip=""):
 def situations_index():
     return render_template(
         "situations.html", situations=sitmod.SITUATIONS,
+        groups=sitmod.grouped_situations(),
         county_options=_county_options(get_db()),
         disclaimer=sitmod.DISCLAIMER, **_location_args())
 
@@ -2382,7 +2388,44 @@ def more():
     return render_template("more.html", modes=upmod.MODES)
 
 
-@app.route("/tonight")
+def _described_sections(rows, scope, when, needs):
+    """Tonight sections for typed words: danger first, then a
+    shelter and a meal of their own, then each other matched need,
+    then crisis. Real listings only, through _pick_rows; a listing
+    is never repeated, a help type is never tried twice (so a gap
+    is never faked by a listing already shown above), and a need
+    with nothing verified stays on the page saying so."""
+    used, attempted, sections = set(), set(), []
+
+    def add(title, codes, shelter=False):
+        codes = [c for c in codes if c not in attempted]
+        if not codes:
+            return
+        attempted.update(codes)
+        picked = []
+        for code in codes:
+            if len(picked) >= 5:
+                break
+            picked += _pick_rows(rows, scope, [code], when,
+                                 min(2, 5 - len(picked)), used)
+        sections.append({"title": title, "rows": picked,
+                         "shelter": shelter})
+
+    for need in needs:
+        if need["urgent"]:
+            add(need["title"], need["types"])
+    add("Warm place / shelter tonight",
+        ["winter_shelter", "warming_station", "emergency_shelter"],
+        shelter=True)
+    add("Hot meal or food", ["hot_meals", "food_pantry_groceries"])
+    for need in needs:
+        if not need["urgent"]:
+            add(need["title"], need["types"])
+    add("Crisis help", ["crisis_suicide_help", "domestic_violence"])
+    return sections
+
+
+@app.route("/tonight", methods=["GET", "POST"])
 @approved_professional_required
 def tonight():
     """One tap: warm place, hot meal, crisis, Coordinated Entry,
@@ -2390,25 +2433,39 @@ def tonight():
     not dumped."""
     db = get_db(); loc = _location_args(); when = requested_time()
     places, label, problem = resolve_location(db, loc["zip_code"], loc["state"], loc["county"])
+    # Typed words arrive by POST only, are keyword-matched in
+    # memory for this one page, and are never stored or logged.
+    situation_text = ((request.form.get("situation_text") or "")[:500].strip()
+                      if request.method == "POST" else "")
+    described = (sitmod.match_situation_text(situation_text)
+                 if situation_text else None)
     plan = None
     if places:
         rows, scope, nearby = listings_for_places(db, places, origin_zip=loc["zip_code"])
+        sections = (_described_sections(rows, scope, when, described["needs"])
+                    if described and described["needs"] else [])
         used = set()
-        warm = _pick_rows(rows, scope, ["winter_shelter", "warming_station", "emergency_shelter"], when, 3, used)
-        meal = _pick_rows(rows, scope, ["hot_meals", "food_pantry_groceries"], when, 2, used)
-        crisis = (_pick_rows(rows, scope, ["crisis_suicide_help"], when, 2, used)
+        warm = ([r for x in sections if x["shelter"] for r in x["rows"]]
+                if sections else
+                _pick_rows(rows, scope, ["winter_shelter", "warming_station", "emergency_shelter"], when, 3, used))
+        meal = ([] if sections else
+                _pick_rows(rows, scope, ["hot_meals", "food_pantry_groceries"], when, 2, used))
+        crisis = ([] if sections else
+                  _pick_rows(rows, scope, ["crisis_suicide_help"], when, 2, used)
                   + _pick_rows(rows, scope, ["domestic_violence"], when, 1, used))
         weather = _weather(loc, places)
         low = _low_f(weather)
         bring, seen = [], set()
-        for r in warm + meal + crisis:
+        for r in ([r for x in sections for r in x["rows"]]
+                  if sections else warm + meal + crisis):
             text = (r["what_to_bring"] or "").strip()
             if text and text.lower() not in seen:
                 seen.add(text.lower()); bring.append((r["name"], text))
         states = sorted({st for _c, st in places if st in osmod.STATES})
         docs = [c for st in states for c in osmod.guide_cards(st)
                 if c["slug"].endswith("-documents")]
-        plan = {"warm": warm, "meal": meal, "crisis": crisis, "scope": scope,
+        plan = {"warm": warm, "meal": meal, "crisis": crisis,
+                "sections": sections, "scope": scope,
                 "nearby": nearby, "weather": weather,
                 "thresholds": {r["id"]: osmod.threshold_comparison(low, r) for r in warm},
                 "bring": bring, "docs": docs,
@@ -2418,7 +2475,12 @@ def tonight():
                            problem=problem, plan=plan, when=when,
                            origin_zip=loc["zip_code"], printed=printed,
                            expires=print_expiry(printed),
-                           large_print=request.args.get("large") == "1",
+                           large_print=(request.args.get("large") == "1"
+                                        or request.form.get("large") == "1"),
+                           described=described,
+                           situation_text=situation_text,
+                           situations=sitmod.SITUATIONS,
+                           disclaimer=sitmod.DISCLAIMER,
                            county_options=_county_options(db), **loc)
 
 

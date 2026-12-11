@@ -2,14 +2,30 @@
 {% block title %}Situations — Verified Aid{% endblock %}
 {% block content %}
 <h1>What do I do right now?</h1>
-<p>Pick the situation, then a ZIP or county. Each page gives the first call, backups, tonight, tomorrow, and a printable handout — from real verified listings, never invented ones.</p>
+<p>Pick the situation, then a ZIP or county. Each page gives the first call, backups, tonight, tomorrow, and a printable handout — from real verified listings, never invented ones. There are {{ situations|length }} situations, grouped so you can scan fast.</p>
+<p class="card p-3 border-primary"><strong>More than one thing going on?</strong>
+<a href="{{ url_for('tonight', zip=zip_code, state=state, county=county) }}#describe"><strong>Describe the situation in plain words</strong></a>
+— like "mom with two kids and a dog, evicted today, no car" — and tonight's plan will add each need. Simple keyword matching, not AI. Nothing you type is stored.</p>
 <p class="alert alert-warning">{{ disclaimer }}</p>
+<nav aria-label="Situation groups" class="mb-3 no-print">
+{% for group, items in groups %}<a class="btn btn-outline-primary mb-1" href="#situation-group-{{ loop.index }}">{{ group }} ({{ items|length }})</a> {% endfor %}
+</nav>
+<div class="mb-4 no-print">
+  <label class="form-label" for="situation-filter"><strong>Filter these situations</strong> — try evicted, dog, insulin, veteran</label>
+  <input class="form-control" type="search" id="situation-filter" data-situation-filter autocomplete="off" placeholder="Type a word">
+  <p class="text-muted mb-0" data-situation-filter-none hidden>No situation here matches that word. Clear the box, or <a href="{{ url_for('tonight', zip=zip_code, state=state, county=county) }}#describe">describe the situation</a> instead.</p>
+</div>
+{% for group, items in groups %}
+<section data-situation-group>
+<h2 id="situation-group-{{ loop.index }}" class="mt-4">{{ group }}</h2>
 <div class="row">
-{% for slug, sit in situations.items() %}
-<div class="col-md-6 mb-3"><div class="card h-100"><div class="card-body">
-  <h2 class="h5"><a href="{{ url_for('situation_detail', slug=slug, zip=zip_code, state=state, county=county) }}">{{ sit.title }}</a></h2>
+{% for slug, sit in items %}
+<div class="col-md-6 mb-3" data-situation-card data-situation-search="{{ (sit.title ~ ' ' ~ sit.summary ~ ' ' ~ sit.who ~ ' ' ~ group)|lower }}"><div class="card h-100"><div class="card-body">
+  <h3 class="h5"><a href="{{ url_for('situation_detail', slug=slug, zip=zip_code, state=state, county=county) }}">{{ sit.title }}</a></h3>
   <p class="mb-1">{{ sit.summary }}</p><p class="text-muted mb-0">For: {{ sit.who }}</p>
 </div></div></div>
 {% endfor %}
 </div>
+</section>
+{% endfor %}
 {% endblock %}
