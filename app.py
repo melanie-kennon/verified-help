@@ -862,6 +862,18 @@ def listings_for_places(db, places, include_nearby=True,
     return rows, scope, nearby
 
 
+def _split_location(text, state=""):
+    """('Eden', 'NC') from 'Eden, NC'; strips a trailing County."""
+    text = (text or "").strip().strip(",")
+    m = re.search(r"[, ]\s*([A-Za-z]{2})\.?$", text)
+    if m and m.group(1).upper() in STATES and len(text) > 3:
+        state = m.group(1).upper()
+        text = text[:m.start()].strip().strip(",")
+    if text.lower().endswith(" county"):
+        text = text[:-7].strip()
+    return text, (state or "").strip().upper()
+
+
 def resolve_location(db, zip_code="", state="", county=""):
     """(places, label, problem) from a ZIP or a county + state.
 
@@ -880,17 +892,37 @@ def resolve_location(db, zip_code="", state="", county=""):
             "No listing in the directory carries ZIP %s yet, so its "
             "county cannot be read from the data. Pick the county "
             "instead, or call 211." % zip_code)
-    if county and state in STATES:
-        row = db.execute(
-            "SELECT DISTINCT county FROM resources WHERE state = ?"
-            " AND lower(county) = lower(?) AND " + public_where(),
-            (state, county)).fetchone()
-        if row is not None:
-            places = {(row["county"], state)}
-            return places, county_label(row["county"], state), ""
-        return set(), county_label(county, state), (
-            "The directory has no verified listings for %s yet."
-            % county_label(county, state))
+    # One box: ZIP above, or a city name, or a county (Melanie
+    # Dec 10, 2026). "Eden", "Eden, NC", "Rockingham",
+    # "Rockingham County" all work; state narrows when given.
+    if county:
+        county, state = _split_location(county, state)
+        where, params = "", []
+        if state in STATES:
+            where, params = " AND state = ?", [state]
+        rows = db.execute(
+            "SELECT DISTINCT county, state FROM resources"
+            " WHERE lower(county) = lower(?) AND is_national = 0"
+            + where + " AND " + public_where(),
+            [county] + params).fetchall()
+        if rows:
+            places = {(r["county"], r["state"]) for r in rows}
+            label = ", ".join(county_label(c, s)
+                               for c, s in sorted(places))
+            return places, label, ""
+        rows = db.execute(
+            "SELECT DISTINCT county, state, city FROM resources"
+            " WHERE lower(city) = lower(?) AND is_national = 0"
+            " AND county != ''" + where + " AND " + public_where(),
+            [county] + params).fetchall()
+        if rows:
+            places = {(r["county"], r["state"]) for r in rows}
+            return places, "%s (%s)" % (
+                rows[0]["city"], ", ".join(
+                    county_label(c, s) for c, s in sorted(places))), ""
+        return set(), county, (
+            "No verified listings found for %s yet. Check the "
+            "spelling, try the county or ZIP, or call 211." % county)
     return set(), "", ""
 
 
@@ -1760,6 +1792,13 @@ def search():
     county = (request.args.get("county") or "").strip()
     city = (request.args.get("city") or "").strip()
     zip_code = (request.args.get("zip") or "").strip()
+    location = (request.args.get("location") or "").strip()
+    loc_text = ""
+    if location and not zip_code and not county and not city:
+        if len(location) == 5 and location.isdigit():
+            zip_code = location
+        else:
+            loc_text, state = _split_location(location, state)
     category = (request.args.get("category") or "").strip()
     audience = (request.args.get("audience") or "").strip()
     help_type = requested_help_type()
@@ -1780,6 +1819,20 @@ def search():
             esc = value.replace(chr(92), chr(92)*2).replace("%", chr(92)+"%").replace("_", chr(92)+"_")
             where.append("(" + column + " LIKE ? ESCAPE '" + chr(92) + "' OR is_national = 1)")
             params.append("%" + esc + "%")
+    if loc_text:
+        # A city means its county's help (Eden's DV hotline is in
+        # Reidsville), a county means the county.
+        _places, _label, _prob = resolve_location(
+            db, "", state, loc_text)
+        if _places:
+            _sql, _p = place_clause(_places)
+            where.append("(" + _sql + " OR is_national = 1)")
+            params += _p
+        else:
+            where.append("((lower(city) = lower(?) OR"
+                         " lower(county) = lower(?))"
+                         " OR is_national = 1)")
+            params += [loc_text, loc_text]
     zip_is_place = len(zip_code) == 5 and zip_code.isdigit()
     zip_places, zip_nearby = set(), []
     if zip_is_place:
@@ -2086,10 +2139,18 @@ def _location_args():
     def _get(name):
         return (request.form.get(name) if request.method == "POST"
                 else request.args.get(name)) or request.args.get(name) or ""
+    zip_code, county = _get("zip").strip(), _get("county").strip()
+    location = _get("location").strip()
+    if location and not zip_code and not county:
+        if len(location) == 5 and location.isdigit():
+            zip_code = location
+        else:
+            county = location
     return {
-        "zip_code": _get("zip").strip(),
+        "zip_code": zip_code,
         "state": _get("state").strip().upper(),
-        "county": _get("county").strip(),
+        "county": county,
+        "location": location or zip_code or county,
     }
 
 

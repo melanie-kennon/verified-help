@@ -328,11 +328,11 @@ client.post("/login", data={"work_email": "pro@test.gov",
 # --- centerpiece ----------------------------------------------------------
 r = client.get("/")
 body = r.get_data(as_text=True)
-check("Right Now is first after login",
+check("search-first home after login",
       body.find("Real help right now") < body.find("Find help near you")
       and "What do I do right now?" in body)
-check("centerpiece has ZIP, county, situation, winter",
-      all(w in body for w in ("ZIP code", "County", "Situation",
+check("centerpiece has one ZIP/city/county box, situation, winter",
+      all(w in body for w in ("ZIP, city, or county", "Situation",
                               "Winter / Cold-Weather Shelter",
                               "Warming Station",
                               "hours not published — call")))
