@@ -81,6 +81,7 @@ import search_quality as sqmod
 import upgrades as upmod
 import mode_tools as mtmod
 import official_forms as ofmod
+import followup_email
 
 app = Flask(__name__)
 # A real site on the internet needs a long random secret key kept private.
@@ -457,6 +458,10 @@ def init_db():
         db.execute("ALTER TABLE professionals ADD COLUMN paid"
                    " INTEGER DEFAULT 0")
     db.commit()
+    # Once-only approved-and-paid follow-up markers. Accounts that
+    # already have access are marked existing here and are never
+    # backfilled; see followup_email.py.
+    followup_email.ensure_schema_and_baseline(db)
     # Which professional reported a problem, when known, so the
     # owner can ask a follow-up. Never client information.
     report_columns = {row[1] for row in db.execute(
@@ -3529,15 +3534,51 @@ def admin_candidate_reviewed(candidate_id):
     return redirect(url_for("admin"))
 
 
+def _grant_professional_access(pro_id, column, action):
+    """Set approved or paid, then handle a genuinely new both state.
+
+    The once-only email marker is claimed in the same commit as the
+    Admin change, before any network call. Sending stays disabled
+    unless the deployment settings in EMAIL_SETUP.md are complete.
+    """
+    if column not in ("approved", "paid"):
+        raise ValueError("access column must be approved or paid")
+    db = get_db()
+    before = db.execute("SELECT * FROM professionals WHERE id = ?",
+                        (pro_id,)).fetchone()
+    if before is None:
+        return redirect(url_for("admin"))
+    db.execute("UPDATE professionals SET %s = 1 WHERE id = ?" % column,
+               (pro_id,))
+    audit(db, action, pro_id)
+    after = db.execute("SELECT * FROM professionals WHERE id = ?",
+                       (pro_id,)).fetchone()
+    claim = followup_email.claim_transition(db, before, after)
+    db.commit()
+    if claim and claim.get("status") == "sending":
+        claim = followup_email.deliver_claim(db, claim)
+    status = claim.get("status") if claim else None
+    if status == "sent":
+        flash("Account active. The one-time log-in email was sent.")
+    elif status == "not_sent_disabled":
+        flash("Account active. No log-in email was sent because email "
+              "sending is not set up yet — please let them know by hand.")
+    elif status == "failed":
+        flash("Account active, but the email provider refused the "
+              "log-in email. It will not retry by itself — please let "
+              "them know by hand.")
+    elif status == "uncertain":
+        flash("Account active. The email result is uncertain, so the "
+              "site will not send a duplicate — check before emailing "
+              "them by hand.")
+    return redirect(url_for("admin"))
+
+
 @app.route("/admin/professional/<int:pro_id>/approve", methods=["POST"])
 @admin_required
 def admin_pro_approve(pro_id):
-    db = get_db()
-    db.execute("UPDATE professionals SET approved = 1 WHERE id = ?",
-               (pro_id,))
-    audit(db, "account approved", pro_id)
-    db.commit()
-    return redirect(url_for("admin"))
+    return _grant_professional_access(
+        pro_id, "approved", "account approved")
 
 
 @app.route("/admin/professional/<int:pro_id>/reject", methods=["POST"])
@@ -3556,12 +3597,8 @@ def admin_pro_paid(pro_id):
     """Owner marks an approved account paid, so the account can
     use the directory. Payment alone never activates an account;
     Melanie does this by hand."""
-    db = get_db()
-    db.execute("UPDATE professionals SET paid = 1 WHERE id = ?",
-               (pro_id,))
-    audit(db, "account marked paid", pro_id)
-    db.commit()
-    return redirect(url_for("admin"))
+    return _grant_professional_access(
+        pro_id, "paid", "account marked paid")
 
 
 @app.route("/admin/professional/<int:pro_id>/unpaid", methods=["POST"])

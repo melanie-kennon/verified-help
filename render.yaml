@@ -25,3 +25,14 @@ services:
       # Set it in the Render dashboard (Environment).
       - key: SECRET_KEY
         sync: false
+      # Approved-and-paid follow-up email. Leave the enabled flag
+      # unset until EMAIL_SETUP.md is finished. The Resend key is
+      # secret and belongs only in the Render dashboard.
+      - key: VERIFIED_AID_FOLLOWUP_EMAIL_ENABLED
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: VERIFIED_AID_EMAIL_FROM
+        sync: false
+      - key: VERIFIED_AID_EMAIL_REPLY_TO
+        sync: false
