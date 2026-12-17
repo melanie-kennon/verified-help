@@ -80,6 +80,7 @@ import onscene as osmod
 import search_quality as sqmod
 import upgrades as upmod
 import mode_tools as mtmod
+import official_forms as ofmod
 
 app = Flask(__name__)
 # A real site on the internet needs a long random secret key kept private.
@@ -1344,7 +1345,7 @@ SPANISH = {
     "Find help near you": "Encuentre ayuda cerca de usted",
     "Search": "Buscar",
     "Skip to content": "Saltar al contenido",
-    "Tonight": "Esta noche", "More": "Más",
+    "Tonight": "Esta noche", "More": "Más", "Forms": "Formularios",
     "Tonight plan": "Plan para esta noche",
     "On scene": "En el lugar", "For your job": "Para su trabajo",
     "What changed": "Qué cambió", "Benefits": "Beneficios",
@@ -2599,6 +2600,8 @@ def situation_detail(slug):
         script=situation_call_script(
             situation, found["first"][0] if found and found["first"] else None),
         situation_questions=_questions_by_situation(db).get(slug, []),
+        form_playbooks=ofmod.playbooks_for_situation(slug),
+        official_forms=ofmod.forms_for_situation(slug),
         county_options=_county_options(db), **loc)
 
 
@@ -2916,6 +2919,39 @@ def border():
                            rows=rows, help_type=help_type, when=when, places=places)
 
 
+@app.route("/forms")
+@approved_professional_required
+def forms_index():
+    return render_template("forms.html", playbooks=ofmod.playbooks(),
+                           counts=ofmod.counts(),
+                           disclaimer=ofmod.DISCLAIMER)
+
+
+@app.route("/forms/<slug>")
+@approved_professional_required
+def form_playbook(slug):
+    p = ofmod.playbook_by_slug(slug)
+    if p is None:
+        return render_template("404.html"), 404
+    return render_template("form_playbook.html", p=p,
+                           forms=ofmod.forms_for_playbook(slug),
+                           situations=sitmod.SITUATIONS,
+                           disclaimer=ofmod.DISCLAIMER)
+
+
+@app.route("/forms/<slug>/worksheet")
+@approved_professional_required
+def form_worksheet(slug):
+    """One blank printable sheet. Paper only: GET only, nothing
+    submitted or stored."""
+    p = ofmod.playbook_by_slug(slug)
+    if p is None:
+        return render_template("404.html"), 404
+    return render_template("form_worksheet.html", p=p,
+                           disclaimer=ofmod.DISCLAIMER,
+                           large_print=request.args.get("large") == "1")
+
+
 @app.route("/modes")
 @approved_professional_required
 def modes_index():
@@ -2942,6 +2978,7 @@ def mode_detail(slug):
                            origin_zip=loc["zip_code"], situations=sitmod.SITUATIONS,
                            job_forms=mtmod.forms_for(mode["slug"]),
                            official_links=mtmod.official_links_for(mode["slug"]),
+                           form_playbooks=ofmod.playbooks_for_job(mode["slug"]),
                            county_options=_county_options(db), **loc)
 
 

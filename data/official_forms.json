@@ -1,0 +1,2585 @@
+[
+ {
+  "state": "NC",
+  "area": "food-snap",
+  "form_name": "Application for Food and Nutrition Services",
+  "form_number": "DSS-8207",
+  "plain_purpose": "Paper application for NC Food and Nutrition Services (SNAP/food stamps), returned to county DSS.",
+  "official_url": "https://policies.ncdhhs.gov/wp-content/uploads/DSS-8207-Application-for-Food-and-Nutrition-Services_10.1.2026-3.pdf",
+  "online_or_paper": "both",
+  "situations": [
+   "no-food-today",
+   "lost-job-no-money",
+   "family-with-kids",
+   "homeless-at-2am",
+   "senior-alone",
+   "benefits-cut-no-income",
+   "everyday-help"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "school",
+   "peer-support",
+   "clergy",
+   "jail-release",
+   "veterans"
+  ],
+  "warning": "Rev. 10-2026 in official PDF; interview required; also online at epass.nc.gov.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdhhs.gov/divisions/child-and-family-well-being/food-and-nutrition-services-food-stamps/apply-food-and-nutrition-services-food-stamps"
+ },
+ {
+  "state": "NC",
+  "area": "food-snap",
+  "form_name": "ePASS online benefits application",
+  "form_number": "",
+  "plain_purpose": "North Carolina online door for Food and Nutrition Services and other benefits.",
+  "official_url": "https://epass.nc.gov",
+  "online_or_paper": "online",
+  "situations": [
+   "no-food-today",
+   "lost-job-no-money",
+   "family-with-kids",
+   "everyday-help"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "school",
+   "peer-support",
+   "clergy"
+  ],
+  "warning": "NCID may be needed; county DSS still decides and interviews.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://medicaid.ncdhhs.gov/apply"
+ },
+ {
+  "state": "VA",
+  "area": "food-snap",
+  "form_name": "Application for Benefits",
+  "form_number": "032-03-1100-39-eng",
+  "plain_purpose": "Virginia paper application covering SNAP, TANF, Auxiliary Grants, Refugee Cash Assistance and related programs.",
+  "official_url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/Application-for-Benefits-eng.pdf",
+  "online_or_paper": "both",
+  "situations": [
+   "no-food-today",
+   "lost-job-no-money",
+   "family-with-kids",
+   "homeless-at-2am",
+   "senior-alone",
+   "immigrant-refugee-family",
+   "everyday-help"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "school",
+   "peer-support",
+   "clergy",
+   "jail-release",
+   "veterans"
+  ],
+  "warning": "Opened PDF is (12/22); VDSS SNAP manual lists a -40-eng (02/2024) version - check local DSS for newest before printing in bulk.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dss.virginia.gov/relief/food-assistance/snap/"
+ },
+ {
+  "state": "VA",
+  "area": "food-snap",
+  "form_name": "CommonHelp online benefits application",
+  "form_number": "",
+  "plain_purpose": "Virginia online door for SNAP, TANF, energy, health coverage and child care.",
+  "official_url": "https://commonhelp.virginia.gov/access/",
+  "online_or_paper": "online",
+  "situations": [
+   "no-food-today",
+   "lost-job-no-money",
+   "family-with-kids",
+   "everyday-help"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "school",
+   "peer-support",
+   "clergy"
+  ],
+  "warning": "Local DSS decides; phone help listed on VDSS pages.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dss.virginia.gov/relief/food-assistance/snap/"
+ },
+ {
+  "state": "NC",
+  "area": "medicaid",
+  "form_name": "Application for Health Coverage & Help Paying Costs",
+  "form_number": "DHB5200",
+  "plain_purpose": "Full NC paper application for Medicaid / NC Health Choice and help paying for coverage.",
+  "official_url": "https://policies.ncdhhs.gov/wp-content/uploads/dhb-5200-ia-9-2020.pdf",
+  "online_or_paper": "both",
+  "situations": [
+   "no-insurance",
+   "no-medicine",
+   "pregnant-no-care",
+   "cancer-no-insurance",
+   "hospital-discharge-no-home",
+   "family-with-kids",
+   "disabled-wheelchair",
+   "immigrant-refugee-family"
+  ],
+  "professions": [
+   "social-worker",
+   "er-discharge",
+   "ems",
+   "peer-support",
+   "library",
+   "aging-disability",
+   "school",
+   "jail-release"
+  ],
+  "warning": "Appendices may be needed (A jobs, B AI/AN, C authorized representative, D aged/blind/disabled/long-term care, E past bills); return to county DSS; ePASS faster.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://medicaid.ncdhhs.gov/apply"
+ },
+ {
+  "state": "NC",
+  "area": "medicaid",
+  "form_name": "Application for Health Coverage & Help Paying Costs (Short Form)",
+  "form_number": "DHB-5201-ia",
+  "plain_purpose": "Short NC Medicaid paper form for a single adult with no dependents or employer coverage.",
+  "official_url": "https://policies.ncdhhs.gov/wp-content/uploads/DHB-5201-ia.pdf",
+  "online_or_paper": "paper",
+  "situations": [
+   "no-insurance",
+   "no-medicine",
+   "hospital-discharge-no-home",
+   "lost-job-no-money"
+  ],
+  "professions": [
+   "social-worker",
+   "er-discharge",
+   "ems",
+   "peer-support",
+   "library",
+   "aging-disability",
+   "jail-release"
+  ],
+  "warning": "Only for the single-adult situation NC Medicaid describes; others use full form.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://medicaid.ncdhhs.gov/apply"
+ },
+ {
+  "state": "VA",
+  "area": "medicaid",
+  "form_name": "Application for Health Coverage & Help Paying Costs",
+  "form_number": "",
+  "plain_purpose": "Virginia paper application for Medicaid, FAMIS or Plan First, returned to local DSS.",
+  "official_url": "https://coverva.dmas.virginia.gov/media/gvvfduje/magi-standard-application-final-10-09-24.pdf",
+  "online_or_paper": "both",
+  "situations": [
+   "no-insurance",
+   "no-medicine",
+   "pregnant-no-care",
+   "cancer-no-insurance",
+   "hospital-discharge-no-home",
+   "family-with-kids",
+   "disabled-wheelchair",
+   "immigrant-refugee-family"
+  ],
+  "professions": [
+   "social-worker",
+   "er-discharge",
+   "ems",
+   "peer-support",
+   "library",
+   "aging-disability",
+   "school",
+   "jail-release"
+  ],
+  "warning": "No form number shown in official extract; DMAS said a new application effective Jan 1, 2027 should not be used before that date and current forms are at coverva.dmas.virginia.gov/apply/applications/ - recheck late Dec 2026.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dmas.virginia.gov/for-applicants/applying-for-medicaid"
+ },
+ {
+  "state": "Federal",
+  "area": "medicaid",
+  "form_name": "Application for Health Coverage & Help Paying Costs (HealthCare.gov)",
+  "form_number": "OMB No. 0938-1191",
+  "plain_purpose": "Federal Marketplace application that can also route people to Medicaid/CHIP.",
+  "official_url": "https://WWW.HEALTHCARE.GOV/downloads/marketplace-consumer-application-family.pdf",
+  "online_or_paper": "both",
+  "situations": [
+   "no-insurance",
+   "cancer-no-insurance",
+   "lost-job-no-money"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "er-discharge"
+  ],
+  "warning": "Brief federal door only; NC Medicaid and Virginia DMAS list their own state application doors, and Virginia has Virginia's Insurance Marketplace.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.healthcare.gov/medicaid-chip/"
+ },
+ {
+  "state": "NC",
+  "area": "cash",
+  "form_name": "No current public Work First paper application verified - ePASS or county DSS",
+  "form_number": "",
+  "plain_purpose": "NC Work First Family Assistance (TANF cash) is directed to ePASS online or in person at county DSS on the official program page.",
+  "official_url": "https://www.ncdhhs.gov/divisions/social-services/work-first-family-assistance",
+  "online_or_paper": "online",
+  "situations": [
+   "lost-job-no-money",
+   "family-with-kids",
+   "benefits-cut-no-income",
+   "school-kid-homeless"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "school",
+   "peer-support",
+   "clergy",
+   "victim-advocate"
+  ],
+  "warning": "Official page also directs in-person application at local DSS. A 2022 NCDHHS desk reference cited DSS-8227, but a current public PDF/name was not verified Dec 16 - do not publish that number as current without county/state confirmation.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdhhs.gov/divisions/social-services/work-first-family-assistance"
+ },
+ {
+  "state": "NC",
+  "area": "cash",
+  "form_name": "No public State-County Special Assistance application verified - county DSS only",
+  "form_number": "",
+  "plain_purpose": "Special Assistance helps low-income older/disabled people pay room and board in approved residential facilities; apply through county DSS.",
+  "official_url": "https://www.ncdhhs.gov/divisions/social-services/special-assistance/state-and-county-special-assistance-adult-care-home-residents",
+  "online_or_paper": "in-person",
+  "situations": [
+   "senior-alone",
+   "disabled-wheelchair",
+   "hospital-discharge-no-home"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability",
+   "er-discharge"
+  ],
+  "warning": "DSS-8190 found is a caseworker SSI/Non-SSI Application Workbook, not a public handout form.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdhhs.gov/divisions/social-services/special-assistance/state-and-county-special-assistance-adult-care-home-residents"
+ },
+ {
+  "state": "VA",
+  "area": "cash",
+  "form_name": "Application for Benefits (TANF / VIEW)",
+  "form_number": "032-03-1100-39-eng",
+  "plain_purpose": "Virginia paper application including TANF, TANF Diversionary and Emergency Assistance; VIEW is the work component after TANF.",
+  "official_url": "https://www.dss.virginia.gov/media/vdss/benefit-programs/documents/snap/Application-for-Benefits-eng.pdf",
+  "online_or_paper": "both",
+  "situations": [
+   "lost-job-no-money",
+   "family-with-kids",
+   "benefits-cut-no-income",
+   "school-kid-homeless"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "school",
+   "peer-support",
+   "clergy",
+   "victim-advocate"
+  ],
+  "warning": "Also CommonHelp/phone/local DSS; check newest version as noted for SNAP.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dss.virginia.gov/relief/tanf/apply/"
+ },
+ {
+  "state": "NC",
+  "area": "energy",
+  "form_name": "Energy Programs Application - Crisis Intervention Program (CIP)",
+  "form_number": "DSS-8178",
+  "plain_purpose": "NC energy application for a heating or cooling crisis through county DSS or ePASS.",
+  "official_url": "https://www.ncdhhs.gov/divisions/social-services/energy-assistance",
+  "online_or_paper": "both",
+  "situations": [
+   "utility-cut-off",
+   "older-person-no-heat",
+   "extreme-heat-cold",
+   "oxygen-power-outage",
+   "family-with-kids",
+   "senior-alone"
+  ],
+  "professions": [
+   "social-worker",
+   "patrol",
+   "ems",
+   "aging-disability",
+   "clergy",
+   "library"
+  ],
+  "warning": "Form number verified in EP-400 manual (Oct 1, 2026); direct current PDF link not extracted - link program page/county DSS. Year-round July 1-June 30 until county funds exhausted; crisis screening/interview.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://policies.ncdhhs.gov/wp-content/uploads/EP-400_10.1.2026.pdf"
+ },
+ {
+  "state": "NC",
+  "area": "energy",
+  "form_name": "Energy Programs Application - Low Income Energy Assistance Program (LIEAP)",
+  "form_number": "DSS-8178",
+  "plain_purpose": "NC energy application for a one-time annual heating payment.",
+  "official_url": "https://www.ncdhhs.gov/divisions/social-services/energy-assistance",
+  "online_or_paper": "both",
+  "situations": [
+   "older-person-no-heat",
+   "utility-cut-off",
+   "extreme-heat-cold",
+   "senior-alone",
+   "disabled-wheelchair"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability",
+   "clergy",
+   "library",
+   "patrol"
+  ],
+  "warning": "Seasonal: EP-300 says Dec 1-31 priority (60+ or disability/DAAS), Jan 1-Mar 31 others or until funds exhausted; confirm current season/funding with county.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://policies.ncdhhs.gov/wp-content/uploads/EP-300_10.1.2026.pdf"
+ },
+ {
+  "state": "VA",
+  "area": "energy",
+  "form_name": "Crisis Assistance Application",
+  "form_number": "",
+  "plain_purpose": "Virginia heating-emergency energy application, online/phone/paper to local DSS.",
+  "official_url": "https://legacy.dss.virginia.gov/benefit/ea/",
+  "online_or_paper": "both",
+  "situations": [
+   "utility-cut-off",
+   "older-person-no-heat",
+   "extreme-heat-cold",
+   "oxygen-power-outage"
+  ],
+  "professions": [
+   "social-worker",
+   "patrol",
+   "ems",
+   "aging-disability",
+   "clergy"
+  ],
+  "warning": "Official page lists PDF but link/number not extracted; equipment/deposits Nov 1-Mar 16, fuel/utility first workday Jan-Mar 16 on page checked.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://legacy.dss.virginia.gov/benefit/ea/"
+ },
+ {
+  "state": "VA",
+  "area": "energy",
+  "form_name": "Fuel Assistance Application",
+  "form_number": "",
+  "plain_purpose": "Virginia application to offset home heating fuel costs.",
+  "official_url": "https://legacy.dss.virginia.gov/benefit/ea/",
+  "online_or_paper": "both",
+  "situations": [
+   "older-person-no-heat",
+   "utility-cut-off",
+   "senior-alone"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability",
+   "clergy",
+   "library"
+  ],
+  "warning": "Short window: second Tuesday in October to second Friday in November; PDF number not extracted.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://legacy.dss.virginia.gov/benefit/ea/"
+ },
+ {
+  "state": "VA",
+  "area": "energy",
+  "form_name": "Cooling Assistance Application",
+  "form_number": "",
+  "plain_purpose": "Virginia cooling bills/equipment application for households with a vulnerable member.",
+  "official_url": "https://legacy.dss.virginia.gov/benefit/ea/",
+  "online_or_paper": "both",
+  "situations": [
+   "extreme-heat-cold",
+   "utility-cut-off",
+   "senior-alone",
+   "disabled-wheelchair",
+   "family-with-kids"
+  ],
+  "professions": [
+   "social-worker",
+   "ems",
+   "aging-disability",
+   "patrol"
+  ],
+  "warning": "June 15-Aug 15; household must include age 60+, disability, or child under six per official page.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://legacy.dss.virginia.gov/benefit/ea/"
+ },
+ {
+  "state": "NC",
+  "area": "wic",
+  "form_name": "North Carolina WIC Referral Form",
+  "form_number": "",
+  "plain_purpose": "Referral to start NC WIC; a clinic contacts the family and certification is with a nutritionist/health professional.",
+  "official_url": "https://www.ncdhhs.gov/divisions/child-and-family-well-being/community-nutrition-services-section/wic/apply-wic",
+  "online_or_paper": "online",
+  "situations": [
+   "pregnant-no-care",
+   "baby-supplies",
+   "family-with-kids",
+   "pregnant-nowhere",
+   "no-food-today"
+  ],
+  "professions": [
+   "social-worker",
+   "school",
+   "er-discharge",
+   "library",
+   "clergy"
+  ],
+  "warning": "Not a standalone paper certification application; first appointment best in person, remote may be available locally.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdhhs.gov/divisions/child-and-family-well-being/community-nutrition-services-section/wic/apply-wic"
+ },
+ {
+  "state": "VA",
+  "area": "wic",
+  "form_name": "No statewide paper WIC application verified - online/clinic appointment",
+  "form_number": "",
+  "plain_purpose": "Virginia WIC eligibility/nutritional need is determined at local clinic, with online apply link on VDH page.",
+  "official_url": "https://www.vdh.virginia.gov/wic-participants/new-participants/",
+  "online_or_paper": "online",
+  "situations": [
+   "pregnant-no-care",
+   "baby-supplies",
+   "family-with-kids",
+   "pregnant-nowhere"
+  ],
+  "professions": [
+   "social-worker",
+   "school",
+   "er-discharge",
+   "library"
+  ],
+  "warning": "Clinic appointment still needed; bring income, residence, ID/immunization as VDH lists.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.vdh.virginia.gov/wic-participants/new-participants/"
+ },
+ {
+  "state": "NC",
+  "area": "childcare",
+  "form_name": "SCCA Child Care Application",
+  "form_number": "DCDEE-0456",
+  "plain_purpose": "NC Subsidized Child Care Assistance paper application listed in official SCCA forms.",
+  "official_url": "https://policies.ncdhhs.gov/divisional-a-m/child-development-and-early-education/subsidized-child-care-assistance/scca-forms/",
+  "online_or_paper": "both",
+  "situations": [
+   "family-with-kids",
+   "lost-job-no-money",
+   "school-kid-homeless",
+   "baby-supplies"
+  ],
+  "professions": [
+   "social-worker",
+   "school",
+   "library",
+   "clergy"
+  ],
+  "warning": "Policy manual says most applications are in NC FAST at local DSS/LPA; DCDEE-0456 used when mailed printed form or foster care - call county first.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://ncchildcare.ncdhhs.gov/Services/Financial-Assistance/How-to-Apply"
+ },
+ {
+  "state": "VA",
+  "area": "childcare",
+  "form_name": "Child Care Service Application and Redetermination Form",
+  "form_number": "",
+  "plain_purpose": "Virginia Child Care Subsidy Program paper application to local DSS, or CommonHelp online.",
+  "official_url": "https://www.childcare.virginia.gov/families/paying-for-child-care",
+  "online_or_paper": "both",
+  "situations": [
+   "family-with-kids",
+   "lost-job-no-money",
+   "school-kid-homeless",
+   "baby-supplies"
+  ],
+  "professions": [
+   "social-worker",
+   "school",
+   "library",
+   "clergy"
+  ],
+  "warning": "Form number/PDF link not extracted from page; waitlists in many localities since July 1, 2024; reviewed within 30 days.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.childcare.virginia.gov/families/paying-for-child-care"
+ },
+ {
+  "state": "NC",
+  "area": "unemployment",
+  "form_name": "No paper unemployment claim verified - MyNCUIBenefits online or phone",
+  "form_number": "",
+  "plain_purpose": "File NC unemployment online through MyNCUIBenefits or by phone; DES says you cannot apply in person.",
+  "official_url": "https://www.des.nc.gov/need-help/faqs/claim-filing-instructions",
+  "online_or_paper": "online",
+  "situations": [
+   "lost-job-no-money",
+   "benefits-cut-no-income",
+   "everyday-help"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "jail-release"
+  ],
+  "warning": "Phone 888-737-0259 on official page; also NCWorks registration and weekly certifications.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.des.nc.gov/need-help/faqs/ui"
+ },
+ {
+  "state": "VA",
+  "area": "unemployment",
+  "form_name": "No public paper unemployment claim verified - Customer Self Service online or phone",
+  "form_number": "",
+  "plain_purpose": "File Virginia unemployment online with ID.me/Customer Self Service or by phone; office visitors are directed to same online system.",
+  "official_url": "https://www.vec.virginia.gov/unemployed/benefits-roadmap",
+  "online_or_paper": "online",
+  "situations": [
+   "lost-job-no-money",
+   "benefits-cut-no-income",
+   "everyday-help"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "jail-release"
+  ],
+  "warning": "Old 2021 brochure mentioned paper at office, but current FAQ says online/phone and resource-room computers - do not promise paper.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://vec.virginia.gov/faqs"
+ },
+ {
+  "state": "NC",
+  "area": "transport",
+  "form_name": "No statewide NEMT request form - call health plan or local DSS",
+  "form_number": "",
+  "plain_purpose": "NC Medicaid non-emergency medical transportation is scheduled by phone with the health plan, or local DSS for Medicaid Direct/EBCI.",
+  "official_url": "https://medicaid.ncdhhs.gov/fact-sheet-non-emergency-medicaid-transportation-nemt-overview/open",
+  "online_or_paper": "phone",
+  "situations": [
+   "no-ride",
+   "disabled-wheelchair",
+   "hospital-discharge-no-home",
+   "no-medicine",
+   "senior-alone"
+  ],
+  "professions": [
+   "social-worker",
+   "er-discharge",
+   "aging-disability",
+   "ems"
+  ],
+  "warning": "Ask at least two days ahead for plans (Direct guidance may differ); urgent hospital/pharmacy trips exempt from advance notice in official materials.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://medicaid.ncdhhs.gov/fact-sheet-non-emergency-medicaid-transportation-nemt-overview/open"
+ },
+ {
+  "state": "VA",
+  "area": "transport",
+  "form_name": "No statewide paper NEMT request form - broker/MCO phone or portal",
+  "form_number": "",
+  "plain_purpose": "Virginia Medicaid transportation is scheduled through the MCO, or FFS broker by phone/portal/app.",
+  "official_url": "https://dmas.virginia.gov/for-members",
+  "online_or_paper": "phone",
+  "situations": [
+   "no-ride",
+   "disabled-wheelchair",
+   "hospital-discharge-no-home",
+   "no-medicine",
+   "senior-alone"
+  ],
+  "professions": [
+   "social-worker",
+   "er-discharge",
+   "aging-disability",
+   "ems"
+  ],
+  "warning": "FFS routine rides five business days ahead. Official pages did not agree on the current broker name when checked Dec 16, 2026, so verify the plan and broker first.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "http://transportation.dmas.virginia.gov/Healthcare-Facilities/Useful-Links"
+ },
+ {
+  "state": "NC",
+  "area": "child-support",
+  "form_name": "Application for Child Support Services",
+  "form_number": "DSS-4451",
+  "plain_purpose": "NC application for child support services, English/Spanish, also online.",
+  "official_url": "https://www.ncdhhs.gov/divisions/social-services/child-support-services",
+  "online_or_paper": "both",
+  "situations": [
+   "family-with-kids",
+   "lost-job-no-money",
+   "everyday-help"
+  ],
+  "professions": [
+   "social-worker",
+   "victim-advocate",
+   "library",
+   "school"
+  ],
+  "warning": "Up to $25 non-refundable fee for non-public-assistance custodial parents per official page; safety-check DV cases.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdhhs.gov/divisions/social-services/child-support-services"
+ },
+ {
+  "state": "VA",
+  "area": "child-support",
+  "form_name": "Child Support Enforcement Services Application",
+  "form_number": "I139-02-2025-eng",
+  "plain_purpose": "Virginia paper child support application, also MyChildSupport online.",
+  "official_url": "https://www.dss.virginia.gov/media/vdss/child-support-services/documents/dcse_Child-Support-Enforcement-Services-Application_eng-_9.2026.pdf",
+  "online_or_paper": "both",
+  "situations": [
+   "family-with-kids",
+   "lost-job-no-money",
+   "everyday-help"
+  ],
+  "professions": [
+   "social-worker",
+   "victim-advocate",
+   "library",
+   "school"
+  ],
+  "warning": "Number/date as extracted (6/26); safety-check DV cases; federal annual fee may apply in some never-TANF cases.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dss.virginia.gov/empowering-families/forms/"
+ },
+ {
+  "state": "NC",
+  "area": "appeal",
+  "form_name": "Request for State Appeal",
+  "form_number": "DSS-1473",
+  "plain_purpose": "NC state appeal/fair hearing request form used after/or for county DSS benefit decisions depending on program.",
+  "official_url": "https://policies.ncdhhs.gov/divisional-n-z/social-services/ss-forms/",
+  "online_or_paper": "paper",
+  "situations": [
+   "benefits-cut-no-income",
+   "no-food-today",
+   "utility-cut-off",
+   "no-insurance"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "aging-disability"
+  ],
+  "warning": "County worker often completes/forwards it; oral or written request can count - tell county DSS immediately, deadlines vary by program (e.g. FNS 90 days in manual).",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://policies.ncdhhs.gov/wp-content/uploads/fns-cn-03-2022a1.pdf"
+ },
+ {
+  "state": "VA",
+  "area": "appeal",
+  "form_name": "B&S Appeal Form",
+  "form_number": "",
+  "plain_purpose": "Virginia benefits/services appeal form; appeal also by letter, phone, fax, email or CommonHelp.",
+  "official_url": "https://www.dss.virginia.gov/compliance/benefits-and-service-appeals-/how-to-appeal/",
+  "online_or_paper": "both",
+  "situations": [
+   "benefits-cut-no-income",
+   "no-food-today",
+   "utility-cut-off"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "aging-disability"
+  ],
+  "warning": "SNAP generally 90 days, other programs 30 days; Medicaid appeals go to DMAS, not VDSS AFH.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dss.virginia.gov/compliance/benefits-and-service-appeals-/how-to-appeal/"
+ },
+ {
+  "state": "NC",
+  "area": "protective-order",
+  "form_name": "Complaint And Motion For Domestic Violence Protective Order; Instructions For Domestic Violence Forms",
+  "form_number": "AOC-CV-303",
+  "plain_purpose": "Starts a North Carolina 50B domestic violence protective order case.",
+  "official_url": "https://www.nccourts.gov/documents/forms?field_form_type_target_id=81&field_language_target_id=95&page=0",
+  "online_or_paper": "both",
+  "situations": [
+   "dv-wont-go-to-shelter",
+   "dv-fleeing-tonight",
+   "sexual-assault",
+   "human-trafficking"
+  ],
+  "professions": [
+   "patrol",
+   "victim-advocate",
+   "social-worker",
+   "er-discharge",
+   "library",
+   "clergy"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. NC Courts says eCourts Guide & File is available and some counties use magistrates outside business hours; filed documents are public record, so safety-plan addresses with an advocate/clerk.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/help-topics/domestic-violence/how-to-get-a-protection-order"
+ },
+ {
+  "state": "NC",
+  "area": "protective-order",
+  "form_name": "Motion To Renew/Modify/Set Aside Domestic Violence Protective Order Notice Of Hearing And Ex Parte Application For Temporary Renewal",
+  "form_number": "AOC-CV-313",
+  "plain_purpose": "Asks the court to renew, modify, or set aside an existing domestic violence protective order.",
+  "official_url": "https://www.nccourts.gov/documents/forms?field_form_type_target_id=81&field_language_target_id=95&page=0",
+  "online_or_paper": "paper",
+  "situations": [
+   "dv-wont-go-to-shelter",
+   "dv-fleeing-tonight"
+  ],
+  "professions": [
+   "patrol",
+   "victim-advocate",
+   "social-worker",
+   "er-discharge",
+   "library",
+   "clergy"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. NC Courts says a renewal motion must be filed before the order expires.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/help-topics/domestic-violence/how-to-get-a-protection-order"
+ },
+ {
+  "state": "NC",
+  "area": "protective-order",
+  "form_name": "Complaint For No-Contact Order For Stalking Or Nonconsensual Sexual Conduct",
+  "form_number": "AOC-CV-520",
+  "plain_purpose": "Starts a North Carolina 50C no-contact case for stalking or nonconsensual sexual conduct when 50B relationship rules do not fit.",
+  "official_url": "https://www.nccourts.gov/documents/forms/complaint-for-no-contact-order-for-stalking-or-nonconsensual-sexual-conduct",
+  "online_or_paper": "paper",
+  "situations": [
+   "sexual-assault",
+   "human-trafficking",
+   "dv-wont-go-to-shelter"
+  ],
+  "professions": [
+   "patrol",
+   "victim-advocate",
+   "social-worker",
+   "er-discharge",
+   "library",
+   "clergy"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. NC Courts notes police will not arrest for violating a 50C order; enforcement is by contempt. NC Courts lists can move: if the form is not shown, search the form number on nccourts.gov or ask the clerk.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/help-topics/domestic-violence/how-to-get-a-protection-order"
+ },
+ {
+  "state": "VA",
+  "area": "protective-order",
+  "form_name": "Petition for Protective Order",
+  "form_number": "DC-383",
+  "plain_purpose": "Petitions for a Virginia non-family-abuse protective order in general district court.",
+  "official_url": "https://www.vacourts.gov/forms/district/civil_criminal",
+  "online_or_paper": "both",
+  "situations": [
+   "sexual-assault",
+   "human-trafficking",
+   "dv-wont-go-to-shelter"
+  ],
+  "professions": [
+   "patrol",
+   "victim-advocate",
+   "social-worker",
+   "er-discharge",
+   "library",
+   "clergy"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Virginia Courts lists it as completable online and printed for submission; check the local court.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.vacourts.gov/forms/district/civil_criminal"
+ },
+ {
+  "state": "VA",
+  "area": "protective-order",
+  "form_name": "Petition for Protective Order – Family Abuse",
+  "form_number": "DC-611",
+  "plain_purpose": "Petitions for a Virginia family-abuse protective order heard in juvenile and domestic relations court.",
+  "official_url": "https://selfhelp.vacourts.gov/page/12/protective-orders",
+  "online_or_paper": "both",
+  "situations": [
+   "dv-wont-go-to-shelter",
+   "dv-fleeing-tonight",
+   "sexual-assault",
+   "human-trafficking"
+  ],
+  "professions": [
+   "patrol",
+   "victim-advocate",
+   "social-worker",
+   "er-discharge",
+   "library",
+   "clergy"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Number verified in the Virginia JDR court manual search listing; DC-611 was not on the public domestic-relations online forms list checked, so use court intake or the court-approved I-CAN! Virginia program linked by Virginia Court Self-Help and confirm locally.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://selfhelp.vacourts.gov/page/12/protective-orders"
+ },
+ {
+  "state": "NC",
+  "area": "victim-compensation",
+  "form_name": "Victim Compensation Program application",
+  "form_number": "",
+  "plain_purpose": "Applies for NC reimbursement of eligible violent-crime expenses such as medical care, counseling, lost wages, or funeral services.",
+  "official_url": "https://www.ncdps.gov/dps-services/office-victim-compensation-services/victim-compensation-program",
+  "online_or_paper": "both",
+  "situations": [
+   "dv-fleeing-tonight",
+   "sexual-assault",
+   "human-trafficking",
+   "missing-person"
+  ],
+  "professions": [
+   "victim-advocate",
+   "social-worker",
+   "er-discharge",
+   "patrol",
+   "library"
+  ],
+  "warning": "Eligibility and deadlines apply; NC DPS says in most cases apply no more than two years after the crime, submit a law enforcement report, and insurance is used first.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdps.gov/dps-services/office-victim-compensation-services/victim-compensation-program"
+ },
+ {
+  "state": "VA",
+  "area": "victim-compensation",
+  "form_name": "VVF Claim Form",
+  "form_number": "",
+  "plain_purpose": "Applies for Virginia Victims Fund benefits based on physical or emotional injuries from crime.",
+  "official_url": "https://vvf.virginia.gov/forms/vvf-claim-form",
+  "online_or_paper": "paper",
+  "situations": [
+   "dv-fleeing-tonight",
+   "sexual-assault",
+   "human-trafficking"
+  ],
+  "professions": [
+   "victim-advocate",
+   "social-worker",
+   "er-discharge",
+   "patrol",
+   "library"
+  ],
+  "warning": "Page says updated July/August 2025, fax or mail, include bills/receipts/insurance documents; a local Victim/Witness Advocate Program can file electronically.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://vvf.virginia.gov/forms/vvf-claim-form"
+ },
+ {
+  "state": "NC",
+  "area": "cps",
+  "form_name": "Report suspected child abuse or neglect to county Department of Social Services (no single state public report form found)",
+  "form_number": "",
+  "plain_purpose": "Reports suspected child abuse, neglect, or trafficking of a minor to the county DSS.",
+  "official_url": "https://www.ncdhhs.gov/divisions/social-services/child-welfare-services/child-protective-services/about-child-abuse-and-child-neglect",
+  "online_or_paper": "phone",
+  "situations": [
+   "child-left-at-scene",
+   "child-removed-cps",
+   "human-trafficking",
+   "sexual-assault",
+   "teen-runaway"
+  ],
+  "professions": [
+   "patrol",
+   "ems",
+   "er-discharge",
+   "school",
+   "social-worker",
+   "library",
+   "clergy"
+  ],
+  "warning": "No single statewide public online/paper report form was found on the official page; NCDHHS directs reports to county DSS and emergencies to 911.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdhhs.gov/divisions/social-services/child-welfare-services/child-protective-services/about-child-abuse-and-child-neglect"
+ },
+ {
+  "state": "VA",
+  "area": "cps",
+  "form_name": "Report Abuse and Neglect — CPS Hotline and mandated reporter CPS Portal",
+  "form_number": "",
+  "plain_purpose": "Reports suspected child abuse or neglect by hotline, local DSS, or the mandated-reporter online portal.",
+  "official_url": "https://www.dss.virginia.gov/supporting-families/child-protective-services/report-abuse/",
+  "online_or_paper": "both",
+  "situations": [
+   "child-left-at-scene",
+   "child-removed-cps",
+   "human-trafficking",
+   "sexual-assault",
+   "teen-runaway"
+  ],
+  "professions": [
+   "patrol",
+   "ems",
+   "er-discharge",
+   "school",
+   "social-worker",
+   "library",
+   "clergy"
+  ],
+  "warning": "VDSS lists the 24-hour CPS Hotline (800) 552-7096 and an online portal for mandated reporters; call 911 in an emergency.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dss.virginia.gov/supporting-families/child-protective-services/report-abuse/"
+ },
+ {
+  "state": "NC",
+  "area": "aps",
+  "form_name": "Adult Protective Services report to local county DSS (no single state public report form found)",
+  "form_number": "",
+  "plain_purpose": "Reports possible abuse, neglect, or exploitation of an elderly or disabled adult to county DSS.",
+  "official_url": "https://openwindow.ncdhhs.gov/index.aspx?pid=rep_servicereport&ServiceID=c34b4ad9-1781-48a2-ace2-d08cb97cb826&itemsource=Service&primaryid=5cb2f2a9-71dc-4d0f-90b4-5db41331338c",
+  "online_or_paper": "phone",
+  "situations": [
+   "elder-abuse-neglect",
+   "dementia-wandering",
+   "scam-account-emptied"
+  ],
+  "professions": [
+   "patrol",
+   "ems",
+   "er-discharge",
+   "social-worker",
+   "aging-disability",
+   "library",
+   "clergy"
+  ],
+  "warning": "County DSS receives reports; internal APS intake forms exist in state policy material but no single statewide public report form was verified.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://openwindow.ncdhhs.gov/index.aspx?pid=rep_servicereport&ServiceID=c34b4ad9-1781-48a2-ace2-d08cb97cb826&itemsource=Service&primaryid=5cb2f2a9-71dc-4d0f-90b4-5db41331338c"
+ },
+ {
+  "state": "VA",
+  "area": "aps",
+  "form_name": "Adult Protective Services online report portal and APS Hotline",
+  "form_number": "",
+  "plain_purpose": "Reports suspected abuse, neglect, or exploitation of a vulnerable adult online or by hotline.",
+  "official_url": "https://www.dss.virginia.gov/supporting-families/child-protective-services/report-abuse/mandated-reports-training/",
+  "online_or_paper": "both",
+  "situations": [
+   "elder-abuse-neglect",
+   "dementia-wandering",
+   "scam-account-emptied"
+  ],
+  "professions": [
+   "patrol",
+   "ems",
+   "er-discharge",
+   "social-worker",
+   "aging-disability",
+   "library",
+   "clergy"
+  ],
+  "warning": "VDSS mandated-reporter page links Report to APS Portal and lists APS 888-832-3858; call 911 in emergencies and contact local DSS during business hours.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dss.virginia.gov/supporting-families/child-protective-services/report-abuse/mandated-reports-training/"
+ },
+ {
+  "state": "NC",
+  "area": "commitment",
+  "form_name": "Affidavit And Petition For Involuntary Commitment",
+  "form_number": "AOC-SP-300",
+  "plain_purpose": "Petitions a NC court for involuntary commitment evaluation; this is the main petition, not the AOC-SP-900 series.",
+  "official_url": "https://www.nccourts.gov/documents/forms/affidavit-and-petition-for-involuntary-commitment",
+  "online_or_paper": "paper",
+  "situations": [
+   "suicidal-adult",
+   "mental-health-crisis",
+   "psychosis-family",
+   "suicidal-teen",
+   "detox-wanted-now",
+   "detox-no-bed-tonight",
+   "overdose-survivor"
+  ],
+  "professions": [
+   "patrol",
+   "ems",
+   "er-discharge",
+   "social-worker",
+   "peer-support",
+   "jail-release",
+   "school"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Crisis first: call 911/988 or local crisis services in immediate danger; a form does not guarantee a bed or commitment.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/documents/forms/affidavit-and-petition-for-involuntary-commitment"
+ },
+ {
+  "state": "NC",
+  "area": "commitment",
+  "form_name": "Petition And Custody Order For Special Emergency Substance Abuse Involuntary Commitment",
+  "form_number": "AOC-SP-909",
+  "plain_purpose": "Petitions for NC special emergency substance-abuse involuntary commitment and custody order.",
+  "official_url": "https://www.nccourts.gov/documents/forms?field_form_type_target_id=2424&page=3",
+  "online_or_paper": "paper",
+  "situations": [
+   "detox-wanted-now",
+   "detox-no-bed-tonight",
+   "overdose-survivor",
+   "mental-health-crisis"
+  ],
+  "professions": [
+   "patrol",
+   "ems",
+   "er-discharge",
+   "social-worker",
+   "peer-support",
+   "jail-release"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Separate emergency substance-use form; confirm with the local clerk/magistrate who may file and where, and do not delay emergency medical care. NC Courts lists can move: if the form is not shown, search the form number on nccourts.gov or ask the clerk.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/documents/forms?field_form_type_target_id=2424&page=3"
+ },
+ {
+  "state": "VA",
+  "area": "commitment",
+  "form_name": "Petition for Involuntary Admission for Treatment",
+  "form_number": "DC-4001",
+  "plain_purpose": "Petitions a Virginia general district court for involuntary admission for treatment.",
+  "official_url": "https://www.vacourts.gov/forms/district/mental_health",
+  "online_or_paper": "both",
+  "situations": [
+   "suicidal-adult",
+   "mental-health-crisis",
+   "psychosis-family"
+  ],
+  "professions": [
+   "patrol",
+   "ems",
+   "er-discharge",
+   "social-worker",
+   "peer-support",
+   "jail-release"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Adult mental-health list; crisis first in immediate danger. No public emergency-custody/temporary-detention petition was listed on this page.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.vacourts.gov/forms/district/mental_health"
+ },
+ {
+  "state": "VA",
+  "area": "commitment",
+  "form_name": "Explanation of Emergency Custody Procedures",
+  "form_number": "DC-4050",
+  "plain_purpose": "Explains Virginia emergency custody procedures; it is an explanation form, not a detention petition.",
+  "official_url": "https://www.vacourts.gov/forms/district/mental_health",
+  "online_or_paper": "both",
+  "situations": [
+   "suicidal-adult",
+   "mental-health-crisis",
+   "psychosis-family",
+   "detox-no-bed-tonight"
+  ],
+  "professions": [
+   "patrol",
+   "ems",
+   "er-discharge",
+   "social-worker",
+   "peer-support",
+   "jail-release"
+  ],
+  "warning": "Do not present as an ECO/TDO application; follow local magistrate, community services board, law-enforcement, and hospital crisis process.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.vacourts.gov/forms/district/mental_health"
+ },
+ {
+  "state": "NC",
+  "area": "consent-roi",
+  "form_name": "Authorization to Disclose Health Information",
+  "form_number": "DHHS-1000",
+  "plain_purpose": "Authorizes a named provider to disclose specific health information to a named recipient for a stated purpose.",
+  "official_url": "https://www.ncdhhs.gov/privacy-release-form/open",
+  "online_or_paper": "paper",
+  "situations": [
+   "suicidal-adult",
+   "mental-health-crisis",
+   "psychosis-family",
+   "detox-wanted-now",
+   "overdose-survivor",
+   "child-removed-cps",
+   "elder-abuse-neglect"
+  ],
+  "professions": [
+   "social-worker",
+   "er-discharge",
+   "peer-support",
+   "jail-release",
+   "school",
+   "aging-disability"
+  ],
+  "warning": "Official copy checked is dated 1/03, so ask the receiving agency if it will accept it or requires its own current form. Plain 42 CFR Part 2 point supported by the form: federally protected substance-use information generally may not be re-disclosed without further written authorization unless law allows it.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdhhs.gov/privacy-release-form/open"
+ },
+ {
+  "state": "VA",
+  "area": "consent-roi",
+  "form_name": "DBHDS Authorization for Use/Disclosure of Protected Health Information (facility form; no single statewide ROI verified)",
+  "form_number": "",
+  "plain_purpose": "Authorizes a DBHDS facility to use or disclose protected health information.",
+  "official_url": "https://dbhds.virginia.gov/facilities/csh/medical-records/",
+  "online_or_paper": "paper",
+  "situations": [
+   "suicidal-adult",
+   "mental-health-crisis",
+   "psychosis-family",
+   "detox-wanted-now",
+   "overdose-survivor",
+   "elder-abuse-neglect"
+  ],
+  "professions": [
+   "social-worker",
+   "er-discharge",
+   "peer-support",
+   "jail-release",
+   "aging-disability"
+  ],
+  "warning": "Use the treating facility/CSB/agency's own current form; this verified example is Central State Hospital. DBHDS facility forms state 42 CFR Part 2 limits further disclosure of protected substance-use records and a general medical release may not be enough.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://dbhds.virginia.gov/facilities/csh/medical-records/"
+ },
+ {
+  "state": "NC",
+  "area": "eviction-legal",
+  "form_name": "Notice Of Appeal To District Court",
+  "form_number": "AOC-CVM-303",
+  "plain_purpose": "Gives written notice of appeal from a magistrate small-claims judgment, including summary ejectment.",
+  "official_url": "https://www.nccourts.gov/documents/forms?page=33",
+  "online_or_paper": "paper",
+  "situations": [
+   "evicted-today",
+   "condemned-home",
+   "record-eviction-big-dog"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "clergy",
+   "aging-disability",
+   "veterans"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Very short deadlines and appeal costs/indigency rules apply; no official tenant answer form was verified in the small-claims list checked. NC Courts lists can move: if the form is not shown, search the form number on nccourts.gov or ask the clerk.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/documents/forms?page=33"
+ },
+ {
+  "state": "NC",
+  "area": "eviction-legal",
+  "form_name": "Bond To Stay Execution On Appeal Of Summary Ejectment Judgment",
+  "form_number": "AOC-CVM-304",
+  "plain_purpose": "Bond form a tenant may need to stay execution while appealing a summary ejectment judgment.",
+  "official_url": "https://www.nccourts.gov/documents/forms?page=33",
+  "online_or_paper": "paper",
+  "situations": [
+   "evicted-today",
+   "condemned-home",
+   "record-eviction-big-dog"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "clergy",
+   "aging-disability",
+   "veterans"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Cash rent/bond requirements may apply; ask the clerk and legal aid immediately, before the deadline. NC Courts lists can move: if the form is not shown, search the form number on nccourts.gov or ask the clerk.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/documents/forms?page=33"
+ },
+ {
+  "state": "NC",
+  "area": "eviction-legal",
+  "form_name": "Legal Aid of North Carolina — Apply with JusticeHub (legal-aid intake, not a state form)",
+  "form_number": "",
+  "plain_purpose": "Online intake portal to apply for free civil legal help from Legal Aid of North Carolina.",
+  "official_url": "https://legalaidnc.org/apply/",
+  "online_or_paper": "online",
+  "situations": [
+   "evicted-today",
+   "condemned-home",
+   "record-eviction-big-dog",
+   "dv-wont-go-to-shelter",
+   "scam-account-emptied"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "clergy",
+   "aging-disability",
+   "veterans",
+   "victim-advocate"
+  ],
+  "warning": "Legal-aid intake, not a state court form; eligibility and capacity apply and applying does not pause a court deadline.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://legalaidnc.org/apply/"
+ },
+ {
+  "state": "VA",
+  "area": "eviction-legal",
+  "form_name": "Tenant's Assertion and Complaint",
+  "form_number": "DC-429",
+  "plain_purpose": "Tenant court form to assert certain landlord-tenant complaints in general district court.",
+  "official_url": "https://www.vacourts.gov/gdfees_calc_app",
+  "online_or_paper": "both",
+  "situations": [
+   "evicted-today",
+   "condemned-home",
+   "record-eviction-big-dog"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "clergy",
+   "aging-disability",
+   "veterans"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Not a general answer to every unlawful detainer; get legal advice on whether it fits.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.vacourts.gov/gdfees_calc_app"
+ },
+ {
+  "state": "VA",
+  "area": "eviction-legal",
+  "form_name": "Tenant's Petition for Relief from Unlawful Exclusion",
+  "form_number": "DC-431",
+  "plain_purpose": "Petitions for relief when a tenant says they were unlawfully excluded from the home.",
+  "official_url": "https://www.vacourts.gov/gdfees_calc_app",
+  "online_or_paper": "both",
+  "situations": [
+   "evicted-today",
+   "condemned-home"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "clergy",
+   "aging-disability",
+   "veterans",
+   "patrol"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Urgent lockout facts and local filing/service rules matter.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.vacourts.gov/gdfees_calc_app"
+ },
+ {
+  "state": "VA",
+  "area": "eviction-legal",
+  "form_name": "Petition for Expungement of Unlawful Detainer",
+  "form_number": "DC-425",
+  "plain_purpose": "Petitions to expunge a qualifying unlawful detainer record.",
+  "official_url": "https://www.vacourts.gov/gdfees_calc_app",
+  "online_or_paper": "both",
+  "situations": [
+   "record-eviction-big-dog"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "clergy",
+   "aging-disability",
+   "veterans"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Virginia Court Self-Help search listing says qualifying dismissed/nonsuited cases only and newer qualifying cases may be automatic; confirm eligibility.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.vacourts.gov/gdfees_calc_app"
+ },
+ {
+  "state": "VA",
+  "area": "eviction-legal",
+  "form_name": "Virginia Legal Aid Society LawLine intake (legal-aid intake, not a state form)",
+  "form_number": "",
+  "plain_purpose": "Phone intake to start a Virginia Legal Aid Society application.",
+  "official_url": "https://www.vlas.org/",
+  "online_or_paper": "phone",
+  "situations": [
+   "evicted-today",
+   "condemned-home",
+   "record-eviction-big-dog",
+   "dv-wont-go-to-shelter",
+   "scam-account-emptied"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "peer-support",
+   "clergy",
+   "aging-disability",
+   "veterans",
+   "victim-advocate"
+  ],
+  "warning": "Legal-aid intake, not a state form; homepage lists 1-866-534-5243, 9am-3:30pm Mon/Tue/Thu/Fri. VLAS is regional, so confirm county coverage; applying does not pause a court deadline.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.vlas.org/"
+ },
+ {
+  "state": "NC",
+  "area": "address-confidentiality",
+  "form_name": "Address Confidentiality Program enrollment through an application assistant",
+  "form_number": "",
+  "plain_purpose": "Gives eligible survivors who move a substitute address and mail forwarding through NC DOJ.",
+  "official_url": "https://ncdoj.gov/public-protection/address-confidentiality-program/",
+  "online_or_paper": "in-person",
+  "situations": [
+   "dv-wont-go-to-shelter",
+   "dv-fleeing-tonight",
+   "sexual-assault",
+   "human-trafficking"
+  ],
+  "professions": [
+   "patrol",
+   "victim-advocate",
+   "social-worker",
+   "er-discharge",
+   "library",
+   "clergy"
+  ],
+  "warning": "No downloadable public application was on the page; talk to an application assistant at a domestic violence or sexual assault center. Never publish a shelter or survivor address.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://ncdoj.gov/public-protection/address-confidentiality-program/"
+ },
+ {
+  "state": "VA",
+  "area": "address-confidentiality",
+  "form_name": "Address Confidentiality Program application through local program",
+  "form_number": "",
+  "plain_purpose": "Gives eligible relocated survivors a substitute mailing address and confidential mail forwarding.",
+  "official_url": "https://oag.state.va.us/programs-outreach/domestic-violence/address-confidentiality-program",
+  "online_or_paper": "in-person",
+  "situations": [
+   "dv-wont-go-to-shelter",
+   "dv-fleeing-tonight",
+   "sexual-assault",
+   "human-trafficking"
+  ],
+  "professions": [
+   "patrol",
+   "victim-advocate",
+   "social-worker",
+   "er-discharge",
+   "library",
+   "clergy"
+  ],
+  "warning": "Virginia OAG says contact a local domestic/sexual violence or victim witness program for an application; it is not retroactive or absolute protection. Never publish a shelter or survivor address.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://oag.state.va.us/programs-outreach/domestic-violence/address-confidentiality-program"
+ },
+ {
+  "state": "NC",
+  "area": "guardianship",
+  "form_name": "Petition For Adjudication Of Incompetence And Application For Appointment Of Guardian Or Limited Guardian",
+  "form_number": "AOC-SP-200",
+  "plain_purpose": "Petitions a NC court to adjudicate incompetence and appoint a guardian or limited guardian.",
+  "official_url": "https://www.nccourts.gov/documents/forms?page=52",
+  "online_or_paper": "paper",
+  "situations": [
+   "elder-abuse-neglect",
+   "dementia-wandering",
+   "psychosis-family"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability",
+   "er-discharge",
+   "clergy",
+   "library"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. Guardianship restricts rights; consider less restrictive alternatives and get legal advice.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/documents/forms?page=52"
+ },
+ {
+  "state": "VA",
+  "area": "guardianship",
+  "form_name": "Addendum to Petition for Appointment of Guardian or Conservator- Under Seal",
+  "form_number": "CC-1642",
+  "plain_purpose": "Under-seal addendum used with a Virginia circuit court guardian or conservator petition.",
+  "official_url": "https://selfhelp.vacourts.gov/page/37/probate-forms",
+  "online_or_paper": "both",
+  "situations": [
+   "elder-abuse-neglect",
+   "dementia-wandering",
+   "psychosis-family"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability",
+   "er-discharge",
+   "clergy",
+   "library"
+  ],
+  "warning": "Court filing: file with the local clerk/court, check local county/court process and service first, and get legal advice where possible; this is not legal advice. The probate list also shows CC-1652 Incapacitated Adult Information Form, but no fill-in statewide guardianship petition was verified there; ask the circuit court clerk/legal aid.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://selfhelp.vacourts.gov/page/37/probate-forms"
+ },
+ {
+  "state": "NC",
+  "area": "housing-ce",
+  "form_name": "NC DHHS: Emergency Housing and Shelters for the Homeless",
+  "form_number": "",
+  "plain_purpose": "Routes people needing housing due to homelessness to 2-1-1 and local county Coordinated Entry.",
+  "official_url": "https://www.ncdhhs.gov/divisions/aging/nc-emergency-solutions-grant",
+  "online_or_paper": "phone",
+  "situations": [
+   "homeless-at-2am",
+   "living-in-car",
+   "family-with-kids",
+   "evicted-today",
+   "hospital-discharge-no-home"
+  ],
+  "professions": [
+   "social-worker",
+   "peer-support",
+   "library",
+   "clergy",
+   "patrol",
+   "er-discharge"
+  ],
+  "warning": "No statewide shelter/CE application form shown on opened page; Coordinated Entry is local in each county, by email, phone or web link.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdhhs.gov/divisions/aging/nc-emergency-solutions-grant"
+ },
+ {
+  "state": "VA",
+  "area": "housing-ce",
+  "form_name": "Housing - DHCD Homeless Assistance",
+  "form_number": "",
+  "plain_purpose": "Points people to community homeless services providers and 2-1-1 Virginia.",
+  "official_url": "https://www.dhcd.virginia.gov/housing",
+  "online_or_paper": "phone",
+  "situations": [
+   "homeless-at-2am",
+   "living-in-car",
+   "family-with-kids",
+   "evicted-today",
+   "hospital-discharge-no-home"
+  ],
+  "professions": [
+   "social-worker",
+   "peer-support",
+   "library",
+   "clergy",
+   "patrol",
+   "er-discharge"
+  ],
+  "warning": "No statewide shelter/CE application form shown on opened page; VHSP supports localized crisis response systems.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dhcd.virginia.gov/housing"
+ },
+ {
+  "state": "NC",
+  "area": "housing-ce",
+  "form_name": "Housing Choice Voucher (commonly known as Section 8)",
+  "form_number": "",
+  "plain_purpose": "Rental assistance for eligible low-income families, elderly people and disabled people through a local public housing authority.",
+  "official_url": "https://www.hud.gov/states/north-carolina",
+  "online_or_paper": "in-person",
+  "situations": [
+   "homeless-at-2am",
+   "family-with-kids",
+   "disabled-wheelchair",
+   "senior-alone",
+   "evicted-today"
+  ],
+  "professions": [
+   "social-worker",
+   "peer-support",
+   "library",
+   "clergy",
+   "aging-disability"
+  ],
+  "warning": "Local PHA only on opened HUD page; HUD says it does not have applications or maintain waiting lists for listed properties.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.hud.gov/states/north-carolina"
+ },
+ {
+  "state": "NC",
+  "area": "housing-ce",
+  "form_name": "Affordable Housing by NC Housing Search",
+  "form_number": "",
+  "plain_purpose": "HUD's North Carolina page links NC Housing Search and notes NCHFA runs the LIHTC program.",
+  "official_url": "https://www.hud.gov/states/north-carolina",
+  "online_or_paper": "online",
+  "situations": [
+   "family-with-kids",
+   "senior-alone",
+   "disabled-wheelchair"
+  ],
+  "professions": [
+   "social-worker",
+   "peer-support",
+   "library",
+   "clergy"
+  ],
+  "warning": "Search/contact door on opened HUD page, not a benefits application form verified here.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.hud.gov/states/north-carolina"
+ },
+ {
+  "state": "VA",
+  "area": "housing-ce",
+  "form_name": "Housing Choice Voucher Program Administrators",
+  "form_number": "",
+  "plain_purpose": "Virginia Housing administers Housing Choice Vouchers in certain areas throughout Virginia.",
+  "official_url": "https://www.virginiahousing.com/partners/housing-choice-vouchers/administrators",
+  "online_or_paper": "in-person",
+  "situations": [
+   "family-with-kids",
+   "disabled-wheelchair",
+   "senior-alone",
+   "evicted-today"
+  ],
+  "professions": [
+   "social-worker",
+   "peer-support",
+   "library",
+   "clergy",
+   "aging-disability"
+  ],
+  "warning": "Certain areas only; no universal statewide application or waitlist status shown on opened page.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.virginiahousing.com/partners/housing-choice-vouchers/administrators"
+ },
+ {
+  "state": "VA",
+  "area": "housing-ce",
+  "form_name": "Virginia Rent Relief Program (RRP)",
+  "form_number": "",
+  "plain_purpose": "Former Virginia rent relief application portal.",
+  "official_url": "http://www.dhcd.virginia.gov/virginia-rent-relief-program-portal-closing-new-applications-may-15",
+  "online_or_paper": "online",
+  "situations": [
+   "evicted-today",
+   "family-with-kids"
+  ],
+  "professions": [
+   "social-worker",
+   "peer-support",
+   "library",
+   "clergy"
+  ],
+  "warning": "CLOSED: DHCD closed portal to new applications at 11:59 p.m., May 15, 2022; do not list as open.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "http://www.dhcd.virginia.gov/virginia-rent-relief-program-portal-closing-new-applications-may-15"
+ },
+ {
+  "state": "Federal",
+  "area": "veterans",
+  "form_name": "Apply for VA health care",
+  "form_number": "10-10EZ",
+  "plain_purpose": "VA forms page lists applying for VA health care online, equal to VA Form 10-10EZ.",
+  "official_url": "https://www.va.gov/forms/",
+  "online_or_paper": "online",
+  "situations": [
+   "veteran-homeless",
+   "veteran-crisis",
+   "hospital-discharge-no-home"
+  ],
+  "professions": [
+   "veterans",
+   "social-worker",
+   "er-discharge"
+  ],
+  "warning": "Exact longer paper title not shown on opened forms index.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.va.gov/forms/"
+ },
+ {
+  "state": "Federal",
+  "area": "veterans",
+  "form_name": "Application for Disability Compensation and Related Compensation Benefits",
+  "form_number": "21-526EZ",
+  "plain_purpose": "Apply for VA disability compensation online or by paper form.",
+  "official_url": "https://benefits.va.gov/benefits/applying.asp",
+  "online_or_paper": "both",
+  "situations": [
+   "veteran-homeless",
+   "veteran-crisis",
+   "disabled-wheelchair",
+   "benefits-cut-no-income"
+  ],
+  "professions": [
+   "veterans",
+   "social-worker",
+   "aging-disability"
+  ],
+  "warning": "VA encourages working with an accredited representative.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://benefits.va.gov/benefits/applying.asp"
+ },
+ {
+  "state": "Federal",
+  "area": "veterans",
+  "form_name": "Application for Pension",
+  "form_number": "21P-527EZ",
+  "plain_purpose": "Apply for VA pension benefits for Veterans online or by paper form.",
+  "official_url": "https://benefits.va.gov/benefits/applying.asp",
+  "online_or_paper": "both",
+  "situations": [
+   "veteran-homeless",
+   "veteran-crisis",
+   "senior-alone",
+   "benefits-cut-no-income"
+  ],
+  "professions": [
+   "veterans",
+   "social-worker",
+   "aging-disability"
+  ],
+  "warning": "Name as shown on opened VA benefits page.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://benefits.va.gov/benefits/applying.asp"
+ },
+ {
+  "state": "Federal",
+  "area": "veterans",
+  "form_name": "Request Pertaining to Military Records",
+  "form_number": "SF180",
+  "plain_purpose": "Request military service records such as DD214 or other separation documents.",
+  "official_url": "https://www.va.gov/forms/sf180/",
+  "online_or_paper": "paper",
+  "situations": [
+   "veteran-homeless",
+   "veteran-crisis",
+   "no-id-documents"
+  ],
+  "professions": [
+   "veterans",
+   "social-worker",
+   "library"
+  ],
+  "warning": "GSA non-VA form, revision November 2015 on opened VA page.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.va.gov/forms/sf180/"
+ },
+ {
+  "state": "Federal",
+  "area": "veterans",
+  "form_name": "Homeless Help - National Call Center for Homeless Veterans",
+  "form_number": "",
+  "plain_purpose": "Counselor connects homeless or at-risk Veterans to local support including SSVF and HUD-VASH depending on needs and location.",
+  "official_url": "https://www.va.gov/resources/homeless-help/",
+  "online_or_paper": "phone",
+  "situations": [
+   "veteran-homeless",
+   "veteran-crisis",
+   "homeless-at-2am",
+   "living-in-car",
+   "jail-release-nothing"
+  ],
+  "professions": [
+   "veterans",
+   "social-worker",
+   "peer-support",
+   "patrol"
+  ],
+  "warning": "No public HUD-VASH/SSVF application form shown on opened page; call/chat referral door, help depends on needs and area.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.va.gov/resources/homeless-help/"
+ },
+ {
+  "state": "NC",
+  "area": "veterans",
+  "form_name": "Benefits and Claims",
+  "form_number": "",
+  "plain_purpose": "NC accredited Veteran Service Officers help with benefits, claims, housing and financial support connections.",
+  "official_url": "https://www.milvets.nc.gov/benefits-services/benefits-claims",
+  "online_or_paper": "in-person",
+  "situations": [
+   "veteran-homeless",
+   "veteran-crisis"
+  ],
+  "professions": [
+   "veterans",
+   "social-worker"
+  ],
+  "warning": "Help door, not a single state application form; page says services are free.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.milvets.nc.gov/benefits-services/benefits-claims"
+ },
+ {
+  "state": "VA",
+  "area": "veterans",
+  "form_name": "Benefits & Services",
+  "form_number": "",
+  "plain_purpose": "Virginia DVS connects veterans to federal, state and local programs through benefit service offices.",
+  "official_url": "https://www.dvs.virginia.gov/benefits-services",
+  "online_or_paper": "in-person",
+  "situations": [
+   "veteran-homeless",
+   "veteran-crisis"
+  ],
+  "professions": [
+   "veterans",
+   "social-worker"
+  ],
+  "warning": "Help door, not a single state application form; page lists 38 benefit service offices and free service.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dvs.virginia.gov/benefits-services"
+ },
+ {
+  "state": "Federal",
+  "area": "disability-ssi",
+  "form_name": "Application for Disability Insurance Benefits",
+  "form_number": "SSA-16",
+  "plain_purpose": "SSA form listed for disability insurance benefits.",
+  "official_url": "https://www.ssa.gov/forms/",
+  "online_or_paper": "paper",
+  "situations": [
+   "disabled-wheelchair",
+   "benefits-cut-no-income",
+   "hospital-discharge-no-home"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability",
+   "er-discharge"
+  ],
+  "warning": "Listed on opened SSA forms index; check SSA for current filing route.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ssa.gov/forms/"
+ },
+ {
+  "state": "Federal",
+  "area": "disability-ssi",
+  "form_name": "SSI Application Process and Applicants' Rights",
+  "form_number": "",
+  "plain_purpose": "Start SSI through the online disability application if eligible, or call SSA for an appointment.",
+  "official_url": "https://www.ssa.gov/ssi/text-apply-ussi.htm",
+  "online_or_paper": "online",
+  "situations": [
+   "disabled-wheelchair",
+   "benefits-cut-no-income",
+   "hospital-discharge-no-home",
+   "jail-release-nothing"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability",
+   "jail-release"
+  ],
+  "warning": "Page says you may be eligible to apply online, otherwise appointment; SSA completes forms from information given.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ssa.gov/ssi/text-apply-ussi.htm"
+ },
+ {
+  "state": "Federal",
+  "area": "disability-ssi",
+  "form_name": "Authorization to Disclose Information to the Social Security Administration",
+  "form_number": "SSA-827",
+  "plain_purpose": "Authorizes disclosure of information to SSA.",
+  "official_url": "https://www.ssa.gov/forms/",
+  "online_or_paper": "paper",
+  "situations": [
+   "disabled-wheelchair",
+   "benefits-cut-no-income",
+   "hospital-discharge-no-home"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability"
+  ],
+  "warning": "Listed with PDF on opened SSA forms index.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ssa.gov/forms/"
+ },
+ {
+  "state": "Federal",
+  "area": "disability-ssi",
+  "form_name": "Request to be selected as payee",
+  "form_number": "SSA-11",
+  "plain_purpose": "Apply to be appointed representative payee for Social Security or SSI benefits.",
+  "official_url": "https://www.ssa.gov/payee/faqrep.htm",
+  "online_or_paper": "in-person",
+  "situations": [
+   "disabled-wheelchair",
+   "benefits-cut-no-income",
+   "hospital-discharge-no-home",
+   "senior-alone"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability"
+  ],
+  "warning": "Contact nearest Social Security office; usually face-to-face.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ssa.gov/payee/faqrep.htm"
+ },
+ {
+  "state": "NC",
+  "area": "disability-ssi",
+  "form_name": "Disability Determination Services",
+  "form_number": "",
+  "plain_purpose": "NC DDS makes medical determinations for Social Security and state Medicaid disability claims.",
+  "official_url": "https://www.ncdhhs.gov/divisions/disability-determination-services",
+  "online_or_paper": "phone",
+  "situations": [
+   "disabled-wheelchair",
+   "benefits-cut-no-income",
+   "hospital-discharge-no-home"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability"
+  ],
+  "warning": "Role note only; Social Security claims start at SSA, Medicaid disability through county DSS.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdhhs.gov/divisions/disability-determination-services"
+ },
+ {
+  "state": "VA",
+  "area": "disability-ssi",
+  "form_name": "Disability Determination",
+  "form_number": "",
+  "plain_purpose": "Virginia Disability Determination Services decides medical eligibility for SSDI, SSI and Medicaid.",
+  "official_url": "https://dars.virginia.gov/benefits/",
+  "online_or_paper": "online",
+  "situations": [
+   "disabled-wheelchair",
+   "benefits-cut-no-income",
+   "hospital-discharge-no-home"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability"
+  ],
+  "warning": "Role note only on opened DARS page, no application form shown there.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://dars.virginia.gov/benefits/"
+ },
+ {
+  "state": "NC",
+  "area": "id-documents",
+  "form_name": "Official NCDMV: State IDs",
+  "form_number": "",
+  "plain_purpose": "First NC state ID requires an office visit with required documents.",
+  "official_url": "https://www.ncdot.gov/dmv/license-id/identification/Pages/default.aspx",
+  "online_or_paper": "in-person",
+  "situations": [
+   "no-id-documents",
+   "stranded-no-phone-id",
+   "jail-release-nothing"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "jail-release",
+   "peer-support"
+  ],
+  "warning": "No general form number verified on opened page; age 17 and up $0, age 16 and under $16.75 with listed free exceptions including homeless letter from facility director.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdot.gov/dmv/license-id/identification/Pages/default.aspx"
+ },
+ {
+  "state": "VA",
+  "area": "id-documents",
+  "form_name": "DRIVER'S LICENSE AND IDENTIFICATION CARD APPLICATION",
+  "form_number": "DL 1P",
+  "plain_purpose": "Apply for a Virginia driver's license, learner's permit or identification card.",
+  "official_url": "https://dmv.hi.virginia.gov/sites/default/files/dl1p.pdf",
+  "online_or_paper": "paper",
+  "situations": [
+   "no-id-documents",
+   "stranded-no-phone-id",
+   "jail-release-nothing"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "jail-release"
+  ],
+  "warning": "DL 1P (07/01/2025); submit to any DMV Customer Center per form.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://dmv.hi.virginia.gov/sites/default/files/dl1p.pdf"
+ },
+ {
+  "state": "VA",
+  "area": "id-documents",
+  "form_name": "Virginia Affidavit Certifying Homeless Youth Status",
+  "form_number": "DL60",
+  "plain_purpose": "Affidavit for no-cost select DMV credentials and vital records for eligible homeless youth.",
+  "official_url": "https://www.dmv.virginia.gov/licenses-ids/no-cost-credentials",
+  "online_or_paper": "paper",
+  "situations": [
+   "no-id-documents",
+   "school-kid-homeless",
+   "homeless-at-2am"
+  ],
+  "professions": [
+   "school",
+   "social-worker",
+   "library"
+  ],
+  "warning": "Under age 21, Virginia resident and other listed criteria; valid 90 days from certifier signature; not a general adult waiver on opened page.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dmv.virginia.gov/licenses-ids/no-cost-credentials"
+ },
+ {
+  "state": "NC",
+  "area": "id-documents",
+  "form_name": "NC Vital Records: FAQs - birth certificates",
+  "form_number": "",
+  "plain_purpose": "NC birth certificates can be ordered through NC Office of Vital Records, county Register of Deeds where birth occurred, or VitalChek.",
+  "official_url": "https://vitalrecords.nc.gov/faqs.htm",
+  "online_or_paper": "online",
+  "situations": [
+   "no-id-documents",
+   "stranded-no-phone-id",
+   "jail-release-nothing"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "jail-release"
+  ],
+  "warning": "ID of requester required; no form number verified on opened FAQ.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://vitalrecords.nc.gov/faqs.htm"
+ },
+ {
+  "state": "VA",
+  "area": "id-documents",
+  "form_name": "APPLICATION FOR CERTIFICATION OF A BIRTH RECORD",
+  "form_number": "VS6B-01/26",
+  "plain_purpose": "Apply for certification of a Virginia birth record.",
+  "official_url": "https://www.vdh.virginia.gov/content/uploads/sites/93/VS6B.pdf",
+  "online_or_paper": "paper",
+  "situations": [
+   "no-id-documents",
+   "stranded-no-phone-id",
+   "jail-release-nothing"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "jail-release"
+  ],
+  "warning": "Signed application and ID required; recheck fee before use.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.vdh.virginia.gov/content/uploads/sites/93/VS6B.pdf"
+ },
+ {
+  "state": "Federal",
+  "area": "id-documents",
+  "form_name": "Application for a Social Security Card",
+  "form_number": "SS-5",
+  "plain_purpose": "Apply for a Social Security card.",
+  "official_url": "https://www.ssa.gov/forms/",
+  "online_or_paper": "paper",
+  "situations": [
+   "no-id-documents",
+   "stranded-no-phone-id",
+   "jail-release-nothing"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "jail-release"
+  ],
+  "warning": "Listed with PDF on opened SSA forms index.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ssa.gov/forms/"
+ },
+ {
+  "state": "NC",
+  "area": "school-mckinney",
+  "form_name": "Homeless Education and McKinney-Vento Programs",
+  "form_number": "",
+  "plain_purpose": "NC DPI page explains homeless liaison, immediate enrollment and local dispute settlement.",
+  "official_url": "https://www.dpi.nc.gov/districts-schools/federal-program-monitoring/consolidated/title-i-part-improving-academic-achievement-disadvantaged/homeless-education-and-mckinney-vento-programs",
+  "online_or_paper": "in-person",
+  "situations": [
+   "school-kid-homeless",
+   "family-with-kids"
+  ],
+  "professions": [
+   "school",
+   "social-worker"
+  ],
+  "warning": "Every LEA/charter designates a liaison; no statewide student enrollment/dispute form shown on opened page.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dpi.nc.gov/districts-schools/federal-program-monitoring/consolidated/title-i-part-improving-academic-achievement-disadvantaged/homeless-education-and-mckinney-vento-programs"
+ },
+ {
+  "state": "VA",
+  "area": "school-mckinney",
+  "form_name": "ESEA Title IX, Part A: McKinney-Vento Homeless Assistance Act",
+  "form_number": "",
+  "plain_purpose": "Virginia DOE says Project HOPE-Virginia coordinates the Virginia Homeless Education Program.",
+  "official_url": "https://www.doe.virginia.gov/programs-services/federal-programs/essa/esea-title-ix",
+  "online_or_paper": "online",
+  "situations": [
+   "school-kid-homeless",
+   "family-with-kids"
+  ],
+  "professions": [
+   "school",
+   "social-worker"
+  ],
+  "warning": "Grants to local education agencies; no statewide enrollment/dispute form shown on opened page.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.doe.virginia.gov/programs-services/federal-programs/essa/esea-title-ix"
+ },
+ {
+  "state": "NC",
+  "area": "reentry",
+  "form_name": "Local Reentry Councils",
+  "form_number": "",
+  "plain_purpose": "Local councils coordinate employment, housing, treatment, transportation, clothing and ID documents.",
+  "official_url": "https://www.dac.nc.gov/local-reentry-councils",
+  "online_or_paper": "phone",
+  "situations": [
+   "jail-release-nothing",
+   "criminal-record",
+   "reentry-housing-denied",
+   "sex-offender-housing"
+  ],
+  "professions": [
+   "jail-release",
+   "social-worker",
+   "peer-support"
+  ],
+  "warning": "Opened page: 17 state-funded councils serving 19 counties; local door, no statewide application shown.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dac.nc.gov/local-reentry-councils"
+ },
+ {
+  "state": "NC",
+  "area": "reentry",
+  "form_name": "Petition And Order Of Expunction Under G.S. 15A-145.5 (Nonviolent Felony(ies))",
+  "form_number": "AOC-CR-297",
+  "plain_purpose": "Petition for expunction of nonviolent felony(ies) under the cited statute.",
+  "official_url": "https://www.nccourts.gov/documents/forms?category%5B0%5D=14&page=10",
+  "online_or_paper": "paper",
+  "situations": [
+   "jail-release-nothing",
+   "criminal-record",
+   "reentry-housing-denied"
+  ],
+  "professions": [
+   "jail-release",
+   "social-worker",
+   "library"
+  ],
+  "warning": "Eligibility and filing details are in court instructions; do not use old AOC-CR-281 as current general form.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/documents/forms?category%5B0%5D=14&page=10"
+ },
+ {
+  "state": "NC",
+  "area": "reentry",
+  "form_name": "Petition And Order Of Expunction Under G.S. 15A-145.5 (Nonviolent Misdemeanor(s))",
+  "form_number": "AOC-CR-298",
+  "plain_purpose": "Petition for expunction of nonviolent misdemeanor(s) under the cited statute.",
+  "official_url": "https://www.nccourts.gov/documents/forms?category%5B0%5D=14&page=10",
+  "online_or_paper": "paper",
+  "situations": [
+   "jail-release-nothing",
+   "criminal-record",
+   "reentry-housing-denied"
+  ],
+  "professions": [
+   "jail-release",
+   "social-worker",
+   "library"
+  ],
+  "warning": "Search result said AOC-CR-298 replaced AOC-CR-281 for nonviolent misdemeanor petitions.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/documents/forms?category%5B0%5D=14&page=10"
+ },
+ {
+  "state": "NC",
+  "area": "reentry",
+  "form_name": "Petition And Order Of Expunction Under G.S. 15A-146(a) Or G.S. 15A-146(a1) (Charge(s) Dismissed)",
+  "form_number": "AOC-CR-287",
+  "plain_purpose": "Petition for expunction of dismissed charge(s) under the cited statutes.",
+  "official_url": "https://www.nccourts.gov/documents/forms?category%5B0%5D=14&page=10",
+  "online_or_paper": "paper",
+  "situations": [
+   "jail-release-nothing",
+   "criminal-record",
+   "reentry-housing-denied"
+  ],
+  "professions": [
+   "jail-release",
+   "social-worker",
+   "library"
+  ],
+  "warning": "Use court instructions for eligibility.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/documents/forms?category%5B0%5D=14&page=10"
+ },
+ {
+  "state": "NC",
+  "area": "reentry",
+  "form_name": "Certificate Of Relief Petition And Order",
+  "form_number": "AOC-CR-273",
+  "plain_purpose": "Petition and order for a North Carolina Certificate of Relief.",
+  "official_url": "https://www.nccourts.gov/taxonomy/term/80?page=26",
+  "online_or_paper": "paper",
+  "situations": [
+   "jail-release-nothing",
+   "criminal-record",
+   "reentry-housing-denied"
+  ],
+  "professions": [
+   "jail-release",
+   "social-worker",
+   "library"
+  ],
+  "warning": "Listed on opened NC Courts criminal forms page with instructions.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.nccourts.gov/taxonomy/term/80?page=26"
+ },
+ {
+  "state": "VA",
+  "area": "reentry",
+  "form_name": "PETITION FOR EXPUNGEMENT FILED IN A CIRCUIT COURT",
+  "form_number": "CC-1473",
+  "plain_purpose": "Petition to request expungement of police and court records in circuit court.",
+  "official_url": "https://www.courts.state.va.us/static/forms/circuit/cc1473inst.pdf",
+  "online_or_paper": "paper",
+  "situations": [
+   "jail-release-nothing",
+   "criminal-record",
+   "reentry-housing-denied"
+  ],
+  "professions": [
+   "jail-release",
+   "social-worker",
+   "library"
+  ],
+  "warning": "Instructions: file where case was resolved; no court fees for petition under cited statute; some subsections use other forms.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.courts.state.va.us/static/forms/circuit/cc1473inst.pdf"
+ },
+ {
+  "state": "VA",
+  "area": "reentry",
+  "form_name": "Re-entry Timeline and Services",
+  "form_number": "",
+  "plain_purpose": "VADOC 2025 timeline lists re-entry housing, ID, benefits and post-release referrals.",
+  "official_url": "https://vadoc.virginia.gov/media/ogljghxi/vadoc-reentry-timeline.pdf",
+  "online_or_paper": "in-person",
+  "situations": [
+   "jail-release-nothing",
+   "criminal-record",
+   "reentry-housing-denied",
+   "sex-offender-housing"
+  ],
+  "professions": [
+   "jail-release",
+   "social-worker",
+   "peer-support"
+  ],
+  "warning": "2025 timeline document, not a public application form.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://vadoc.virginia.gov/media/ogljghxi/vadoc-reentry-timeline.pdf"
+ },
+ {
+  "state": "NC",
+  "area": "reentry",
+  "form_name": "Registering as a Person in the Criminal Justice System",
+  "form_number": "",
+  "plain_purpose": "NC felony voting rights return automatically once supervision is over, but the person must still register.",
+  "official_url": "https://www.ncsbe.gov/registering/who-can-register/registering-person-criminal-justice-system",
+  "online_or_paper": "online",
+  "situations": [
+   "jail-release-nothing",
+   "criminal-record",
+   "reentry-housing-denied"
+  ],
+  "professions": [
+   "jail-release",
+   "library",
+   "social-worker"
+  ],
+  "warning": "Sentence includes prison/jail and probation, post-release supervision or parole.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncsbe.gov/registering/who-can-register/registering-person-criminal-justice-system"
+ },
+ {
+  "state": "VA",
+  "area": "reentry",
+  "form_name": "A New Day for Voting Rights in Virginia",
+  "form_number": "",
+  "plain_purpose": "Virginia page says beginning January 1, 2027 people released from incarceration for a felony will automatically regain voting rights.",
+  "official_url": "https://www.restore.virginia.gov/",
+  "online_or_paper": "online",
+  "situations": [
+   "jail-release-nothing",
+   "criminal-record",
+   "reentry-housing-denied"
+  ],
+  "professions": [
+   "jail-release",
+   "library",
+   "social-worker"
+  ],
+  "warning": "Checked Dec 16, 2026: change begins Jan 1, 2027; automatic restoration is not automatic registration.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.restore.virginia.gov/"
+ },
+ {
+  "state": "Federal",
+  "area": "disaster",
+  "form_name": "What to Expect When You Apply Online",
+  "form_number": "",
+  "plain_purpose": "Apply for FEMA assistance online if the President declared Individual Assistance for your damaged area.",
+  "official_url": "https://www.disasterassistance.gov/what-to-expect",
+  "online_or_paper": "online",
+  "situations": [
+   "house-fire",
+   "flood-storm-disaster",
+   "disaster-with-pets"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "patrol",
+   "ems"
+  ],
+  "warning": "Declaration and area specific; not every house fire.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.disasterassistance.gov/what-to-expect"
+ },
+ {
+  "state": "Federal",
+  "area": "disaster",
+  "form_name": "SBA disaster loans",
+  "form_number": "",
+  "plain_purpose": "SBA low-interest disaster loans for eligible homeowners and renters in a declaration, applying online at sba.gov/disaster.",
+  "official_url": "https://www.sba.gov/disaster/",
+  "online_or_paper": "online",
+  "situations": [
+   "house-fire",
+   "flood-storm-disaster",
+   "disaster-with-pets"
+  ],
+  "professions": [
+   "social-worker",
+   "library"
+  ],
+  "warning": "Loan, not grant; opened source is a declaration-specific SBA article, check the person's own declaration and deadline.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://legacy.sba.gov/article/2026/12/11/sba-relief-still-available-tennessee-businesses-private-nonprofits-residents-affected-severe-storms"
+ },
+ {
+  "state": "NC",
+  "area": "disaster",
+  "form_name": "State Individual Assistance - Tropical Storm Chantal",
+  "form_number": "",
+  "plain_purpose": "Aug 5, 2025 NC Type I declaration activated state-funded individual assistance for listed counties through disaster recovery centers.",
+  "official_url": "https://www.ncdps.gov/news/press-releases/2025/08/05/governor-stein-declares-tropical-storm-chantal-type-i-state-disaster-activates-individual-assistance",
+  "online_or_paper": "in-person",
+  "situations": [
+   "flood-storm-disaster"
+  ],
+  "professions": [
+   "social-worker",
+   "library"
+  ],
+  "warning": "Storm/county specific 2025 press release; current openness in Dec 2026 not verified, do not list as generally open.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ncdps.gov/news/press-releases/2025/08/05/governor-stein-declares-tropical-storm-chantal-type-i-state-disaster-activates-individual-assistance"
+ },
+ {
+  "state": "VA",
+  "area": "disaster",
+  "form_name": "VIRGINIA DISASTER RELIEF FUND (VDRF)",
+  "form_number": "",
+  "plain_purpose": "VDEM factsheet describes VDRF as last-resort help where organizations apply on behalf of a homeowner.",
+  "official_url": "https://vdem.virginia.gov/wp-content/uploads/2022/01/Assistance-Programs-Factsheet-October-Update-1.pdf",
+  "online_or_paper": "online",
+  "situations": [
+   "house-fire",
+   "flood-storm-disaster",
+   "disaster-with-pets"
+  ],
+  "professions": [
+   "social-worker",
+   "clergy"
+  ],
+  "warning": "Factsheet says individual homeowners are not eligible to apply; recheck current status before use.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://vdem.virginia.gov/wp-content/uploads/2022/01/Assistance-Programs-Factsheet-October-Update-1.pdf"
+ },
+ {
+  "state": "Federal",
+  "area": "burial",
+  "form_name": "Application for Lump-Sum Death Payment",
+  "form_number": "SSA-8",
+  "plain_purpose": "SSA form for lump-sum death payment.",
+  "official_url": "https://www.ssa.gov/forms/",
+  "online_or_paper": "paper",
+  "situations": [
+   "after-a-death",
+   "death-no-money",
+   "suicide-loss"
+  ],
+  "professions": [
+   "social-worker",
+   "clergy",
+   "aging-disability"
+  ],
+  "warning": "Eligibility and amount not stated on opened forms index; check SSA before promising.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.ssa.gov/forms/"
+ },
+ {
+  "state": "Federal",
+  "area": "burial",
+  "form_name": "Application for Burial Benefits",
+  "form_number": "21P-530EZ",
+  "plain_purpose": "Apply online or by mail for Veterans burial allowance and related benefits.",
+  "official_url": "https://www.va.gov/burials-memorials/veterans-burial-allowance/",
+  "online_or_paper": "both",
+  "situations": [
+   "after-a-death",
+   "death-no-money",
+   "suicide-loss"
+  ],
+  "professions": [
+   "veterans",
+   "social-worker",
+   "clergy"
+  ],
+  "warning": "Current form on opened VA page is 21P-530EZ, not 21P-530; time limits can apply.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.va.gov/burials-memorials/veterans-burial-allowance/"
+ },
+ {
+  "state": "Federal",
+  "area": "burial",
+  "form_name": "COVID-19 Funeral Assistance",
+  "form_number": "",
+  "plain_purpose": "Former FEMA COVID-19 funeral assistance.",
+  "official_url": "https://www.fema.gov/disaster/historic/coronavirus/economic/funeral-assistance",
+  "online_or_paper": "online",
+  "situations": [
+   "after-a-death",
+   "death-no-money",
+   "suicide-loss"
+  ],
+  "professions": [
+   "social-worker",
+   "clergy"
+  ],
+  "warning": "CLOSED: FEMA page says deadline passed and no longer accepting new applications; expenses covered were incurred Jan 20, 2020 to Sept 30, 2025.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://www.fema.gov/disaster/historic/coronavirus/economic/funeral-assistance"
+ },
+ {
+  "state": "VA",
+  "area": "burial",
+  "form_name": "General Relief Program - funeral expenses",
+  "form_number": "",
+  "plain_purpose": "2026 Virginia regulation document describes optional local DSS payment of reasonable funeral expenses for a decedent who received social services or SSI.",
+  "official_url": "https://townhall.virginia.gov/l/GetFile.cfm?File=73\\7069\\11248\\AgencyStatement_DSS_11248_v2.pdf",
+  "online_or_paper": "in-person",
+  "situations": [
+   "after-a-death",
+   "death-no-money",
+   "suicide-loss"
+  ],
+  "professions": [
+   "social-worker",
+   "clergy"
+  ],
+  "warning": "Optional local program, subject to funding; opened document says board approval date TBD, recheck local DSS.",
+  "official_form_exists": false,
+  "checked": "2026-12-16",
+  "source_page": "https://townhall.virginia.gov/l/GetFile.cfm?File=73\\7069\\11248\\AgencyStatement_DSS_11248_v2.pdf"
+ },
+ {
+  "state": "Federal",
+  "area": "lifeline",
+  "form_name": "How to Apply - Lifeline",
+  "form_number": "",
+  "plain_purpose": "Apply for Lifeline online, through a participating phone/internet company, or by mail.",
+  "official_url": "https://www.lifelinesupport.org/how-to-apply/",
+  "online_or_paper": "both",
+  "situations": [
+   "no-phone",
+   "stranded-no-phone-id",
+   "homeless-at-2am"
+  ],
+  "professions": [
+   "library",
+   "social-worker",
+   "peer-support",
+   "school"
+  ],
+  "warning": "No form number verified on opened page; after applying choose a participating company.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.lifelinesupport.org/how-to-apply/"
+ },
+ {
+  "state": "NC",
+  "area": "authorized-rep",
+  "form_name": "Designation of Authorized Representative - Appendix C",
+  "form_number": "DHB-5202C-ia",
+  "plain_purpose": "Choose someone to be your authorized representative for NC Medicaid application.",
+  "official_url": "https://medicaid.ncdhhs.gov/apply",
+  "online_or_paper": "paper",
+  "situations": [
+   "disabled-wheelchair",
+   "senior-alone",
+   "hospital-discharge-no-home"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability",
+   "er-discharge"
+  ],
+  "warning": "Listed on opened NC Medicaid apply page.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://medicaid.ncdhhs.gov/apply"
+ },
+ {
+  "state": "VA",
+  "area": "authorized-rep",
+  "form_name": "VIRGINIA MEDICAID / FAMIS APPEAL AUTHORIZED REPRESENTATIVE FORM",
+  "form_number": "",
+  "plain_purpose": "Appoint an individual or organization as authorized representative for a Virginia Medicaid/FAMIS appeal.",
+  "official_url": "https://www.dmas.virginia.gov/media/3214/authorized-representative-form-2021-05-21.pdf",
+  "online_or_paper": "paper",
+  "situations": [
+   "disabled-wheelchair",
+   "senior-alone",
+   "benefits-cut-no-income"
+  ],
+  "professions": [
+   "social-worker",
+   "aging-disability"
+  ],
+  "warning": "Appeal-specific May 2021 form, not verified as general SNAP/Medicaid application representation.",
+  "official_form_exists": true,
+  "checked": "2026-12-16",
+  "source_page": "https://www.dmas.virginia.gov/media/3214/authorized-representative-form-2021-05-21.pdf"
+ }
+]

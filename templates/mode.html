@@ -7,6 +7,9 @@
 <h2>Official links</h2>
 {% if official_links %}<ul>{% for l in official_links %}<li><a href="{{ l.url }}" rel="noopener">{{ l.title }}</a><br><small>{{ l.note }}</small></li>{% endfor %}</ul>
 {% else %}<p>No current official form link is listed for this job yet. Use your agency's own official forms and protocol; Verified Aid will not invent one.</p>{% endif %}
+{% if form_playbooks %}<h2>Forms &amp; step by step for your job</h2>
+<p>Plain steps, the real official form, and a blank sheet to print.</p>
+<ul>{% for p in form_playbooks %}<li><a href="{{ url_for('form_playbook', slug=p.slug) }}">{{ p.title }}</a> · <a href="{{ url_for('form_worksheet', slug=p.slug) }}">blank sheet</a></li>{% endfor %}</ul>{% endif %}
 <form method="get" class="card p-3 mb-3 border-primary">{% set location_button="Show help here" %}{% include "_location_fields.html" %}</form>
 {% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
 {% if places %}<h2>Start with these — {{ label }}</h2>

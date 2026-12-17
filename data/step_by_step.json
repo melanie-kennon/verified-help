@@ -1,0 +1,1679 @@
+[
+  {
+    "group": 1,
+    "title": "No food / SNAP",
+    "situations": [
+      "no-food-today",
+      "senior-alone",
+      "lost-job-no-money",
+      "baby-supplies"
+    ],
+    "professions": [
+      "social-worker",
+      "library",
+      "clergy",
+      "school",
+      "aging-disability",
+      "patrol"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "If the person is faint, ill, or in danger right now, call 911.",
+          "If they talk about suicide or are in mental health crisis, call or text 988.",
+          "Ask what they can eat safely and whether they have a kitchen, fridge, and a way to carry food."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Tonight, call a meal or pantry listing that may be open now. Call before going.",
+          "Call 211 if the first places are closed or you do not know the area.",
+          "For SNAP: in NC use NC ePASS or the county Department of Social Services. In VA use Virginia CommonHelp or the local city or county Department of Social Services."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Are you open now, and what time do you stop giving food today?\"",
+          "\"Do they need ID, an address, or anything else to get food?\"",
+          "\"Is this a hot meal, ready-to-eat food, or food that needs a kitchen?\"",
+          "\"Can someone pick up for them if they have no ride?\"",
+          "\"For SNAP, what papers do you really need, and can we start without a missing paper?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "If available: photo ID, address or where they are staying, names of household members, income papers, and rent or utility bills.",
+          "Do not delay food or an application just because a paper is missing. Ask the agency what it really needs.",
+          "Write down allergies and baby or medical food needs only if the person agrees to share them."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Official SNAP application: NC Food and Nutrition Services (SNAP) through ePASS, paper, or county DSS; VA SNAP through CommonHelp, paper, or local DSS. [official form link from forms index]",
+          "Fill it in with the person, in their words. Leave nothing guessed. Ask the agency how to answer a question you do not understand.",
+          "Submit it the way the official page or office says. Keep the confirmation or receipt with the person, not in Verified Aid."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Tonight's meal does not wait for SNAP. Make a pantry and ride plan while the application is pending.",
+          "Ask who will contact them, how, and what papers may still be asked for.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If closed or out of food, call the next meal, pantry, church, or 211. Ask about ready-to-eat food tonight.",
+          "If SNAP is denied or cut, ask the agency for the reason in writing and how to ask for an appeal or fair hearing. Ask legal aid for help.",
+          "If no answer, try the county or local DSS in person and write down every try."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never tell a person a pantry will have food on the shelf. Stock and hours change.",
+          "Never fill in income, household, or address facts you do not know.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 2,
+    "title": "No insurance / Medicaid and medicine",
+    "situations": [
+      "no-insurance",
+      "no-medicine",
+      "cancer-no-insurance",
+      "dental-pain"
+    ],
+    "professions": [
+      "er-discharge",
+      "ems",
+      "social-worker",
+      "library",
+      "aging-disability",
+      "peer-support"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for trouble breathing, chest pain, heavy bleeding, fainting, or any medical danger.",
+          "Call or text 988 for a mental health crisis or suicide talk.",
+          "Do not guess whether a missed medicine is safe. Ask a clinician, pharmacist, or 911."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call the clinic, pharmacy-help, or medicine listing first and say there is no insurance.",
+          "Call 211 for local clinic, medicine, ride, and coverage help.",
+          "NC Medicaid: ePASS, county DSS, phone, or paper routes on the official apply page. VA Medicaid/FAMIS: CommonHelp, Cover Virginia, mail, or local DSS."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"I have no insurance and no idea where to start. What will this cost, what do I bring, and who helps me apply?\"",
+          "\"Can they be seen before coverage is decided?\"",
+          "\"What can be done today about this medicine?\"",
+          "\"What papers do you really need, and what if one is missing?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "If available: photo ID, address, household members, income papers, medicine bottles or list, and any coverage or denial letters.",
+          "Do not delay urgent care or an application for a missing paper."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Official Medicaid application for the state where the person lives: NC Medicaid or VA Medicaid/FAMIS. [official form link from forms index]",
+          "Apply online, by paper, or at the county or local DSS, using only the route the official page lists.",
+          "Answer with the person. Do not guess income, household, disability, or immigration facts."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask the clinic what to do for care and medicine while coverage is pending.",
+          "Ask how the decision will be sent and what to do if mail is not safe or stable.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If the clinic is full, call the next clinic, health department listing, pharmacy help, or 211.",
+          "If Medicaid is denied, ask for the reason in writing, how to appeal or ask for a fair hearing, and call legal aid or a coverage helper.",
+          "Tonight backup: urgent medical danger is 911, not a waiting list."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise coverage, a price, or that a medicine will be paid for.",
+          "Never share medical details beyond what the place needs and the person agrees to share.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 3,
+    "title": "Power, heat or water cut off (NC CIP/LIEAP, VA energy assistance)",
+    "situations": [
+      "utility-cut-off",
+      "no-water",
+      "older-person-no-heat",
+      "oxygen-power-outage",
+      "extreme-heat-cold"
+    ],
+    "professions": [
+      "social-worker",
+      "aging-disability",
+      "ems",
+      "clergy",
+      "library",
+      "patrol"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 if the home is dangerously cold or hot, oxygen or powered medical equipment has stopped, or anyone is ill.",
+          "Call or text 988 for a mental health crisis.",
+          "Do not use a stove, grill, or generator in an unsafe way. Ask fire or 911 if you are not sure."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call the utility first and ask what is owed, what notice was sent, and what stops a cut-off.",
+          "NC: county DSS for LIEAP (heating) and CIP (heating or cooling crisis); ePASS is the online benefits door.",
+          "VA: local DSS or CommonHelp for Virginia Energy Assistance, which lists Fuel, Crisis, Cooling, and Weatherization routes.",
+          "For water, call the water provider, then 211 and local help listings. Do not assume energy help pays a water bill."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Is service off now, or set to be cut off? What date and amount are on the notice?\"",
+          "\"What must happen today to stop the cut-off or turn service back on?\"",
+          "\"Is any help left, and what papers exactly do you need?\"",
+          "\"Someone here uses powered medical equipment. Who do we tell, and what form do you need?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Bill or fuel account, cut-off notice, address, household members, income papers, and ID if available.",
+          "Landlord or lease papers if the bill is not in the person's name. Ask the agency what it accepts."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Official energy assistance application: NC LIEAP/CIP or VA Energy Assistance. [official form link from forms index]",
+          "Check the official page for the current application window and exact documents before going.",
+          "Submit online, by paper, or at the county or local DSS as the official page directs. Give the person the receipt."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask whether the utility will be told an application was made, and whether the person must call the utility too.",
+          "Make a warm or cool place plan for tonight while waiting.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If funds are gone, the window is closed, or it is denied, ask for the reason in writing and the appeal or fair hearing door. Then call 211, churches, and utility-help listings.",
+          "If water is off, ask the provider and 211 about local help and a safe water plan tonight.",
+          "If the home is not safe tonight, use the nowhere-to-sleep playbook."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise the bill will be paid or service will stay on.",
+          "Never leave a person in dangerous heat or cold while paperwork waits.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 4,
+    "title": "Nowhere to sleep tonight / winter shelter / Coordinated Entry",
+    "situations": [
+      "homeless-at-2am",
+      "living-in-car",
+      "family-with-kids",
+      "couple-together",
+      "extreme-heat-cold",
+      "stranded-traveler",
+      "person-with-dog",
+      "disabled-wheelchair"
+    ],
+    "professions": [
+      "patrol",
+      "ems",
+      "library",
+      "social-worker",
+      "clergy",
+      "peer-support",
+      "er-discharge"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for danger, injury, dangerous cold or heat, or medical trouble.",
+          "Call or text 988 for suicide talk or mental health crisis.",
+          "Ask what matters most right now: sleep, safety, warmth, medicine, children, pet, or a ride."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Check Coordinated Entry and the listing's published route before driving anywhere.",
+          "Call the shelter or winter shelter first. A last-season listing is not current until the place confirms it.",
+          "Call 211 if the first places say no or do not answer."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Is there a bed or warm place tonight, and what is the last intake time?\"",
+          "\"Do they need ID? What record, sobriety, couple, child, pet, or wheelchair rules could turn them away?\"",
+          "\"May a worker or officer bring them in, and where should we come?\"",
+          "\"If you are full, who should I call next tonight?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "ID if they have it, medicine, phone charger, and papers for children or a service animal if available.",
+          "No ID is a question to ask the place, not a reason to stop calling."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "There may be no single official form tonight. If Coordinated Entry or the shelter has an intake form, use only theirs. [official form link from forms index]",
+          "Give only the facts the person agrees to share. Do not invent a history to get a bed."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Write the place, phone, last intake, and ride plan on paper so the plan survives a dead phone.",
+          "Tomorrow: food, shower, clean clothes, case management, and ID help.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "Work down backup shelters, warming places, churches, and 211. Ask each full place who to call next.",
+          "If no bed is found, follow agency policy for a safe tonight plan and keep calling. Do not just print a list and stop."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never drive a person to a place you have not called.",
+          "Never split children, a couple, or a person and pet without asking what the person will accept.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 5,
+    "title": "Evicted today / locked out / legal aid",
+    "situations": [
+      "evicted-today",
+      "condemned-home",
+      "record-eviction-big-dog"
+    ],
+    "professions": [
+      "social-worker",
+      "patrol",
+      "library",
+      "clergy",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for violence, threats, a child or older person in danger, or medical trouble.",
+          "Call or text 988 for a mental health crisis.",
+          "Do not force a door or go back into an unsafe or condemned home."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call legal aid first for the lockout, eviction papers, and belongings.",
+          "Call Coordinated Entry, shelter listings, or 211 for tonight at the same time. Court help does not replace a bed.",
+          "Ask the court clerk only for public court process and papers. The clerk is not the person's lawyer."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"What papers were given, and what date is on them?\"",
+          "\"Was there a court order, or did the landlord just change the lock?\"",
+          "\"How can they get medicine, ID, things for the children, and pets safely?\"",
+          "\"What should they file or do next, and by what date?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Lease, notices, court papers, rent receipts, texts or letters, ID, and photos the person already has.",
+          "List medicine, documents, pets, and work tools still inside."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Use only the court or legal aid form they name for that state and court. [official form link from forms index]",
+          "Fill in facts and dates from the papers. Do not guess legal words. Ask legal aid or the clerk where and how to file.",
+          "Keep copies with the person and write down any date the court gives."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask legal aid what happens after filing and what the person must attend.",
+          "Keep tonight's sleep, food, school, and medicine plan moving while the case waits.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If legal aid is closed, leave the message they ask for, call 211, and try the next legal listing. Cover tonight first.",
+          "If a request is denied, ask legal aid about any appeal or next court door and the date."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never give legal advice as if you are their lawyer.",
+          "Never promise they can stay, get back in, or get belongings back.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 6,
+    "title": "Domestic violence / protective order / victim compensation",
+    "situations": [
+      "dv-fleeing-tonight",
+      "dv-wont-go-to-shelter",
+      "sexual-assault",
+      "human-trafficking"
+    ],
+    "professions": [
+      "victim-advocate",
+      "patrol",
+      "ems",
+      "er-discharge",
+      "social-worker",
+      "clergy"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Danger right now means 911.",
+          "Call or text 988 for suicide talk or mental health crisis.",
+          "Ask what contact is safe: call, text, or neither, and at what times. A tracked phone can give away a location."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call the local domestic violence or sexual assault hotline together from a safe phone. Hotlines safety-plan even when their shelter is full.",
+          "Call legal aid or a victim advocate for a protective order.",
+          "NC victim compensation is the NC Victim Compensation Program. VA is the Virginia Victims Fund. Check the official page for who may apply and dates."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"What contact is safe, and what should I never leave in a message?\"",
+          "\"How does your hotline want intake and a safe meeting place handled?\"",
+          "\"Can children, pets, and a wheelchair user be helped?\"",
+          "\"What protective order papers and court steps apply here?\"",
+          "\"What victim compensation papers and dates should we write down?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Only if safe to carry: ID, medicine, phone, keys, court or police papers, and children's papers.",
+          "Do not send the person back for papers. Ask the hotline what matters."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Protective order: use the court form for that state and court, with an advocate or legal aid if possible. [official form link from forms index]",
+          "Victim compensation: NC Victim Compensation Program or Virginia Victims Fund claim route. [official form link from forms index]",
+          "Use a safe mailing address and safe contact only. Ask before writing any address down."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask the advocate what court date, service, or claim step comes next and write it where the person says is safe.",
+          "Plan clothes, safe phone, pet help, school, and work in the order the person picks.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If the shelter is full, stay on with the hotline for safety planning and the next safe call. Do not use a general list as a substitute.",
+          "If compensation is denied, ask the program for the reason in writing and any appeal door. Ask an advocate or legal aid."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never write, text, print, or say a DV shelter address. Verified Aid never shows one.",
+          "Never hand over paper unless the person says it is safe to carry.",
+          "Never contact the person who harmed them to check the story.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 7,
+    "title": "Child abuse or neglect worry (CPS) and elder/disabled adult worry (APS)",
+    "situations": [
+      "child-left-at-scene",
+      "child-removed-cps",
+      "elder-abuse-neglect",
+      "dementia-wandering",
+      "teen-runaway"
+    ],
+    "professions": [
+      "school",
+      "patrol",
+      "ems",
+      "social-worker",
+      "aging-disability",
+      "clergy",
+      "library"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 first for immediate danger, injury, a missing child, or a person who cannot be left alone safely.",
+          "Call or text 988 for a mental health crisis.",
+          "Your mandated reporting duty and agency policy come before this playbook."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Child worry: report to the county or local DSS child protective services route for where the child lives, as your policy directs.",
+          "NC adult worry: county DSS where the disabled adult lives. VA adult worry: online report, local DSS, or the state APS hotline listed in the forms index.",
+          "Verified Aid never takes the report."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"I need to make a report. What facts do you need from me?\"",
+          "\"What should I do right now to keep this person safe while you decide next steps?\"",
+          "\"What name, time, and reference should I write down for my agency record?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Facts you saw or heard, dates and times, names and address if known, and medical or school facts your role allows you to share.",
+          "Separate facts from guesses. Do not investigate beyond your job."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Use the official CPS or APS report route for that state and county or locality. [official form link from forms index]",
+          "Report by phone, online, or in person only as the official route and your policy say.",
+          "Keep your record in your agency system, not Verified Aid."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask what you should do next in your role. The agency may not be able to share its decision.",
+          "Tell a supervisor as policy requires.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If the line does not answer and danger is immediate, call 911. Keep trying the official report route and write down tries in your agency record.",
+          "If you are told it is not their door, ask whose door it is and call that agency."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never wait for proof when your duty is to report a worry.",
+          "Never promise a child, family, or adult what CPS or APS will do.",
+          "Never put the report or client record in Verified Aid.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 8,
+    "title": "Mental health crisis / suicide / involuntary commitment",
+    "situations": [
+      "suicidal-adult",
+      "suicidal-teen",
+      "mental-health-crisis",
+      "psychosis-family",
+      "veteran-crisis"
+    ],
+    "professions": [
+      "patrol",
+      "ems",
+      "er-discharge",
+      "peer-support",
+      "school",
+      "social-worker",
+      "clergy"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for immediate danger, a weapon, an attempt, or medical trouble.",
+          "Call or text 988 for suicide talk or mental health crisis.",
+          "Stay with the person if it is safe and your policy allows. Do not leave a person in immediate danger alone to make calls."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Crisis routes first where they fit: 988, local mobile crisis or community services listing, or 911.",
+          "NC involuntary commitment (IVC): public information in Verified Aid points to a clerk of superior court or magistrate in the county, who decides next steps.",
+          "VA ECO and TDO: law enforcement, a magistrate, and the local community services board emergency-services door."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Are you thinking about suicide? Do you have a plan or a way to do it?\"",
+          "\"What crisis help can come or talk with them now?\"",
+          "\"What facts does the clerk, magistrate, or emergency services team need?\"",
+          "\"Where should we go, and who must bring them?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Facts you saw or heard, medicine list if available, clinician or family contact the person agrees to, and ID if available.",
+          "Write exact words and times in your agency record, not Verified Aid."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "NC IVC petition and affidavit route, or VA ECO/TDO petition and evaluation route, only on official papers. [official form link from forms index]",
+          "State facts, not diagnoses you are not qualified to make. The clerk, magistrate, or evaluator decides."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask who decides, where the person goes, and what family or worker should do next.",
+          "Plan medicine, children, pets, work, and a ride home only after the crisis team says what is happening.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If mobile crisis cannot come, call 988 again, the local crisis listing, or 911 if danger grows.",
+          "If a petition is not granted, ask the clerk, magistrate, or crisis team what voluntary help and safety plan to try next."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise a hospital bed, a commitment, or that a person will be kept or released.",
+          "Never use this playbook as legal or clinical advice.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 9,
+    "title": "Detox or treatment wanted now",
+    "situations": [
+      "detox-wanted-now",
+      "detox-no-bed-tonight",
+      "overdose-survivor",
+      "intoxicated-tonight"
+    ],
+    "professions": [
+      "peer-support",
+      "ems",
+      "er-discharge",
+      "patrol",
+      "social-worker",
+      "clergy"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for overdose, trouble breathing, seizure, chest pain, or a person who cannot be woken.",
+          "Call or text 988 for suicide talk or mental health crisis.",
+          "Do not guess whether withdrawal is safe. Ask 911, a clinician, or the detox place."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call detox and treatment listings first, with the person there if they agree.",
+          "Call 211 and peer support or recovery listings if beds are full.",
+          "Ask the ER or crisis listing when medical care may be needed first."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Is there a detox or treatment bed today, and what is the last intake time?\"",
+          "\"What withdrawal care, medicine, pregnancy, wheelchair, or medical needs can you handle?\"",
+          "\"What ID, insurance, or papers do you need, and what if they have none?\"",
+          "\"If you are full, who should I call next, and can they call you again?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "ID and insurance card if available, medicine bottles or list, and treatment or court papers the person wants to share.",
+          "No papers is a question to ask, not a reason to stop."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Use the treatment place's own intake form, or the official state treatment route in the forms index. [official form link from forms index]",
+          "Answer substance, medicine, and health questions honestly with the person. Do not hide facts to get a bed."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Write the intake time, address the place gives you, ride plan, and what to bring.",
+          "Ask what happens if they arrive late or need medical clearance first.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If every bed is full, ask each place who to call next, call peer support and 211, and make a safe tonight plan.",
+          "Medical danger tonight is 911 or the ER, not waiting for a callback."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise a bed or that treatment will be paid for.",
+          "Never tell a person to stop or keep using a substance as medical advice.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 10,
+    "title": "Veteran with nowhere to sleep or in crisis",
+    "situations": [
+      "veteran-homeless",
+      "veteran-crisis"
+    ],
+    "professions": [
+      "veterans",
+      "patrol",
+      "peer-support",
+      "social-worker",
+      "library",
+      "clergy"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for immediate danger or medical trouble.",
+          "Call or text 988 for suicide talk or mental health crisis, and ask about veteran crisis help.",
+          "Ask what is needed most now: sleep, safety, medicine, food, or a ride."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call veteran housing and Coordinated Entry listings first. Call before going.",
+          "Call 211 if veteran places are full or closed.",
+          "NC: NC Veterans Service Centers. VA: Virginia Department of Veterans Services benefits and services."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Is there a veteran bed tonight, and what is the last intake time?\"",
+          "\"What discharge papers, ID, record, couple, pet, or wheelchair rules apply?\"",
+          "\"If they have no papers, can you still help tonight or help replace them?\"",
+          "\"Who helps with veteran benefits and health care next?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "ID and discharge papers if available, medicine, and any veteran or benefits letters.",
+          "Missing papers should not stop tonight's calls."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Use the veteran program's intake form or the official state veterans route they name. [official form link from forms index]",
+          "Do not guess discharge status, service dates, or benefits. The program decides what it can do."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Write tonight's place, phone, last intake, and ride plan on paper.",
+          "Ask who follows up on housing, papers, health care, and benefits.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If veteran beds are full, use general shelter, winter shelter, Coordinated Entry, and 211 tonight.",
+          "If a program says no, ask why, what paper or door would change it, and who to call next."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise veteran housing, benefits, or health care.",
+          "Never make a veteran retell trauma to prove they need a bed.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 11,
+    "title": "No ID or documents",
+    "situations": [
+      "no-id-documents",
+      "stranded-no-phone-id",
+      "scam-account-emptied"
+    ],
+    "professions": [
+      "social-worker",
+      "library",
+      "jail-release",
+      "clergy",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for danger or medical trouble. Papers wait.",
+          "Call or text 988 for a mental health crisis.",
+          "If identity theft or a scam is still happening, ask the bank or agency and police non-emergency route in your policy what to freeze or report."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Start with the paper the next office says it needs. Often that means birth certificate, then Social Security card, then state ID.",
+          "NC birth record: NC Vital Records or Register of Deeds in the county of birth. VA: Virginia Office of Vital Records.",
+          "Then SSA for a Social Security card, then NCDMV in NC or Virginia DMV in VA. Call 211 for ID-help listings and fee help."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"I have no ID at all. What do you accept, and what should we get first?\"",
+          "\"What is the current fee, and is there any waiver or help we should ask about?\"",
+          "\"Where will it be mailed, and what mailing address can we use?\"",
+          "\"What exact papers should we bring so we are not turned away?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Anything they have: old ID, birth certificate, Social Security card, school, medical, jail release, shelter, or benefits papers.",
+          "Solve the mailing address before the visit. Ask the issuing office what it accepts rather than guessing."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Official birth certificate request, SSA replacement card route, and NCDMV or Virginia DMV ID application. [official form link from forms index]",
+          "Check current fees and document lists on the official page on the day. Fees and lists change.",
+          "Fill in only known facts. Do not invent a birth place, date, or address."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Keep receipts with the person. Ask how they will know if more papers are needed.",
+          "While waiting, ask shelters, DSS, and clinics what they accept without ID.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If turned away, ask for the missing item in writing and who can help get it.",
+          "If born in another state, use that state's vital records route in the forms index or ask 211 and ID-help listings."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never pay a look-alike website because it came up first. Use the official link.",
+          "Never keep copies of ID papers in Verified Aid.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 12,
+    "title": "No income / job lost / benefits cut / SSI-SSDI / unemployment",
+    "situations": [
+      "lost-job-no-money",
+      "benefits-cut-no-income",
+      "scam-account-emptied"
+    ],
+    "professions": [
+      "social-worker",
+      "library",
+      "clergy",
+      "aging-disability",
+      "peer-support"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for danger or medical trouble.",
+          "Call or text 988 for suicide talk or mental health crisis.",
+          "Cover food, medicine, heat, and sleep tonight before long applications."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call 211 for food, rent, utility, and work help today.",
+          "NC benefits: ePASS or county DSS. VA benefits: CommonHelp or local DSS. Both list cash and food routes on their official doors.",
+          "Unemployment: the official state unemployment route. SSI/SSDI: the official Social Security route. Ask legal aid when benefits are cut."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"What can help this week while applications are pending?\"",
+          "\"What papers exactly do you need, and can we start without a missing one?\"",
+          "\"Why were benefits cut, and how do we appeal or ask for a fair hearing?\"",
+          "\"What date must we not miss?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "ID, address, household, income and job papers, cut-off or denial letters, rent and utility bills, and medical papers only if the program asks.",
+          "Keep every letter and envelope. Dates on letters matter."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Official applications: NC ePASS or VA CommonHelp benefits, state unemployment claim, or Social Security SSI/SSDI application. [official form link from forms index]",
+          "Apply with the person. Do not guess work dates, income, disability facts, or household.",
+          "Keep confirmations with the person."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask what interviews, reports, or papers come next and how notices will be sent.",
+          "Make a food, bill, and ride plan while waiting.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If denied or cut, ask for the reason in writing, the appeal or fair hearing door, and the date. Call legal aid.",
+          "If online fails, go to county or local DSS, the unemployment office route, or Social Security route the official page lists."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise money, a benefit amount, or approval.",
+          "Never use your own address, bank, or phone as the person's unless agency policy clearly allows it.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 13,
+    "title": "School child who is homeless (McKinney-Vento)",
+    "situations": [
+      "school-kid-homeless",
+      "family-with-kids",
+      "teen-runaway",
+      "lgbtq-youth"
+    ],
+    "professions": [
+      "school",
+      "social-worker",
+      "library",
+      "clergy",
+      "patrol"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for immediate danger or a child who is not safe.",
+          "Call or text 988 for suicide talk or mental health crisis.",
+          "Mandated reporting, guardian rules, and school policy come first."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call the school or district McKinney-Vento liaison first. Every district must designate one.",
+          "VA also has Project HOPE-Virginia with a liaison finder. NC points to NC Homeless Education and McKinney-Vento Programs.",
+          "Call Coordinated Entry or 211 for family sleep tonight. School help is not a bed."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Who is our district McKinney-Vento liaison, and what can start today even if papers are missing?\"",
+          "\"How do enrollment, school of origin, transport, and meals work here?\"",
+          "\"What should the family do if the district disagrees?\"",
+          "\"Who helps with sleep, food, clothes, and supplies tonight?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Any school, birth, shot, or address papers the family has. Missing papers are a question for the liaison.",
+          "Write where the child slept last night only in your school or agency record, as policy allows."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Use the district liaison's McKinney-Vento form or official state homeless education route. [official form link from forms index]",
+          "The liaison decides eligibility. This playbook is not an eligibility checker.",
+          "Date-stamp any liaison name you record. Turnover is high."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask how transport and meals will work and who the family calls when they move.",
+          "Keep the tonight bed, food, and ride plan separate and moving.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If the liaison does not answer, call the district office and the state homeless education route.",
+          "If the district disagrees, ask for its written dispute process."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never tell a family they qualify before the liaison decides.",
+          "Never share a child's sleeping place beyond people who need it for school or safety.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 14,
+    "title": "Released from jail / coming home from prison",
+    "situations": [
+      "jail-release-nothing",
+      "reentry-housing-denied",
+      "criminal-record",
+      "sex-offender-housing"
+    ],
+    "professions": [
+      "jail-release",
+      "peer-support",
+      "social-worker",
+      "patrol",
+      "clergy",
+      "library"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for danger or medical trouble.",
+          "Call or text 988 for suicide talk or mental health crisis.",
+          "Read the release papers first. Report in exactly where and when they say. That outranks everything else."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call sleep listings and Coordinated Entry first, and ask record rules out loud.",
+          "NC: check the current NC DAC local reentry council list before naming one. Coverage is not statewide.",
+          "VA: Virginia DOC reentry resources; the probation officer or counselor is the door for community residential programs."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Is there a bed tonight for someone released today, and what is the last intake time?\"",
+          "\"What record, ID, registration, sobriety, or supervision rules could turn them away?\"",
+          "\"What medicine or treatment must continue, and who do we call?\"",
+          "\"Where and when must they report, and what phone number should supervision have?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Release papers, ID if given, medicine, supervision and court papers, and a phone number where supervision can reach them.",
+          "Keep court and supervision dates with the person, not in Verified Aid."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Use reentry, housing, benefits, and ID forms only from the official program or agency. [official form link from forms index]",
+          "NC benefits through ePASS or county DSS. VA through CommonHelp or local DSS. The agency decides.",
+          "Do not hide a record or registration rule to get a bed."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Tonight: sleep, food, medicine, phone. Next: ID, benefits, health coverage, housing, work, and appointments.",
+          "Ask who the person calls if a ride or report-in plan falls apart.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If housing says no, ask which rule, whether another program fits, and call reentry, 211, and the next shelter.",
+          "If no bed is found, tell supervision as policy and the release papers require, and keep calling."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise an ID, benefits, housing, or a job at release.",
+          "Never search or cache court names in Verified Aid. Court dates are link-out only.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 15,
+    "title": "House fire / flood / storm / FEMA",
+    "situations": [
+      "house-fire",
+      "flood-storm-disaster",
+      "disaster-with-pets",
+      "extreme-heat-cold"
+    ],
+    "professions": [
+      "ems",
+      "patrol",
+      "social-worker",
+      "clergy",
+      "library",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 first. Nobody goes back inside until the fire department or officials say so.",
+          "Call or text 988 for a mental health crisis.",
+          "Do not drive or walk through flood water or downed lines."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Ask the responding department or county emergency management who is helping tonight, and call the Red Cross route in the listing.",
+          "Call 211 for shelter, food, medicine, pets, and local help.",
+          "FEMA help depends on an official disaster route. Ask emergency management or the official FEMA page whether this event and county are listed."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Where can they sleep tonight, and can pets, children, and a wheelchair user come?\"",
+          "\"What medicine, oxygen, or equipment help is available now?\"",
+          "\"Is there an official FEMA or state application for this event and county?\"",
+          "\"What papers or photos should they keep, and what should they not throw away?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "ID, insurance, lease or ownership papers, medicine list, and photos only if safe and already possible.",
+          "List lost medicine, equipment, documents, pets, and work or school needs."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Official Red Cross, state, or FEMA disaster application only if that event route is open. [official form link from forms index]",
+          "Fill in damage and household facts honestly. Do not guess losses.",
+          "Keep confirmations and letters with the person."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "In order: safe place, medicine and equipment, ID, pets, utilities, landlord or insurer, mail, school or work.",
+          "Ask how notices will be sent if the home address cannot get mail.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If FEMA is not open or says no, ask for the reason in writing and any appeal door, then call 211, DSS, churches, and local disaster listings.",
+          "If shelters are full, ask emergency management and 211 who to call next."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise hotel nights, money, FEMA help, or a placement.",
+          "Never send a person to commercial cleanup, tow, or motel referrals from this playbook.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 16,
+    "title": "Someone died, no money for burial",
+    "situations": [
+      "death-no-money",
+      "after-a-death",
+      "suicide-loss",
+      "miscarriage-stillbirth"
+    ],
+    "professions": [
+      "clergy",
+      "social-worker",
+      "ems",
+      "patrol",
+      "library",
+      "aging-disability"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 if a death has just happened, the cause is not known, or anyone is in danger.",
+          "Call or text 988 for suicide talk or mental health crisis.",
+          "Slow down. Ask who the family wants called and what faith or cultural needs matter."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call the hospital, hospice, medical examiner, or funeral home already involved and ask what must happen first.",
+          "Call 211, county or local DSS, churches, and burial-help listings. Ask what help exists here.",
+          "Ask Social Security, veteran, or victim compensation routes only if the facts may fit. The program decides."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"What must be decided today, and what can wait?\"",
+          "\"What is the lowest-cost burial or cremation option, in writing?\"",
+          "\"Is there county, state, veteran, or charity help we should ask about before signing?\"",
+          "\"What papers do you need, and who may sign?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "ID for the person who died and the family member, death papers when issued, veteran papers, insurance, and income papers if a program asks.",
+          "Keep Social Security numbers and certificates private. Watch for scams."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Use the official county, state, Social Security, veteran, or victim compensation form the agency names. [official form link from forms index]",
+          "Do not sign a funeral contract for the family. Ask for prices in writing first."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask who orders death certificates, how mail and benefits are handled, and what the family must notify.",
+          "Offer grief, kids grief, food, and ride listings. Hospice bereavement may be open even if hospice was not used; ask.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If one funeral home is too much, call another, DSS, 211, and churches before signing.",
+          "If help is denied, ask for the reason in writing and any appeal or next door."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise burial money or a price.",
+          "Never rush a family to empty a home unless a lease or court says so in writing.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 17,
+    "title": "Baby / pregnant / WIC / childcare",
+    "situations": [
+      "baby-supplies",
+      "pregnant-no-care",
+      "pregnant-nowhere",
+      "family-with-kids"
+    ],
+    "professions": [
+      "school",
+      "social-worker",
+      "er-discharge",
+      "library",
+      "clergy",
+      "ems"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for labor, heavy bleeding, trouble breathing, a very ill baby, or any medical danger.",
+          "Call or text 988 for a mental health crisis.",
+          "Do not guess about formula, medicine, or pregnancy symptoms. Ask a clinician or 911."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call baby supply, clinic, health department, and shelter listings for today first.",
+          "Call 211 for diapers, formula, prenatal care, rides, and childcare help.",
+          "WIC: use the official state WIC route. NC benefits: ePASS or county DSS. VA benefits and child-care routes: CommonHelp or local DSS."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"What diapers, formula, or baby food do you have today, and what do they need to bring?\"",
+          "\"Can a pregnant person with no insurance be seen, and what will it cost?\"",
+          "\"How do we apply for WIC and childcare help, and what papers do you really need?\"",
+          "\"Is there a safe place tonight for a pregnant person or family with a baby?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "ID, address or where they are staying, income papers, baby or pregnancy papers, and medicine list if available.",
+          "Missing papers should not stop today's food, diaper, or clinic calls."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Official WIC application, NC ePASS or VA CommonHelp benefits, and the state or local childcare application they name. [official form link from forms index]",
+          "Fill it in with the parent. The agency decides eligibility and any wait list."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask where appointments are, how rides work, and what to bring.",
+          "Make a diaper, food, sleep, and clinic plan while applications wait.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If supplies are gone, call the next pantry, church, health department listing, and 211.",
+          "If WIC, Medicaid, or childcare is denied, ask for the reason in writing and the appeal or fair hearing door."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise WIC, childcare, coverage, or a shelter bed.",
+          "Never share pregnancy or baby health details beyond what is needed and agreed.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 18,
+    "title": "No ride / Medicaid transport",
+    "situations": [
+      "no-ride",
+      "medical-equipment-broke",
+      "disabled-wheelchair",
+      "car-towed-impounded"
+    ],
+    "professions": [
+      "er-discharge",
+      "aging-disability",
+      "social-worker",
+      "ems",
+      "library",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for a medical emergency. A ride program is not an ambulance.",
+          "Call or text 988 for a mental health crisis.",
+          "Ask whether the appointment can safely wait. Only a clinician can decide medical risk."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call the shelter, clinic, dialysis, or appointment place first and tell them there is no ride.",
+          "If the person has Medicaid, ask the official NC or VA Medicaid transport route in the forms index or their coverage card.",
+          "Call 211 and local ride, transit, church, and aging or disability listings."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Can this appointment move, or must they be there today?\"",
+          "\"How does Medicaid transport work for this trip, and what do you need to book it?\"",
+          "\"Is the vehicle wheelchair accessible, and can someone ride with them?\"",
+          "\"What time is pickup, where exactly, and what phone number will the driver call?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Appointment paper, Medicaid or insurance card if available, address, phone, and mobility or equipment needs.",
+          "Write pickup and return plans on paper."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Official Medicaid transport booking or form for that state or coverage plan. [official form link from forms index]",
+          "Book only the trip the program allows. Do not invent an appointment."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Ask how to cancel, what if the ride is late, and how the return trip works.",
+          "Confirm the ride before the person gives up a bed or leaves a safe place.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If transport says no, ask why, any appeal or supervisor door, then call the clinic, 211, and local ride listings.",
+          "Tonight backup: ask the shelter or hospital social worker what safe plan they can help with."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise a ride until it is booked.",
+          "Never put a person in a vehicle that cannot safely carry them or their equipment.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 19,
+    "title": "No phone / Lifeline",
+    "situations": [
+      "no-phone",
+      "stranded-no-phone-id"
+    ],
+    "professions": [
+      "library",
+      "social-worker",
+      "clergy",
+      "jail-release",
+      "peer-support"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Call 911 for danger or medical trouble.",
+          "Call or text 988 for a mental health crisis.",
+          "Ask whether a phone is safe to carry, especially after violence or stalking."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Make today's urgent calls together from an agency or library phone if policy allows.",
+          "Call 211 for phone, charging, internet, and ID help listings.",
+          "Lifeline: use only the official Lifeline application route in the forms index."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"What calls must happen today before we talk about a phone program?\"",
+          "\"What papers does Lifeline really need, and what if ID is missing?\"",
+          "\"Where can they charge a phone and get messages safely?\"",
+          "\"What number should DSS, shelter, clinic, or supervision use until then?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "ID, address or mailing address, and benefits or income papers only if the official program asks.",
+          "Solve mailing address and safe contact before applying."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Official Lifeline application. [official form link from forms index]",
+          "Fill it in with the person on the official route only. Do not use a look-alike seller.",
+          "The program decides eligibility."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Write key numbers, appointments, and charging places on paper.",
+          "Ask how notices will arrive and what to do if the phone is lost.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If Lifeline says no, ask for the reason in writing and any appeal or reapply door.",
+          "Backup: library internet, agency message plan if policy allows, 211, and printed handouts."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise a phone, minutes, or approval.",
+          "Never give out your personal phone as a client contact unless agency policy clearly allows it.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 20,
+    "title": "Hospital discharge with no home",
+    "situations": [
+      "hospital-discharge-no-home",
+      "disabled-wheelchair",
+      "medical-equipment-broke",
+      "oxygen-power-outage"
+    ],
+    "professions": [
+      "er-discharge",
+      "ems",
+      "social-worker",
+      "aging-disability",
+      "patrol"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Clinical judgment and hospital policy say whether discharge is safe. Call 911 for new medical danger.",
+          "Call or text 988 for suicide talk or mental health crisis.",
+          "Do not discharge to a listing you have not called."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call Coordinated Entry, medical respite, shelter, and housing listings with the real medical picture.",
+          "Call 211 if places are full.",
+          "NC Medicaid through ePASS or county DSS. VA Medicaid through CommonHelp, Cover Virginia, or local DSS."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Can you take this patient tonight with the medical needs I just described?\"",
+          "\"Is this medical respite, or a shelter mat with no medical care?\"",
+          "\"What limits do you have: oxygen, wounds, wheelchair, medicine, withdrawal, or help with daily care?\"",
+          "\"What is the last intake time, and how should transport arrive?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Discharge papers, medicine list and supply, ID and insurance if available, equipment, follow-up appointments, and ride plan.",
+          "Share only medical facts the place needs and the patient or policy allows."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "Use the shelter, respite, Coordinated Entry, Medicaid, or transport form that program names. [official form link from forms index]",
+          "Do not soften medical needs to get a yes. A wrong yes can strand the patient at the door."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Write place, phone, intake time, transport, medicine, and follow-up on paper for the patient.",
+          "Ask who calls tomorrow about housing, coverage, home health, and appointments.",
+          "Ask them how long it will take, what happens next, and write the date, time, and name of the person who told you down."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If full or medically unable, call the next respite, shelter, Coordinated Entry, 211, and hospital social work or supervisor route.",
+          "If no safe place is found, follow hospital policy. Do not treat a printed list as a discharge plan."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise a bed, medical care at a shelter, or transport until confirmed.",
+          "Never send a patient somewhere that cannot handle the medical picture you described.",
+          "Never promise a bed, money, approval, or that the person qualifies. The agency or place decides.",
+          "Follow your agency policy and mandated reporting first. Keep no client record in Verified Aid."
+        ]
+      }
+    ]
+  }
+]

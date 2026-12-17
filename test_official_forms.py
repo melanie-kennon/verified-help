@@ -1,0 +1,118 @@
+"""Official forms + step by step. No network, no seed."""
+import os
+import re
+import sys
+import unittest
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
+import official_forms as o
+import situations
+import upgrades as u
+
+
+class DataTests(unittest.TestCase):
+    def test_counts_and_mappings(self):
+        self.assertEqual(o.counts(), {"records": 103, "official": 70,
+                                      "gaps": 33, "playbooks": 20})
+        self.assertEqual({f["area"] for f in o.FORMS},
+                         set(o.AREA_GROUPS))
+        for f in o.FORMS:
+            self.assertTrue(set(f["situations"])
+                            <= set(situations.SITUATIONS))
+            self.assertTrue(set(f["professions"]) <= set(u.MODES))
+            self.assertEqual(f["checked"], "2026-12-16")
+            if f["official_url"]:
+                self.assertTrue(f["official_url"].startswith("http"))
+        for p in o.playbooks():
+            self.assertEqual(len(p["steps"]), 8, p["slug"])
+            self.assertTrue(o.forms_for_playbook(p["slug"]), p["slug"])
+            text = " ".join(i for s in p["steps"] for i in s["items"])
+            self.assertNotIn("[official form link", text)
+
+    def test_no_dv_address_or_client_promise(self):
+        dv = o.forms_for_playbook("domestic-violence")
+        text = " ".join(str(v) for f in dv for v in f.values())
+        self.assertIsNone(re.search(
+            r"\b\d{2,5} [A-Z][a-z]+ (St|Street|Ave|Avenue|Rd|Road|"
+            r"Dr|Drive|Blvd)\b", text))
+        self.assertIn("never write", o.DISCLAIMER.lower())
+        self.assertIn("nothing here promises", o.DISCLAIMER.lower())
+
+    def test_shelter_honest_gap(self):
+        forms = o.forms_for_playbook("nowhere-to-sleep-tonight")
+        self.assertTrue(any(not f["official_form_exists"]
+                            for f in forms))
+
+
+class ClientTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.db = "/tmp/test_va_forms_%d.db" % os.getpid()
+        for suffix in ("", "-wal", "-shm"):
+            if os.path.exists(cls.db + suffix):
+                os.remove(cls.db + suffix)
+        import app as appmod
+        cls.appmod = appmod
+        appmod.DB_PATH = cls.db
+        appmod.app.config["TESTING"] = True
+        appmod.seedmod.load_seed = lambda db=None, seed_path=None: (0, 0)
+        cls.client = appmod.app.test_client()
+
+    def test_gated_then_pages(self):
+        c = self.client
+        for path in ("/forms", "/forms/no-food-snap",
+                     "/forms/no-food-snap/worksheet"):
+            r = c.get(path)
+            self.assertEqual(r.status_code, 302, path)
+            self.assertIn("/login", r.headers["Location"])
+        c.post("/signup", data={
+            "name": "Pro", "organization": "County",
+            "work_email": "forms@test.gov", "role": "Advocate",
+            "password": "pro-test-password"})
+        with self.appmod.app.app_context():
+            db = self.appmod.get_db()
+            db.execute("UPDATE professionals SET approved=1,paid=1")
+            db.commit()
+        c.post("/login", data={"work_email": "forms@test.gov",
+                               "password": "pro-test-password"})
+
+        body = c.get("/forms").get_data(as_text=True)
+        self.assertIn("Forms &amp; step by step", body)
+        self.assertIn("70 official", body)
+        for p in o.playbooks():
+            self.assertIn("/forms/" + p["slug"], body)
+            r = c.get("/forms/" + p["slug"])
+            page = r.get_data(as_text=True)
+            self.assertEqual(r.status_code, 200, p["slug"])
+            for heading in ("Safety first", "Who to call first",
+                            "Exact questions to ask out loud",
+                            "Documents to gather", "What happens next",
+                            "If closed, full, denied, or no answer",
+                            "What never to do",
+                            "Official forms for this situation",
+                            "Checked 2026-12-16"):
+                self.assertIn(heading, page, (p["slug"], heading))
+            w = c.get("/forms/%s/worksheet" % p["slug"]
+                      ).get_data(as_text=True)
+            self.assertIn("Blank paper only", w)
+            self.assertIn("write-line", w)
+            self.assertNotIn("<form", w.lower(), p["slug"])
+            self.assertNotIn("<input", w.lower(), p["slug"])
+        self.assertIn("font-size: 1.35rem", c.get(
+            "/forms/no-food-snap/worksheet?large=1"
+        ).get_data(as_text=True))
+        self.assertEqual(c.post("/forms/no-food-snap/worksheet",
+                                data={"x": "y"}).status_code, 405)
+        self.assertEqual(c.get("/forms/spaceship").status_code, 404)
+
+        sit = c.get("/situations/homeless-at-2am").get_data(as_text=True)
+        self.assertIn("/forms/nowhere-to-sleep-tonight", sit)
+        self.assertIn("Official forms for this situation", sit)
+        job = c.get("/modes/patrol").get_data(as_text=True)
+        self.assertIn("Forms &amp; step by step for your job", job)
+        self.assertIn("/forms/nowhere-to-sleep-tonight", job)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

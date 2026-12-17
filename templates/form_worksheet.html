@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Blank sheet — {{ p.title }} — Verified Aid{% endblock %}
+{% block content %}
+{% include "_print_style.html" %}
+{# Blank paper on purpose: no form element and no inputs, so there
+   is nothing to submit and nothing stored. #}
+<style>
+  .write-line { border-bottom: 1px solid #333; min-height: 1.9em; margin: .15em 0 1em; }
+  .check-box { display: inline-block; width: 1em; height: 1em; border: 2px solid #333; margin-right: .5em; vertical-align: -0.1em; }
+  .blank-sheet li { margin-bottom: .7em; }
+</style>
+<p class="no-print"><a href="{{ url_for('form_playbook', slug=p.slug) }}">Back to step by step</a>
+{% if not large_print %} · <a href="{{ url_for('form_worksheet', slug=p.slug, large=1) }}">Large print</a>{% endif %}</p>
+<div class="blank-sheet">
+<h1>{{ p.title }}</h1>
+<p><strong>Blank call and next-step sheet</strong></p>
+<p class="alert alert-warning">Blank paper only. {{ disclaimer }}</p>
+<h2>Safety first</h2>
+<ul>{% for i in p.steps[0]['items'] %}<li>{{ i }}</li>{% endfor %}</ul>
+<h2>Ask out loud</h2>
+<ol>{% for i in p.steps[2]['items'] %}<li>{{ i }}</li>{% endfor %}</ol>
+<h2>Documents to gather</h2>
+<ul class="list-unstyled">{% for i in p.steps[3]['items'] %}<li><span class="check-box" aria-hidden="true"></span>{{ i }}</li>{% endfor %}</ul>
+<h2>Write it here</h2>
+{% for field in ["Date and time", "Place or agency called", "Phone number", "Name of the person who answered", "What they said", "Documents still needed", "Official form — where it was sent and when", "What happens next, and by what date", "Backup plan if closed, full, or denied"] %}
+<p><strong>{{ field }}</strong></p><div class="write-line" aria-hidden="true"></div>
+{% endfor %}
+<h2>What never to do</h2>
+<ul>{% for i in p.steps[7]['items'] %}<li>{{ i }}</li>{% endfor %}</ul>
+<p class="text-muted">Verified Aid · verifiedaid.org · Blank paper only — nothing on this sheet is stored in Verified Aid. Do not write a client's private information where others can see it, and never write a domestic-violence shelter address. Danger now: 911. Suicide crisis: 988.</p>
+</div>
+{% endblock %}

@@ -1,6 +1,7 @@
 {% extends "base.html" %}{% block title %}More — Verified Aid{% endblock %}{% block content %}
 <h1>{{ t("More") }}</h1><p class="lead">Everything else, without crowding tonight.</p>
 <h2 class="h5 mt-4">Work</h2><div class="row g-2">
+<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('forms_index') }}">Forms &amp; step by step<br><small>Official NC/VA forms, plain steps, blank sheets</small></a></div>
 <div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('modes_index') }}">For your job<br><small>Police, EMS, jail, discharge, school, library</small></a></div>
 <div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('on_scene') }}">On scene<br><small>Weather, crisis receiving, official links</small></a></div>
 <div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('border') }}">NC/VA border<br><small>Nearest across the state line</small></a></div>

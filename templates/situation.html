@@ -41,6 +41,14 @@
 {% endif %}
 <details class="no-print"><summary><strong>What to say when you call</strong></summary><ol>{% for line in script %}<li>{{ line }}</li>{% endfor %}</ol><p>No client information is stored.</p></details>
 <p class="text-muted">{{ situation.notes }}</p>
+{% if form_playbooks or official_forms %}
+<h2 class="mt-4">Forms &amp; step by step</h2>
+{% for p in form_playbooks %}<p><a class="btn btn-outline-primary" href="{{ url_for('form_playbook', slug=p.slug) }}">{{ p.title }} — step by step</a>
+<a class="btn btn-outline-secondary" href="{{ url_for('form_worksheet', slug=p.slug) }}">Blank sheet</a></p>{% endfor %}
+{% if official_forms %}<details><summary><strong>Official forms for this situation ({{ official_forms|length }})</strong></summary>
+<p>Official NC, Virginia, or federal sites only. Nothing here promises a bed, money, or eligibility.</p>
+{% for f in official_forms %}{% include "_official_form.html" %}{% endfor %}</details>{% endif %}
+{% endif %}
 <h2 class="mt-4">Questions others asked</h2>
 {% for qrow in situation_questions %}{% include "_question_card.html" %}
 {% else %}<p>No answered question under this situation yet. If yours is not covered above, ask it below &mdash; the cleaned-up question and what to do will show here for the next person.</p>{% endfor %}
