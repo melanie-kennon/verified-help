@@ -7,6 +7,7 @@
 <p class="alert alert-warning">{{ disclaimer }}</p>
 {% if nationwide_group %}<p class="alert alert-info"><strong>Works in any state:</strong> <a href="{{ url_for('nationwide') }}#{{ nationwide_group }}">nationwide help for this kind of need</a> — hotlines and finders that take people no matter what county or state they are in.</p>{% endif %}
 {% if show_safe_spaces %}<p class="alert alert-info"><strong>A safe place to go:</strong> <a href="{{ url_for('safe_spaces') }}">safe spaces</a> — places published as safe, including Safe Place sites for youth and watched exchange zones for custody handoffs.</p>{% endif %}
+{% if show_claim_it %}<p class="alert alert-info"><strong>Money people miss:</strong> <a href="{{ url_for('claim_it') }}">claim-it money</a> — deposits, matches, and credits many people never hear about, each with who should check it and the exact steps.</p>{% endif %}
 <form method="get" class="card p-3 mb-4 border-primary">
   {% set location_button = "Show the real listings here" %}
   {% include "_location_fields.html" %}

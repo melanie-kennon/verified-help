@@ -81,6 +81,7 @@ import search_quality as sqmod
 import smart_search as ssmod
 import nationwide as nwmod
 import safe_spaces as spmod
+import claim_it as cimod
 import upgrades as upmod
 import mode_tools as mtmod
 import official_forms as ofmod
@@ -2319,6 +2320,18 @@ def tonight_packet():
         when=requested_time())
 
 
+@app.route("/claim-it")
+@approved_professional_required
+def claim_it():
+    """Claim-it money: verified, easily-missed money --
+    claimable deposits, matches, credits, and state savings
+    (claim_it.py), each with who should check it and the
+    exact steps.  A curated resource page -- it changes no
+    listing counts."""
+    return render_template("claim_it.html", items=cimod.ITEMS,
+                           checked=cimod.CHECKED)
+
+
 @app.route("/zip")
 @approved_professional_required
 def browse_zip():
@@ -2927,6 +2940,8 @@ def situation_detail(slug):
         official_forms=ofmod.forms_for_situation(slug),
         nationwide_group=SITUATION_NATIONWIDE.get(slug, ""),
         show_safe_spaces=slug in SITUATION_SAFE_SPACES,
+        show_claim_it=slug in ("lost-job-no-money",
+                                "benefits-cut-no-income"),
         county_options=_county_options(db), **loc)
 
 
