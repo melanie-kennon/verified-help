@@ -8,7 +8,14 @@ page and Nov 25, 2026 grace-period release, and the Virginia
 DMAS H.R. 1 provider bulletin and the Governor's November 2026
 hold-harmless announcement. It states only what those official
 pages state; where a state has not announced a detail, the guide
-says to ask DSS. Verified Aid links OUT to the official site; it never hosts
+says to ask DSS. The Medicaid renewals guide (group 22) was
+added Dec 19, 2026, checked on CMS State Medicaid Director
+letter SMD 26-001 (March 6, 2026, sections 71107 and 71112 of
+Public Law 119-21) and the NC DHHS "NC Medicaid is Changing"
+flyer for adults 19-64 (12/2026): six-month renewals for
+expansion adults from January 1, 2027, shorter back-coverage,
+and the plain warning that the states' work-rule grace period
+through June 30, 2027 does not excuse a missed renewal. Verified Aid links OUT to the official site; it never hosts
 or rebuilds a copy of an official form, never promises a bed,
 money, or eligibility, and never stores client information.
 Where no statewide public form was shown on the official page
@@ -33,13 +40,14 @@ SLUGS = {
     15: "fire-flood-storm", 16: "death-no-burial-money",
     17: "baby-pregnant-wic-childcare", 18: "no-ride-transport",
     19: "no-phone-lifeline", 20: "hospital-discharge-no-home",
-    21: "medicaid-work-rules",
+    21: "medicaid-work-rules", 22: "medicaid-renewals",
 }
 
 # Which playbooks each official-forms area belongs under. A form
 # may help in more than one group; it is still one official link.
 AREA_GROUPS = {
-    "food-snap": [1], "medicaid": [2, 20, 21], "authorized-rep": [2],
+    "food-snap": [1], "medicaid": [2, 20, 21, 22],
+    "authorized-rep": [2],
     "energy": [3], "housing-ce": [4, 20], "eviction-legal": [5],
     "protective-order": [6], "victim-compensation": [6],
     "address-confidentiality": [6], "cps": [7], "aps": [7],

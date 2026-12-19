@@ -14,7 +14,7 @@ import upgrades as u
 class DataTests(unittest.TestCase):
     def test_counts_and_mappings(self):
         self.assertEqual(o.counts(), {"records": 103, "official": 70,
-                                      "gaps": 33, "playbooks": 21})
+                                      "gaps": 33, "playbooks": 22})
         self.assertEqual({f["area"] for f in o.FORMS},
                          set(o.AREA_GROUPS))
         for f in o.FORMS:
@@ -55,6 +55,25 @@ class DataTests(unittest.TestCase):
         self.assertIn("medicaid.nc.gov/changes", text)
         self.assertIn("1-855-242-8282", text)
         self.assertTrue(o.forms_for_playbook("medicaid-work-rules"))
+        self.assertIn(p, o.playbooks_for_situation("no-insurance"))
+
+    def test_medicaid_renewals_guide(self):
+        # Added Dec 19, 2026 from CMS SMD 26-001 and the NC DHHS
+        # changes flyer. The guide must state the 6-month
+        # renewal, the shorter back-coverage, and -- in plain
+        # words -- that the work-rule grace period does NOT
+        # cover renewals.
+        p = o.playbook_by_slug("medicaid-renewals")
+        self.assertIsNotNone(p)
+        text = " ".join(i for s in p["steps"] for i in s["items"])
+        for fact in ("every 6 months", "January 1, 2027",
+                     "SMD 26-001", "71107", "71112",
+                     "1 month", "2 months", "90-day",
+                     "June 30, 2027", "does NOT cover renewals",
+                     "medicaid.nc.gov/changes", "1-855-242-8282"):
+            self.assertIn(fact, text)
+        self.assertIn("never promise one", text)
+        self.assertTrue(o.forms_for_playbook("medicaid-renewals"))
         self.assertIn(p, o.playbooks_for_situation("no-insurance"))
 
     def test_shelter_honest_gap(self):
@@ -130,6 +149,16 @@ class ClientTests(unittest.TestCase):
                      "June 30, 2027", "grace period"):
             self.assertIn(fact, guide)
         self.assertIn("/forms/medicaid-work-rules",
+                      c.get("/situations/no-insurance").get_data(
+                          as_text=True))
+
+        renewals = c.get(
+            "/forms/medicaid-renewals").get_data(as_text=True)
+        self.assertIn("Medicaid renewals in 2027", renewals)
+        for fact in ("every 6 months", "does NOT cover renewals",
+                     "June 30, 2027", "90-day"):
+            self.assertIn(fact, renewals)
+        self.assertIn("/forms/medicaid-renewals",
                       c.get("/situations/no-insurance").get_data(
                           as_text=True))
 

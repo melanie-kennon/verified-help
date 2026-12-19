@@ -1774,5 +1774,97 @@
         ]
       }
     ]
+  },
+  {
+    "group": 22,
+    "title": "Medicaid renewals in 2027 — every 6 months, and the mail matters",
+    "situations": [
+      "no-insurance",
+      "lost-job-no-money",
+      "no-medicine"
+    ],
+    "professions": [
+      "social-worker",
+      "er-discharge",
+      "library",
+      "aging-disability",
+      "peer-support",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "A renewal is paperwork, not a tonight emergency — but do not skip medicine or care while it gets sorted out. Ask the clinic or pharmacy what can be done today.",
+          "Call 911 for any medical danger. Call or text 988 for a mental health crisis.",
+          "Renewing Medicaid is free. Anyone who asks for money to “fix” or “save” a person's Medicaid is a warning sign. Use the county or local DSS instead."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call the DSS office that holds the person's Medicaid case — county DSS in North Carolina, local DSS in Virginia. That office sets the renewal date and the deadline, not a website.",
+          "North Carolina: the NC Medicaid changes page is medicaid.nc.gov/changes. People can also use ePASS or their county DSS.",
+          "Virginia: Cover Virginia at 1-855-242-8282 (TTY 1-888-221-1590), CommonHelp, or the local DSS.",
+          "Call 211 if you do not know which office holds the case."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "“When is this person's next renewal date, and what is the deadline to answer?”",
+          "“What do you still need from us?”",
+          "“Have you checked your own records first, before asking us for papers?” (States must try to renew using information they already have.)",
+          "“If we miss the date, what is the 90-day window to send the papers and get coverage back without a new application?”",
+          "“Can we have that in writing, with the date?”"
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "The renewal letter itself, with its deadline — and every other letter from DSS or Medicaid, opened the day it comes.",
+          "Proof the person's mailing address and phone number are current with DSS. Tell DSS directly — do not count on a clinic or a health plan to pass it on. Many coverage losses start with a letter that never arrived.",
+          "Copies of what the letter asks for: pay papers, hour logs, or exemption papers. Send copies and keep the originals.",
+          "Proof of sending, kept with the person: a photo of the stamped copy, a fax receipt, or the name of the person who took the papers, with the date."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "There is no separate renewal form to hand out ahead of time. When a renewal is due, the state sends or posts the renewal form; answer it through the normal state routes, with the person, in their words.",
+          "North Carolina: renew or report through ePASS, the county DSS, or the official NC Medicaid pages. The official links are listed under this guide.",
+          "Virginia: renew or report through CommonHelp, Cover Virginia, or the local DSS. The official links are listed under this guide.",
+          "Do not guess income, hours, or health facts. If a question does not fit the person's life, ask DSS how to answer it and write down what they said."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "Starting with renewals scheduled on or after January 1, 2027, adults ages 19 through 64 covered through Medicaid expansion renew every 6 months instead of once a year. This is section 71107 of Public Law 119-21; the CMS letter to states is SMD 26-001, March 6, 2026.",
+          "Children, pregnant people, older adults, and people covered through a disability group keep yearly renewals. New expansion applicants whose coverage starts on or after January 1, 2027 get a 6-month coverage period from the start.",
+          "States choose how to move people already covered onto the 6-month cycle, so there is no single switch day for everyone. The renewal date on the person's own notice is the date that counts.",
+          "The grace period does NOT cover renewals. North Carolina and Virginia both give a grace period through June 30, 2027, but it covers only the new work rule. A person can still lose coverage during the grace period for missing a renewal letter, a deadline, or a paper the state asked for.",
+          "Back-coverage is shorter: for applications made on or after January 1, 2027, Medicaid can pay for care from only 1 month before the application month for expansion adults, and 2 months before for everyone else, down from up to 3 months (section 71112 of Public Law 119-21). The person must still have qualified in those months, and shorter back-coverage never promises a bill will be paid."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If coverage ended only because renewal information was missing, federal rules give a 90-day reconsideration window: send the papers within 90 days and ask DSS to reopen the case without a new application.",
+          "If the 90 days have passed, re-apply right away — back-coverage is shorter now, so every week of delay can lose a month of bills. Tell DSS about unpaid bills when you apply.",
+          "A person who disagrees with a decision can ask for a fair hearing. Ask DSS how, and keep every letter.",
+          "If nobody answers, call 211 and ask for the Medicaid or DSS contact for the county, and try the state routes above — ePASS or CommonHelp — the same day."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never tell someone to ignore a renewal letter because of the grace period. The grace period ends June 30, 2027, covers only the work rule, and the renewal rules still apply the whole time.",
+          "Never pay anyone to renew, fix, or save Medicaid, and never use a look-alike website that charges for a free state service.",
+          "Never store a client's papers, letters, or health details in Verified Aid.",
+          "Nothing in this guide promises coverage, an exemption, or a paid bill — never promise one. DSS decides each case under the rules above."
+        ]
+      }
+    ]
   }
 ]
