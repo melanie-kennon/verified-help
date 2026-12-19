@@ -1,7 +1,14 @@
 """Official NC/VA/federal forms + plain step-by-step playbooks.
 
 Checked Dec 16, 2026 on official state, court, and federal sites
-only. Verified Aid links OUT to the official site; it never hosts
+only. The Medicaid work-rules guide (group 21) was added Dec 19,
+2026, checked on the CMS interim-final-rule fact sheet (CMS-2454-
+IFC, June 1, 2026), the NC DHHS work and community engagement
+page and Nov 25, 2026 grace-period release, and the Virginia
+DMAS H.R. 1 provider bulletin and the Governor's November 2026
+hold-harmless announcement. It states only what those official
+pages state; where a state has not announced a detail, the guide
+says to ask DSS. Verified Aid links OUT to the official site; it never hosts
 or rebuilds a copy of an official form, never promises a bed,
 money, or eligibility, and never stores client information.
 Where no statewide public form was shown on the official page
@@ -26,12 +33,13 @@ SLUGS = {
     15: "fire-flood-storm", 16: "death-no-burial-money",
     17: "baby-pregnant-wic-childcare", 18: "no-ride-transport",
     19: "no-phone-lifeline", 20: "hospital-discharge-no-home",
+    21: "medicaid-work-rules",
 }
 
 # Which playbooks each official-forms area belongs under. A form
 # may help in more than one group; it is still one official link.
 AREA_GROUPS = {
-    "food-snap": [1], "medicaid": [2, 20], "authorized-rep": [2],
+    "food-snap": [1], "medicaid": [2, 20, 21], "authorized-rep": [2],
     "energy": [3], "housing-ce": [4, 20], "eviction-legal": [5],
     "protective-order": [6], "victim-compensation": [6],
     "address-confidentiality": [6], "cps": [7], "aps": [7],

@@ -14,7 +14,7 @@ import upgrades as u
 class DataTests(unittest.TestCase):
     def test_counts_and_mappings(self):
         self.assertEqual(o.counts(), {"records": 103, "official": 70,
-                                      "gaps": 33, "playbooks": 20})
+                                      "gaps": 33, "playbooks": 21})
         self.assertEqual({f["area"] for f in o.FORMS},
                          set(o.AREA_GROUPS))
         for f in o.FORMS:
@@ -38,6 +38,24 @@ class DataTests(unittest.TestCase):
             r"Dr|Drive|Blvd)\b", text))
         self.assertIn("never write", o.DISCLAIMER.lower())
         self.assertIn("nothing here promises", o.DISCLAIMER.lower())
+
+    def test_medicaid_work_rules_guide(self):
+        # Added Dec 19, 2026 from official CMS / NC DHHS / VA DMAS
+        # pages only. Facts, not promises: the guide must state the
+        # federal standard and both states' start and grace dates,
+        # and must never promise an exemption or eligibility.
+        p = o.playbook_by_slug("medicaid-work-rules")
+        self.assertIsNotNone(p)
+        text = " ".join(i for s in p["steps"] for i in s["items"])
+        for fact in ("80 hours", "$580", "January 1, 2027",
+                     "June 30, 2027", "North Carolina", "Virginia",
+                     "Public Law 119-21", "30 days"):
+            self.assertIn(fact, text)
+        self.assertIn("never promise one", text)
+        self.assertIn("medicaid.nc.gov/changes", text)
+        self.assertIn("1-855-242-8282", text)
+        self.assertTrue(o.forms_for_playbook("medicaid-work-rules"))
+        self.assertIn(p, o.playbooks_for_situation("no-insurance"))
 
     def test_shelter_honest_gap(self):
         forms = o.forms_for_playbook("nowhere-to-sleep-tonight")
@@ -105,6 +123,15 @@ class ClientTests(unittest.TestCase):
         self.assertEqual(c.post("/forms/no-food-snap/worksheet",
                                 data={"x": "y"}).status_code, 405)
         self.assertEqual(c.get("/forms/spaceship").status_code, 404)
+
+        guide = c.get("/forms/medicaid-work-rules").get_data(as_text=True)
+        self.assertIn("Medicaid work rules", guide)
+        for fact in ("80 hours", "$580", "January 1, 2027",
+                     "June 30, 2027", "grace period"):
+            self.assertIn(fact, guide)
+        self.assertIn("/forms/medicaid-work-rules",
+                      c.get("/situations/no-insurance").get_data(
+                          as_text=True))
 
         sit = c.get("/situations/homeless-at-2am").get_data(as_text=True)
         self.assertIn("/forms/nowhere-to-sleep-tonight", sit)

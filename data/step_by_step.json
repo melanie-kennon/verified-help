@@ -1675,5 +1675,104 @@
         ]
       }
     ]
+  },
+  {
+    "group": 21,
+    "title": "Medicaid work rules — keeping coverage in 2027",
+    "situations": [
+      "no-insurance",
+      "lost-job-no-money",
+      "no-medicine"
+    ],
+    "professions": [
+      "social-worker",
+      "er-discharge",
+      "library",
+      "aging-disability",
+      "peer-support",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "Safety first",
+        "items": [
+          "Losing Medicaid is not a tonight emergency, but do not skip medicine or care while this gets sorted out. Ask the clinic or pharmacy what can be done today.",
+          "Call 911 for any medical danger. Call or text 988 for a mental health crisis.",
+          "Keeping Medicaid is free. Anyone who asks for money to “fix” or “save” a person's Medicaid is a warning sign. Use the county or local DSS instead."
+        ]
+      },
+      {
+        "heading": "Who to call first",
+        "items": [
+          "Call the DSS office that holds the person's Medicaid case — county DSS in North Carolina, local DSS in Virginia. That office decides the case, not a website.",
+          "North Carolina: the NC Medicaid work-rule page is medicaid.nc.gov/changes. People can also use ePASS or their county DSS.",
+          "Virginia: Cover Virginia at 1-855-242-8282 (TTY 1-888-221-1590), CommonHelp, or the local DSS.",
+          "Call 211 if you do not know which office holds the case."
+        ]
+      },
+      {
+        "heading": "Exact questions to ask out loud",
+        "items": [
+          "\"Does the new work rule apply to this person, or are they exempt?\"",
+          "\"What months will you check, and what proof do you need from us?\"",
+          "\"Have you checked your own records first, before asking us for papers?\"",
+          "\"If the hours are short, what else counts here — volunteering, school, a work program?\"",
+          "\"What is the deadline to answer, and what happens if we miss it?\""
+        ]
+      },
+      {
+        "heading": "Documents to gather",
+        "items": [
+          "Pay papers: pay stubs, a letter from an employer, or self-employment records.",
+          "Hour papers: a simple log of work, school, training, or volunteer hours, with dates and who can confirm them.",
+          "Exemption papers, if one fits: proof of pregnancy, a disability decision, proof the person cares for a child age 13 or younger or a person with a disability, or treatment program papers.",
+          "Make sure Medicaid has the person's current mailing address and phone number. Many coverage losses start with a letter that never arrived.",
+          "Keep copies with the person, not in Verified Aid. Nothing here stores client papers."
+        ]
+      },
+      {
+        "heading": "Which official form and how to fill/submit it",
+        "items": [
+          "There is no separate work-rule form to hand out. The rule is checked at application and at renewal, through the normal state Medicaid routes.",
+          "North Carolina: apply, renew, or report through ePASS, the county DSS, or the official NC Medicaid pages. The official links are listed under this guide.",
+          "Virginia: apply, renew, or report through CommonHelp, Cover Virginia, or the local DSS. The official links are listed under this guide.",
+          "Answer with the person, in their words. Do not guess hours, income, or health facts."
+        ]
+      },
+      {
+        "heading": "What happens next",
+        "items": [
+          "What is changing: a new federal law — section 71119 of Public Law 119-21, the 2025 budget law — adds a work rule for some Medicaid adults. CMS, the federal Medicaid agency, issued its rule on June 1, 2026. Every state must start no later than January 1, 2027.",
+          "Who it covers: adults ages 19 through 64 covered through Medicaid expansion (the adult group) who are not pregnant and not on Medicare. It does not add this rule for children or people on Medicare. If you are not sure which group a person is in, ask DSS.",
+          "What counts each month: 80 hours of work, community service, or a work program, in any mix; or being in school at least half-time; or monthly income of at least $580 — that is 80 hours times the federal minimum wage. Seasonal workers are averaged over six months.",
+          "Who does not have to meet it: people who are pregnant or in postpartum coverage; parents, guardians, and caregivers of a child age 13 or younger or of a person with a disability; people who are medically frail or have special medical needs; former foster care youth; American Indians and Alaska Natives; veterans with a total disability rating; people in a drug or alcohol treatment program; people already meeting TANF or SNAP work rules; and some others. Only the state can say an exemption fits — never promise one.",
+          "Short hard times: a state may also count a person as meeting the rule during a hospital stay, a declared disaster, very high local unemployment, or travel away from home for serious medical care. Virginia has said it will use all of these hardship excuses. In North Carolina, ask DSS what is offered.",
+          "North Carolina: the rule starts January 1, 2027, and NC Medicaid renewals move to every 6 months. North Carolina chose a grace period: from January 1 through June 30, 2027, no one loses Medicaid just for missing the work rule, as long as they still qualify under the other rules. People should still start following the rule on January 1 and answer every letter.",
+          "North Carolina: at a renewal on or after July 1, 2027, the person must have met the rule in at least 3 of the 6 months before that renewal. A person who applies on or after July 1, 2027 must have met it for 3 months in a row before applying.",
+          "Virginia: the rule starts January 1, 2027 for Medicaid expansion (Cardinal Care), and renewals move to every 6 months. Virginia also chose the grace period: through June 30, 2027, no one who is otherwise eligible loses coverage just for missing the work rule.",
+          "Virginia: the state checks the rule at application and at renewal. At renewal, the person must have met the rule, or an exemption, in at least one month of the period being reviewed.",
+          "If the state cannot confirm the hours or an exemption from its own records, it must send a notice and give the person 30 days to answer. Keep every letter Medicaid sends."
+        ]
+      },
+      {
+        "heading": "If closed, full, denied, or no answer",
+        "items": [
+          "If coverage is denied or ended over the work rule, the person can appeal. The notice says how and by when. Ask DSS or legal aid right away — appeal deadlines are short.",
+          "A person who loses coverage over the work rule can apply again at any time. There is no waiting period to reapply.",
+          "If no one answers at DSS, call 211 or the person's health plan, and write down the date, time, and the name of who you spoke with.",
+          "While coverage is being sorted out, ask the clinic about sliding-scale care and medicine help so care does not stop."
+        ]
+      },
+      {
+        "heading": "What never to do",
+        "items": [
+          "Never promise a person they are exempt, or that their hours count. Only the state decides that.",
+          "Never guess hours, income, or health facts on an application or renewal.",
+          "Never pay a person or a website that offers to keep Medicaid active for a fee.",
+          "Never store a client's papers, hours, or health details in Verified Aid.",
+          "Never tell someone to ignore a renewal letter because of the grace period. The grace period ends June 30, 2027, and the other Medicaid rules still apply."
+        ]
+      }
+    ]
   }
 ]
