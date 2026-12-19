@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block title %}Safe spaces — Verified Aid{% endblock %}
+{% block content %}
+<h1>Safe spaces</h1>
+<p class="lead">Places published as safe by the program or agency itself — a place for a young person to walk in and ask for help, and watched parking spots for custody exchanges and online-sale meetups. Checked {{ checked }}.</p>
+
+<section class="card mb-4">
+  <div class="card-header smart-group-head"><h2 class="h5 mb-0">For a young person, right now: {{ sp.name }}</h2></div>
+  <div class="card-body">
+    <p>{{ sp.what }}</p>
+    <p><strong>For:</strong> {{ sp.who }}</p>
+    <p class="fs-5"><strong>{{ sp.text }}</strong></p>
+    <p class="text-muted">{{ sp.notes }}</p>
+    <p class="mb-0"><a class="btn btn-outline-primary" href="{{ sp.url }}" target="_blank" rel="noopener">{{ sp.url_label }}</a>
+    <span class="text-muted ms-2">Source: {{ sp.source }}.</span></p>
+    <p class="mt-3 mb-0">We do not copy the list of individual Safe Place sites onto this page: sites join and leave, and an old list could send a young person to a door that no longer takes part. The text above and the official directory always name the current nearest site. Look for the yellow Safe Place sign on the building.</p>
+  </div>
+</section>
+
+<section class="card mb-4">
+  <div class="card-header smart-group-head"><h2 class="h5 mb-0">Safe exchange zones — custody exchanges and online-sale meetups</h2></div>
+  <div class="card-body">
+    <p>Police and sheriff's offices that publish a marked, camera-recorded spot for meeting a stranger safely. Read each one closely: <strong>recorded is not the same as watched</strong>, and at most zones no officer takes part in the exchange. More zones exist than are listed here — these are the ones whose agencies publish them on their own official pages for our NC/VA area. If your county is not listed, call the non-emergency line and ask; do not assume a station lot is an official zone.</p>
+    {% for z in zones %}
+    <div class="card mb-3"><div class="card-body">
+      <h3 class="h5 card-title">{{ z.agency }} <span class="badge bg-secondary ms-1">{{ z.area }}</span></h3>
+      <p class="mb-1"><strong>Where:</strong> {{ z.where }}</p>
+      <p class="mb-1">{{ z.details }}</p>
+      {% if z.phone %}<p class="mb-1"><strong>Phone:</strong> {{ z.phone }}</p>{% endif %}
+      <p class="mb-0"><a href="{{ z.url }}" target="_blank" rel="noopener">The agency's own page</a>
+      <span class="text-muted ms-2">Source: {{ z.source }}, checked {{ checked }}.</span></p>
+    </div></div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="card mb-4">
+  <div class="card-header smart-group-head"><h2 class="h5 mb-0">Safe waiting spots — the honest gap</h2></div>
+  <div class="card-body">
+    <p class="mb-0">No program publishes a general list of "safe places to wait" for our counties, and no listing in this directory is labeled a safe space unless the program or agency itself says so. Designated Safe Place sites (above) are often libraries, fire stations, and businesses — the yellow sign on the building is what makes one official. If someone just needs a public place to sit during open hours, search the directory by ZIP and call the place to ask before sending anyone there.</p>
+  </div>
+</section>
+
+<p><a href="{{ url_for('nationwide') }}">Nationwide help — works in any state</a> &middot; <a href="{{ url_for('index') }}">Back to the directory home</a></p>
+{% endblock %}

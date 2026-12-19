@@ -80,6 +80,7 @@ import onscene as osmod
 import search_quality as sqmod
 import smart_search as ssmod
 import nationwide as nwmod
+import safe_spaces as spmod
 import upgrades as upmod
 import mode_tools as mtmod
 import official_forms as ofmod
@@ -2217,6 +2218,26 @@ def nationwide():
                            checked=nwmod.CHECKED)
 
 
+# Situation slugs where a published safe place matters most.
+SITUATION_SAFE_SPACES = {
+    "teen-runaway", "dv-fleeing-tonight",
+    "dv-wont-go-to-shelter", "child-left-at-scene",
+    "lgbtq-youth", "sexual-assault", "human-trafficking",
+}
+
+
+@app.route("/safe-spaces")
+@approved_professional_required
+def safe_spaces():
+    """Safe spaces: National Safe Place for youth and the
+    police / sheriff safe exchange zones agencies publish
+    themselves (safe_spaces.py).  A curated resource page --
+    it changes no listing counts."""
+    return render_template("safe_spaces.html", sp=spmod.SAFE_PLACE,
+                           zones=spmod.EXCHANGE_ZONES,
+                           checked=spmod.CHECKED)
+
+
 @app.route("/zip")
 @approved_professional_required
 def browse_zip():
@@ -2824,6 +2845,7 @@ def situation_detail(slug):
         form_playbooks=ofmod.playbooks_for_situation(slug),
         official_forms=ofmod.forms_for_situation(slug),
         nationwide_group=SITUATION_NATIONWIDE.get(slug, ""),
+        show_safe_spaces=slug in SITUATION_SAFE_SPACES,
         county_options=_county_options(db), **loc)
 
 

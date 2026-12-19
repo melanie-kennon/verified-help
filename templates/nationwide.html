@@ -28,6 +28,6 @@
 </section>
 {% endfor %}
 
-<p class="text-muted">Nothing on this page is a promise of help, money, or eligibility — each program decides under its own rules. No street addresses are listed here; for a local place, <a href="{{ url_for('index') }}#search">search the directory by ZIP</a>.</p>
+<p class="text-muted">Nothing on this page is a promise of help, money, or eligibility — each program decides under its own rules. No street addresses are listed here; for a local place, <a href="{{ url_for('index') }}#search">search the directory by ZIP</a>. Need a place that is safe to walk into, or a watched spot for a custody exchange? See <a href="{{ url_for('safe_spaces') }}">safe spaces</a>.</p>
 <p><a href="{{ url_for('index') }}">Back to the directory home</a></p>
 {% endblock %}
