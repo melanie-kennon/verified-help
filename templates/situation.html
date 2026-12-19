@@ -5,6 +5,7 @@
 <p>{{ situation.summary }}</p>
 <p class="text-muted">For: {{ situation.who }}</p>
 <p class="alert alert-warning">{{ disclaimer }}</p>
+{% if nationwide_group %}<p class="alert alert-info"><strong>Works in any state:</strong> <a href="{{ url_for('nationwide') }}#{{ nationwide_group }}">nationwide help for this kind of need</a> — hotlines and finders that take people no matter what county or state they are in.</p>{% endif %}
 <form method="get" class="card p-3 mb-4 border-primary">
   {% set location_button = "Show the real listings here" %}
   {% include "_location_fields.html" %}

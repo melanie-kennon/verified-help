@@ -43,9 +43,10 @@
   </div>
 </form>
 <div class="row g-2 mb-4">
-  <div class="col-md-4"><a class="btn btn-outline-primary big-choice" href="{{ url_for('tonight') }}">Tonight's Plan</a></div>
-  <div class="col-md-4"><a class="btn btn-outline-primary big-choice" href="{{ url_for('situations_index') }}">Situations</a></div>
-  <div class="col-md-4"><a class="btn btn-outline-primary big-choice" href="{{ url_for('more') }}">More</a></div>
+  <div class="col-md-3"><a class="btn btn-outline-primary big-choice" href="{{ url_for('tonight') }}">Tonight's Plan</a></div>
+  <div class="col-md-3"><a class="btn btn-outline-primary big-choice" href="{{ url_for('situations_index') }}">Situations</a></div>
+  <div class="col-md-3"><a class="btn btn-outline-primary big-choice" href="{{ url_for('nationwide') }}">Nationwide Help</a></div>
+  <div class="col-md-3"><a class="btn btn-outline-primary big-choice" href="{{ url_for('more') }}">More</a></div>
 </div>
 
 <details class="mb-4"><summary><strong>What do I do right now?</strong> Situation guides · {{ t("Right Now") }}</summary>

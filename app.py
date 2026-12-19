@@ -79,6 +79,7 @@ import geo
 import onscene as osmod
 import search_quality as sqmod
 import smart_search as ssmod
+import nationwide as nwmod
 import upgrades as upmod
 import mode_tools as mtmod
 import official_forms as ofmod
@@ -2174,6 +2175,48 @@ def smart_search():
         total_shown=len(shown))
 
 
+# Situation slug -> nationwide group anchor, for the "works in
+# any state" strip on situation pages.
+SITUATION_NATIONWIDE = {
+    "no-insurance": "health", "no-medicine": "health",
+    "dental-pain": "health", "pregnant-no-care": "health",
+    "cancer-no-insurance": "health",
+    "mental-health-crisis": "mental", "suicidal-teen": "mental",
+    "suicidal-adult": "mental", "detox-wanted-now": "mental",
+    "detox-no-bed-tonight": "mental", "overdose-survivor": "mental",
+    "psychosis-family": "mental", "suicide-loss": "mental",
+    "dv-fleeing-tonight": "safety", "dv-wont-go-to-shelter": "safety",
+    "sexual-assault": "safety", "human-trafficking": "safety",
+    "elder-abuse-neglect": "safety",
+    "no-food-today": "food", "senior-alone": "food",
+    "homeless-at-2am": "housing", "living-in-car": "housing",
+    "family-with-kids": "housing", "pregnant-nowhere": "housing",
+    "evicted-today": "housing", "house-fire": "housing",
+    "flood-storm-disaster": "housing", "stranded-traveler": "housing",
+    "lost-job-no-money": "money", "benefits-cut-no-income": "money",
+    "stranded-no-phone-id": "money", "no-phone": "money",
+    "veteran-crisis": "veterans", "veteran-homeless": "veterans",
+    "teen-runaway": "kids", "lgbtq-youth": "kids",
+    "school-kid-homeless": "kids", "baby-supplies": "kids",
+    "child-left-at-scene": "kids", "child-removed-cps": "kids",
+    "older-person-no-heat": "seniors", "dementia-wandering": "seniors",
+}
+
+
+@app.route("/nationwide")
+@approved_professional_required
+def nationwide():
+    """Nationwide help: national hotlines, programs, and
+    finders that serve people in any state, grouped by
+    situation.  A curated resource page (nationwide.py), not
+    directory listings -- it changes no listing counts."""
+    groups = [{"id": gid, "title": title, "blurb": blurb,
+               "entries": nwmod.entries_for(gid)}
+              for gid, title, blurb in nwmod.groups()]
+    return render_template("nationwide.html", groups=groups,
+                           checked=nwmod.CHECKED)
+
+
 @app.route("/zip")
 @approved_professional_required
 def browse_zip():
@@ -2780,6 +2823,7 @@ def situation_detail(slug):
         situation_questions=_questions_by_situation(db).get(slug, []),
         form_playbooks=ofmod.playbooks_for_situation(slug),
         official_forms=ofmod.forms_for_situation(slug),
+        nationwide_group=SITUATION_NATIONWIDE.get(slug, ""),
         county_options=_county_options(db), **loc)
 
 

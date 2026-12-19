@@ -32,11 +32,12 @@
       <p><strong>No verified {{ grp.label }} found{% if place_label %} near {{ place_label }}{% endif %} yet.</strong> That does not mean no help exists — it means nothing in Verified Aid is verified for it there right now.</p>
       <p><a class="btn btn-primary" href="{{ url_for('tonight', zip=origin_zip) }}">Try tonight's plan</a>
       <a class="btn btn-outline-primary" href="{{ url_for('right_now', zip=origin_zip) }}">Right Now</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('nationwide') }}">Nationwide help — any state</a>
       <a class="btn btn-outline-primary" href="tel:211">Call 211</a></p>
     {% endif %}
   </div>
 </section>
 {% endfor %}
 
-<p><a href="{{ url_for('index') }}#search">Back to search</a> &middot; <a href="{{ url_for('tonight', zip=origin_zip) }}">Tonight's plan</a></p>
+<p><a href="{{ url_for('index') }}#search">Back to search</a> &middot; <a href="{{ url_for('tonight', zip=origin_zip) }}">Tonight's plan</a> &middot; <a href="{{ url_for('nationwide') }}">Nationwide help — works in any state</a></p>
 {% endblock %}
