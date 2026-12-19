@@ -82,6 +82,7 @@ import smart_search as ssmod
 import nationwide as nwmod
 import safe_spaces as spmod
 import claim_it as cimod
+import funding_watch as fwmod
 import upgrades as upmod
 import mode_tools as mtmod
 import official_forms as ofmod
@@ -2330,6 +2331,20 @@ def claim_it():
     listing counts."""
     return render_template("claim_it.html", items=cimod.ITEMS,
                            checked=cimod.CHECKED)
+
+
+@app.route("/funding-watch")
+@approved_professional_required
+def funding_watch():
+    """Funding watch: the March 19, 2027 federal funding
+    date under H.R.1520 (funding_watch.py) -- a dated
+    heads-up, clearly not a closure notice.  A curated
+    resource page -- it changes no listing counts."""
+    return render_template(
+        "funding_watch.html", programs=fwmod.PROGRAMS,
+        points=fwmod.POINTS, date=fwmod.DATE,
+        checked=fwmod.CHECKED, source=fwmod.SOURCE,
+        url=fwmod.URL)
 
 
 @app.route("/zip")
