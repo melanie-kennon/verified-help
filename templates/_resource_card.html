@@ -45,5 +45,16 @@
   <p class="mb-0 text-muted">{{ source_date_label(r) }}</p>
   <details class="no-print"><summary>What to say when you call</summary><ol>{% for line in call_script(r) %}<li>{{ line }}</li>{% endfor %}</ol><p class="text-muted">No client information is stored.</p></details>
   {% if packet_mode is defined and packet_mode %}<div class="form-check no-print mt-2"><label class="form-check-label"><input class="form-check-input packet-pick" type="checkbox" value="{{ r.id }}"> <strong>Add to tonight packet</strong></label></div>{% endif %}
+  <form class="no-print mt-2 d-flex gap-2 align-items-center" method="post" action="{{ url_for('flag_resource', resource_id=r.id) }}">
+    <label class="visually-hidden" for="flag-{{ r.id }}">Flag a problem with {{ r.name }}</label>
+    <select class="form-select form-select-sm w-auto" id="flag-{{ r.id }}" name="reason" required>
+      <option value="">Flag a problem…</option>
+      <option value="wrong_phone">Dead or wrong number</option>
+      <option value="wrong_hours">Wrong hours</option>
+      <option value="closed">Closed</option>
+      <option value="other">Something else</option>
+    </select>
+    <button class="btn btn-sm btn-outline-secondary" type="submit">Flag</button>
+  </form>
   </div>
 </div>

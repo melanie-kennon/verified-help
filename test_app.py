@@ -488,6 +488,13 @@ with appmod.app.app_context():
     check("report note saved",
           report["note"] == "Doors were locked on Tuesday.")
     check("report is unhandled", report["handled"] == 0)
+    # Since Dec 19, 2026 (one-tap flag build), a professional
+    # report also marks the listing 'flagged' -- visible with
+    # a re-check badge, never hidden.
+    status = db.execute("SELECT status FROM resources"
+                        " WHERE id = ?", (normal_id,)).fetchone()[0]
+    check("report marks the listing for re-check",
+          status == "flagged")
 
 r = client.post("/resource/%d/report" % normal_id, data={
     "reason": "", "note": ""}, follow_redirects=True)
@@ -629,6 +636,14 @@ with appmod.app.app_context():
         " WHERE website IS NOT NULL AND website != ''").fetchone()[0]
 
 # The checker flags a site that does not answer.
+# One listing (the Eden Food Pantry above) is already flagged
+# by a professional's report and has no website; it stays
+# flagged and is not part of the checker's own count.
+with appmod.app.app_context():
+    db = appmod.get_db()
+    pre_flagged_no_site = db.execute(
+        "SELECT COUNT(*) FROM resources WHERE status = 'flagged'"
+        " AND (website IS NULL OR website = '')").fetchone()[0]
 result = check_resources.run_check(
     db_path=TEST_DB, fetch=lambda url: False)
 check("checker flags dead websites", result["flagged"] == expected_flagged)
@@ -638,7 +653,7 @@ with appmod.app.app_context():
         "SELECT COUNT(*) FROM resources WHERE status = 'flagged'"
         ).fetchone()[0]
     check("flagged resources are marked in the database",
-          flagged == expected_flagged)
+          flagged == expected_flagged + pre_flagged_no_site)
 
 # The admin section logged the professional out (session.clear on
 # admin logout), so log back in before the intake page checks.

@@ -101,6 +101,14 @@
       <td>{{ r.note or "" }}</td>
       <td>{{ r.created_at }}</td>
       <td>
+        {% if r.resource_status == 'flagged' %}
+        <span class="badge bg-warning text-dark">Flagged — re-check pending</span>
+        <form action="{{ url_for('admin_resource_unflag', resource_id=r.resource_id) }}" method="post" class="mt-1">
+          <button class="btn btn-sm btn-outline-primary" type="submit">Checked — back to verified</button>
+        </form>
+        {% elif r.resource_status == 'removed' %}
+        <span class="badge bg-danger">Removed</span>
+        {% endif %}
         {% if r.handled %}
         Handled
         {% else %}

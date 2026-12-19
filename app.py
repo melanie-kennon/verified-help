@@ -2538,9 +2538,61 @@ def report_resource(resource_id):
             " professional_id) VALUES (?, ?, ?, datetime('now'), ?)",
             (resource_id, reason, note[:2000],
              pro["id"] if pro is not None else None))
+        _flag_for_recheck(db, resource_id)
         db.commit()
         return render_template("report_thanks.html", resource=resource)
     return render_template("report.html", resource=resource)
+
+
+# The one-tap flag on every listing card: the four things a
+# professional can say in one tap, mapped to the report
+# reasons the full report form already uses.
+FLAG_REASONS = ("wrong_phone", "wrong_hours", "closed", "other")
+
+
+def _flag_for_recheck(db, resource_id):
+    """Mark a listing 'flagged' -- the site's existing
+    re-check state.  A flagged listing STAYS public with a
+    'Re-check pending -- call first' badge; it is never
+    hidden by a flag.  (Dec 13, 2026 lesson: a flagged state
+    must not silently hide good listings.)  Only Melanie
+    removes a listing, by hand, in admin."""
+    db.execute(
+        "UPDATE resources SET status = 'flagged'"
+        " WHERE id = ? AND status = 'verified'", (resource_id,))
+
+
+@app.route("/resource/<int:resource_id>/flag", methods=["POST"])
+@approved_professional_required
+def flag_resource(resource_id):
+    """One-tap 'Flag a problem' from any listing card:
+    stores a report for Melanie's admin review and marks
+    the listing as being re-checked (still visible)."""
+    db = get_db()
+    resource = db.execute(
+        "SELECT * FROM resources WHERE id = ?", (resource_id,)).fetchone()
+    if resource is None or resource["status"] not in ("verified", "flagged"):
+        return render_template("404.html"), 404
+    reason = (request.form.get("reason") or "").strip()
+    if reason not in FLAG_REASONS:
+        flash("Pick what is wrong before flagging.")
+        return redirect(request.referrer
+                        or url_for("resource_detail",
+                                   resource_id=resource_id))
+    pro = current_professional()
+    db.execute(
+        "INSERT INTO reports (resource_id, reason, note, created_at,"
+        " professional_id) VALUES (?, ?, ?, datetime('now'), ?)",
+        (resource_id, reason, "",
+         pro["id"] if pro is not None else None))
+    _flag_for_recheck(db, resource_id)
+    db.commit()
+    flash("Thanks — %s is flagged for a re-check. It stays listed "
+          "with a 'call first' note while we check it."
+          % resource["name"])
+    return redirect(request.referrer
+                    or url_for("resource_detail",
+                               resource_id=resource_id))
 
 
 
@@ -3770,7 +3822,8 @@ def admin():
         "SELECT * FROM resources ORDER BY state, county, city, name"
         ).fetchall()
     reports = db.execute(
-        "SELECT r.*, res.name AS resource_name FROM reports r"
+        "SELECT r.*, res.name AS resource_name,"
+        " res.status AS resource_status FROM reports r"
         " LEFT JOIN resources res ON res.id = r.resource_id"
         " ORDER BY r.handled, r.created_at DESC").fetchall()
     checks = db.execute(
@@ -3961,6 +4014,22 @@ def admin_pro_unpaid(pro_id):
     db.execute("UPDATE professionals SET paid = 0 WHERE id = ?",
                (pro_id,))
     audit(db, "account marked unpaid", pro_id)
+    db.commit()
+    return redirect(url_for("admin"))
+
+
+@app.route("/admin/resource/<int:resource_id>/unflag", methods=["POST"])
+@admin_required
+def admin_resource_unflag(resource_id):
+    """Owner clears a listing's re-check flag after checking
+    it — the other half of the flag loop.  A report being
+    marked handled does NOT clear the flag by itself; this
+    button does, once the listing has actually been checked."""
+    db = get_db()
+    db.execute("UPDATE resources SET status = 'verified'"
+               " WHERE id = ? AND status = 'flagged'",
+               (resource_id,))
+    audit(db, "listing re-check flag cleared", resource_id)
     db.commit()
     return redirect(url_for("admin"))
 
