@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Tell us what you need — Verified Aid{% endblock %}
+{% block content %}
+{% include "_place_datalist.html" %}
+{% set smart_need = need %}{% set smart_location = '' %}
+{% include "_smart_hero.html" %}
+
+<h1 class="h3">You said: &ldquo;{{ need }}&rdquo;</h1>
+<p>
+  {% if place_label %}<span class="badge bg-dark">Near {{ place_label }}</span> {% endif %}
+  {% if parsed.urgent %}<span class="badge bg-danger">Tonight / urgent first</span> {% endif %}
+  {% for code in parsed.needs %}<span class="badge bg-primary">{{ help_types.get(code, code) }}</span> {% endfor %}
+</p>
+{% if parsed.suggestion %}<p>Did you mean <a href="{{ suggestion_url }}"><strong>{{ parsed.suggestion }}</strong></a>?</p>{% endif %}
+{% if parsed.place_correction %}<p class="text-muted">Showing results for <strong>{{ parsed.place_correction[1] }}</strong> (you typed &ldquo;{{ parsed.place_correction[0] }}&rdquo;).</p>{% endif %}
+{% if problem %}<p class="alert alert-warning">{{ problem }} Showing verified help from the whole directory below — add a ZIP, city, or county to see local help first.</p>{% endif %}
+{% if not place_label and not problem %}<p class="alert alert-info">No place was in that sentence, so this is the whole directory ranked by fit. Add a ZIP, city, or county to see local help first.</p>{% endif %}
+
+{% include "_ce.html" %}
+
+{% for grp in groups %}
+<section class="card mb-4">
+  <div class="card-header smart-group-head">
+    <h2 class="h5 mb-0">{{ grp.label }}{% if grp.total %} <span class="text-muted">— {{ grp.total }} {{ 'listing' if grp.total == 1 else 'listings' }}</span>{% endif %}</h2>
+  </div>
+  <div class="card-body">
+    {% if grp.note %}<p class="alert alert-warning">{{ grp.note }}</p>{% endif %}
+    {% if grp.rows %}
+      {% for r in grp.rows %}{% include "_resource_card.html" %}{% endfor %}
+      {% if grp.total > grp.rows|length %}<p><a class="btn btn-outline-primary" href="{{ grp.more_url }}">See all {{ grp.total }} for {{ grp.label }} &rarr;</a></p>{% endif %}
+    {% else %}
+      <p><strong>No verified {{ grp.label }} found{% if place_label %} near {{ place_label }}{% endif %} yet.</strong> That does not mean no help exists — it means nothing in Verified Aid is verified for it there right now.</p>
+      <p><a class="btn btn-primary" href="{{ url_for('tonight', zip=origin_zip) }}">Try tonight's plan</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('right_now', zip=origin_zip) }}">Right Now</a>
+      <a class="btn btn-outline-primary" href="tel:211">Call 211</a></p>
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+
+<p><a href="{{ url_for('index') }}#search">Back to search</a> &middot; <a href="{{ url_for('tonight', zip=origin_zip) }}">Tonight's plan</a></p>
+{% endblock %}

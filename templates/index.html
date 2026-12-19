@@ -3,6 +3,8 @@
 <h1>{{ t("Real help right now") }}</h1>
 <p class="lead">Search by ZIP or county, or tap the help you need.</p>
 
+{% include "_smart_hero.html" %}
+
 {% include "_place_datalist.html" %}
 <datalist id="help-list">{% for name in help_types.values() %}<option value="{{ name }}"></option>{% endfor %}{% for name in categories.values() %}<option value="{{ name }}"></option>{% endfor %}</datalist>
 <h2 id="search">Find help near you</h2>

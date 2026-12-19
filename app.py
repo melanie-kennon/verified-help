@@ -78,6 +78,7 @@ import situations as sitmod
 import geo
 import onscene as osmod
 import search_quality as sqmod
+import smart_search as ssmod
 import upgrades as upmod
 import mode_tools as mtmod
 import official_forms as ofmod
@@ -1999,6 +2000,178 @@ def search():
         suggestion_url=suggestion_url, ce_banners=ce_banners,
         ce_generic=ce_generic,
         unknown_hours_excluded=unknown_hours_excluded, nearby=zip_nearby)
+
+
+SMART_GROUP_SIZE = 8
+
+
+def _smart_place_vocab(db):
+    """The directory's own places, for sentence parsing: every
+    city and county that really has listings.  Built from the
+    listings themselves, never guessed; cached per request."""
+    cache = g.get("smart_place_vocab_cache")
+    if cache is not None:
+        return cache
+    rows = db.execute(
+        "SELECT DISTINCT city, county, state FROM resources"
+        " WHERE is_national = 0 AND " + public_where()).fetchall()
+    vocab, seen = [], set()
+    for r in rows:
+        for kind, name in (("county", r["county"]),
+                           ("city", r["city"])):
+            if not name:
+                continue
+            key = (name.lower(), kind, r["state"])
+            if key in seen:
+                continue
+            seen.add(key)
+            entry = {"name": name, "kind": kind, "state": r["state"]}
+            if kind == "city":
+                entry["county"] = r["county"]
+            vocab.append(entry)
+    vocab.sort(key=lambda p: -len(p["name"]))
+    g.smart_place_vocab_cache = vocab
+    return vocab
+
+
+@app.route("/smart")
+@approved_professional_required
+def smart_search():
+    """'Tell us what you need': one whole sentence in, grouped
+    verified listings out.
+
+    The sentence is parsed by smart_search.py (place, kinds of
+    help, urgency) and each kind of help is then answered by the
+    directory's own verified tags, grouped need by need, urgent
+    needs first.  Nothing is invented: a group with no verified
+    listing says so plainly and widens to the state before giving
+    up, and a sentence we cannot pick a need out of falls back
+    to the normal keyword search.  The sentence itself is a
+    search query only -- it is never stored.
+    """
+    db = get_db()
+    need = (request.args.get("need") or "").strip()[:300]
+    location = ((request.args.get("location_choice") or "").strip()
+                or (request.args.get("location") or "").strip())
+    if not need and not location:
+        return redirect(url_for("index") + "#smart")
+    parsed = ssmod.parse_need(need, _smart_place_vocab(db)) if need else {
+        "original": "", "needs": [], "zip": "", "state": "",
+        "location": None, "intents": [], "urgent": False,
+        "tokens": [], "suggestion": None, "corrections": {},
+        "place_correction": None, "phrases": [], "understood": False}
+    # An explicit place box wins over a place in the sentence.
+    zip_code, state = "", parsed["state"]
+    loc_text = ""
+    if location:
+        if len(location) == 5 and location.isdigit():
+            zip_code = location
+        else:
+            loc_text, state = _split_location(location, state)
+    elif parsed["zip"]:
+        zip_code = parsed["zip"]
+    elif parsed["location"]:
+        loc_text = parsed["location"]["name"]
+    if not parsed["needs"]:
+        # Nothing we can group: hand the words to the normal
+        # keyword search, exactly as if they had typed them there.
+        args = {}
+        if need:
+            args["q"] = need
+        fb_loc = location or zip_code or loc_text
+        if fb_loc:
+            args["location"] = fb_loc
+        if state and fb_loc and not fb_loc.isdigit():
+            args["state"] = state
+        return redirect(url_for("search", **args))
+    when = requested_time()
+    places, scope, nearby = set(), {}, []
+    origin_zip, place_label, problem = "", "", ""
+    order = " ORDER BY is_national DESC, state, county, city, name"
+    if zip_code:
+        clause, clause_params, zip_places, zip_nearby = zip_sql(
+            db, zip_code)
+        rows = db.execute(
+            "SELECT * FROM resources WHERE " + public_where()
+            + " AND " + clause + order, clause_params).fetchall()
+        origin_zip, place_label = zip_code, "ZIP " + zip_code
+        places, nearby = set(zip_places), zip_nearby
+        for r in rows:
+            tier = zip_tier(r, zip_code, zip_places, zip_nearby)
+            scope[r["id"]] = tier[0] if tier else 3
+    elif loc_text:
+        places, place_label, problem = resolve_location(
+            db, "", state, loc_text)
+        if places:
+            rows, scope, nearby = listings_for_places(
+                db, places, include_nearby=True,
+                include_national=True)
+        else:
+            rows = db.execute(
+                "SELECT * FROM resources WHERE " + public_where()
+                + order).fetchall()
+    elif state:
+        rows = db.execute(
+            "SELECT * FROM resources WHERE " + public_where()
+            + " AND (state = ? OR is_national = 1)" + order,
+            [state]).fetchall()
+        place_label = STATES.get(state, state)
+    else:
+        rows = db.execute(
+            "SELECT * FROM resources WHERE " + public_where()
+            + order).fetchall()
+    phrase = " ".join(need.lower().split())
+    groups = []
+    for code in parsed["needs"]:
+        matches = [r for r in rows if type_matches(r, [code])]
+
+        def rank(r, code=code):
+            return (scope.get(r["id"], 0),
+                    -(text_score(r, parsed["tokens"], phrase, [code])
+                      + intent_boost(r, parsed["intents"], when)),
+                    (r["name"] or "").lower())
+        matches.sort(key=rank)
+        note = ""
+        if not matches and state:
+            wider = db.execute(
+                "SELECT * FROM resources WHERE " + public_where()
+                + " AND (state = ? OR is_national = 1)" + order,
+                [state]).fetchall()
+            matches = [r for r in wider if type_matches(r, [code])]
+            matches.sort(key=rank)
+            if matches:
+                note = ("No verified %s in %s yet — showing %s "
+                        "listings." % (
+                            HELP_TYPES.get(code, code),
+                            place_label or "that place",
+                            STATES.get(state, state)))
+        more_args = {"help_type": code}
+        loc_for_url = zip_code or loc_text
+        if loc_for_url:
+            more_args["location"] = loc_for_url
+        if state and loc_text:
+            more_args["state"] = state
+        groups.append({
+            "code": code, "label": HELP_TYPES.get(code, code),
+            "rows": matches[:SMART_GROUP_SIZE],
+            "total": len(matches), "note": note,
+            "more_url": url_for("search", **more_args)})
+    shown = [r for grp in groups for r in grp["rows"]]
+    ce_banners = coordinated_entry_banners(db, shown, places)
+    ce_generic = bool(not ce_banners and any(
+        upmod.is_homeless_result(r) for r in shown))
+    suggestion_url = ""
+    if parsed["suggestion"]:
+        sargs = {"need": parsed["suggestion"]}
+        if location:
+            sargs["location"] = location
+        suggestion_url = url_for("smart_search", **sargs)
+    return render_template(
+        "smart_results.html", parsed=parsed, groups=groups,
+        need=need, place_label=place_label, problem=problem,
+        origin_zip=origin_zip, when=when, ce_banners=ce_banners,
+        ce_generic=ce_generic, suggestion_url=suggestion_url,
+        total_shown=len(shown))
 
 
 @app.route("/zip")
