@@ -2238,6 +2238,87 @@ def safe_spaces():
                            checked=spmod.CHECKED)
 
 
+def _packet_gap_line(db, code, zip_code):
+    """One honest gap line for the tonight packet, recomputed
+    from the live directory: no verified <need> near the ZIP,
+    and the nearest verified one anywhere, named.  Nothing is
+    taken on trust from the page that asked for the gap."""
+    label = HELP_TYPES.get(code, code)
+    rows = db.execute(
+        "SELECT * FROM resources WHERE " + public_where()
+    ).fetchall()
+    matches = [r for r in rows if type_matches(r, [code])]
+    if not matches:
+        return ("No verified %s in the directory yet. Call 211 "
+                "for local help with %s."
+                % (label, label.lower()))
+    if zip_code:
+        clause, params, places, nearby = zip_sql(db, zip_code)
+        local_ids = {r["id"] for r in db.execute(
+            "SELECT * FROM resources WHERE " + public_where()
+            + " AND " + clause, params).fetchall()}
+        local = [r for r in matches if r["id"] in local_ids]
+        if local:
+            return ""  # help exists near the ZIP after all
+        def tier_key(r):
+            tier = zip_tier(r, zip_code, places, nearby)
+            return (tier[0] if tier else 3,
+                    (r["name"] or "").lower())
+        matches.sort(key=tier_key)
+    else:
+        matches.sort(key=lambda r: (r["name"] or "").lower())
+    near = matches[0]
+    where = ", ".join(p for p in (near["city"], near["state"])
+                      if p)
+    phone = (" — call %s" % near["phone"]) if near["phone"] else ""
+    return ("No verified %s near ZIP %s in the directory. "
+            "Nearest verified %s: %s (%s)%s."
+            % (label, zip_code, label.lower(), near["name"],
+               where, phone))
+
+
+@app.route("/packet")
+@approved_professional_required
+def tonight_packet():
+    """Tonight packet: one clean printable page built from the
+    listings a professional picked on a results page.
+
+    The picks travel in the URL as listing ids only -- no
+    client information is in the link, and nothing is stored.
+    A notes box on the page lives in the browser only.  DV
+    street addresses never print (can_show_address, the same
+    rule as every other page)."""
+    db = get_db()
+    ids, seen = [], set()
+    for part in (request.args.get("ids") or "").split(","):
+        part = part.strip()
+        if part.isdigit() and int(part) not in seen:
+            seen.add(int(part))
+            ids.append(int(part))
+    ids = ids[:12]
+    rows = []
+    for rid in ids:
+        r = db.execute(
+            "SELECT * FROM resources WHERE id = ? AND "
+            + public_where(), (rid,)).fetchone()
+        if r is not None:
+            rows.append(r)
+    gaps = []
+    for part in (request.args.get("gaps") or "").split(","):
+        code, _, zc = part.strip().partition(":")
+        if code in HELP_TYPES and len(zc) == 5 and zc.isdigit():
+            line = _packet_gap_line(db, code, zc)
+            if line:
+                gaps.append(line)
+    gaps = gaps[:6]
+    if not rows and not gaps:
+        return redirect(url_for("index") + "#smart")
+    return render_template(
+        "packet.html", rows=rows, gaps=gaps,
+        printed_on=idmod.now_eastern().strftime("%A, %B %d, %Y"),
+        when=requested_time())
+
+
 @app.route("/zip")
 @approved_professional_required
 def browse_zip():

@@ -11,7 +11,9 @@
 {% include "_ce.html" %}
 {% if results %}
 <p><strong>{{ total }} {{ 'result' if total == 1 else 'results' }}</strong>{% if pages > 1 %} · page {{ page }} of {{ pages }}{% endif %}.</p>
+{% set packet_mode = true %}
 {% for r in results %}{% include "_resource_card.html" %}{% endfor %}
+{% include "_packet_bar.html" %}
 {% if pages > 1 %}<nav class="d-flex gap-2 my-3" aria-label="Search pages">{% if prev_url %}<a class="btn btn-outline-primary flex-fill" href="{{ prev_url }}">← Back</a>{% endif %}{% if next_url %}<a class="btn btn-primary flex-fill" href="{{ next_url }}">More results →</a>{% endif %}</nav>{% endif %}
 {% else %}
 <div class="card p-3"><h2 class="h5">No listings matched.</h2>

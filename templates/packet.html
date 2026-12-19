@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Tonight packet — Verified Aid{% endblock %}
+{% block content %}
+<div class="no-print mb-3">
+  <button type="button" class="btn btn-primary" onclick="window.print()">Print this packet</button>
+  <a class="btn btn-outline-primary" href="{{ url_for('index') }}#smart">Back to search</a>
+  <p class="text-muted mt-2">One page to hand to the person in front of you. Nothing about them is stored — the notes box below never leaves this screen and does not print.</p>
+  <label class="form-label" for="packetNotes"><strong>Your working notes (this screen only — never saved, never sent, does not print)</strong></label>
+  <textarea class="form-control" id="packetNotes" rows="2" placeholder="Names, callbacks, what you already tried…"></textarea>
+</div>
+
+<h1>Tonight packet</h1>
+<p><strong>Verified Aid</strong> — Real help, right now — built for the person who needs help tonight.<br>
+Printed {{ printed_on }}. Every listing below was verified by Verified Aid; the check date is printed with each one. <strong>Call before you go</strong> — hours and openings change.</p>
+
+{% for r in rows %}
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h4">{{ loop.index }}. {{ r.name }}</h2>
+  <p class="mb-1"><strong>{{ category_name(r.category) }}</strong> &middot; {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}{% if r.is_national %} &middot; Nationwide{% endif %}</p>
+  {% if r.phone %}<p class="mb-1 fs-5"><strong>Call: {{ r.phone }}</strong></p>{% endif %}
+  {% if r.hours %}<p class="mb-1">Hours: {{ r.hours }} — <strong>{{ open_label(r, when) }}</strong></p>{% else %}<p class="mb-1"><strong>Hours not published — call.</strong></p>{% endif %}
+  {% if can_show_address(r) %}
+    {% if r.address %}<p class="mb-1">{{ r.address }}{% if r.zip %}, {{ r.zip }}{% endif %}</p>{% endif %}
+  {% elif r.category == 'domestic_violence' %}
+    <p class="mb-1">No street address is printed for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.</p>
+  {% endif %}
+  {% if r.what_to_bring %}<p class="mb-1"><strong>Bring:</strong> {{ r.what_to_bring }}</p>{% endif %}
+  {% if r.intake_how %}<p class="mb-1"><strong>How to get help:</strong> {{ r.intake_how }}</p>{% endif %}
+  <p class="mb-1"><strong>What to say when you call:</strong></p>
+  <ol class="mb-1">{% for line in call_script(r) %}<li>{{ line }}</li>{% endfor %}</ol>
+  {% if r.after_hours_phone %}<p class="mb-1">After hours: {{ r.after_hours_phone }}</p>{% endif %}
+  {% if is_winter(r) or r.season_status %}<p class="mb-1"><strong>{{ season_label(r) or "Season not confirmed on this listing — call to confirm before sending anyone." }}</strong>{% if r.temp_threshold %} Temperature rule: {{ r.temp_threshold }}.{% endif %}</p>{% endif %}
+  <p class="mb-0 text-muted">{{ source_date_label(r) }}</p>
+</div></div>
+{% endfor %}
+
+{% if gaps %}
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h4">Needs with no verified option nearby</h2>
+  <ul class="mb-0">{% for line in gaps %}<li>{{ line }}</li>{% endfor %}</ul>
+</div></div>
+{% endif %}
+
+<p><strong>If nothing here works tonight:</strong> call or text <strong>988</strong> for a mental-health crisis, <strong>211</strong> for local help of any kind, or <strong>911</strong> in danger. More options, including help that works in any state: verifiedaid.org.</p>
+<p class="text-muted">This packet was printed from Verified Aid by a professional. It holds no information about the person receiving it.</p>
+{% endblock %}
