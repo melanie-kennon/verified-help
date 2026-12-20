@@ -34,6 +34,19 @@ Printed {{ printed_on }}. Every listing below was verified by Verified Aid; the 
 </div></div>
 {% endfor %}
 
+{% if nemt %}
+<div class="card mb-3"><div class="card-body">
+  <h2 class="h4">Getting there — Medicaid rides to medical care</h2>
+  <p class="mb-1">For Medicaid members going to Medicaid-covered appointments. The ride is booked with the member's own plan or office — book ahead where it says to.</p>
+  {% for b in nemt %}
+  <p class="mb-1"><strong>{{ b.title }}</strong></p>
+  <ul class="mb-1">{% for line in b.lines %}<li>{{ line }}</li>{% endfor %}</ul>
+  <p class="mb-2 text-muted">Source: {{ b.source }}, checked {{ rides.CHECKED }}.</p>
+  {% endfor %}
+  <p class="mb-0">Buses, ride programs, and volunteer or senior drivers: search "transportation" with the ZIP in Verified Aid — what each program offers is on its listing; if a listing does not say, call to ask.</p>
+</div></div>
+{% endif %}
+
 {% if gaps %}
 <div class="card mb-3"><div class="card-body">
   <h2 class="h4">Needs with no verified option nearby</h2>

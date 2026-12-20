@@ -1,0 +1,17 @@
+{# Getting there: verified Medicaid ride-booking numbers for
+   the searched state (both states when the state is unknown),
+   plus the directory's own transportation listings.  Expects
+   gt_state ('NC', 'VA', or anything else for both). #}
+<div class="card mb-3 no-print"><div class="card-body">
+  <h2 class="h5">Getting there</h2>
+  {% if origin_zip is defined and origin_zip %}<p class="mb-1"><a href="{{ url_for('search', help_type='transportation', zip=origin_zip) }}">Transportation listings near ZIP {{ origin_zip }}</a> — transit, ride programs, and volunteer and senior driver programs listed in the directory. What each one offers is on its listing; if a listing does not say, call to ask.</p>{% endif %}
+  <p class="mb-1"><strong>Medicaid rides to medical care</strong> — for Medicaid members going to Medicaid-covered appointments. The ride is booked with the member's own plan or office:</p>
+  {% for st in rides.STATES %}
+  {% if gt_state not in rides.STATES or gt_state == st %}
+  {% set b = rides.BLOCKS[st] %}
+  <p class="mb-1"><strong>{{ b.title }}</strong></p>
+  <ul class="mb-1">{% for line in b.lines %}<li>{{ line }}</li>{% endfor %}</ul>
+  <p class="mb-2 text-muted">Source: {{ b.source }} (<a href="{{ b.url }}" target="_blank" rel="noopener">official page</a>), checked {{ rides.CHECKED }}.</p>
+  {% endif %}
+  {% endfor %}
+</div></div>

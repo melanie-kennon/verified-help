@@ -84,6 +84,7 @@ import safe_spaces as spmod
 import claim_it as cimod
 import funding_watch as fwmod
 import deadlines as dlmod
+import rides as ridesmod
 import upgrades as upmod
 import mode_tools as mtmod
 import official_forms as ofmod
@@ -585,6 +586,7 @@ def inject_helpers():
         "t": t,
         "ui_language": ui_language(),
         "eastern_now": idmod.now_eastern(),
+        "rides": ridesmod,
         "safe_url": safe_url,
         "source_date_label": upmod.source_date_label,
         "distance_text": distance_text,
@@ -2316,8 +2318,12 @@ def tonight_packet():
     gaps = gaps[:6]
     if not rows and not gaps:
         return redirect(url_for("index") + "#smart")
+    # Getting there: the verified Medicaid ride-booking
+    # blocks for the states the picked listings are in.
+    nemt = [ridesmod.BLOCKS[s] for s in ridesmod.STATES
+            if any((r["state"] or "") == s for r in rows)]
     return render_template(
-        "packet.html", rows=rows, gaps=gaps,
+        "packet.html", rows=rows, gaps=gaps, nemt=nemt,
         printed_on=idmod.now_eastern().strftime("%A, %B %d, %Y"),
         when=requested_time())
 

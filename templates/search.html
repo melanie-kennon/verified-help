@@ -9,6 +9,7 @@
 <p><a class="btn btn-outline-primary" href="{{ url_for('tonight', zip=zip_code) }}">Tonight's plan</a> <a class="btn btn-outline-primary" href="{{ url_for('border', zip=zip_code) }}">NC/VA border</a></p>{% endif %}
 {% if unknown_hours_excluded %}<p class="alert alert-warning">The open-now filter set aside {{ unknown_hours_excluded }} listings whose hours are not published or not plain enough to read. Unknown is not closed — <a href="{{ url_for('right_now', zip=zip_code, state=state, county=county) }}">see them in Right Now</a> and call.</p>{% endif %}
 {% include "_ce.html" %}
+{% set gt_state = state %}{% include "_getting_there.html" %}
 {% if results %}
 <p><strong>{{ total }} {{ 'result' if total == 1 else 'results' }}</strong>{% if pages > 1 %} · page {{ page }} of {{ pages }}{% endif %}.</p>
 {% set packet_mode = true %}

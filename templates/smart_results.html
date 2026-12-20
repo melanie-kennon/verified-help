@@ -17,6 +17,7 @@
 {% if not place_label and not problem %}<p class="alert alert-info">No place was in that sentence, so this is the whole directory ranked by fit. Add a ZIP, city, or county to see local help first.</p>{% endif %}
 
 {% include "_ce.html" %}
+{% set gt_state = parsed.state %}{% include "_getting_there.html" %}
 
 {% for grp in groups %}
 <section class="card mb-4">
