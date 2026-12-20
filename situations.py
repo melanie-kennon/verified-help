@@ -2704,6 +2704,738 @@ SITUATIONS.update({
     },
 })
 
+# Added Dec 19, 2026, from the job-categories gap audit: the needs
+# each profession really meets that had no plan of their own. The
+# audit, with its sources, is in the goal's hidden_files
+# (job-categories-gap-audit-dec19.md). Every type named here exists
+# in the directory; where a need is thin on the ground (storage,
+# supervised visitation, medical respite), the plan says so instead
+# of dressing up the nearest listing as the thing itself.
+SITUATIONS.update({
+    "deposit-and-fees": {
+        "group": "Home, money, and food",
+        "title": "Found a home — cannot pay the deposit, first "
+                 "month, or fees",
+        "who": "Case workers, housing navigators, clergy, county "
+               "and shelter staff",
+        "summary": "The hard part is done — a landlord said yes — "
+                   "and the move-in money is the wall.",
+        "first_types": ["rental_assistance",
+                        "emergency_financial_help"],
+        "backup_types": ["second_chance_housing",
+                         "eviction_prevention",
+                         "family_support_case_management"],
+        "tomorrow_types": ["furniture_household_goods",
+                           "power_bill_help",
+                           "gas_heating_cooling_help",
+                           "phone_internet_help"],
+        "tonight": [
+            "Get the real move-in total in writing: deposit, first "
+            "month, application and background-check fees, utility "
+            "deposits. Funders pay exact numbers, not guesses.",
+            "Call rental and emergency-fund listings and ask what "
+            "they cover, what papers they need, and how fast money "
+            "moves — a lease start date can be lost in a slow week.",
+            "Ask the landlord, in writing if possible, whether a "
+            "pledge letter from an agency holds the unit while "
+            "funds process.",
+        ],
+        "tomorrow": [
+            "Furniture and household basics once the keys are in "
+            "hand, and utility accounts in the person's own name.",
+            "A budget plan for month two, when no one is helping "
+            "with rent.",
+        ],
+        "notes": "Funds run out, and most programs pay the "
+                 "landlord, not the person. Never promise a "
+                 "deposit is covered until a funder says yes.",
+    },
+    "behind-on-rent": {
+        "group": "Home, money, and food",
+        "title": "Behind on rent or mortgage — home not lost yet",
+        "who": "Case workers, clergy, county staff, housing "
+               "navigators, legal aid",
+        "summary": "No court date yet, or one is coming. Help now "
+                   "costs a fraction of help after an eviction.",
+        "first_types": ["rental_assistance", "mortgage_assistance",
+                        "eviction_prevention"],
+        "backup_types": ["legal_aid", "emergency_financial_help",
+                         "public_benefits"],
+        "tomorrow_types": ["budgeting_bills", "employment",
+                           "family_support_case_management"],
+        "tonight": [
+            "Find out exactly where things stand: how much is "
+            "owed, whether anything has been filed in court, and "
+            "the next date on paper. Bring every letter.",
+            "Call rental, mortgage, and eviction-prevention "
+            "listings today — many funds only pay before a "
+            "judgment, and some require the landlord's written "
+            "agreement to accept.",
+            "If court papers exist, legal aid goes on the call "
+            "list tonight, not after the hearing.",
+        ],
+        "tomorrow": [
+            "Benefits check: a missing benefit is often the hole "
+            "in the budget.",
+            "A written catch-up plan with the landlord, and budget "
+            "help so next month is not the same call.",
+        ],
+        "notes": "Prevention funds have the strictest deadlines "
+                 "in this directory. Call before the court date, "
+                 "and never promise a landlord money an agency has "
+                 "not approved.",
+    },
+    "benefits-denied-appeal": {
+        "group": "Papers, records, and coming home",
+        "title": "Benefits denied, cut, or billed back — the "
+                 "appeal clock is running",
+        "who": "Case workers, county staff, clinic and hospital "
+               "staff, legal aid, clergy",
+        "summary": "A denial letter, a cut notice, or an "
+                   "overpayment bill. The paper has a deadline, "
+                   "and the deadline is the emergency.",
+        "first_types": ["public_benefits", "legal_aid"],
+        "backup_types": ["health_advocacy",
+                         "administrative_paperwork",
+                         "information_referral"],
+        "tomorrow_types": ["family_support_case_management",
+                           "tax_help", "employment"],
+        "tonight": [
+            "Read the notice for three things: what changed, the "
+            "appeal deadline, and whether benefits continue if "
+            "the appeal is filed in time. Ask the agency to say "
+            "all three out loud.",
+            "File or start the appeal before the deadline even "
+            "if papers are missing — a filed appeal can be "
+            "fixed; a missed deadline usually cannot.",
+            "Keep the envelope and write the date the letter "
+            "arrived on it. Deadlines are counted from paper, "
+            "not memory.",
+        ],
+        "tomorrow": [
+            "Gather the proof the notice asks for, with "
+            "case-management help, and keep copies of everything "
+            "sent.",
+            "Food, medicine, and power help while the appeal "
+            "runs — an appeal does not pay this week's bills.",
+        ],
+        "notes": "This page is not legal or benefits advice, and "
+                 "eligibility is always the agency's call. Legal "
+                 "aid and the agency's own appeal line are the "
+                 "authorities — call them.",
+    },
+    "guardianship-and-decisions": {
+        "group": "Children, family, and older people",
+        "title": "Adult who cannot make their own decisions — "
+                 "guardianship, payee, and safety",
+        "who": "Aging and adult protective staff, hospital and "
+               "case workers, clergy, family callers",
+        "summary": "Bills unpaid, medicine skipped, money "
+                   "disappearing, or no one legally able to sign. "
+                   "Someone has to be able to act.",
+        "first_types": ["legal_aid", "seniors_aging_services"],
+        "backup_types": ["disability_services", "public_benefits",
+                         "family_support_case_management"],
+        "tomorrow_types": ["health_advocacy", "caregiving_support",
+                           "administrative_paperwork"],
+        "tonight": [
+            "Safety first: if the person is being harmed, "
+            "exploited, or cannot be left alone, follow your "
+            "mandated reporting duty and agency policy — adult "
+            "protective services is the door.",
+            "Ask what already exists before starting court: a "
+            "power of attorney, a health care agent, a "
+            "representative payee. The least restrictive working "
+            "option is the goal.",
+            "Call legal aid and aging listings and ask who "
+            "petitions, what a doctor must document, and what "
+            "happens while a case waits.",
+        ],
+        "tomorrow": [
+            "Money management and payee help so rent and "
+            "medicine are covered while legal steps run.",
+            "A family meeting plan: who does what, in writing, "
+            "so one person is not carrying everything.",
+        ],
+        "notes": "Court names, forms, and rules differ between "
+                 "North Carolina and Virginia, and guardianship "
+                 "is a last resort, not a first step. This page "
+                 "is not legal advice.",
+    },
+    "kinship-caregiver": {
+        "group": "Children, family, and older people",
+        "title": "Kinship care — a relative or family friend "
+                 "suddenly raising the children",
+        "who": "Social workers, school staff, clergy, case "
+               "workers, court and county staff",
+        "summary": "The children arrived with a bag, not a plan. "
+                   "A grandparent, an aunt, or a family friend is "
+                   "now the parent, often overnight.",
+        "first_types": ["family_support_case_management",
+                        "childcare_subsidy"],
+        "backup_types": ["food_pantry_groceries", "clothing",
+                         "legal_aid"],
+        "tomorrow_types": ["public_benefits", "childcare",
+                           "support_groups", "education_ged"],
+        "tonight": [
+            "Cover tonight first: food, beds, diapers or "
+            "formula, and medicine the children cannot skip.",
+            "Call family-support listings and ask about kinship "
+            "navigator help, child-only benefits, and childcare "
+            "subsidy — many do not require a court order to "
+            "start.",
+            "Ask the children's school who the family liaison "
+            "is — kinship children often qualify for immediate "
+            "enrollment help — and ask legal aid what paper "
+            "gives the caregiver standing for school and "
+            "medical consent in this state.",
+        ],
+        "tomorrow": [
+            "Benefits for the children in their own right, "
+            "clothing in the right sizes, and a support group "
+            "of other kinship caregivers.",
+            "A longer plan with the case worker: how long this "
+            "may last, and what help changes if it becomes "
+            "permanent.",
+        ],
+        "notes": "Rules for kinship payments and consent differ "
+                 "by state and by whether child welfare is "
+                 "involved. Ask the county agency to say which "
+                 "kind of kinship case this is.",
+    },
+    "aging-out-foster-care": {
+        "group": "Children, family, and older people",
+        "title": "Young person aging out of foster care or "
+                 "leaving state custody",
+        "who": "Social workers, school staff, youth workers, "
+               "case workers, clergy",
+        "summary": "Eighteen or twenty-one is coming, or already "
+                   "passed, and the placement, the money, and the "
+                   "adults all end at once.",
+        "first_types": ["youth_services", "transitional_housing"],
+        "backup_types": ["education_ged", "employment",
+                         "id_documents"],
+        "tomorrow_types": ["public_benefits",
+                           "family_support_case_management",
+                           "mental_health"],
+        "tonight": [
+            "Sleep tonight and this week first: ask youth and "
+            "transitional-housing listings about age limits and "
+            "whether former foster youth get priority — many "
+            "programs hold beds for exactly this.",
+            "Papers before anything: ID, Social Security card, "
+            "birth certificate, education and medical records. "
+            "Leaving custody without them makes every next step "
+            "slower.",
+            "Ask the county agency, before the case closes, "
+            "what extended-care, aftercare, or education help "
+            "this young person can still claim — some of it "
+            "ends if nobody asks.",
+        ],
+        "tomorrow": [
+            "School or GED re-enrollment, a first job, and "
+            "benefits in the young person's own name.",
+            "One steady adult or mentor program to call when "
+            "the plan wobbles.",
+        ],
+        "notes": "Program names and age limits for extended "
+                 "foster care differ by state and change. Ask "
+                 "the agency to say what applies to this young "
+                 "person, in writing.",
+    },
+    "caregiver-breaking-point": {
+        "group": "Children, family, and older people",
+        "title": "Caregiver at the breaking point — a break and "
+                 "a backup plan now",
+        "who": "Aging services, hospital and clinic staff, "
+               "clergy, case workers, family callers",
+        "summary": "The person holding everything together is "
+                   "out of sleep, out of help, and close to "
+                   "collapse — or already in a hospital bed "
+                   "themselves.",
+        "first_types": ["caregiver_respite", "caregiving_support"],
+        "backup_types": ["seniors_aging_services", "support_groups",
+                         "crisis_suicide_help"],
+        "tomorrow_types": ["home_health", "hospice",
+                           "family_support_case_management"],
+        "tonight": [
+            "Ask the caregiver what breaks first: tonight's "
+            "hands-on care, sleep, or their own health. If the "
+            "caregiver talks about harming themselves, that is "
+            "a crisis call — 988.",
+            "Call respite and caregiving listings and ask what "
+            "can start in days, not months: a few aide hours, "
+            "an adult day program, a short facility stay. Say "
+            "plainly that it is urgent.",
+            "Line up the emergency backup tonight: who takes "
+            "over if the caregiver is hospitalized tomorrow. "
+            "Write the name down.",
+        ],
+        "tomorrow": [
+            "A standing weekly break, a caregiver support "
+            "group, and a benefits check for programs that pay "
+            "for respite.",
+            "If care needs have outgrown home, an honest "
+            "levels-of-care conversation with the aging agency.",
+        ],
+        "notes": "Respite waitlists are real and some help is "
+                 "private-pay. Ask what is free, what has a wait, "
+                 "and what starts fastest — all three answers "
+                 "matter.",
+    },
+    "child-with-disability": {
+        "group": "Children, family, and older people",
+        "title": "Child with a disability — equipment, respite, "
+                 "and school help for the family",
+        "who": "School staff, clinic and hospital staff, social "
+               "workers, case workers, clergy",
+        "summary": "The family is managing a wheelchair, a "
+                   "feeding tube, a behavior plan, or all three — "
+                   "and the equipment, the money, or the parents' "
+                   "sleep has run out.",
+        "first_types": ["disability_services",
+                        "family_support_case_management"],
+        "backup_types": ["caregiver_respite", "medical_care",
+                         "education_ged"],
+        "tomorrow_types": ["public_benefits", "legal_aid",
+                           "support_groups"],
+        "tonight": [
+            "Broken equipment that strands a child is tonight's "
+            "problem: call disability and medical listings and "
+            "ask about loan closets and emergency repair before "
+            "anything else.",
+            "Ask the school who the special-education contact "
+            "is and what evaluation or plan paperwork the "
+            "family should request in writing.",
+            "If the parents are missing work to provide "
+            "nursing-level care, ask case management about "
+            "home-health and respite hours and what waitlists "
+            "to join now, not later.",
+        ],
+        "tomorrow": [
+            "Benefits the child may qualify for in their own "
+            "right, and legal aid for school-plan or benefits "
+            "denials.",
+            "A parent support group of families carrying the "
+            "same load.",
+        ],
+        "notes": "Waiver and waitlist rules differ sharply by "
+                 "state, and waits can be years long. Getting on "
+                 "the right list early is itself the help — ask "
+                 "which list, and get proof of the date.",
+    },
+    "supervised-visitation": {
+        "group": "Children, family, and older people",
+        "title": "Custody exchanges or visits that must be "
+                 "supervised",
+        "who": "Victim advocates, court and county staff, social "
+               "workers, clergy, case workers",
+        "summary": "A judge, a case plan, or simple safety says "
+                   "a parent cannot be alone with the children — "
+                   "or the two parents cannot safely meet.",
+        "first_types": ["family_support_case_management",
+                        "domestic_violence"],
+        "backup_types": ["legal_aid", "information_referral"],
+        "tomorrow_types": ["support_groups", "mental_health",
+                           "childcare"],
+        "tonight": [
+            "If a court order names the arrangement, the order "
+            "rules — this page never replaces it. Ask what the "
+            "order actually requires: supervised visits, a "
+            "neutral exchange place, or both.",
+            "Call family-support and domestic-violence "
+            "listings and ask whether they run supervised "
+            "visits or exchanges, what it costs, and how long "
+            "the wait is. Verified centers are scarce in many "
+            "counties; ask the court or the local DV program "
+            "who they use.",
+            "For exchanges only, the Safe Spaces page lists "
+            "police and sheriff exchange zones published by "
+            "the agencies themselves — a watched parking lot "
+            "is not supervision, and the page says which is "
+            "which.",
+        ],
+        "tomorrow": [
+            "Legal aid for custody and visitation questions, "
+            "and counseling or groups for the children if the "
+            "case plan asks for them.",
+            "A written exchange routine both sides can follow "
+            "without contact.",
+        ],
+        "notes": "Supervised visitation centers are few and "
+                 "often have waits and fees. Never send a family "
+                 "to an exchange or visit arrangement a court "
+                 "order forbids.",
+    },
+    "medical-respite": {
+        "group": "Health and crisis",
+        "title": "Too sick for a shelter mat, too well for a "
+                 "hospital bed — medical respite",
+        "who": "Hospital discharge and ER staff, social "
+               "workers, EMS, shelter staff",
+        "summary": "Wounds to dress, a leg that must stay up, "
+                   "medicine that needs a fridge — and discharge "
+                   "is today.",
+        "first_types": ["medical_care", "home_health"],
+        "backup_types": ["emergency_shelter", "hospice",
+                         "emergency_financial_help"],
+        "tomorrow_types": ["pharmacy_prescription_help",
+                           "transportation",
+                           "family_support_case_management"],
+        "tonight": [
+            "Say the medical picture plainly on every call: "
+            "wounds, oxygen, mobility, medicine storage, "
+            "follow-up dates. A shelter mat is not nursing "
+            "care, and a respite bed is not a hospital.",
+            "Call medical and home-health listings and ask "
+            "about recuperative or respite beds, who must "
+            "refer, and what medical limits they take. "
+            "Hospital referral is often required — ask while "
+            "the patient is still admitted.",
+            "If no respite exists in this county, ask the "
+            "nearest larger program whether it takes referrals "
+            "from here, and use the Nationwide page for "
+            "national respite directories.",
+        ],
+        "tomorrow": [
+            "Pharmacy, follow-up transport, and a case manager "
+            "who owns the plan after respite ends.",
+            "Benefits and ID work during the respite stay, so "
+            "discharge from respite is not discharge to the "
+            "street.",
+        ],
+        "notes": "True medical respite programs are scarce "
+                 "outside larger cities, and Verified Aid does "
+                 "not label a shelter a respite program unless "
+                 "the listing itself says so. Call and describe "
+                 "the patient.",
+    },
+    "naloxone-and-supplies": {
+        "group": "Health and crisis",
+        "title": "Someone you serve uses opioids — naloxone and "
+                 "harm-reduction supplies",
+        "who": "Peer specialists, outreach, EMS and fire, "
+               "librarians, clergy, addiction counselors, family "
+               "callers",
+        "summary": "The family, the front desk, or the outreach "
+                   "team wants the overdose-reversal medicine in "
+                   "hand before it is needed.",
+        "first_types": ["addiction_treatment",
+                        "pharmacy_prescription_help"],
+        "backup_types": ["support_groups", "information_referral",
+                         "crisis_suicide_help"],
+        "tomorrow_types": ["detox", "mental_health",
+                           "recovery_housing_support"],
+        "tonight": [
+            "Ask addiction and pharmacy listings where naloxone "
+            "is handed out free, at what hours, and whether any "
+            "paperwork is asked. Health departments and many "
+            "pharmacies are the usual doors — call and confirm "
+            "today's stock.",
+            "Ask about fentanyl test strips and sharps disposal "
+            "on the same call; programs that give one often "
+            "give all three.",
+            "Show the family how the medicine is used and when "
+            "to call 911 — the medicine starts the rescue, it "
+            "does not finish it. This page is not medical "
+            "advice.",
+        ],
+        "tomorrow": [
+            "A standing supply point the person will actually "
+            "visit, and treatment doors left open without "
+            "pressure: detox and medication-treatment listings "
+            "for when they say yes.",
+            "Support groups for the family — they are carrying "
+            "this too.",
+        ],
+        "notes": "Free naloxone programs change with funding. "
+                 "Never promise a program has stock today until "
+                 "the call confirms it.",
+    },
+    "sober-living-fees": {
+        "group": "Health and crisis",
+        "title": "Sober living has a bed — cannot pay the "
+                 "move-in fees",
+        "who": "Peer specialists, addiction counselors, reentry "
+               "and probation staff, case workers, clergy",
+        "summary": "The house said yes. The deposit, first "
+                   "weeks, or program fee might as well be a "
+                   "locked door.",
+        "first_types": ["recovery_housing_support",
+                        "emergency_financial_help"],
+        "backup_types": ["addiction_treatment", "reentry",
+                         "clothing"],
+        "tomorrow_types": ["employment", "transportation",
+                           "support_groups"],
+        "tonight": [
+            "Get the exact amount and deadline from the house "
+            "in writing: deposit, first payment, and what "
+            "happens to the bed if the money is late.",
+            "Call recovery-housing and emergency-fund listings "
+            "and ask who pays sober-living fees, what proof of "
+            "treatment or discharge they need, and how fast "
+            "they pay.",
+            "Ask the house about a payment plan or a "
+            "work-exchange start while funds process — some "
+            "will hold a bed for a signed plan, some will not.",
+        ],
+        "tomorrow": [
+            "A job or day-labor start, a ride plan for "
+            "meetings and dosing, and clothes fit for work.",
+            "Benefits and ID if either is the thing slowing "
+            "the paycheck.",
+        ],
+        "notes": "Sober-living houses set their own rules and "
+                 "fees, and few publish them. Ask about curfews, "
+                 "medication rules, and refund policy out loud "
+                 "before money changes hands.",
+    },
+    "glasses-and-vision": {
+        "group": "Health and crisis",
+        "title": "Glasses broken or lost, or eyes never "
+                 "checked — cannot work, drive, or read",
+        "who": "Clinic and school staff, case workers, clergy, "
+               "EMS, shelter staff",
+        "summary": "No glasses means no job, no driving, no "
+                   "medicine labels, no school board. It looks "
+                   "small until it is the whole problem.",
+        "first_types": ["vision_care"],
+        "backup_types": ["emergency_financial_help",
+                         "medical_care", "information_referral"],
+        "tomorrow_types": ["employment", "education_ged",
+                           "family_support_case_management"],
+        "tonight": [
+            "If the vision loss is sudden, one-sided, or comes "
+            "with pain or injury, that is medical — an ER or "
+            "urgent clinic tonight, not a glasses program.",
+            "Call vision listings and ask what an exam and "
+            "basic glasses cost, what proof they need, and how "
+            "long glasses take — days matter to a person "
+            "starting work.",
+            "Ask schools about vision help for children; a "
+            "school nurse often knows the fastest local door.",
+        ],
+        "tomorrow": [
+            "A spare-pair plan if a program covers it, and "
+            "reading glasses through hygiene or clothing "
+            "listings for close work.",
+            "Diabetes and general eye checks through clinic "
+            "listings for people whose vision is slowly "
+            "worsening.",
+        ],
+        "notes": "Vision programs are thin in rural counties "
+                 "and waits are common. Say the real timeline "
+                 "out loud so the person can plan around it.",
+    },
+    "car-broke-job-at-risk": {
+        "group": "Rides, pets, and everyday needs",
+        "title": "Car broke down and the job, dialysis, or "
+                 "treatment depends on it",
+        "who": "Case workers, dispatch, clergy, probation and "
+               "reentry staff, clinic staff",
+        "summary": "In car country, a dead car is a lost job "
+                   "and a missed treatment in about a week.",
+        "first_types": ["car_repair", "emergency_financial_help"],
+        "backup_types": ["transportation", "employment"],
+        "tomorrow_types": ["budgeting_bills",
+                           "family_support_case_management",
+                           "legal_aid"],
+        "tonight": [
+            "Name what the car must do and by when: shift "
+            "start, dialysis days, dosing, probation "
+            "reporting. The deadline decides whether repair, a "
+            "borrowed car, or rides come first.",
+            "Call car-repair and emergency-fund listings and "
+            "ask what they fix, what proof of work or "
+            "treatment they need, and whether the car must be "
+            "in the person's name. Repair programs are scarce "
+            "— also ask churches and the person's own "
+            "congregation.",
+            "Bridge the gap tonight: line up rides for the "
+            "next three work or treatment days while repair "
+            "money is decided.",
+        ],
+        "tomorrow": [
+            "Insurance, inspection, and registration gaps that "
+            "will strand the car again — legal aid and budget "
+            "help can see them coming.",
+            "A backup ride plan that does not depend on one "
+            "vehicle.",
+        ],
+        "notes": "Verified car-repair help is among the "
+                 "thinnest listings in this directory — most "
+                 "counties have none. The honest answer may be "
+                 "emergency funds plus rides; say so plainly.",
+    },
+    "starting-a-job": {
+        "group": "Home, money, and food",
+        "title": "Starting a job — needs clothes, boots, "
+                 "tools, or a fee paid first",
+        "who": "Case workers, probation and reentry staff, "
+               "workforce staff, clergy, shelter staff",
+        "summary": "The job is real and the start date is set. "
+                   "Steel-toe boots, a uniform, a license fee, "
+                   "or a background-check fee is standing in "
+                   "the door.",
+        "first_types": ["clothing", "employment"],
+        "backup_types": ["emergency_financial_help",
+                         "job_career_prep",
+                         "fair_chance_employment"],
+        "tomorrow_types": ["transportation", "childcare",
+                           "budgeting_bills"],
+        "tonight": [
+            "Get the employer's exact list: boot type, uniform "
+            "pieces, tools, fees, and the deadline. Funders "
+            "and clothing programs shop from a list, not a "
+            "guess.",
+            "Call clothing and employment listings and ask "
+            "about work clothes and boot vouchers, what sizes "
+            "they hold, and what proof of the job offer they "
+            "need — a written offer letter is the usual key.",
+            "Plan the first-weeks gap: rides and food until "
+            "the first paycheck. Never send a person to a "
+            "payday lender for work gear.",
+        ],
+        "tomorrow": [
+            "Childcare that matches the shift, and a ride "
+            "backup for the first two weeks.",
+            "A budget for the first paycheck before it lands.",
+        ],
+        "notes": "Work-clothing stock runs to common sizes and "
+                 "runs out. Call with sizes in hand, and never "
+                 "promise a fee is covered until a funder "
+                 "confirms.",
+    },
+    "pet-safekeeping": {
+        "group": "Rides, pets, and everyday needs",
+        "title": "Pet needs a safe place while its person is "
+                 "in the hospital, jail, or treatment",
+        "who": "Hospital and shelter staff, jail and reentry "
+               "staff, victim advocates, case workers, EMS",
+        "summary": "The person will not go — or cannot stay — "
+                   "unless the dog or cat is safe for days or "
+                   "weeks. The pet is the missing piece of the "
+                   "plan.",
+        "first_types": ["pet_help"],
+        "backup_types": ["family_support_case_management",
+                         "emergency_financial_help",
+                         "information_referral"],
+        "tomorrow_types": ["legal_aid", "domestic_violence",
+                           "disaster_relief"],
+        "tonight": [
+            "Ask how long the pet needs cover — a night, a "
+            "hospital stay, a treatment program — and what "
+            "the animal needs: food, medicine, a vet record. "
+            "Length decides foster, boarding, or a family "
+            "favor.",
+            "Call pet listings and ask about temporary foster "
+            "and boarding for exactly this: owners in a "
+            "hospital, in custody, or in treatment. Ask cost, "
+            "who can visit, and what proof of ownership "
+            "protects the reunion.",
+            "In domestic violence, ask the hotline about the "
+            "pet in the same call, and never trade a safe "
+            "location for a pet's return.",
+        ],
+        "tomorrow": [
+            "A written agreement, even a simple one: whose "
+            "pet, who is keeping it, until when, who pays for "
+            "food and vet care.",
+            "If the stay becomes permanent, legal aid for the "
+            "ownership questions nobody wants to have later.",
+        ],
+        "notes": "Foster space for pets is scarce and fills "
+                 "fast, and boarding money runs out. Confirm "
+                 "the end date out loud — temporary means "
+                 "different things to a program and to an owner.",
+    },
+    "veteran-benefits": {
+        "group": "Papers, records, and coming home",
+        "title": "Veteran who needs benefits, a claim, or the "
+                 "right VA door",
+        "who": "Veterans officers, case workers, clergy, "
+               "hospital and county staff",
+        "summary": "Not a crisis and not a bed — a claim never "
+                   "filed, a benefit never started, or a "
+                   "discharge paper standing in the way.",
+        "first_types": ["veterans_services"],
+        "backup_types": ["public_benefits", "legal_aid",
+                         "health_advocacy"],
+        "tomorrow_types": ["family_support_case_management",
+                           "employment",
+                           "permanent_affordable_housing"],
+        "tonight": [
+            "Ask what paper exists: discharge documents, prior "
+            "claims, denial letters. A county veterans "
+            "officer works from paper — and can often start "
+            "without all of it.",
+            "Call veterans listings and ask who files claims "
+            "free. Accredited service officers file free; "
+            "anyone charging a veteran to file an initial "
+            "claim is a warning sign.",
+            "If the veteran is in crisis while you talk, that "
+            "plan comes first — the Veterans Crisis Line is "
+            "reached through 988.",
+        ],
+        "tomorrow": [
+            "State and county benefits stacked on the federal "
+            "ones: tax, education, and housing doors the "
+            "officer can open.",
+            "A records request for missing discharge or "
+            "service papers, started now because it is slow.",
+        ],
+        "notes": "Benefit rules turn on service history this "
+                 "page cannot see. Never guess at eligibility — "
+                 "the service officer's answer is the answer.",
+    },
+    "belongings-storage": {
+        "group": "Rides, pets, and everyday needs",
+        "title": "Nowhere to keep belongings — papers, "
+                 "medicine, and furniture while between places",
+        "who": "Outreach, shelter and hospital staff, jail and "
+               "reentry staff, case workers, clergy",
+        "summary": "The person is going to a shelter, a "
+                   "hospital, treatment, or a cell — and "
+                   "everything they own is in a car, a room, or "
+                   "a yard.",
+        "first_types": ["emergency_financial_help",
+                        "family_support_case_management"],
+        "backup_types": ["information_referral",
+                         "emergency_shelter", "moving_heavy_lifting"],
+        "tomorrow_types": ["furniture_household_goods",
+                           "id_documents",
+                           "administrative_paperwork"],
+        "tonight": [
+            "Save the irreplaceable first: ID and papers, "
+            "medicine, phone and charger, work tools, "
+            "children's school things. Furniture can be "
+            "replaced; documents take months.",
+            "Ask the shelter, hospital, or program directly "
+            "what it can hold and for how long — some keep a "
+            "locker or a closet no directory lists. Then ask "
+            "case-management and church listings the same "
+            "question.",
+            "Be honest about the gap: dedicated storage "
+            "programs are rare in most counties, and a paid "
+            "storage unit usually needs ID and a first month. "
+            "Emergency funds sometimes cover one month — ask.",
+        ],
+        "tomorrow": [
+            "One named place and one named person for the "
+            "belongings, written on the handout, with the "
+            "date access ends.",
+            "Furniture and household listings for the next "
+            "home, so stored things and new things are one "
+            "plan.",
+        ],
+        "notes": "Never promise a person's things are safe in "
+                 "a place that has not agreed to hold them. If "
+                 "a landlord or motel holds property after a "
+                 "lockout, legal aid knows the retrieval rules "
+                 "— ask before the deadline in the notice.",
+    },
+})
+
 
 def grouped_situations():
     """[(group name, [(slug, situation), ...]), ...] in page order.
@@ -3109,6 +3841,104 @@ KEYWORD_RULES = [
            "blanket", "no blanket", "tent", "tarp", "sleeping bag",
            "staying outside", "wont go to a shelter",
            "hygiene", "clean clothes"]),
+    # Dec 19, 2026 job-categories audit: words for the new plans.
+    _rule("deposit", "deposit or move-in fees", "Move-in money help",
+          ["rental_assistance", "emergency_financial_help"],
+          ["deposit-and-fees"],
+          ["security deposit", "deposit", "application fee",
+           "move-in fees", "move in fees", "first month and deposit"]),
+    _rule("behind-rent", "behind on rent", "Rent and mortgage help",
+          ["rental_assistance", "mortgage_assistance",
+           "eviction_prevention"], ["behind-on-rent"],
+          ["behind on rent", "behind on my rent",
+           "behind on the mortgage", "foreclosure", "rent is due",
+           "cant pay rent", "cannot pay rent"]),
+    _rule("appeal", "benefits denied or appeal",
+          "Benefits and appeal help",
+          ["public_benefits", "legal_aid"], ["benefits-denied-appeal"],
+          ["denied benefits", "benefits denied", "appeal deadline",
+           "overpayment", "denial letter", "fair hearing"]),
+    _rule("guardianship", "guardianship or decisions",
+          "Decision and guardianship help",
+          ["legal_aid", "seniors_aging_services"],
+          ["guardianship-and-decisions"],
+          ["guardianship", "power of attorney",
+           "representative payee", "cant make decisions",
+           "cannot make decisions"]),
+    _rule("kinship", "raising relatives' children",
+          "Kinship family help",
+          ["family_support_case_management", "childcare_subsidy"],
+          ["kinship-caregiver"],
+          ["kinship", "raising my grandkids",
+           "raising her grandkids", "raising his grandkids",
+           "raising their grandkids", "grandkids moved in",
+           "raising my niece", "raising my nephew"]),
+    _rule("aging-out", "aging out of foster care",
+          "Youth aging-out help",
+          ["youth_services", "transitional_housing"],
+          ["aging-out-foster-care"],
+          ["aging out", "aged out of foster care",
+           "leaving foster care"]),
+    _rule("caregiver", "caregiver needs a break",
+          "Caregiver respite help",
+          ["caregiver_respite", "caregiving_support"],
+          ["caregiver-breaking-point"],
+          ["respite", "caregiver", "taking care of my mom",
+           "taking care of my dad", "taking care of my husband",
+           "taking care of my wife"]),
+    _rule("disabled-child", "child with a disability",
+          "Disability family help",
+          ["disability_services", "family_support_case_management"],
+          ["child-with-disability"],
+          ["disabled child", "special needs child",
+           "child with a disability", "autistic child"]),
+    _rule("visitation", "supervised visits or exchange",
+          "Supervised visit help",
+          ["family_support_case_management", "domestic_violence"],
+          ["supervised-visitation"],
+          ["supervised visit", "supervised visitation",
+           "custody exchange"]),
+    _rule("respite-medical", "medical respite",
+          "Medical respite help", ["medical_care", "home_health"],
+          ["medical-respite"],
+          ["medical respite", "recuperative care"]),
+    _rule("naloxone", "naloxone or overdose supplies",
+          "Naloxone and supplies",
+          ["addiction_treatment", "pharmacy_prescription_help"],
+          ["naloxone-and-supplies"],
+          ["naloxone", "narcan", "test strips"]),
+    _rule("sober-living", "sober living fees", "Sober living help",
+          ["recovery_housing_support", "emergency_financial_help"],
+          ["sober-living-fees"],
+          ["sober living", "recovery house", "halfway house"]),
+    _rule("glasses", "glasses or vision", "Vision help",
+          ["vision_care"], ["glasses-and-vision"],
+          ["glasses", "eyeglasses", "vision test", "eye exam"]),
+    _rule("car-broke", "car broke down", "Car repair help",
+          ["car_repair", "emergency_financial_help"],
+          ["car-broke-job-at-risk"],
+          ["car broke", "car broke down", "car repair",
+           "car wont start", "transmission"]),
+    _rule("work-start", "starting a job", "Work-start help",
+          ["clothing", "employment", "emergency_financial_help"],
+          ["starting-a-job"],
+          ["work boots", "starting a job", "new job starts",
+           "steel toe", "uniform for work"]),
+    _rule("pet-keeping", "someone to keep my pet",
+          "Pet safekeeping help", ["pet_help"], ["pet-safekeeping"],
+          ["keep my dog", "watch my dog", "board my dog",
+           "foster my dog", "keep my cat", "someone to take my dog"]),
+    _rule("va-claim", "veteran benefits or claim",
+          "Veterans benefits help", ["veterans_services"],
+          ["veteran-benefits"],
+          ["va claim", "veterans benefits", "file a claim",
+           "service officer", "discharge papers"]),
+    _rule("storage", "nowhere to keep belongings",
+          "Storage and belongings help",
+          ["emergency_financial_help",
+           "family_support_case_management"], ["belongings-storage"],
+          ["storage unit", "keep my stuff", "my belongings",
+           "nowhere to put my things", "furniture storage"]),
 ]
 
 _NEGATIONS = {"no", "not", "never", "without", "dont", "doesnt",

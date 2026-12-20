@@ -2206,6 +2206,17 @@ SITUATION_NATIONWIDE = {
     "school-kid-homeless": "kids", "baby-supplies": "kids",
     "child-left-at-scene": "kids", "child-removed-cps": "kids",
     "older-person-no-heat": "seniors", "dementia-wandering": "seniors",
+    # Dec 19, 2026 job-categories audit additions.
+    "medical-respite": "health", "glasses-and-vision": "health",
+    "naloxone-and-supplies": "mental",
+    "supervised-visitation": "safety",
+    "deposit-and-fees": "housing", "behind-on-rent": "housing",
+    "benefits-denied-appeal": "money", "starting-a-job": "money",
+    "veteran-benefits": "veterans",
+    "kinship-caregiver": "kids", "aging-out-foster-care": "kids",
+    "child-with-disability": "kids",
+    "caregiver-breaking-point": "seniors",
+    "guardianship-and-decisions": "seniors",
 }
 
 
@@ -2228,6 +2239,7 @@ SITUATION_SAFE_SPACES = {
     "teen-runaway", "dv-fleeing-tonight",
     "dv-wont-go-to-shelter", "child-left-at-scene",
     "lgbtq-youth", "sexual-assault", "human-trafficking",
+    "supervised-visitation",
 }
 
 

@@ -96,7 +96,7 @@ class Feed:
 appmod._onscene_client = Feed()
 
 # --- the situation set ---------------------------------------------------
-check("73 situations", len(sitmod.SITUATIONS) == 73)
+check("91 situations", len(sitmod.SITUATIONS) == 91)
 check("every asked-for situation exists", all(slug in sitmod.SITUATIONS
       for slug in (
           "evicted-today", "house-fire", "dv-fleeing-tonight",
@@ -107,6 +107,16 @@ check("every asked-for situation exists", all(slug in sitmod.SITUATIONS
           "overdose-survivor", "jail-release-nothing",
           "hospital-discharge-no-home", "stranded-traveler",
           "no-id-documents", "no-food-today", "utility-cut-off",
+          "deposit-and-fees", "behind-on-rent",
+          "benefits-denied-appeal",
+          "guardianship-and-decisions", "kinship-caregiver",
+          "aging-out-foster-care", "caregiver-breaking-point",
+          "child-with-disability", "supervised-visitation",
+          "medical-respite", "naloxone-and-supplies",
+          "sober-living-fees", "glasses-and-vision",
+          "car-broke-job-at-risk", "starting-a-job",
+          "pet-safekeeping", "veteran-benefits",
+          "belongings-storage",
           "no-water", "sexual-assault", "human-trafficking",
           "child-left-at-scene", "suicidal-teen",
           "mental-health-crisis", "detox-wanted-now",
@@ -138,7 +148,7 @@ check("no invented phone numbers",
 check("grouped page order covers all",
       [g for g, _ in sitmod.grouped_situations()]
       == sitmod.SITUATION_GROUPS
-      and sum(len(x) for _, x in sitmod.grouped_situations()) == 73)
+      and sum(len(x) for _, x in sitmod.grouped_situations()) == 91)
 check("DV plans never show an address",
       all("address" in (sitmod.SITUATIONS[s]["notes"]
                         + " ".join(sitmod.SITUATIONS[s]["tonight"])).lower()
@@ -173,6 +183,17 @@ check("DV words, dialysis is not detox",
       in match("woman fleeing abuse with a baby")["slugs"]
       and match("dialysis, no ride")["chips"]
       == ["no car or ride needed"])
+check("Dec 19 audit words find the new plans",
+      "deposit-and-fees"
+      in match("need the security deposit by friday")["slugs"]
+      and "naloxone-and-supplies"
+      in match("where can the family get narcan")["slugs"]
+      and "kinship-caregiver"
+      in match("she is raising her grandkids now")["slugs"]
+      and "car-broke-job-at-risk"
+      in match("his car broke down before dialysis")["slugs"]
+      and "guardianship-and-decisions"
+      in match("family asking about guardianship")["slugs"])
 check("unknown words match nothing, text is not returned",
       match("zzzz qqqq") == {"needs": [], "chips": [], "slugs": []}
       and "zebraunicorn" not in str(match("kids zebraunicorn")))
@@ -195,7 +216,7 @@ client.post("/login", data={"work_email": "pro@test.gov",
 body = client.get("/situations?zip=27288").get_data(as_text=True)
 check("situations grouped, filter, describe link",
       all(g in body for g in sitmod.SITUATION_GROUPS)
-      and "73 situations" in body and "data-situation-filter" in body
+      and "91 situations" in body and "data-situation-filter" in body
       and "Describe the situation in plain words" in body
       and "not AI" in body
       and all(s["title"] in body for s in sitmod.SITUATIONS.values()))
