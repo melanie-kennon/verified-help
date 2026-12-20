@@ -1208,6 +1208,294 @@
         "Identificación y beneficios si desbloquean un teléfono, y luego el trabajo y las clases que necesitaban un número para devolver la llamada."
       ],
       "notes": "Las reglas y el inventario de los teléfonos gratuitos cambian. Nunca prometa un teléfono hoy hasta que un listado lo confirme."
+    },
+    "deposit-and-fees": {
+      "group": "Hogar, dinero y comida",
+      "title": "Ya tiene un hogar, pero no puede pagar el depósito, el primer mes ni los cargos",
+      "who": "Trabajadores sociales, gestores de casos, clero, personal de refugios, trabajadores de vivienda",
+      "summary": "Se aprobó una vivienda para la persona, pero el dinero para entrar (depósito, primer mes, cargo de solicitud o de conexión de servicios) no está, y el plazo corre.",
+      "tonight": [
+        "Confirme la cantidad exacta y la fecha límite por escrito con el propietario o el programa de vivienda. No pague en efectivo sin un recibo firmado.",
+        "Llame hoy mismo a los fondos de prevención y de realojamiento rápido del condado y pregunte directamente por ayuda con el depósito. Los fondos se acaban cada mes, así que pregunte también cuándo abre el siguiente ciclo.",
+        "Pregunte si el propietario aceptará pagos parciales o pagos en dos partes, y si una agencia puede pagarle directamente al propietario. Muchos programas pagan solo al propietario, nunca a la persona. Si el hogar se pierde por el dinero, vuelva al plan de esta noche de esta misma lista. No deje que el día pase sin una cama."
+      ],
+      "tomorrow": [
+        "Reúna la identificación, la prueba de ingresos y la aprobación o el contrato de alquiler. Es lo que pide cada fondo.",
+        "Pregunte en los programas de vales y de vivienda de apoyo de la zona si cubren los cargos de mudanza para las personas a las que colocan. Deje escrito en el expediente qué fondo pagó qué, para que ningún segundo fondo duplique el mismo cargo."
+      ],
+      "notes": "La ayuda con el depósito casi siempre se paga al propietario y a menudo necesita la vivienda ya aprobada. Llame antes de que venza el plazo: la mayoría de los fondos no pueden ayudar después de que se pierde el hogar."
+    },
+    "behind-on-rent": {
+      "group": "Hogar, dinero y comida",
+      "title": "Atrasado en la renta o la hipoteca, pero el hogar aún no se ha perdido",
+      "who": "Trabajadores sociales, gestores de casos, consejeros de vivienda, clero, personal de programas de prevención",
+      "summary": "La persona sigue en su casa, pero se ha atrasado y ha llegado o viene un aviso. Mantener este hogar casi siempre cuesta menos que realojarla después.",
+      "tonight": [
+        "Lea el aviso con cuidado y encuentre la fecha real: un aviso de pago o desalojo no es una orden de desalojo. Solo un juez puede ordenar la salida, y eso toma tiempo.",
+        "Llame hoy a la ayuda para la renta del condado y a la prevención de la falta de vivienda. Pregunte cuánto pueden cubrir de atrasos y qué documentos necesita el propietario.",
+        "Llame al propietario o a la compañía de la hipoteca y proponga un plan de pago por escrito. Muchos aceptan un plan cuando una agencia cubre parte. Guarde cada aviso, recibo y mensaje. Llévelos todos a cualquier cita legal o de beneficios."
+      ],
+      "tomorrow": [
+        "Ayuda legal gratuita para inquilinos y propietarios que enfrentan un desalojo o una ejecución hipotecaria: pregunte por la mediación y por defensas como reparaciones sin hacer.",
+        "Revise los beneficios que liberan dinero: alimentos, ayuda con los servicios y cuidado infantil pueden hacer que la renta vuelva a ser pagable. Para hipotecas, pregunte por la consejería de vivienda y la revisión de opciones para conservar la casa antes de firmar cualquier cosa."
+      ],
+      "notes": "La mayoría de los fondos de prevención pagan al propietario o al prestamista, necesitan el aviso por escrito y solo pueden ayudar una vez en un período. Nunca le diga a una familia que ignore un aviso o una fecha de corte."
+    },
+    "benefits-denied-appeal": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Beneficios negados, recortados o cobrados de vuelta: el plazo de apelación está corriendo",
+      "who": "Trabajadores sociales, gestores de casos, defensores, personal de DSS, consejeros de beneficios",
+      "summary": "Un aviso dice que los beneficios terminan, bajan o deben devolverse. El derecho a apelar es real, pero tiene una fecha límite impresa en ese aviso.",
+      "tonight": [
+        "Encuentre la fecha límite de apelación en el aviso y escríbala en el expediente. Apelar dentro del plazo a menudo mantiene los beneficios como están mientras se decide el caso. Pregunte si eso aplica aquí.",
+        "Ayude a la persona a pedir la apelación hoy por el medio más rápido que el aviso permita, y guarde el comprobante de envío.",
+        "Llame a la ayuda legal gratuita para casos de beneficios. Estos casos se ganan o se pierden en fechas y documentos, y la ayuda temprana cambia los resultados. Reúna los documentos que el aviso cuestiona (ingresos, hogar, discapacidad) para que la apelación llegue con documentos, no solo con palabras."
+      ],
+      "tomorrow": [
+        "Pida el expediente del caso y la razón exacta de la negación por escrito. Muchas negaciones son papeles faltantes, no falta de elegibilidad.",
+        "Si el programa tiene una segunda revisión o un defensor del pueblo, úselo en paralelo, sin dejar pasar la fecha de la audiencia. Cuando la apelación se deba a un cobro de vuelta, pregunte por la exención o el plan de pago mientras el caso está pendiente."
+      ],
+      "notes": "Las reglas de apelación difieren en cada programa y estado, y el aviso es la autoridad: siga sus instrucciones y sus fechas por encima de cualquier guía general, incluida esta página."
+    },
+    "guardianship-and-decisions": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Un adulto que no puede decidir por sí mismo: tutela, apoderado y seguridad",
+      "who": "Trabajadores de servicios de protección de adultos, personal de hospitales, trabajadores sociales, personal de servicios para la vejez y la discapacidad",
+      "summary": "Un adulto ya no puede manejar su dinero, su atención médica ni su seguridad, y quizá alguien se está aprovechando. La respuesta correcta es la ayuda menos restrictiva que aún lo mantenga seguro.",
+      "tonight": [
+        "Si la persona está en peligro ahora (sin medicamentos, sin comida, explotada o incapaz de pedir ayuda), repórtelo hoy a los servicios de protección de adultos del condado. No espere al siguiente día laborable.",
+        "Pregunte qué apoyos ya existen: un poder notarial, un apoderado para beneficios o un familiar de confianza pueden cubrir la necesidad sin un tribunal.",
+        "Anote quién maneja hoy el dinero y los medicamentos de la persona, y cualquier señal de que falte dinero. Escríbalo mientras está fresco. Si la seguridad no puede esperar y no existe ningún apoyo, la oficina del secretario del tribunal superior del condado es donde empieza una tutela de emergencia. Pregunte cómo presentarla."
+      ],
+      "tomorrow": [
+        "Ayude a organizar un apoderado representativo o un apoderado protector para los beneficios cuando el dinero es el problema principal.",
+        "Conecte a la familia con ayuda legal sobre poderes notariales, directivas anticipadas y tutela, en ese orden. Coordine la atención domiciliaria, las comidas y las visitas de control para que el plan funcione sin retirar derechos que no hace falta retirar."
+      ],
+      "notes": "La tutela retira derechos legales y los tribunales la tratan como último recurso. Los nombres y los formularios varían según el estado y el condado: confirme el proceso local con la oficina del secretario del tribunal antes de aconsejar a una familia."
+    },
+    "kinship-caregiver": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Cuidado por familiares: un pariente o amigo de la familia criando de repente a los niños",
+      "who": "Trabajadores sociales, personal escolar, gestores de casos, clero, personal de servicios familiares",
+      "summary": "Una abuela, una tía o un amigo de la familia recibió a los niños, a menudo de la noche a la mañana, y necesita dinero, papeles de la escuela y ayuda legal que los padres de crianza temporal reciben automáticamente y los familiares a menudo no.",
+      "tonight": [
+        "Lo básico primero: camas, comida, pañales o fórmula y medicamentos para esta noche. Use la ayuda de emergencia de esta misma lista.",
+        "Pregunte si el condado ha evaluado a la familia para cuidado por familiares con licencia o para pagos de asistencia de tutela. El dinero existe y las familias a menudo no saben pedirlo.",
+        "Dígale a la escuela lo que pasó. Los niños que viven con familiares pueden inscribirse de inmediato y mantener su escuela de origen. El enlace de McKinney-Vento de la escuela es la primera llamada. Si los niños llegaron por una orden del tribunal o un plan de seguridad, consiga el nombre y el teléfono del trabajador asignado antes de que termine el día."
+      ],
+      "tomorrow": [
+        "Solicite los beneficios para los niños: ayuda en efectivo solo para el menor, beneficios de alimentos y Medicaid para el niño a menudo no dependen de los ingresos del cuidador.",
+        "Ayuda legal para la custodia, la tutela o los documentos de consentimiento del cuidador, para que el familiar pueda autorizar la atención médica y las decisiones escolares. Conecte al cuidador con un grupo de apoyo para familiares cuidadores. El agotamiento es la razón principal por la que estos arreglos se rompen."
+      ],
+      "notes": "Las reglas para familiares cuidadores difieren mucho entre un arreglo informal, un plan de seguridad de DSS y una licencia de cuidado temporal. Confirme en qué situación está la familia antes de prometer un pago."
+    },
+    "aging-out-foster-care": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Un joven que sale del cuidado temporal o de la custodia del estado por edad",
+      "who": "Trabajadores sociales, personal de vida independiente, gestores de casos, personal escolar, mentores",
+      "summary": "Un joven de 18 a 21 años sale de la custodia sin familia a la que volver. Los apoyos existen (vivienda extendida, dinero para educación y un trabajador asignado), pero cada uno tiene una fecha límite.",
+      "tonight": [
+        "Confirme dónde dormirá el joven esta noche y durante los próximos 30 días. Pregunte por el cuidado temporal extendido o los acuerdos voluntarios de colocación antes de suponer que la calle es la única opción.",
+        "Asegúrese de que el joven tenga en la mano su identificación, su tarjeta del Seguro Social, su certificado de nacimiento y su historial médico. Pedir reemplazos toma semanas; protéjalos hoy.",
+        "Conserve el número del trabajador de vida independiente en el teléfono del joven, no solo en el expediente. Si no hay cama, use el plan de esta noche de esta misma lista y la línea de jóvenes sin hogar: los jóvenes tienen opciones que los adultos no tienen."
+      ],
+      "tomorrow": [
+        "Ayude a solicitar los vales de educación y capacitación y la ayuda para la universidad o la formación laboral, y confirme que el joven esté marcado como independiente en la ayuda financiera estudiantil.",
+        "Pregunte por los vales de vivienda para jóvenes que salieron del cuidado temporal y por los programas de vivienda transicional para jóvenes de la zona. Conecte la atención médica: muchos jóvenes que estuvieron en cuidado temporal mantienen Medicaid hasta los 26 años. Confirme que la cobertura esté activa."
+      ],
+      "notes": "Los nombres de los programas y los límites de edad varían según el estado, y algunos apoyos terminan exactamente a los 21. Verifique las reglas del estado del joven y empiece cada solicitud antes del cumpleaños que lo deja fuera."
+    },
+    "caregiver-breaking-point": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Un cuidador al límite: un descanso y un plan de respaldo ahora",
+      "who": "Trabajadores sociales, personal de servicios para la vejez, personal de hospitales, gestores de casos, clero",
+      "summary": "La persona que cuida a un padre, una pareja o un hijo está exhausta, enferma o a punto de rendirse. Cuando el cuidador cae, las dos personas terminan en crisis.",
+      "tonight": [
+        "Pregunte sin rodeos: ¿puede seguir esta noche sin ayuda? Si no, organice hoy cuidado de relevo de emergencia o una estancia corta, y trate esto como la urgencia que es.",
+        "Reparta el trabajo de esta noche: comidas entregadas, un familiar o vecino para el turno de la noche y un plan claro para los medicamentos.",
+        "Revise al cuidador también: su propia cita médica, sus medicamentos y su sueño. Un cuidador en la sala de emergencias no ayuda a nadie. Escriba el plan de respaldo: quién viene si el cuidador se enferma, y dónde está escrita la rutina de cuidado."
+      ],
+      "tomorrow": [
+        "Solicite el relevo continuo: cuidado de adultos durante el día, ayuda en el hogar y los programas de relevo para cuidadores familiares del condado o del estado.",
+        "Conecte al cuidador con un grupo de apoyo y con la línea local de recursos para cuidadores. El aislamiento es lo que más se repite en estas crisis. Si el cuidado ya no es posible en casa, empiece la conversación sobre colocación con tiempo y honestidad, no durante una emergencia a las 2 AM."
+      ],
+      "notes": "El dinero para relevo a menudo pasa por las agencias de la vejez y de la discapacidad y puede tener lista de espera. Apunte a la familia de todos modos: las listas se mueven y estar apuntado conserva el lugar."
+    },
+    "child-with-disability": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Un niño con discapacidad: equipo, relevo y ayuda escolar para la familia",
+      "who": "Trabajadores sociales, personal escolar, gestores de casos, personal de intervención temprana, trabajadores de servicios para la discapacidad",
+      "summary": "Una familia está criando a un niño con una discapacidad y necesita lo práctico: equipo que el seguro negó, un descanso, y que la escuela cumpla el plan que ya firmó.",
+      "tonight": [
+        "Si falta o se rompió un equipo del que el niño depende (alimentación, movilidad, comunicación), trátelo como urgente y llame hoy al proveedor y al plan de salud. Pregunte por un equipo en préstamo.",
+        "Pregunte qué es lo más pesado esta semana: el sueño, las conductas o el cuidado constante. Apunte a la familia a relevo de emergencia si el cuidador está al límite.",
+        "Asegúrese de que la familia conozca el número de crisis de su plan y el plan de conducta del niño antes de que la noche se ponga difícil. Si el niño es menor de 3 años, el programa de intervención temprana del condado es la puerta: la derivación puede hacerse hoy."
+      ],
+      "tomorrow": [
+        "Apelaciones de equipo y terapia: una negación del plan de salud puede apelarse con una carta del médico tratante. Ayuda legal gratuita toma algunos de estos casos.",
+        "Derechos escolares: evaluaciones, planes IEP y 504, y cómo pedir por escrito una reunión cuando la escuela no cumple el plan. Solicite los apoyos a largo plazo: programas de exención de Medicaid, beneficios por discapacidad infantil y los centros de recursos para familias de niños con discapacidad de la zona."
+      ],
+      "notes": "Los nombres de las exenciones y los programas difieren según el estado y las listas de espera pueden ser largas. Presente la solicitud de todos modos: la fecha de solicitud es la que conserva el lugar del niño."
+    },
+    "supervised-visitation": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Intercambios o visitas de custodia que deben ser supervisados",
+      "who": "Defensores de víctimas, trabajadores sociales, personal de tribunales, abogados de familia, clero",
+      "summary": "Una orden judicial o un plan de seguridad exige que las visitas o los intercambios ocurran con un tercero neutral presente, y la familia no encuentra dónde, o no puede pagarlo.",
+      "tonight": [
+        "Si un intercambio debe ocurrir hoy y no hay un lugar seguro acordado, no improvise uno inseguro: pregunte al tribunal que emitió la orden o a la oficina del alguacil sobre intercambios en el estacionamiento de una agencia del orden, y consulte la página de lugares seguros de este sitio.",
+        "Confirme exactamente lo que dice la orden (supervisado, monitoreado o solo intercambios) antes de sugerir cualquier arreglo. Violar la orden perjudica el caso del padre protector.",
+        "La seguridad primero en cada intercambio: horarios escalonados de llegada y salida, nada de mensajes a través del niño, y un adulto de confianza presente siempre que la orden lo permita. Si hay peligro en el intercambio, llame a la policía. Eso no es escalar el conflicto: es el plan."
+      ],
+      "tomorrow": [
+        "Pregunte en el tribunal de familia local, en el programa de violencia doméstica y en ayuda legal por la lista de centros de visitas supervisadas de la zona y sus tarifas con escala según ingresos.",
+        "Ayude a la familia a documentar cada visita e intercambio: fechas, horas, quién estuvo y qué pasó, en lenguaje sencillo y factual. Si no existe ningún centro al alcance, dígalo en el expediente y pregúntele al abogado de la familia cómo pedirle al tribunal un arreglo aprobado."
+      ],
+      "notes": "La cobertura honesta: este directorio aún no recoge los centros de visitas supervisadas como su propio tipo de ayuda, y muchos condados no tienen ninguno. Los tribunales, los programas de violencia doméstica y ayuda legal son hoy las listas más confiables."
+    },
+    "medical-respite": {
+      "group": "Salud y crisis",
+      "title": "Demasiado enfermo para un colchón de refugio y demasiado bien para una cama de hospital: relevo médico",
+      "who": "Planificadores de altas hospitalarias, enfermeras, trabajadores sociales, equipos de alcance en la calle, personal de refugios",
+      "summary": "La persona recibe el alta pero no puede recuperarse en la calle ni en un colchón: cuidado de heridas, medicamentos refrigerados, descanso tras una cirugía o descanso durante un tratamiento.",
+      "tonight": [
+        "Dígale al equipo de altas exactamente qué no puede hacer la persona (escaleras, cuidado de heridas, mantenerse sin apoyar el pie) y pida que el alta espere a que exista un lugar seguro. Un alta insegura es un problema médico, no solo de vivienda.",
+        "Llame a los programas de relevo médico y de cuidados de recuperación de la zona y pregunte por la cama, la derivación que necesitan y quién puede derivar. La mayoría acepta solo derivaciones de hospitales.",
+        "Si no hay cama de relevo, pregunte si el refugio puede ofrecer una litera baja y guardar medicamentos, y organice visitas de enfermería a domicilio o de salud en la calle. Confirme el plan de esta noche para los medicamentos: en la mano, refrigerados si hace falta y con las instrucciones por escrito."
+      ],
+      "tomorrow": [
+        "Ponga la derivación de relevo por escrito para el siguiente día laborable y apunte a la persona en cada lista de espera de relevo y vivienda de apoyo del condado.",
+        "Coordine el transporte a las citas de seguimiento: una herida que no se revisa se convierte en otra visita a emergencias. Conecte el plan de vivienda a largo plazo mientras la persona está en un solo lugar y es localizable."
+      ],
+      "notes": "La cobertura honesta: los programas de relevo médico son escasos fuera de las ciudades más grandes y este directorio aún no los recoge como su propio tipo de ayuda. Los equipos de altas hospitalarias y el continuo de cuidados local conocen las camas que existen."
+    },
+    "naloxone-and-supplies": {
+      "group": "Salud y crisis",
+      "title": "Alguien a quien usted atiende usa opioides: naloxona y suministros de reducción de daños",
+      "who": "Especialistas de apoyo entre pares, equipos de alcance, personal de refugios, gestores de casos, clero, personal de libertad condicional",
+      "summary": "Su trabajo le pone junto a personas que usan opioides o estimulantes. Llevar naloxona y saber dónde están los suministros gratuitos salva vidas sin sermones.",
+      "tonight": [
+        "Consiga naloxona (Narcan) hoy: programas de reducción de daños, muchos departamentos de salud y farmacias la entregan gratis o sin receta. Lleve dos dosis.",
+        "Asegúrese de saber usarla y de que las personas cercanas al usuario también lo sepan: administrar, llamar al 911 y quedarse hasta que llegue la ayuda.",
+        "Pregunte en el programa de reducción de daños de la zona por tiras de prueba de fentanilo y xilacina y por agujas limpias. El intercambio también protege contra infecciones que terminan en el hospital. Si la persona quiere parar o reducir, ofrezca hoy el primer paso: el plan de desintoxicación y tratamiento de esta misma lista, mientras la voluntad está presente."
+      ],
+      "tomorrow": [
+        "Reponga la naloxona después de cada uso e informe el uso al programa que la suministró, si lo pide. Así se mantiene el suministro.",
+        "Conecte a la persona con un especialista de apoyo entre pares que haya vivido lo mismo. La confianza llega más rápido entre pares. Pregunte por pruebas y tratamiento de hepatitis C y VIH en el programa de intercambio: es atención médica, no solo suministros."
+      ],
+      "notes": "La cobertura honesta: este directorio aún no recoge los puntos de distribución de naloxona como su propio tipo de ayuda. Los departamentos de salud del condado y la coalición estatal de reducción de daños mantienen las listas actuales de los sitios."
+    },
+    "sober-living-fees": {
+      "group": "Salud y crisis",
+      "title": "Una vivienda de recuperación tiene cama, pero no puede pagar los cargos de entrada",
+      "who": "Consejeros de adicciones, especialistas de apoyo entre pares, gestores de casos, personal de desintoxicación y de tratamiento, agentes de libertad condicional",
+      "summary": "La persona terminó la desintoxicación o el tratamiento, una vivienda de recuperación certificada tiene cama, y el cargo de entrada o la primera semana se interponen entre la persona y la calle.",
+      "tonight": [
+        "Llame hoy a la vivienda y confirme la cama, el cargo exacto y hasta cuándo la guardarán. Consígalo por escrito si puede.",
+        "Pregunte por los fondos de becas para viviendas de recuperación: la alianza estatal de viviendas de recuperación, las autoridades locales de salud conductual y algunas iglesias cubren la primera semana o dos.",
+        "Pregunte si la vivienda acepta un plan de pago una vez que empiece el trabajo, y si alguna agencia puede pagar directamente a la vivienda. Si la cama se pierde, vuelva al plan de esta noche de esta misma lista. Salir del tratamiento a la calle es como más se pierden los avances."
+      ],
+      "tomorrow": [
+        "Conecte el trabajo temprano: empleo de segunda oportunidad y programas de empleo con apoyo que contratan a personas en recuperación.",
+        "Confirme el plan de tratamiento continuo y el transporte a las reuniones y citas desde la dirección de la vivienda. Anote qué fondo pagó y qué queda debiendo, para que la segunda semana no se convierta en la siguiente crisis."
+      ],
+      "notes": "Prefiera las viviendas certificadas por la afiliada estatal de la Alianza Nacional de Residencias de Recuperación (NARR). Las becas varían según el condado y el mes: llame y pregunte, aunque un sitio web no las mencione."
+    },
+    "glasses-and-vision": {
+      "group": "Salud y crisis",
+      "title": "Gafas rotas o perdidas, o la vista nunca revisada: no puede trabajar, conducir ni leer",
+      "who": "Trabajadores sociales, gestores de casos, personal escolar, personal de refugios, equipos de alcance",
+      "summary": "Parece poco hasta que cuesta un trabajo, una licencia o la capacidad de leer un aviso de beneficios. Los exámenes y las gafas gratuitos o baratos existen, pero están repartidos.",
+      "tonight": [
+        "Si la pérdida de visión es repentina, hay dolor en el ojo o hubo una lesión, eso es atención médica urgente hoy, no esta página. Vaya a atención urgente o a emergencias.",
+        "Para gafas rotas: pregunte si la graduación está en el expediente de la última óptica. Con la graduación en la mano, las opciones baratas se abren.",
+        "Consiga el par de respaldo si existe: un par viejo en un cajón es mejor que nada para trabajar y conducir esta semana. Si la persona no puede leer los avisos, léaselos usted y anote en el expediente que el correo debe leerse en voz alta en cada visita."
+      ],
+      "tomorrow": [
+        "Pregunte por los programas de exámenes y gafas gratuitos: los clubes de Leones, los vales de Vision USA y las clínicas de salud son las puertas habituales. El personal escolar puede derivar a los niños.",
+        "Revise la cobertura: Medicaid para niños cubre exámenes y gafas. La cobertura para adultos varía según el estado. Pregunte antes de suponer que no hay. Las ópticas económicas en línea necesitan una graduación vigente y la distancia entre pupilas. Mídala en la óptica si el examen es local."
+      ],
+      "notes": "La cobertura de visión para adultos es una de las brechas más grandes en los planes públicos. Cuando ningún programa se ajuste, las iglesias locales y los clubes cívicos a menudo mantienen un fondo pequeño y discreto para gafas: pregunte directamente."
+    },
+    "car-broke-job-at-risk": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "El carro se dañó y el trabajo, la diálisis o el tratamiento dependen de él",
+      "who": "Trabajadores sociales, gestores de casos, especialistas de empleo, agentes de libertad condicional, equipos de alcance",
+      "summary": "En los condados sin autobuses, un carro dañado es una cuenta regresiva hacia perder el trabajo, faltar a la diálisis o abandonar el tratamiento. El arreglo puede costar menos que todo lo que se pierde.",
+      "tonight": [
+        "Consiga hoy un presupuesto por escrito de un taller y el monto exacto. Los fondos de emergencia piden el presupuesto, y 'el carro está dañado' no es solicitable.",
+        "Cubra los viajes esenciales de mañana: el plan de transporte de esta misma lista, viajes de Medicaid para citas médicas y viajes compartidos con compañeros para el trabajo.",
+        "Dígale temprano al empleador o a la clínica lo que pasó y qué plan tiene. Una llamada antes de la ausencia protege el trabajo y la plaza de tratamiento. Pregunte si el problema es algo que un ministerio de reparación de carros o un programa de mecánica escolar puede hacer por el costo de las piezas."
+      ],
+      "tomorrow": [
+        "Solicite a los programas de carros para trabajar y de ayuda con reparaciones, y a las iglesias con fondos para carros. Cada uno exige el presupuesto y un plan para seguir trabajando.",
+        "Compare reparar con reemplazar con honestidad: un carro barato y confiable puede costar menos que un motor. Pida a un taller que revise el candidato antes de pagar. Establezca el respaldo antes de la próxima avería: la lista de viajes compartidos y el plan de transporte, escritos."
+      ],
+      "notes": "La cobertura honesta: solo hay unos pocos programas de reparación de carros en este directorio, y la mayoría de los condados no tienen ninguno. Las iglesias locales, los ministerios de reparación y las escuelas técnicas son a menudo la ayuda real: llame y pregunte."
+    },
+    "starting-a-job": {
+      "group": "Hogar, dinero y comida",
+      "title": "Empieza un trabajo: necesita ropa, botas, herramientas o un cargo pagado antes",
+      "who": "Especialistas de empleo, agentes de libertad condicional, gestores de casos, personal de programas de reingreso, trabajadores sociales",
+      "summary": "El trabajo es real y la fecha de inicio está fijada, pero unas botas con punta de acero, un uniforme, una licencia o una verificación de antecedentes se interponen entre la persona y el primer cheque.",
+      "tonight": [
+        "Haga la lista exacta de lo que el empleador exige el primer día y lo que cuesta cada cosa. Los fondos ayudan con listas, no con estimaciones.",
+        "Pregunte hoy en el centro de carreras y en los programas de ropa para trabajar: muchos tienen vales para botas y uniformes para personas con fecha de inicio confirmada.",
+        "Revise las tiendas de segunda mano y los roperos de ropa de trabajo para el uniforme, y reserve el dinero de los fondos para lo que debe ser nuevo, como las botas de seguridad. Confirme el viaje para la primera semana entera, no solo el primer día, con el plan de transporte de esta misma lista."
+      ],
+      "tomorrow": [
+        "Pregunte por la ayuda con cargos: licencias, certificaciones, verificaciones de antecedentes y exámenes físicos para el empleo a menudo los cubren los programas de empleo o de reingreso.",
+        "Confirme el cuidado infantil para el horario real, incluidos los turnos tempranos y los fines de semana, antes del primer día y no la noche anterior. Guarde cada recibo. Algunos programas reembolsan después del primer cheque en lugar de pagar por adelantado."
+      ],
+      "notes": "La mayoría de la ayuda para empezar a trabajar necesita la oferta o la fecha de inicio por escrito. Consígala del empleador antes de solicitar: convierte una historia en una solicitud financiable."
+    },
+    "pet-safekeeping": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "La mascota necesita un lugar seguro mientras su persona está en el hospital, la cárcel o en tratamiento",
+      "who": "Trabajadores sociales de hospitales, planificadores de altas, personal de refugios, agentes de libertad condicional, defensores de víctimas",
+      "summary": "Las personas se niegan a ir al hospital, al tratamiento o a un refugio cuando eso significa abandonar a su animal. Un cuidado temporal seguro y de corto plazo elimina esa barrera.",
+      "tonight": [
+        "Pregunte cuánto tiempo debe durar el cuidado y qué necesita el animal (medicamentos, dieta, conducta con extraños). Escríbalo para quien lo cuide.",
+        "Llame a los programas de cuidado temporal de emergencia: los directorios de mascotas seguras de RedRover y de Safe Havens for Pets listan programas que alojan animales de personas en crisis, incluida la violencia doméstica.",
+        "Pregunte en el refugio de animales local y en los rescates por alojamiento de emergencia o cuidado temporal de corto plazo. Muchos lo hacen sin publicarlo. Si no se encuentra cuidado esta noche, pregunte en clínicas veterinarias por alojamiento con descuento por compasión y consiga el acuerdo por escrito: fechas, costos y quién puede recoger al animal."
+      ],
+      "tomorrow": [
+        "Firme un acuerdo sencillo de cuidado temporal: el dueño, el cuidador, la fecha de fin y la atención veterinaria permitida. Protege a las tres partes: la persona, el cuidador y el animal.",
+        "Conecte el plan a largo plazo: vivienda que acepte mascotas, ayuda con depósitos por mascota y cartas de animales de apoyo emocional cuando correspondan. Anote el programa en el expediente. La próxima crisis de esta persona probablemente también incluya al mismo animal."
+      ],
+      "notes": "Los programas de cuidado temporal llenan rápido y muchos son locales y de boca en boca. Empiece por el directorio de Safe Havens y el refugio del condado, y siga llamando: la capacidad cambia a diario."
+    },
+    "veteran-benefits": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Un veterano que necesita beneficios, una reclamación o la puerta correcta del VA",
+      "who": "Oficiales de servicio a veteranos, trabajadores sociales, gestores de casos, personal de refugios, agentes de libertad condicional",
+      "summary": "Un veterano puede estar perdiéndose la atención médica, la compensación por discapacidad o la ayuda de vivienda que ya se ganó. El sistema tiene puertas: el oficial de servicio del condado es la primera.",
+      "tonight": [
+        "Si el veterano está en crisis o piensa en el suicidio: Línea de Crisis para Veteranos, marque 988 y luego presione 1, o envíe un mensaje de texto al 838255. No se necesita estar inscrito en la atención del VA.",
+        "Pregunte si el veterano está inscrito en la atención médica del VA y si tiene una reclamación de discapacidad presentada o negada. Una negación puede apelarse y las apelaciones tienen fechas límite.",
+        "Para una cama esta noche, pregunte por los programas de vivienda para veteranos y los contratos de per diem para veteranos del continuo de cuidados: los veteranos tienen camas que la lista general no tiene. Consiga hoy el nombre y el teléfono del oficial de servicio a veteranos del condado. Esa oficina es gratuita y es la llave de casi todo lo demás."
+      ],
+      "tomorrow": [
+        "Ayude a programar la cita con el oficial de servicio y a reunir el DD-214 y los documentos médicos. Pedir el reemplazo del DD-214 puede empezarse en línea.",
+        "Revise los beneficios estatales para veteranos además de los federales: los dos sistemas son distintos y ambos pagan. Si el veterano tiene un desalojo o una ejecución hipotecaria en curso, pregunte de inmediato por la prevención para veteranos: existen fondos específicos."
+      ],
+      "notes": "Nunca le cobre a un veterano por ayuda con una reclamación y desconfíe de quien lo haga: los oficiales de servicio acreditados y las organizaciones de servicio a veteranos ayudan gratis."
+    },
+    "belongings-storage": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Sin ningún lugar para guardar sus cosas: papeles, medicamentos y muebles entre un lugar y otro",
+      "who": "Trabajadores de alcance, personal de refugios, gestores de casos, agentes de libertad condicional, clero",
+      "summary": "Cuando una persona pierde su vivienda, pierde sus cosas en días: la identificación, los medicamentos, las herramientas de trabajo y los muebles que necesitará en el próximo hogar. Guardarlos cuesta mucho menos que reemplazarlos.",
+      "tonight": [
+        "Primero lo irremplazable: identificación, documentos, medicamentos, teléfono y cargador quedan con la persona o en la opción más segura disponible. Todo lo demás es secundario.",
+        "Pregunte en refugios, iglesias y programas de alcance por guardar cosas a corto plazo: algunos tienen casilleros o un cuarto. Pregunte hoy, antes de que las cosas se dispersen.",
+        "Si la persona tiene algo de dinero, compare el primer mes de una unidad pequeña de almacenamiento con el costo de reemplazar los muebles. Pregunte por especiales de primer mes y cargos de acceso. Fotografíe lo que se guarde y dónde, y deje una copia de la lista a la persona y otra en el expediente."
+      ],
+      "tomorrow": [
+        "Fije el plan y la fecha de salida por escrito con quien guarde las cosas, incluidos los cargos por demora y cuándo las cosas se consideran abandonadas.",
+        "Reemplace los documentos que ya se perdieron usando la guía de identificación y documentos de esta misma lista, empezando por lo que el próximo propietario o empleador pedirá. Si la policía o una ciudad se llevó las cosas de un campamento, pregunte por el proceso de recuperación y su fecha límite. Las ciudades guardan la propiedad por un tiempo limitado."
+      ],
+      "notes": "La cobertura honesta: el almacenamiento es una de las brechas más grandes en este directorio: casi ningún condado publica un programa de almacenamiento y la mayoría de la ayuda es informal, de iglesias y programas de alcance. Llame y pregunte directamente, y anote lo que encuentre para la próxima persona."
     }
   }
 }

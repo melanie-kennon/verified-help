@@ -6,7 +6,8 @@
       "no-food-today",
       "senior-alone",
       "lost-job-no-money",
-      "baby-supplies"
+      "baby-supplies",
+      "kinship-caregiver"
     ],
     "professions": [
       "social-worker",
@@ -269,7 +270,8 @@
       "extreme-heat-cold",
       "stranded-traveler",
       "person-with-dog",
-      "disabled-wheelchair"
+      "disabled-wheelchair",
+      "belongings-storage"
     ],
     "professions": [
       "patrol",
@@ -352,7 +354,9 @@
     "situations": [
       "evicted-today",
       "condemned-home",
-      "record-eviction-big-dog"
+      "record-eviction-big-dog",
+      "deposit-and-fees",
+      "behind-on-rent"
     ],
     "professions": [
       "social-worker",
@@ -435,7 +439,9 @@
       "dv-fleeing-tonight",
       "dv-wont-go-to-shelter",
       "sexual-assault",
-      "human-trafficking"
+      "human-trafficking",
+      "supervised-visitation",
+      "pet-safekeeping"
     ],
     "professions": [
       "victim-advocate",
@@ -522,7 +528,11 @@
       "child-removed-cps",
       "elder-abuse-neglect",
       "dementia-wandering",
-      "teen-runaway"
+      "teen-runaway",
+      "guardianship-and-decisions",
+      "caregiver-breaking-point",
+      "child-with-disability",
+      "kinship-caregiver"
     ],
     "professions": [
       "school",
@@ -692,7 +702,9 @@
       "detox-wanted-now",
       "detox-no-bed-tonight",
       "overdose-survivor",
-      "intoxicated-tonight"
+      "intoxicated-tonight",
+      "naloxone-and-supplies",
+      "sober-living-fees"
     ],
     "professions": [
       "peer-support",
@@ -773,7 +785,8 @@
     "title": "Veterano sin dónde dormir o en crisis",
     "situations": [
       "veteran-homeless",
-      "veteran-crisis"
+      "veteran-crisis",
+      "veteran-benefits"
     ],
     "professions": [
       "veterans",
@@ -937,7 +950,11 @@
     "situations": [
       "lost-job-no-money",
       "benefits-cut-no-income",
-      "scam-account-emptied"
+      "scam-account-emptied",
+      "benefits-denied-appeal",
+      "behind-on-rent",
+      "deposit-and-fees",
+      "starting-a-job"
     ],
     "professions": [
       "social-worker",
@@ -1354,7 +1371,9 @@
       "baby-supplies",
       "pregnant-no-care",
       "pregnant-nowhere",
-      "family-with-kids"
+      "family-with-kids",
+      "kinship-caregiver",
+      "child-with-disability"
     ],
     "professions": [
       "school",
@@ -1437,7 +1456,8 @@
       "no-ride",
       "medical-equipment-broke",
       "disabled-wheelchair",
-      "car-towed-impounded"
+      "car-towed-impounded",
+      "car-broke-job-at-risk"
     ],
     "professions": [
       "er-discharge",
@@ -1601,7 +1621,9 @@
       "hospital-discharge-no-home",
       "disabled-wheelchair",
       "medical-equipment-broke",
-      "oxygen-power-outage"
+      "oxygen-power-outage",
+      "medical-respite",
+      "pet-safekeeping"
     ],
     "professions": [
       "er-discharge",
