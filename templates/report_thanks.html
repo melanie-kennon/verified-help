@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Thank you — Verified Aid{% endblock %}
+{% block title %}{{ t("Thank you — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Thank you</h1>
-<p>Your report about <strong>{{ resource.name }}</strong> was saved. The listing is now marked <strong>“Re-check pending — call first”</strong> while we check it — it stays listed, so nobody loses the lead. We will fix it if it needs fixing.</p>
-<p><a href="{{ url_for('resource_detail', resource_id=resource.id) }}">Back to the listing</a></p>
+<h1>{{ t("Thank you") }}</h1>
+<p>{{ t("Your report about") }} <strong>{{ resource.name }}</strong> {{ t("was saved. The listing is now marked") }} <strong>{{ t("“Re-check pending — call first”") }}</strong> {{ t("while we check it — it stays listed, so nobody loses the lead. We will fix it if it needs fixing.") }}</p>
+<p><a href="{{ url_for('resource_detail', resource_id=resource.id) }}">{{ t("Back to the listing") }}</a></p>
 {% endblock %}

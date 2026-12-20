@@ -513,7 +513,7 @@ check("provider correction accepted for review",
 client.get("/language/es?next=/")
 body = client.get("/").get_data(as_text=True)
 check("Spanish chrome, English data honest",
-      "Ahora mismo" in body and "listing data stays in English" in body)
+      "Ahora mismo" in body and "stays exactly as published" in body)
 client.get("/language/en?next=/")
 
 # --- admin quality, CSV, audit -------------------------------------------

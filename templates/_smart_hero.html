@@ -1,25 +1,25 @@
-<section class="smart-hero card border-0 shadow mb-4" id="smart" aria-label="Tell us what you need">
+<section class="smart-hero card border-0 shadow mb-4" id="smart" aria-label="{{ t('Tell us what you need') }}">
   <div class="card-body">
-    <h2 class="smart-hero-title">Tell us what you need</h2>
-    <p class="smart-hero-sub">Type it like you'd say it — a place, what you need, even a few needs at once. We'll find the real, verified help.</p>
+    <h2 class="smart-hero-title">{{ t("Tell us what you need") }}</h2>
+    <p class="smart-hero-sub">{{ t("Type it like you'd say it — a place, what you need, even a few needs at once. We'll find the real, verified help.") }}</p>
     <form action="{{ url_for('smart_search') }}" method="get">
       <div class="row g-2">
-        <div class="col-12"><label class="visually-hidden" for="smart-need">What do you need?</label>
+        <div class="col-12"><label class="visually-hidden" for="smart-need">{{ t("What do you need?") }}</label>
           <input class="form-control form-control-lg" id="smart-need" name="need" autocomplete="off" maxlength="300"
-                 value="{{ smart_need or '' }}" placeholder="Try: a family in Eden needs food and help with the power bill"></div>
-        <div class="col-md-7"><label class="visually-hidden" for="smart-location">ZIP, city, or county (optional)</label>
+                 value="{{ smart_need or '' }}" placeholder="{{ t('Try: a family in Eden needs food and help with the power bill') }}"></div>
+        <div class="col-md-7"><label class="visually-hidden" for="smart-location">{{ t("ZIP, city, or county (optional)") }}</label>
           <input class="form-control smart-place" id="smart-location" name="location" list="place-list" autocomplete="off"
-                 value="{{ smart_location or '' }}" placeholder="ZIP, city, or county — if it's not in your sentence"></div>
-        <div class="col-md-5"><button class="btn smart-go w-100" type="submit">Find help</button></div>
+                 value="{{ smart_location or '' }}" placeholder="{{ t('ZIP, city, or county — if it\'s not in your sentence') }}"></div>
+        <div class="col-md-5"><button class="btn smart-go w-100" type="submit">{{ t("Find help") }}</button></div>
       </div>
     </form>
-    <div class="smart-chips" aria-label="Examples">
-      <a class="smart-chip" href="{{ url_for('smart_search', need='Food tonight in Greensboro') }}">Food tonight in Greensboro</a>
-      <a class="smart-chip" href="{{ url_for('smart_search', need='Shelter for a family in Rockingham County') }}">Shelter for a family in Rockingham County</a>
-      <a class="smart-chip" href="{{ url_for('smart_search', need='Help paying a power bill in Eden') }}">Help paying a power bill in Eden</a>
-      <a class="smart-chip" href="{{ url_for('smart_search', need='Diapers and baby food near Reidsville') }}">Diapers and baby food near Reidsville</a>
-      <a class="smart-chip" href="{{ url_for('smart_search', need='A ride to a doctor appointment in Danville') }}">A ride to a doctor appointment in Danville</a>
+    <div class="smart-chips" aria-label="{{ t('Examples') }}">
+      <a class="smart-chip" href="{{ url_for('smart_search', need=t('Food tonight in Greensboro')) }}">{{ t("Food tonight in Greensboro") }}</a>
+      <a class="smart-chip" href="{{ url_for('smart_search', need=t('Shelter for a family in Rockingham County')) }}">{{ t("Shelter for a family in Rockingham County") }}</a>
+      <a class="smart-chip" href="{{ url_for('smart_search', need=t('Help paying a power bill in Eden')) }}">{{ t("Help paying a power bill in Eden") }}</a>
+      <a class="smart-chip" href="{{ url_for('smart_search', need=t('Diapers and baby food near Reidsville')) }}">{{ t("Diapers and baby food near Reidsville") }}</a>
+      <a class="smart-chip" href="{{ url_for('smart_search', need=t('A ride to a doctor appointment in Danville')) }}">{{ t("A ride to a doctor appointment in Danville") }}</a>
     </div>
-    <p class="smart-hero-note">Real help, right now — built for the person who needs help tonight. Only verified listings, and nothing you type here is stored.</p>
+    <p class="smart-hero-note">{{ t("Real help, right now — built for the person who needs help tonight. Only verified listings, and nothing you type here is stored.") }}</p>
   </div>
 </section>

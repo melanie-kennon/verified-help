@@ -1,14 +1,14 @@
 {% extends "base.html" %}
-{% block title %}{{ city }}, {{ state_name(state) }} — Verified Aid{% endblock %}
+{% block title %}{{ city }}, {{ state_name(state) }} {{ t("— Verified Aid") }}{% endblock %}
 {% block content %}
 <h1>{{ city }}, {{ state_name(state) }}</h1>
-<p><a href="{{ url_for('browse_county', state=state, county=county) }}">{{ county }}</a> &middot; <a href="{{ url_for('browse_state', state=state) }}">{{ state_name(state) }}</a></p>
+<p><a href="{{ url_for('browse_county', state=state, county=county) }}">{{ county }}</a> {{ t("&middot;") }} <a href="{{ url_for('browse_state', state=state) }}">{{ state_name(state) }}</a></p>
 {% include "_help_type_filter.html" %}
 {% if resources %}
   {% for r in resources %}
     {% include "_resource_card.html" %}
   {% endfor %}
 {% else %}
-<p>No listings in {{ city }} yet. The national help lines work anywhere in the US.</p>
+<p>{{ t("No listings in") }} {{ city }} {{ t("yet. The national help lines work anywhere in the US.") }}</p>
 {% endif %}
 {% endblock %}

@@ -1,13 +1,13 @@
-{% extends "base.html" %}{% block title %}Benefits door — Verified Aid{% endblock %}{% block content %}
-<h1>Benefits door</h1><p class="lead">The official place to apply. We route; the agency decides.</p>
+{% extends "base.html" %}{% block title %}{{ t("Benefits door — Verified Aid") }}{% endblock %}{% block content %}
+<h1>{{ t("Benefits door") }}</h1><p class="lead">{{ t("The official place to apply. We route; the agency decides.") }}</p>
 <form method="get" class="card p-3 mb-3"><div class="row g-2 align-items-end">
-<div class="col-md-3"><label class="form-label" for="be-state">State</label><select class="form-select" id="be-state" name="state"><option value="NC" {% if state=='NC' %}selected{% endif %}>North Carolina</option><option value="VA" {% if state=='VA' %}selected{% endif %}>Virginia</option></select></div>
-<div class="col-md-3"><label class="form-label" for="be-topic">Need</label><select class="form-select" id="be-topic" name="topic"><option value="">Everything</option>{% for v,n in [('snap','Food / SNAP'),('medicaid','Medicaid'),('energy','Power and heat'),('cash','Cash help'),('childcare','Child care')] %}<option value="{{ v }}" {% if topic==v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label" for="be-state">{{ t("State") }}</label><select class="form-select" id="be-state" name="state"><option value="NC" {% if state=='NC' %}selected{% endif %}>{{ t("North Carolina") }}</option><option value="VA" {% if state=='VA' %}selected{% endif %}>{{ t("Virginia") }}</option></select></div>
+<div class="col-md-3"><label class="form-label" for="be-topic">{{ t("Need") }}</label><select class="form-select" id="be-topic" name="topic"><option value="">{{ t("Everything") }}</option>{% for v,n in [('snap','Food / SNAP'),('medicaid','Medicaid'),('energy','Power and heat'),('cash','Cash help'),('childcare','Child care')] %}<option value="{{ v }}" {% if topic==v %}selected{% endif %}>{{ n }}</option>{% endfor %}</select></div>
 <div class="col-md-3">{% set picker_id = 'be-county' %}{% set picker_name = 'county' %}{% set picker_bare = true %}{% set picker_value = county %}{% set picker_states = ['NC','VA'] %}{% set picker_label = 'County (optional)' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = state %}{% include "_county_picker.html" %}</div>
-<div class="col-md-3"><button class="btn btn-primary w-100">Show the door</button></div></div></form>
+<div class="col-md-3"><button class="btn btn-primary w-100">{{ t("Show the door") }}</button></div></div></form>
 {% for d in doors %}<div class="card mb-2"><div class="card-body">
 <h2 class="h5"><a href="{{ d.url }}" target="_blank" rel="noopener">{{ d.name }}</a></h2><p>{{ d.routing }}</p>
-<details><summary>What to bring</summary><p>{{ d.what_to_bring }}</p><p class="text-muted">{{ d.caution }} Door checked {{ d.verified_on }}.</p></details></div></div>
-{% else %}<p>No official door matched that choice.</p>{% endfor %}
-{% if local %}<h2 class="mt-4">Local benefits listings</h2>{% for r in local %}{% include "_compact_card.html" %}{% endfor %}{% endif %}
+<details><summary>{{ t("What to bring") }}</summary><p>{{ d.what_to_bring }}</p><p class="text-muted">{{ d.caution }} {{ t("Door checked") }} {{ d.verified_on }}.</p></details></div></div>
+{% else %}<p>{{ t("No official door matched that choice.") }}</p>{% endfor %}
+{% if local %}<h2 class="mt-4">{{ t("Local benefits listings") }}</h2>{% for r in local %}{% include "_compact_card.html" %}{% endfor %}{% endif %}
 {% endblock %}

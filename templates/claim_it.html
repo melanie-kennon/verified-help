@@ -1,21 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Claim-it money — Verified Aid{% endblock %}
+{% block title %}{{ t("Claim-it money — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Claim-it money</h1>
-<p class="lead">Money people miss because nobody told them. Every item below was checked on its official source {{ checked }} — what it is, who should check it, and the exact steps. Nothing here is a promise: each program or credit decides under its own rules.</p>
+<h1>{{ t("Claim-it money") }}</h1>
+<p class="lead">{{ t("Money people miss because nobody told them. Every item below was checked on its official source") }} {{ checked }} {{ t("— what it is, who should check it, and the exact steps. Nothing here is a promise: each program or credit decides under its own rules.") }}</p>
 
 {% for it in items %}
 <div class="card mb-3"><div class="card-body">
   <h2 class="h5 card-title">{{ it.title }}</h2>
-  <p class="mb-1"><strong>Who should check this:</strong> {{ it.who }}</p>
+  <p class="mb-1"><strong>{{ t("Who should check this:") }}</strong> {{ it.who }}</p>
   <p class="mb-1">{{ it.what }}</p>
-  <p class="mb-1"><strong>Steps:</strong></p>
+  <p class="mb-1"><strong>{{ t("Steps:") }}</strong></p>
   <ol class="mb-1">{% for s in it.steps %}<li>{{ s }}</li>{% endfor %}</ol>
-  <p class="mb-0"><a class="btn btn-outline-primary" href="{{ it.url }}" target="_blank" rel="noopener">Official source</a>
-  <span class="text-muted ms-2">Source: {{ it.source }}.</span></p>
+  <p class="mb-0"><a class="btn btn-outline-primary" href="{{ it.url }}" target="_blank" rel="noopener">{{ t("Official source") }}</a>
+  <span class="text-muted ms-2">{{ t("Source:") }} {{ it.source }}.</span></p>
 </div></div>
 {% endfor %}
 
-<p class="text-muted">Free, official checkers beat paid promises: anyone who charges a fee to "get" someone these credits or deposits is a warning sign. For benefits a person may already qualify for, see <a href="{{ url_for('nationwide') }}#money">nationwide money &amp; benefits help</a>. One date to know: federal funding for SNAP, WIC, heating help, housing vouchers, and TANF is set through March 19, 2027 — see the <a href="{{ url_for('funding_watch') }}">funding watch</a> (a watch, not a closure notice).</p>
-<p><a href="{{ url_for('deadlines') }}">What's due — dates and rhythms</a> &middot; <a href="{{ url_for('index') }}">Back to the directory home</a></p>
+<p class="text-muted">{{ t("Free, official checkers beat paid promises: anyone who charges a fee to \"get\" someone these credits or deposits is a warning sign. For benefits a person may already qualify for, see") }} <a href="{{ url_for('nationwide') }}#money">{{ t("nationwide money &amp; benefits help") }}</a>{{ t(". One date to know: federal funding for SNAP, WIC, heating help, housing vouchers, and TANF is set through March 19, 2027 — see the") }} <a href="{{ url_for('funding_watch') }}">{{ t("funding watch") }}</a> {{ t("(a watch, not a closure notice).") }}</p>
+<p><a href="{{ url_for('deadlines') }}">{{ t("What's due — dates and rhythms") }}</a> {{ t("&middot;") }} <a href="{{ url_for('index') }}">{{ t("Back to the directory home") }}</a></p>
 {% endblock %}

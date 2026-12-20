@@ -68,6 +68,7 @@ from flask import (
     Response, session, url_for,
 )
 from werkzeug.security import check_password_hash, generate_password_hash
+from markupsafe import Markup
 
 import config
 import db as dbmod
@@ -550,53 +551,60 @@ def _start_help_type_backfill():
 @app.context_processor
 def inject_helpers():
     pro = current_professional()
+    es = es_active()
     return {
-        "categories": CATEGORIES,
+        "categories": (esmod.CATEGORIES_ES if es else CATEGORIES),
         "states": STATES,
         "can_show_address": can_show_address,
         "has_intake_contact": has_intake_contact,
-        "audience_names": audience_names,
-        "audiences": AUDIENCES,
-        "help_types": HELP_TYPES,
-        "help_type_names": help_type_names,
+        "audience_names": (_es_audience_names if es
+                           else audience_names),
+        "audiences": (esmod.AUDIENCES_ES if es else AUDIENCES),
+        "help_types": es_help_types(),
+        "help_type_names": (_es_help_type_names if es
+                            else help_type_names),
         "tel_link": tel_link,
         "is_pro": pro is not None,
         "pro_can_use": pro_can_use_directory(pro),
         "pro_name": (pro["name"] if pro is not None
                      else session.get("professional_name") or ""),
-        "category_name": lambda code: CATEGORIES.get(code, "Other"),
+        "category_name": lambda code: (
+            esmod.CATEGORIES_ES if es else CATEGORIES).get(
+                code, "Otro" if es else "Other"),
         "state_name": lambda code: STATES.get(code, code),
         "using_turso": dbmod.using_turso(),
-        "barrier_defs": idmod.BARRIERS,
-        "referral_sources": idmod.REFERRAL_SOURCES,
-        "barrier_rows": idmod.barrier_rows,
+        "barrier_defs": _es_barrier_defs(),
+        "referral_sources": (esmod.REFERRAL_SOURCES_ES if es
+                             else idmod.REFERRAL_SOURCES),
+        "barrier_rows": _es_barrier_rows,
         "barriers_of": idmod.barriers_of,
         "referral_accepts_of": idmod.referral_accepts_of,
-        "open_label": idmod.open_label,
+        "open_label": _es_open_label,
         "open_status": idmod.resource_open_status,
         "is_24_7": is_24_7,
-        "trust_label": idmod.trust_label,
-        "season_label": idmod.season_label,
+        "trust_label": _es_trust_label,
+        "season_label": _es_season_label,
         "season_confirmed": idmod.season_confirmed,
         "is_winter": is_winter,
         "stale_days": idmod.stale_days,
-        "county_label": county_label,
+        "county_label": _es_county_label,
         "directions_url": directions_url,
-        "professions": PROFESSIONS,
+        "professions": (esmod.PROFESSIONS_ES if es else PROFESSIONS),
         "t": t,
         "ui_language": ui_language(),
         "eastern_now": idmod.now_eastern(),
-        "rides": ridesmod,
+        "rides": es_rides_module(),
         "safe_url": safe_url,
-        "source_date_label": upmod.source_date_label,
-        "distance_text": distance_text,
-        "distance_note": geo.DISTANCE_NOTE,
+        "source_date_label": _es_source_date_label,
+        "distance_text": _es_distance_text,
+        "distance_note": (esmod.DISTANCE_NOTE_ES if es
+                          else geo.DISTANCE_NOTE),
         "is_homeless_result": upmod.is_homeless_result,
-        "routing_label": upmod.routing_label,
-        "no_paid_placement": upmod.NO_PAID_PLACEMENT,
-        "correction_sla": upmod.CORRECTION_SLA,
+        "routing_label": _es_routing_label,
+        "no_paid_placement": localize(upmod.NO_PAID_PLACEMENT),
+        "correction_sla": localize(upmod.CORRECTION_SLA),
         "contact_email": contact_email(),
-        "call_script": call_script,
+        "call_script": _es_call_script,
         "place_options": place_options,
         "place_datalist_once": place_datalist_once,
     }
@@ -1067,7 +1075,9 @@ def county_gaps(db, state, county, local_rows):
         options.sort(key=lambda r: (
             order.get((r["county"], r["state"]), 99),
             (r["name"] or "").lower()))
-        gaps.append({"code": code, "label": label,
+        gaps.append({"code": code,
+                     "label": (_ES_TEXT.get(label, label)
+                               if es_active() else label),
                      "options": options[:3], "nearby": nearby})
     return gaps
 
@@ -1091,6 +1101,8 @@ def referral_summary(resource):
     violence address can never be in it, because can_show_address
     decides here exactly as on every page. No client information
     is ever added."""
+    if es_active():
+        return _referral_summary_es(resource)
     lines = [resource["name"],
              "%s — %s" % (CATEGORIES.get(resource["category"], "Other"),
                           place_label(resource))]
@@ -1125,6 +1137,50 @@ def referral_summary(resource):
         lines.append(idmod.season_label(resource))
     lines.append("Verified Aid: " + upmod.source_date_label(resource)
                  + " Call to confirm.")
+    return "\n".join(lines)
+
+
+def _referral_summary_es(resource):
+    """The referral summary in Spanish: same published fields,
+    same address rule, Spanish labels."""
+    lines = [resource["name"],
+             "%s — %s" % (esmod.CATEGORIES_ES.get(
+                 resource["category"],
+                 CATEGORIES.get(resource["category"], "Otro")),
+                 place_label(resource))]
+    if resource["phone"]:
+        lines.append("Teléfono: " + resource["phone"])
+    after = idmod.field(resource, "after_hours_phone")
+    if after:
+        lines.append("Fuera de horario: " + after)
+    if safe_url(resource["website"]):
+        lines.append("Sitio web: " + safe_url(resource["website"]))
+    if can_show_address(resource):
+        lines.append("Dirección: %s, %s %s %s" % (
+            resource["address"], resource["city"] or "",
+            resource["state"] or "", resource["zip"] or ""))
+    if resource["hours"]:
+        lines.append("Horario: " + resource["hours"])
+    if idmod.field(resource, "last_intake"):
+        lines.append("Última admisión: "
+                     + idmod.field(resource, "last_intake"))
+    for label, name in (("Quién puede usarlo", "eligibility"),
+                        ("Qué llevar", "what_to_bring"),
+                        ("Cómo funciona la admisión", "intake_how")):
+        if resource[name]:
+            lines.append("%s: %s" % (label, resource[name]))
+    for label, name in (("Temporada", "season_dates"),
+                        ("Regla de temperatura", "temp_threshold"),
+                        ("Registro", "check_in_time"),
+                        ("Puntos de recogida / transporte",
+                         "pickup_points")):
+        if idmod.field(resource, name):
+            lines.append("%s: %s" % (label,
+                                     idmod.field(resource, name)))
+    if idmod.season_label(resource):
+        lines.append(_es_season_label(resource))
+    lines.append("Verified Aid: " + _es_source_date_label(resource)
+                 + " Llame para confirmar.")
     return "\n".join(lines)
 
 
@@ -1256,10 +1312,24 @@ def coordinated_entry_banners(db, rows, places):
                 " AND is_national = 0 AND " + public_where(),
                 (county, state)).fetchall()
             doors = upmod.coordinated_entry_for(county_rows, state, county)
+        if doors:
+            missing_msg = ""
+        elif es_active():
+            missing_msg = (
+                "Verified Aid aún no tiene un listado verificado de "
+                "Entrada Coordinada para %s. Eso no significa que no "
+                "exista un sistema. Llame al listado del refugio y "
+                "pregunte quién controla la admisión allí, o llame "
+                "al 211 para hablar con un especialista en "
+                "referencias en vivo. No suponga que el número de un "
+                "condado vecino cubre este condado."
+                % _es_county_label(county, state))
+        else:
+            missing_msg = upmod.coordinated_entry_missing_message(
+                state, county)
         banners.append({
             "county": county, "state": state, "doors": doors or [],
-            "missing": "" if doors else
-            upmod.coordinated_entry_missing_message(state, county)})
+            "missing": missing_msg})
     return banners
 
 
@@ -1335,11 +1405,14 @@ def _pick_rows(rows, scope, codes, when, limit=3, used=None):
 # ---------------------------------------------------------------------------
 # Spanish site chrome (honest scope)
 # ---------------------------------------------------------------------------
-# The toggle translates the site's own labels and navigation only.
-# Listing data stays in English, exactly as organizations publish
-# it, and the page says so. Machine-translating verified intake
-# rules and calling them verified would be a lie a professional
-# could act on.
+# The toggle translates the whole professional-facing site:
+# navigation, every template string (spanish_ui.UI_ES), the
+# step-by-step playbooks, the situations, the help types, and the
+# curated pages (spanish_data).  All of it was translated by hand
+# for the Dec 19, 2026 Spanish build -- no machine-translation
+# service is used and nothing is sent anywhere.  Listing data
+# (organization names, addresses, and what organizations publish)
+# stays exactly as published, and the page says so.
 
 SPANISH = {
     "Find Help": "Buscar ayuda",
@@ -1366,15 +1439,525 @@ SPANISH = {
     "County proof": "Prueba del condado",
     "Large print": "Letra grande", "Print": "Imprimir",
     "Call first": "Llame primero",
+    "Crisis help": "Ayuda en crisis",
+    "Warm place tonight": "Lugar cálido esta noche",
+    "Crisis": "Crisis",
+    "Domestic violence hotline": "Línea de violencia doméstica",
+    "Hot meal": "Comida caliente",
+    "Ride": "Transporte",
+    "Start here today — your state": "Empiece aquí hoy — su estado",
+    "Local support groups in Verified Aid":
+        "Grupos de apoyo locales en Verified Aid",
+    "Nearby counties": "Condados cercanos",
+    "National official finders": "Buscadores oficiales nacionales",
+    "Please pick what is wrong.": "Por favor elija qué está mal.",
+    "Pick what is wrong before flagging.":
+        "Elija qué está mal antes de marcar.",
+    "Please write the question in a few plain words.":
+        "Por favor escriba la pregunta en pocas palabras sencillas.",
+    "Write the answer -- what to do -- before publishing.":
+        "Escriba la respuesta — qué hacer — antes de publicar.",
+    "County is just a general county name, like Rockingham.":
+        "El condado es solo un nombre general de condado, como Rockingham.",
+    "State is just two letters, like NC or VA.":
+        "El estado son solo dos letras, como NC o VA.",
 }
 
 
 def ui_language():
-    return "es" if session.get("ui_language") == "es" else "en"
+    try:
+        return "es" if session.get("ui_language") == "es" else "en"
+    except RuntimeError:
+        # Direct calls outside a request (tests, tools) are
+        # English, as they always were before the toggle existed.
+        return "en"
 
 
 def t(text):
-    return SPANISH.get(text, text) if ui_language() == "es" else text
+    # Markup: template text was never auto-escaped when it sat
+    # raw in the template, and dictionary values carry the same
+    # HTML entities the templates always used (&ldquo;, &#10003;).
+    # Escaping them again would print the entity codes literally.
+    # t() is only ever called with site-owned strings, never
+    # with user or listing data.
+    if ui_language() != "es":
+        return Markup(text)
+    return Markup(SPANISH.get(text) or _UI_ES.get(text, text))
+
+
+# ---------------------------------------------------------------------------
+# Spanish content layer (dedicated build, Dec 19, 2026)
+# ---------------------------------------------------------------------------
+# Every structure the English site hands to a template has a
+# parallel Spanish structure in spanish_data / the *_es.json data
+# files.  The helpers below swap display strings only -- codes,
+# slugs, URLs, phone numbers, and listing data never change.  In
+# English mode every helper returns its input untouched.
+
+import spanish_data as esmod  # noqa: E402
+import spanish_ui as suimod  # noqa: E402
+
+_UI_ES = suimod.UI_ES
+_ES_TEXT = esmod.ES_TEXT
+
+
+def _load_es_json(name):
+    try:
+        with open(os.path.join(os.path.dirname(
+                os.path.abspath(__file__)), "data", name),
+                encoding="utf-8") as fh:
+            return json.load(fh)
+    except (OSError, ValueError):
+        return None
+
+
+# Tonight-page typed words: append Spanish-word copies of the
+# situation keyword rules (same needs, same order) and register
+# their chips/titles for display translation.
+for _rule in list(sitmod.KEYWORD_RULES):
+    _es_rule = esmod.TONIGHT_RULES_ES.get(_rule["key"])
+    if _es_rule:
+        sitmod.KEYWORD_RULES.append(
+            dict(_rule, words=list(_es_rule[0])))
+        esmod.ES_TEXT[_rule["chip"]] = _es_rule[1]
+        esmod.ES_TEXT[_rule["title"]] = _es_rule[2]
+
+_PLAYBOOKS_ES = {p["group"]: p
+                 for p in (_load_es_json("step_by_step_es.json")
+                           or [])}
+_SITUATIONS_ES = _load_es_json("situations_es.json") or {}
+_SIT_BY_SLUG = _SITUATIONS_ES.get("situations", {})
+_SIT_GROUPS = _SITUATIONS_ES.get("groups", {})
+
+
+def es_active():
+    return ui_language() == "es"
+
+
+def localize(obj):
+    """Recursively swap any string found in ES_TEXT (the mode,
+    job-tool, on-scene, and benefits-door prose).  Unknown strings
+    pass through unchanged; tests enumerate the source structures
+    so an untranslated prose string fails the suite."""
+    if not es_active():
+        return obj
+    if isinstance(obj, str):
+        return _ES_TEXT.get(obj, obj)
+    if isinstance(obj, dict):
+        return {k: localize(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [localize(v) for v in obj]
+    return obj
+
+
+def es_help_types():
+    if not es_active():
+        return HELP_TYPES
+    return {code: esmod.HELP_TYPES_ES.get(code, name)
+            for code, name in HELP_TYPES.items()}
+
+
+def es_playbook(playbook):
+    """One playbook dict with its Spanish title/steps swapped in,
+    matched by group number.  Steps and items swap by position;
+    the parallel file is asserted the same shape in tests."""
+    if not es_active() or not playbook:
+        return playbook
+    es = _PLAYBOOKS_ES.get(playbook.get("group"))
+    if not es:
+        return playbook
+    out = dict(playbook)
+    out["title"] = es.get("title", out.get("title"))
+    steps = []
+    for i, step in enumerate(playbook.get("steps", [])):
+        s = dict(step)
+        if i < len(es.get("steps", [])):
+            es_step = es["steps"][i]
+            s["heading"] = es_step.get("heading", s.get("heading"))
+            items = list(s.get("items", []))
+            for j, item in enumerate(es_step.get("items", [])):
+                if j < len(items):
+                    items[j] = item
+            s["items"] = items
+        steps.append(s)
+    out["steps"] = steps
+    return out
+
+
+def es_playbooks(playbooks):
+    return [es_playbook(p) for p in playbooks]
+
+
+_FORM_ES_BY_KEY = {}
+for _i, _f in enumerate(ofmod.FORMS):
+    _FORM_ES_BY_KEY[(_f.get("form_name"), _f.get("official_url"))] = \
+        esmod.FORMS_ES[_i] if _i < len(esmod.FORMS_ES) else None
+
+
+def es_form(form):
+    if not es_active() or not form:
+        return form
+    pair = _FORM_ES_BY_KEY.get(
+        (form.get("form_name"), form.get("official_url")))
+    if not pair:
+        return form
+    out = dict(form)
+    out["plain_purpose"], out["warning"] = pair
+    out["how"] = esmod.HOW_LABELS_ES.get(
+        form.get("online_or_paper"), out.get("how", ""))
+    return out
+
+
+def es_forms(forms):
+    return [es_form(f) for f in forms]
+
+
+def es_disclaimer():
+    return esmod.FORMS_DISCLAIMER_ES if es_active() else ofmod.DISCLAIMER
+
+
+def es_situation(slug, situation):
+    """A situation dict with display fields in Spanish.  The
+    help-type codes and slugs stay English -- they are data."""
+    if not es_active() or not situation:
+        return situation
+    es = _SIT_BY_SLUG.get(slug)
+    if not es:
+        return situation
+    out = dict(situation)
+    for field in ("group", "title", "who", "summary", "notes"):
+        if es.get(field):
+            out[field] = es[field]
+    for field in ("tonight", "tomorrow"):
+        if es.get(field) and len(es[field]) == len(
+                situation.get(field, [])):
+            out[field] = list(es[field])
+    return out
+
+
+def es_situations():
+    if not es_active():
+        return sitmod.SITUATIONS
+    return {slug: es_situation(slug, s)
+            for slug, s in sitmod.SITUATIONS.items()}
+
+
+def es_grouped_situations():
+    if not es_active():
+        return sitmod.grouped_situations()
+    sits = es_situations()
+    groups = []
+    for group, members in sitmod.grouped_situations():
+        groups.append((_SIT_GROUPS.get(group, group),
+                       [(slug, sits[slug]) for slug, _s in members]))
+    return groups
+
+
+def es_situations_disclaimer():
+    if not es_active():
+        return sitmod.DISCLAIMER
+    return _SITUATIONS_ES.get("disclaimer") or esmod.SITUATIONS_DISCLAIMER_ES
+
+
+def _merged(base, es_fields):
+    out = dict(base)
+    for k, v in es_fields.items():
+        if v not in (None, ""):
+            out[k] = v
+    return out
+
+
+def es_nationwide_groups():
+    groups = []
+    for gid, title, blurb in nwmod.groups():
+        entries = nwmod.entries_for(gid)
+        if es_active():
+            title, blurb = esmod.NW_GROUPS_ES.get(gid, (title, blurb))
+            idx = [i for i, e in enumerate(nwmod.ENTRIES)
+                   if e["group"] == gid]
+            entries = [_merged(nwmod.ENTRIES[i],
+                               esmod.NW_ENTRIES_ES[i])
+                       if i < len(esmod.NW_ENTRIES_ES)
+                       else nwmod.ENTRIES[i] for i in idx]
+        groups.append({"id": gid, "title": title, "blurb": blurb,
+                       "entries": entries})
+    return groups
+
+
+def es_safe_place():
+    if not es_active():
+        return spmod.SAFE_PLACE
+    return _merged(spmod.SAFE_PLACE, esmod.SS_PLACE_ES)
+
+
+def es_zones():
+    if not es_active():
+        return spmod.EXCHANGE_ZONES
+    return [_merged(z, esmod.SS_ZONES_ES[i])
+            if i < len(esmod.SS_ZONES_ES) else z
+            for i, z in enumerate(spmod.EXCHANGE_ZONES)]
+
+
+def es_claim_items():
+    if not es_active():
+        return cimod.ITEMS
+    return [_merged(item, esmod.CI_ITEMS_ES.get(item["id"], {}))
+            for item in cimod.ITEMS]
+
+
+def es_funding():
+    if not es_active():
+        return fwmod.PROGRAMS, fwmod.POINTS, fwmod.DATE, fwmod.SOURCE
+    return (esmod.FW_PROGRAMS_ES, esmod.FW_POINTS_ES,
+            esmod.FW_DATE_ES, esmod.FW_SOURCE_ES)
+
+
+def es_deadlines():
+    if not es_active():
+        return dlmod.DATED, dlmod.RHYTHMS
+    dated = [_merged(d, esmod.DL_DATED_ES[i])
+             if i < len(esmod.DL_DATED_ES) else d
+             for i, d in enumerate(dlmod.DATED)]
+    rhythms = [_merged(r, esmod.DL_RHYTHMS_ES[i])
+               if i < len(esmod.DL_RHYTHMS_ES) else r
+               for i, r in enumerate(dlmod.RHYTHMS)]
+    return dated, rhythms
+
+
+def es_rides_block(state):
+    block = ridesmod.BLOCKS[state]
+    if not es_active():
+        return block
+    es = esmod.RIDES_ES.get(state)
+    if not es:
+        return block
+    out = dict(block)
+    out["title"] = es["title"]
+    out["lines"] = list(es["lines"])
+    out["source"] = es["source"]
+    return out
+
+
+def es_rides_module():
+    """A stand-in for the rides module with Spanish blocks, for
+    templates that read rides.BLOCKS / rides.STATES directly."""
+    if not es_active():
+        return ridesmod
+    import types as _types
+    m = _types.SimpleNamespace()
+    m.STATES = ridesmod.STATES
+    m.CHECKED = ridesmod.CHECKED
+    m.BLOCKS = {s: es_rides_block(s) for s in ridesmod.STATES}
+    return m
+
+
+# --- ES-aware template label helpers ---------------------------------------
+
+def _es_open_label(resource, when=None):
+    label = idmod.open_label(resource, when)
+    if not es_active():
+        return label
+    return {"Open now (from listed hours, Eastern time)":
+            "Abierto ahora (según el horario publicado, hora del Este)",
+            "Closed now (from listed hours, Eastern time)":
+            "Cerrado ahora (según el horario publicado, hora del Este)",
+            "Open-now unknown — call to ask":
+            "No se sabe si está abierto ahora — llame para preguntar",
+            }.get(label, label)
+
+
+def _es_trust_label(resource):
+    label = idmod.trust_label(resource)
+    if not es_active() or not label:
+        return label
+    for en, es in esmod.CHECK_METHODS_ES.items():
+        label = label.replace(en, es)
+    return label.replace("last checked ", "última verificación ")
+
+
+def _es_season_label(resource):
+    label = idmod.season_label(resource)
+    if not es_active() or not label:
+        return label
+    m = re.match(r"This season confirmed \((.*)\) — still call to "
+                 r"confirm tonight\.$", label)
+    if m:
+        return ("Esta temporada confirmada (%s) — aun así llame "
+                "para confirmar esta noche." % m.group(1))
+    m = re.match(r"Not confirmed for this season: (.*) — call to "
+                 r"confirm before sending anyone\.$", label)
+    if m:
+        return ("No confirmado para esta temporada: %s — llame "
+                "para confirmar antes de enviar a alguien."
+                % m.group(1))
+    if label.startswith("Season not confirmed on this listing"):
+        return ("Temporada no confirmada en este listado — llame "
+                "para confirmar antes de enviar a alguien.")
+    return label
+
+
+def _es_source_date_label(row, today=None):
+    label = upmod.source_date_label(row, today)
+    if not es_active():
+        return label
+    label = label.replace("Source: ", "Fuente: ")
+    label = label.replace("Source not recorded",
+                          "Fuente no registrada")
+    for en, es in esmod.CHECK_METHODS_ES.items():
+        label = label.replace(en, es)
+    label = label.replace(", last checked ", ", última verificación ")
+    label = label.replace("Last checked ", "Última verificación ")
+    label = label.replace("(check method not recorded)",
+                          "(método de verificación no registrado)")
+    label = label.replace(", check date not recorded",
+                          ", fecha de verificación no registrada")
+    label = label.replace("Check date and method not recorded",
+                          "Fecha y método de verificación no registrados")
+    label = re.sub(r"older than (\d+) days — call first",
+                   r"más de \1 días — llame primero", label)
+    label = label.replace(
+        "check date is in the future — verify this record",
+        "la fecha de verificación está en el futuro — verifique este registro")
+    return label
+
+
+def _es_barrier_rows(resource):
+    rows = idmod.barrier_rows(resource)
+    if not es_active():
+        return rows
+    out = []
+    for key, label, value in rows:
+        es = esmod.BARRIERS_ES.get(key)
+        out.append((key, es[0] if es else label,
+                    esmod.BARRIER_VALUES_ES.get(value, value)))
+    return out
+
+
+def _es_barrier_defs():
+    if not es_active():
+        return idmod.BARRIERS
+    return {k: (esmod.BARRIERS_ES.get(k, v)[0],
+                esmod.BARRIERS_ES.get(k, v)[1], v[2])
+            for k, v in idmod.BARRIERS.items()}
+
+
+def _es_county_label(county, state):
+    if not es_active():
+        return county_label(county, state)
+    if not county:
+        return state or ""
+    if county.endswith(" County"):
+        return "Condado de %s, %s" % (county[:-7], state)
+    if county.endswith(" City"):
+        return "Ciudad de %s, %s" % (county[:-5], state)
+    if state == "VA":
+        return "%s, %s" % (county, state)
+    return "Condado de %s, %s" % (county, state)
+
+
+def _es_distance_text(resource, origin_zip=""):
+    text = distance_text(resource, origin_zip)
+    if not es_active() or not text:
+        return text
+    if text.startswith("Distance unknown"):
+        return esmod.DISTANCE_UNKNOWN_ES
+    m = re.match(r"about ([\d,]+) miles? \(straight line, ZIP center "
+                 r"to ZIP center, approximate\)$", text)
+    if m:
+        return ("unas %s millas (línea recta, del centro de un ZIP "
+                "al centro de otro, aproximado)" % m.group(1))
+    return text
+
+
+def _es_tier_label(label):
+    if not es_active() or not label:
+        return label
+    if label == "Nationwide":
+        return "En todo el país"
+    m = re.match(r"Serves ZIP (\d+)$", label)
+    if m:
+        return "Atiende el ZIP %s" % m.group(1)
+    m = re.match(r"Same ZIP area \((\d+)xx\)$", label)
+    if m:
+        return "Misma área de ZIP (%sxx)" % m.group(1)
+    m = re.match(r"Nearby — (.*)$", label)
+    if m:
+        return "Cercano — %s" % m.group(1)
+    m = re.match(r"Within about (\d+) miles — (.*)$", label)
+    if m:
+        return "A unas %s millas — %s" % (m.group(1), m.group(2))
+    return label
+
+
+def _es_routing_label(row):
+    label = upmod.routing_label(row)
+    if not es_active():
+        return label
+    return _ES_TEXT.get(label, label)
+
+
+def _es_call_script(resource):
+    if not es_active():
+        return call_script(resource)
+    name = resource["name"] or "este servicio"
+    lines = ["Hola, llamo de una agencia de ayuda por %s." % name,
+             "¿Es este el número correcto para admisión hoy?"]
+    if idmod.field(resource, "last_intake"):
+        lines.append("Su listado dice que la última admisión es %s. "
+                     "¿Eso es correcto hoy?"
+                     % idmod.field(resource, "last_intake"))
+    else:
+        lines.append("¿A qué hora es la última admisión hoy?")
+    if upmod.is_homeless_result(resource):
+        lines.append("¿Empezamos con la Entrada Coordinada, una "
+                     "referencia, o la persona puede llegar directamente?")
+        lines.append("¿Hay espacio esta noche? Sé que el directorio "
+                     "no puede prometer una cama.")
+    unknown = [label for _k, label, value in _es_barrier_rows(resource)
+               if value == "Llame para preguntar"]
+    if unknown:
+        lines.append("Por favor dígame las reglas para: %s."
+                     % ", ".join(x.lower() for x in unknown[:6]))
+    if not (resource["what_to_bring"] or "").strip():
+        lines.append("¿Qué debe llevar la persona, y qué pasa si no "
+                     "lo tiene?")
+    else:
+        lines.append("Su listado dice que lleve: %s. ¿Eso sigue "
+                     "siendo correcto?" % resource["what_to_bring"])
+    lines.append("¿Qué pasa si el primer plan no funciona — a quién "
+                 "debemos llamar después?")
+    lines.append("Gracias. No compartiré datos del cliente más allá "
+                 "de lo que la admisión necesita y la política permite.")
+    return lines
+
+
+def _es_help_type_names(resource):
+    names = es_help_types()
+    return [names[code] for code in htmod.help_type_list(resource)
+            if code in names]
+
+
+def _es_audience_names(resource):
+    return [esmod.AUDIENCES_ES.get(code, code)
+            for code in audience_list(resource)]
+
+
+def _es_situation_call_script(situation, first=None):
+    if not es_active():
+        return situation_call_script(situation, first)
+    lines = ["Hola, llamo por una persona que necesita ayuda ahora.",
+             "¿Cuál es el primer paso más seguro, y a qué hora es la "
+             "última admisión?"]
+    if first:
+        lines.append("Encontré %s en Verified Aid. ¿Es este el "
+                     "número correcto de admisión?" % first["name"])
+    lines += ["¿Qué reglas podrían rechazarlos — identificación, "
+              "antecedentes, sobriedad, parejas, mascotas, silla de "
+              "ruedas, niños o necesidades médicas?",
+              "¿Qué deben llevar, y qué pasa si no tienen nada?",
+              "Si no pueden ayudar esta noche, ¿a quién debemos "
+              "llamar después?"]
+    return lines
 
 
 # ---------------------------------------------------------------------------
@@ -2147,11 +2730,19 @@ def smart_search():
             matches = [r for r in wider if type_matches(r, [code])]
             matches.sort(key=rank)
             if matches:
-                note = ("No verified %s in %s yet — showing %s "
-                        "listings." % (
-                            HELP_TYPES.get(code, code),
-                            place_label or "that place",
-                            STATES.get(state, state)))
+                if es_active():
+                    note = ("Todavía no hay %s verificado en %s — se "
+                            "muestran listados de %s." % (
+                                esmod.HELP_TYPES_ES.get(
+                                    code, HELP_TYPES.get(code, code)),
+                                place_label or "ese lugar",
+                                STATES.get(state, state)))
+                else:
+                    note = ("No verified %s in %s yet — showing %s "
+                            "listings." % (
+                                HELP_TYPES.get(code, code),
+                                place_label or "that place",
+                                STATES.get(state, state)))
         more_args = {"help_type": code}
         loc_for_url = zip_code or loc_text
         if loc_for_url:
@@ -2159,7 +2750,9 @@ def smart_search():
         if state and loc_text:
             more_args["state"] = state
         groups.append({
-            "code": code, "label": HELP_TYPES.get(code, code),
+            "code": code,
+            "label": (esmod.HELP_TYPES_ES.get(code, HELP_TYPES.get(code, code))
+                      if es_active() else HELP_TYPES.get(code, code)),
             "rows": matches[:SMART_GROUP_SIZE],
             "total": len(matches), "note": note,
             "more_url": url_for("search", **more_args)})
@@ -2227,10 +2820,8 @@ def nationwide():
     finders that serve people in any state, grouped by
     situation.  A curated resource page (nationwide.py), not
     directory listings -- it changes no listing counts."""
-    groups = [{"id": gid, "title": title, "blurb": blurb,
-               "entries": nwmod.entries_for(gid)}
-              for gid, title, blurb in nwmod.groups()]
-    return render_template("nationwide.html", groups=groups,
+    return render_template("nationwide.html",
+                           groups=es_nationwide_groups(),
                            checked=nwmod.CHECKED)
 
 
@@ -2250,8 +2841,8 @@ def safe_spaces():
     police / sheriff safe exchange zones agencies publish
     themselves (safe_spaces.py).  A curated resource page --
     it changes no listing counts."""
-    return render_template("safe_spaces.html", sp=spmod.SAFE_PLACE,
-                           zones=spmod.EXCHANGE_ZONES,
+    return render_template("safe_spaces.html", sp=es_safe_place(),
+                           zones=es_zones(),
                            checked=spmod.CHECKED)
 
 
@@ -2266,6 +2857,11 @@ def _packet_gap_line(db, code, zip_code):
     ).fetchall()
     matches = [r for r in rows if type_matches(r, [code])]
     if not matches:
+        if es_active():
+            es_label = esmod.HELP_TYPES_ES.get(code, label)
+            return ("Todavía no hay %s verificado en el directorio. "
+                    "Llame al 211 para ayuda local con %s."
+                    % (es_label, es_label.lower()))
         return ("No verified %s in the directory yet. Call 211 "
                 "for local help with %s."
                 % (label, label.lower()))
@@ -2287,6 +2883,13 @@ def _packet_gap_line(db, code, zip_code):
     near = matches[0]
     where = ", ".join(p for p in (near["city"], near["state"])
                       if p)
+    if es_active():
+        es_label = esmod.HELP_TYPES_ES.get(code, label)
+        phone = (" — llame al %s" % near["phone"]) if near["phone"] else ""
+        return ("No hay %s verificado cerca del ZIP %s en el "
+                "directorio. El %s verificado más cercano: %s (%s)%s."
+                % (es_label, zip_code, es_label.lower(), near["name"],
+                   where, phone))
     phone = (" — call %s" % near["phone"]) if near["phone"] else ""
     return ("No verified %s near ZIP %s in the directory. "
             "Nearest verified %s: %s (%s)%s."
@@ -2332,7 +2935,7 @@ def tonight_packet():
         return redirect(url_for("index") + "#smart")
     # Getting there: the verified Medicaid ride-booking
     # blocks for the states the picked listings are in.
-    nemt = [ridesmod.BLOCKS[s] for s in ridesmod.STATES
+    nemt = [es_rides_block(s) for s in ridesmod.STATES
             if any((r["state"] or "") == s for r in rows)]
     return render_template(
         "packet.html", rows=rows, gaps=gaps, nemt=nemt,
@@ -2348,7 +2951,7 @@ def claim_it():
     (claim_it.py), each with who should check it and the
     exact steps.  A curated resource page -- it changes no
     listing counts."""
-    return render_template("claim_it.html", items=cimod.ITEMS,
+    return render_template("claim_it.html", items=es_claim_items(),
                            checked=cimod.CHECKED)
 
 
@@ -2359,10 +2962,11 @@ def funding_watch():
     date under H.R.1520 (funding_watch.py) -- a dated
     heads-up, clearly not a closure notice.  A curated
     resource page -- it changes no listing counts."""
+    _programs, _points, _date, _source = es_funding()
     return render_template(
-        "funding_watch.html", programs=fwmod.PROGRAMS,
-        points=fwmod.POINTS, date=fwmod.DATE,
-        checked=fwmod.CHECKED, source=fwmod.SOURCE,
+        "funding_watch.html", programs=_programs,
+        points=_points, date=_date,
+        checked=fwmod.CHECKED, source=_source,
         url=fwmod.URL)
 
 
@@ -2373,10 +2977,11 @@ def deadlines():
     verified calendar dates, with per-person rhythms kept
     honestly separate from universal dates.  A curated
     resource page -- it changes no listing counts."""
+    _dated, _rhythms = es_deadlines()
     return render_template(
         "deadlines.html",
-        dated=sorted(dlmod.DATED, key=lambda d: d["sort"]),
-        rhythms=dlmod.RHYTHMS, checked=dlmod.CHECKED)
+        dated=sorted(_dated, key=lambda d: d["sort"]),
+        rhythms=_rhythms, checked=dlmod.CHECKED)
 
 
 @app.route("/zip")
@@ -2418,11 +3023,17 @@ def browse_zip_code(zip_code):
         if tier is not None:
             tier_labels[r["id"]] = tier[1]
             groups[tier[0]].append(r)
+    if es_active():
+        tier_labels = {k: _es_tier_label(v)
+                       for k, v in tier_labels.items()}
     if places:
         middle_label = ", ".join(sorted(
-            {tier_labels[r["id"]] for r in groups[1]})) or "This county"
+            {tier_labels[r["id"]] for r in groups[1]})) or (
+                "Este condado" if es_active() else "This county")
     else:
-        middle_label = "Same ZIP area (" + zip_code[:3] + "xx)"
+        middle_label = (("Misma área de ZIP (" + zip_code[:3] + "xx)")
+                        if es_active() else
+                        "Same ZIP area (" + zip_code[:3] + "xx)")
     all_rows = groups[0] + groups[1] + groups[2] + groups[3]
     distance_rows = (distance_sort_rows(all_rows, zip_code)
                      if filters["sort"] == "distance" else None)
@@ -2562,7 +3173,7 @@ def report_resource(resource_id):
         reason = (request.form.get("reason") or "").strip()
         note = (request.form.get("note") or "").strip()
         if not reason:
-            flash("Please pick what is wrong.")
+            flash(t("Please pick what is wrong."))
             return render_template("report.html", resource=resource)
         pro = current_professional()
         db.execute(
@@ -2607,7 +3218,7 @@ def flag_resource(resource_id):
         return render_template("404.html"), 404
     reason = (request.form.get("reason") or "").strip()
     if reason not in FLAG_REASONS:
-        flash("Pick what is wrong before flagging.")
+        flash(t("Pick what is wrong before flagging."))
         return redirect(request.referrer
                         or url_for("resource_detail",
                                    resource_id=resource_id))
@@ -2619,9 +3230,15 @@ def flag_resource(resource_id):
          pro["id"] if pro is not None else None))
     _flag_for_recheck(db, resource_id)
     db.commit()
-    flash("Thanks — %s is flagged for a re-check. It stays listed "
-          "with a 'call first' note while we check it."
-          % resource["name"])
+    if es_active():
+        flash("Gracias — %s quedó marcado para una nueva "
+              "verificación. Sigue en el directorio con una nota de "
+              "'llame primero' mientras lo revisamos."
+              % resource["name"])
+    else:
+        flash("Thanks — %s is flagged for a re-check. It stays listed "
+              "with a 'call first' note while we check it."
+              % resource["name"])
     return redirect(request.referrer
                     or url_for("resource_detail",
                                resource_id=resource_id))
@@ -2869,19 +3486,25 @@ def _question_fields(form, require_answer=False):
     category = (form.get("category") or "").strip()
     situation = (form.get("situation") or "").strip()
     if len(question) < 5:
-        return None, "Please write the question in a few plain words."
+        return None, t("Please write the question in a few plain words.")
     if len(question) > QUESTION_MAX:
-        return None, ("Please keep the question under %d characters, "
-                      "with no client details." % QUESTION_MAX)
+        return None, (("Por favor mantenga la pregunta en menos de "
+                       "%d caracteres, sin datos del cliente."
+                       % QUESTION_MAX) if es_active() else
+                      ("Please keep the question under %d characters, "
+                       "with no client details." % QUESTION_MAX))
     if require_answer and not answer:
-        return None, "Write the answer -- what to do -- before publishing."
+        return None, t("Write the answer -- what to do -- before publishing.")
     if len(answer) > QUESTION_ANSWER_MAX:
-        return None, ("Please keep the answer under %d characters."
-                      % QUESTION_ANSWER_MAX)
+        return None, (("Por favor mantenga la respuesta en menos de "
+                       "%d caracteres." % QUESTION_ANSWER_MAX)
+                      if es_active() else
+                      ("Please keep the answer under %d characters."
+                       % QUESTION_ANSWER_MAX))
     if len(county) > 60 or not re.fullmatch(r"[A-Za-z .'-]*", county):
-        return None, "County is just a general county name, like Rockingham."
+        return None, t("County is just a general county name, like Rockingham.")
     if state and state not in STATES:
-        return None, "State is just two letters, like NC or VA."
+        return None, t("State is just two letters, like NC or VA.")
     return {"question": question, "answer": answer, "county": county,
             "state": state,
             "category": category if category in CATEGORIES else "",
@@ -3005,11 +3628,11 @@ def situations_index():
                                 zip=loc["zip_code"], county=loc["county"],
                                 state=loc["state"]))
     return render_template(
-        "situations.html", situations=sitmod.SITUATIONS,
-        groups=sitmod.grouped_situations(),
+        "situations.html", situations=es_situations(),
+        groups=es_grouped_situations(),
         county_options=_county_options(get_db()),
         questions_by_situation=_questions_by_situation(get_db()),
-        disclaimer=sitmod.DISCLAIMER, **_location_args())
+        disclaimer=es_situations_disclaimer(), **_location_args())
 
 
 @app.route("/situations/<slug>")
@@ -3026,17 +3649,18 @@ def situation_detail(slug):
     found = (_situation_listings(db, situation, places, when, loc["zip_code"])
              if places else None)
     return render_template(
-        "situation.html", slug=slug, situation=situation,
+        "situation.html", slug=slug,
+        situation=es_situation(slug, situation),
         places=places, label=label, problem=problem, found=found,
-        when=when, disclaimer=sitmod.DISCLAIMER,
+        when=when, disclaimer=es_situations_disclaimer(),
         origin_zip=loc["zip_code"],
         ce_banners=(coordinated_entry_banners(
             db, found["first"] + found["backups"], places) if found else []),
-        script=situation_call_script(
+        script=_es_situation_call_script(
             situation, found["first"][0] if found and found["first"] else None),
         situation_questions=_questions_by_situation(db).get(slug, []),
-        form_playbooks=ofmod.playbooks_for_situation(slug),
-        official_forms=ofmod.forms_for_situation(slug),
+        form_playbooks=es_playbooks(ofmod.playbooks_for_situation(slug)),
+        official_forms=es_forms(ofmod.forms_for_situation(slug)),
         nationwide_group=SITUATION_NATIONWIDE.get(slug, ""),
         show_safe_spaces=slug in SITUATION_SAFE_SPACES,
         show_claim_it=slug in ("lost-job-no-money",
@@ -3058,9 +3682,10 @@ def situation_handout(slug):
     found = (_situation_listings(db, situation, places, when, loc["zip_code"])
              if places else None)
     return render_template(
-        "handout_situation.html", slug=slug, situation=situation,
+        "handout_situation.html", slug=slug,
+        situation=es_situation(slug, situation),
         label=label, problem=problem, found=found, when=when,
-        disclaimer=sitmod.DISCLAIMER,
+        disclaimer=es_situations_disclaimer(),
         printed=idmod.now_eastern(),
         expires=print_expiry(idmod.now_eastern()),
         large_print=request.args.get("large") == "1")
@@ -3170,11 +3795,11 @@ def meetings_handout():
         ("Nearby counties", [r for r in rows if scope.get(r["id"]) == 1]),
         ("National official finders",
          [r for r in rows if scope.get(r["id"]) == 2])):
-        sections.append((title, take(cand)))
+        sections.append((t(title), take(cand)))
     printed = idmod.now_eastern()
     return render_template(
         "handout_meetings.html", label=label, problem=problem,
-        sections=sections, disclaimer=sitmod.DISCLAIMER,
+        sections=sections, disclaimer=es_situations_disclaimer(),
         printed=printed, expires=print_expiry(printed),
         large_print=request.args.get("large") == "1", **loc)
 
@@ -3208,7 +3833,9 @@ def _weather(loc, places):
             alerts.append(client.nws_alerts(st))
         except Exception:  # noqa: BLE001 - page must still help
             alerts.append({"status": "unavailable", "area": st, "alerts": [],
-                           "message": "National Weather Service feed unavailable. Use the official link.",
+                           "message": ("El servicio del National Weather Service no está disponible. Use el enlace oficial."
+                                       if es_active() else
+                                       "National Weather Service feed unavailable. Use the official link."),
                            "official_url": "https://api.weather.gov/alerts/active?area=" + st})
     point = geo.zip_centroid(loc["zip_code"]) if loc["zip_code"] else None
     if point is None and places:
@@ -3220,7 +3847,9 @@ def _weather(loc, places):
             forecast = client.nws_tonight_low(point[0], point[1])
         except Exception:  # noqa: BLE001
             forecast = {"status": "unavailable", "tonight": None,
-                        "message": "National Weather Service forecast unavailable. Call to confirm."}
+                        "message": ("El pronóstico del National Weather Service no está disponible. Llame para confirmar."
+                                    if es_active() else
+                                    "National Weather Service forecast unavailable. Call to confirm.")}
     return {"alerts": alerts, "forecast": forecast, "states": states}
 
 
@@ -3232,7 +3861,7 @@ def _low_f(weather):
 @app.route("/more")
 @approved_professional_required
 def more():
-    return render_template("more.html", modes=upmod.MODES)
+    return render_template("more.html", modes=localize(upmod.MODES))
 
 
 def _described_sections(rows, scope, when, needs):
@@ -3245,6 +3874,7 @@ def _described_sections(rows, scope, when, needs):
     used, attempted, sections = set(), set(), []
 
     def add(title, codes, shelter=False):
+        title = localize(title)
         codes = [c for c in codes if c not in attempted]
         if not codes:
             return
@@ -3324,10 +3954,10 @@ def tonight():
                            expires=print_expiry(printed),
                            large_print=(request.args.get("large") == "1"
                                         or request.form.get("large") == "1"),
-                           described=described,
+                           described=localize(described),
                            situation_text=situation_text,
-                           situations=sitmod.SITUATIONS,
-                           disclaimer=sitmod.DISCLAIMER,
+                           situations=es_situations(),
+                           disclaimer=es_situations_disclaimer(),
                            county_options=_county_options(db), **loc)
 
 
@@ -3361,9 +3991,10 @@ def border():
 @app.route("/forms")
 @approved_professional_required
 def forms_index():
-    return render_template("forms.html", playbooks=ofmod.playbooks(),
+    return render_template("forms.html",
+                           playbooks=es_playbooks(ofmod.playbooks()),
                            counts=ofmod.counts(),
-                           disclaimer=ofmod.DISCLAIMER)
+                           disclaimer=es_disclaimer())
 
 
 @app.route("/forms/<slug>")
@@ -3372,10 +4003,10 @@ def form_playbook(slug):
     p = ofmod.playbook_by_slug(slug)
     if p is None:
         return render_template("404.html"), 404
-    return render_template("form_playbook.html", p=p,
-                           forms=ofmod.forms_for_playbook(slug),
-                           situations=sitmod.SITUATIONS,
-                           disclaimer=ofmod.DISCLAIMER)
+    return render_template("form_playbook.html", p=es_playbook(p),
+                           forms=es_forms(ofmod.forms_for_playbook(slug)),
+                           situations=es_situations(),
+                           disclaimer=es_disclaimer())
 
 
 @app.route("/forms/<slug>/worksheet")
@@ -3386,15 +4017,15 @@ def form_worksheet(slug):
     p = ofmod.playbook_by_slug(slug)
     if p is None:
         return render_template("404.html"), 404
-    return render_template("form_worksheet.html", p=p,
-                           disclaimer=ofmod.DISCLAIMER,
+    return render_template("form_worksheet.html", p=es_playbook(p),
+                           disclaimer=es_disclaimer(),
                            large_print=request.args.get("large") == "1")
 
 
 @app.route("/modes")
 @approved_professional_required
 def modes_index():
-    return render_template("modes.html", modes=upmod.MODES)
+    return render_template("modes.html", modes=localize(upmod.MODES))
 
 
 @app.route("/modes/<slug>")
@@ -3412,12 +4043,12 @@ def mode_detail(slug):
         for code in mode["help_types"]:
             rows += _pick_rows(all_rows, scope, [code], when, 2, used)
         rows = rows[:12]
-    return render_template("mode.html", mode=mode, places=places, label=label,
+    return render_template("mode.html", mode=localize(mode), places=places, label=label,
                            problem=problem, rows=rows, scope=scope, when=when,
-                           origin_zip=loc["zip_code"], situations=sitmod.SITUATIONS,
-                           job_forms=mtmod.forms_for(mode["slug"]),
-                           official_links=mtmod.official_links_for(mode["slug"]),
-                           form_playbooks=ofmod.playbooks_for_job(mode["slug"]),
+                           origin_zip=loc["zip_code"], situations=es_situations(),
+                           job_forms=localize(mtmod.forms_for(mode["slug"])),
+                           official_links=localize(mtmod.official_links_for(mode["slug"])),
+                           form_playbooks=es_playbooks(ofmod.playbooks_for_job(mode["slug"])),
                            county_options=_county_options(db), **loc)
 
 
@@ -3430,8 +4061,9 @@ def mode_form(slug, form_slug):
     form = mtmod.form_by_slug(slug, form_slug) if mode else None
     if form is None:
         return render_template("404.html"), 404
-    return render_template("mode_form.html", mode=mode, form=form,
-                           disclaimer=mtmod.DISCLAIMER,
+    return render_template("mode_form.html", mode=localize(mode),
+                           form=localize(form),
+                           disclaimer=localize(mtmod.DISCLAIMER),
                            large_print=request.args.get("large") == "1")
 
 
@@ -3453,14 +4085,14 @@ def patrol_sheet(state, county):
             ("Domestic violence hotline", ["domestic_violence"], 2),
             ("Hot meal", ["hot_meals"], 3),
             ("Ride", ["transportation"], 2)):
-        sections.append((title, _pick_rows(rows, scope, codes, when, limit, used)))
+        sections.append((t(title), _pick_rows(rows, scope, codes, when, limit, used)))
     printed = idmod.now_eastern()
     return render_template("patrol_sheet.html", state=state, county=county, label=label,
                            sections=sections, scope=scope, when=when,
                            ce_banners=coordinated_entry_banners(db, rows, places),
                            printed=printed, expires=print_expiry(printed),
                            large_print=request.args.get("large") == "1",
-                           disclaimer=sitmod.DISCLAIMER)
+                           disclaimer=es_situations_disclaimer())
 
 
 @app.route("/season-calendar")
@@ -3497,7 +4129,7 @@ def benefits():
                           (state, county)).fetchall()
         local = filter_by_help_type(rows, "public_benefits")[:10]
     return render_template("benefits.html", state=state, topic=topic, county=county,
-                           doors=upmod.doors_for(state, topic or None), local=local,
+                           doors=localize(upmod.doors_for(state, topic or None)), local=local,
                            when=requested_time(), county_options=_county_options(db))
 
 
@@ -3552,10 +4184,10 @@ def on_scene():
             if link["slug"] not in {x["slug"] for x in links}: links.append(link)
     return render_template("on_scene.html", places=places, label=label, problem=problem,
                            weather=weather, winter=winter, thresholds=thresholds,
-                           cards=cards, scope=scope, fema=fema, disaster=disaster,
-                           guides=guides, links=links, when=when,
-                           origin_zip=loc["zip_code"], disclaimer=osmod.DISCLAIMER,
-                           live_meaning=osmod.LIVE_MEANING,
+                           cards=localize(cards), scope=scope, fema=fema, disaster=disaster,
+                           guides=localize(guides), links=localize(links), when=when,
+                           origin_zip=loc["zip_code"], disclaimer=localize(osmod.DISCLAIMER),
+                           live_meaning=localize(osmod.LIVE_MEANING),
                            county_options=_county_options(db), **loc)
 
 
@@ -3566,7 +4198,7 @@ def wellness():
     states = [state] if state in osmod.STATES else ["NC", "VA"]
     cards = [c for st in states for c in osmod.guide_cards(st)
              if c["slug"].endswith("-responder-wellness")]
-    return render_template("wellness.html", cards=cards, state=state)
+    return render_template("wellness.html", cards=localize(cards), state=state)
 
 
 @app.route("/proof")
@@ -3592,10 +4224,12 @@ def county_proof_page(state, county):
         return render_template("404.html"), 404
     county = rows[0]["county"]
     public = [r for r in rows if r["status"] in ("verified", "flagged")]
-    missing = [label for code, label in GAP_CHECKS
+    missing = [(_ES_TEXT.get(label, label) if es_active() else label)
+               for code, label in GAP_CHECKS
                if not any(_gap_matches(r, code) for r in public)]
     return render_template("proof.html", state=state, county=county,
-                           proof=upmod.county_proof(rows), missing=missing)
+                           proof=localize(upmod.county_proof(rows)),
+                           missing=missing)
 
 
 # ---------------------------------------------------------------------------

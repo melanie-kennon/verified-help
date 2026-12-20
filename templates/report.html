@@ -1,31 +1,31 @@
 {% extends "base.html" %}
-{% block title %}Report a problem — Verified Aid{% endblock %}
+{% block title %}{{ t("Report a problem — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Report a problem</h1>
-<p>Listing: <strong>{{ resource.name }}</strong></p>
-<p>Tell us what is wrong and we will look at it. If you know what it should say, and when you called, put that in the note. <strong>Never include a client's name or information.</strong></p>
+<h1>{{ t("Report a problem") }}</h1>
+<p>{{ t("Listing:") }} <strong>{{ resource.name }}</strong></p>
+<p>{{ t("Tell us what is wrong and we will look at it. If you know what it should say, and when you called, put that in the note.") }} <strong>{{ t("Never include a client's name or information.") }}</strong></p>
 <form method="post">
   <div class="mb-3">
-    <label class="form-label" for="reason">What is wrong?</label>
+    <label class="form-label" for="reason">{{ t("What is wrong?") }}</label>
     <select class="form-select" id="reason" name="reason" required>
-      <option value="">Pick one</option>
-      <option value="wrong_phone">The phone number is wrong</option>
-      <option value="wrong_address">The address is wrong</option>
-      <option value="closed">This place is closed</option>
-      <option value="wrong_hours">The hours or last intake are wrong</option>
-      <option value="wrong_barriers">The barrier rules are wrong (ID, pets, couples, record...)</option>
-      <option value="wrong_referral">The referral or drop-off rules are wrong</option>
-      <option value="winter_season">The winter season or temperature rule changed</option>
-      <option value="full_or_no_funds">They were full or out of funds when I called</option>
-      <option value="wrong_info">Something else is wrong</option>
-      <option value="other">Other</option>
+      <option value="">{{ t("Pick one") }}</option>
+      <option value="wrong_phone">{{ t("The phone number is wrong") }}</option>
+      <option value="wrong_address">{{ t("The address is wrong") }}</option>
+      <option value="closed">{{ t("This place is closed") }}</option>
+      <option value="wrong_hours">{{ t("The hours or last intake are wrong") }}</option>
+      <option value="wrong_barriers">{{ t("The barrier rules are wrong (ID, pets, couples, record...)") }}</option>
+      <option value="wrong_referral">{{ t("The referral or drop-off rules are wrong") }}</option>
+      <option value="winter_season">{{ t("The winter season or temperature rule changed") }}</option>
+      <option value="full_or_no_funds">{{ t("They were full or out of funds when I called") }}</option>
+      <option value="wrong_info">{{ t("Something else is wrong") }}</option>
+      <option value="other">{{ t("Other") }}</option>
     </select>
   </div>
   <div class="mb-3">
-    <label class="form-label" for="note">Anything else that would help? (optional)</label>
+    <label class="form-label" for="note">{{ t("Anything else that would help? (optional)") }}</label>
     <textarea class="form-control" id="note" name="note" rows="3"></textarea>
   </div>
-  <button class="btn btn-primary" type="submit">Send report</button>
-  <a class="btn btn-outline-secondary" href="{{ url_for('resource_detail', resource_id=resource.id) }}">Cancel</a>
+  <button class="btn btn-primary" type="submit">{{ t("Send report") }}</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('resource_detail', resource_id=resource.id) }}">{{ t("Cancel") }}</a>
 </form>
 {% endblock %}

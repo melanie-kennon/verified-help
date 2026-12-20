@@ -1,7 +1,7 @@
 {% extends "base.html" %}
-{% block title %}Page not found — Verified Aid{% endblock %}
+{% block title %}{{ t("Page not found — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>That page is not here</h1>
-<p>The page you asked for does not exist. Try the <a href="{{ url_for('index') }}">home page</a> instead.</p>
-<p>If you need help right now, call or text <a href="tel:988">988</a>, or dial <a href="tel:211">211</a> to find local services.</p>
+<h1>{{ t("That page is not here") }}</h1>
+<p>{{ t("The page you asked for does not exist. Try the") }} <a href="{{ url_for('index') }}">{{ t("home page") }}</a> {{ t("instead.") }}</p>
+<p>{{ t("If you need help right now, call or text") }} <a href="tel:988">988</a>{{ t(", or dial") }} <a href="tel:211">211</a> {{ t("to find local services.") }}</p>
 {% endblock %}

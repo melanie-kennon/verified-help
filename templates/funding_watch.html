@@ -1,12 +1,12 @@
 {% extends "base.html" %}
-{% block title %}Funding watch — Verified Aid{% endblock %}
+{% block title %}{{ t("Funding watch — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Funding watch — {{ date }}</h1>
-<p class="lead"><span class="badge bg-warning text-dark">Funding watch — not a closure notice</span></p>
-<p>Checked {{ checked }}. Federal funding for the programs below is set through <strong>{{ date }}</strong> under the stopgap law signed December 12, 2026. No program ends automatically on that date. This page exists so a rumor never does a client's thinking for them — and it will be updated when Congress acts.</p>
+<h1>{{ t("Funding watch —") }} {{ date }}</h1>
+<p class="lead"><span class="badge bg-warning text-dark">{{ t("Funding watch — not a closure notice") }}</span></p>
+<p>{{ t("Checked") }} {{ checked }}{{ t(". Federal funding for the programs below is set through") }} <strong>{{ date }}</strong> {{ t("under the stopgap law signed December 12, 2026. No program ends automatically on that date. This page exists so a rumor never does a client's thinking for them — and it will be updated when Congress acts.") }}</p>
 
 <div class="card mb-3"><div class="card-body">
-  <h2 class="h5 card-title">Programs funded through {{ date }} under this law</h2>
+  <h2 class="h5 card-title">{{ t("Programs funded through") }} {{ date }} {{ t("under this law") }}</h2>
   <ul class="mb-0">{% for p in programs %}<li>{{ p }}</li>{% endfor %}</ul>
 </div></div>
 
@@ -17,6 +17,6 @@
 </div></div>
 {% endfor %}
 
-<p class="text-muted">Source: {{ source }}. <a href="{{ url }}" target="_blank" rel="noopener">The White House signing statement</a>.</p>
-<p><a href="{{ url_for('claim_it') }}">Claim-it money</a> &middot; <a href="{{ url_for('deadlines') }}">What's due — dates and rhythms</a> &middot; <a href="{{ url_for('nationwide') }}">Nationwide help</a> &middot; <a href="{{ url_for('index') }}">Back to the directory home</a></p>
+<p class="text-muted">{{ t("Source:") }} {{ source }}. <a href="{{ url }}" target="_blank" rel="noopener">{{ t("The White House signing statement") }}</a>.</p>
+<p><a href="{{ url_for('claim_it') }}">{{ t("Claim-it money") }}</a> {{ t("&middot;") }} <a href="{{ url_for('deadlines') }}">{{ t("What's due — dates and rhythms") }}</a> {{ t("&middot;") }} <a href="{{ url_for('nationwide') }}">{{ t("Nationwide help") }}</a> {{ t("&middot;") }} <a href="{{ url_for('index') }}">{{ t("Back to the directory home") }}</a></p>
 {% endblock %}

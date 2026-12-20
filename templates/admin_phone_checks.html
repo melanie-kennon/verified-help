@@ -1,15 +1,15 @@
-{% extends "base.html" %}{% block title %}Phone checks — Verified Aid{% endblock %}{% block content %}
-<h1>Phone-check queue</h1><p>Tonight layer first, oldest first. This page makes no calls. Call, then record the real date.</p>
+{% extends "base.html" %}{% block title %}{{ t("Phone checks — Verified Aid") }}{% endblock %}{% block content %}
+<h1>{{ t("Phone-check queue") }}</h1><p>{{ t("Tonight layer first, oldest first. This page makes no calls. Call, then record the real date.") }}</p>
 <form method="get" class="card p-3 mb-3"><div class="row g-2 align-items-end">
-<div class="col-md-3"><label class="form-label" for="a-state">State</label><select class="form-select" id="a-state" name="state"><option value="">Any state</option>{% for code, names in place_options().counties %}<option value="{{ code }}"{% if state == code %} selected{% endif %}>{{ states[code] }}</option>{% endfor %}</select></div>
+<div class="col-md-3"><label class="form-label" for="a-state">{{ t("State") }}</label><select class="form-select" id="a-state" name="state"><option value="">{{ t("Any state") }}</option>{% for code, names in place_options().counties %}<option value="{{ code }}"{% if state == code %} selected{% endif %}>{{ states[code] }}</option>{% endfor %}</select></div>
 <div class="col-md-6">{% set picker_id = 'a-county' %}{% set picker_name = 'county' %}{% set picker_bare = true %}{% set picker_value = county %}{% set picker_states = none %}{% set picker_label = 'County (optional)' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = state %}{% include "_county_picker.html" %}</div>
-<div class="col-md-3"><button class="btn btn-primary w-100">Show queue</button></div></div></form>
+<div class="col-md-3"><button class="btn btn-primary w-100">{{ t("Show queue") }}</button></div></div></form>
 {% for e in queue %}<div class="card mb-2"><div class="card-body">
 <span class="badge bg-primary">{{ e.priority_reason }}</span> <strong>{{ e.name }}</strong> · {{ e.city }}, {{ e.county }}, {{ e.state }}
-<p class="mb-1">{% if e.phone %}<a href="tel:{{ tel_link(e.phone) or e.phone }}"><strong>{{ e.phone }}</strong></a>{% else %}<strong>No phone number recorded</strong>{% endif %} · {{ e.source_date_label }}</p>
+<p class="mb-1">{% if e.phone %}<a href="tel:{{ tel_link(e.phone) or e.phone }}"><strong>{{ e.phone }}</strong></a>{% else %}<strong>{{ t("No phone number recorded") }}</strong>{% endif %} · {{ e.source_date_label }}</p>
 <form method="post" action="{{ url_for('admin_phone_checked', resource_id=e.id) }}" class="row g-2 align-items-end">
 <input type="hidden" name="next" value="{{ request.full_path }}">
-<div class="col-md-4"><label class="form-label" for="d-{{ e.id }}">Date you called</label><input class="form-control" id="d-{{ e.id }}" type="date" name="checked_on" value="{{ today }}" max="{{ today }}"></div>
-<div class="col-md-4"><button class="btn btn-outline-primary">Mark phone-checked</button></div></form>
-</div></div>{% else %}<p>Nothing in this queue.</p>{% endfor %}
+<div class="col-md-4"><label class="form-label" for="d-{{ e.id }}">{{ t("Date you called") }}</label><input class="form-control" id="d-{{ e.id }}" type="date" name="checked_on" value="{{ today }}" max="{{ today }}"></div>
+<div class="col-md-4"><button class="btn btn-outline-primary">{{ t("Mark phone-checked") }}</button></div></form>
+</div></div>{% else %}<p>{{ t("Nothing in this queue.") }}</p>{% endfor %}
 {% endblock %}

@@ -1,29 +1,29 @@
 {% extends "base.html" %}
 {% block content %}
-<h1>Verified Aid</h1>
-<p class="lead"><strong>Real help, right now — built for the person who needs help tonight</strong></p>
-<p><strong>One place for every social service — for the professionals who find help for other people.</strong></p>
-<p>Verified Aid is a directory of food banks, shelters, rental assistance, power bill help, veterans services, domestic violence support, mental health and addiction services, clothing, childcare, legal aid, transport, jobs help, and every other kind of help a person can get — North Carolina and Virginia first, with the real coverage counted on the preview page. Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first. Intake details show where an organization publishes them; where it does not, the listing says call to ask.</p>
-<p>This directory is <strong>only for social work professionals and every other profession that helps people — {{ professions }}</strong> — people finding help <em>for</em> a person in front of them. It is not open to the general public, every account is approved by hand, and access is paid.</p>
-<p><strong>Real help right now is the point:</strong> who is open now, who answers 24/7, winter shelters and warming stations with their season and temperature rules, last intake, after-hours numbers, who will take this exact person, situation pages, printable handouts, and honest county gaps. Unknown hours say "call" — nothing is guessed, and there is no fake live bed board.</p>
-<h2>For professionals and organizations</h2>
-<p>Verified Aid is a <strong>paid professional product</strong>. There is no free access. A subscription gives approved professional accounts access to the full directory: verified listings for every kind of help, intake details where published, source and check date on every listing, and honest gaps. Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.</p>
-<p>Every person still needs their own account, approved by hand. An account can only use the directory while it is marked paid.</p>
+<h1>{{ t("Verified Aid") }}</h1>
+<p class="lead"><strong>{{ t("Real help, right now — built for the person who needs help tonight") }}</strong></p>
+<p><strong>{{ t("One place for every social service — for the professionals who find help for other people.") }}</strong></p>
+<p>{{ t("Verified Aid is a directory of food banks, shelters, rental assistance, power bill help, veterans services, domestic violence support, mental health and addiction services, clothing, childcare, legal aid, transport, jobs help, and every other kind of help a person can get — North Carolina and Virginia first, with the real coverage counted on the preview page. Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first. Intake details show where an organization publishes them; where it does not, the listing says call to ask.") }}</p>
+<p>{{ t("This directory is") }} <strong>{{ t("only for social work professionals and every other profession that helps people —") }} {{ professions }}</strong> {{ t("— people finding help") }} <em>{{ t("for") }}</em> {{ t("a person in front of them. It is not open to the general public, every account is approved by hand, and access is paid.") }}</p>
+<p><strong>{{ t("Real help right now is the point:") }}</strong> {{ t("who is open now, who answers 24/7, winter shelters and warming stations with their season and temperature rules, last intake, after-hours numbers, who will take this exact person, situation pages, printable handouts, and honest county gaps. Unknown hours say \"call\" — nothing is guessed, and there is no fake live bed board.") }}</p>
+<h2>{{ t("For professionals and organizations") }}</h2>
+<p>{{ t("Verified Aid is a") }} <strong>{{ t("paid professional product") }}</strong>{{ t(". There is no free access. A subscription gives approved professional accounts access to the full directory: verified listings for every kind of help, intake details where published, source and check date on every listing, and honest gaps. Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.") }}</p>
+<p>{{ t("Every person still needs their own account, approved by hand. An account can only use the directory while it is marked paid.") }}</p>
 <p>
-  <a class="btn btn-primary" href="{{ url_for('preview') }}">Preview the directory</a>
-  <a class="btn btn-outline-primary" href="{{ url_for('subscribe') }}">See pricing and subscribe</a>
+  <a class="btn btn-primary" href="{{ url_for('preview') }}">{{ t("Preview the directory") }}</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('subscribe') }}">{{ t("See pricing and subscribe") }}</a>
 </p>
 {% include "_pricing.html" %}
 {% if waiting %}
-<div class="alert alert-info">Your request is still waiting for approval. The owner reviews every request by hand. Please check back later.</div>
+<div class="alert alert-info">{{ t("Your request is still waiting for approval. The owner reviews every request by hand. Please check back later.") }}</div>
 {% endif %}
-<h2>Request access</h2>
-<p>If you help people for a living — in any of the professions above — request access with your name, organization, work email, and role. The owner reviews every request and approves it by hand — no account can see the directory until Melanie has approved it and marked it paid.</p>
+<h2>{{ t("Request access") }}</h2>
+<p>{{ t("If you help people for a living — in any of the professions above — request access with your name, organization, work email, and role. The owner reviews every request and approves it by hand — no account can see the directory until Melanie has approved it and marked it paid.") }}</p>
 <p>
-  <a class="btn btn-primary" href="{{ url_for('pro_signup') }}">Request access</a>
-  <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">Log in</a>
+  <a class="btn btn-primary" href="{{ url_for('pro_signup') }}">{{ t("Request access") }}</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">{{ t("Log in") }}</a>
 </p>
-<h2>How verification works</h2>
-<p><a href="{{ url_for('how_it_works') }}">Read how every listing is verified</a>.</p>
-<p class="text-muted">If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.</p>
+<h2>{{ t("How verification works") }}</h2>
+<p><a href="{{ url_for('how_it_works') }}">{{ t("Read how every listing is verified") }}</a>.</p>
+<p class="text-muted">{{ t("If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.") }}</p>
 {% endblock %}

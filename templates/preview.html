@@ -1,16 +1,16 @@
 {% extends "base.html" %}
-{% block title %}Preview the directory — Verified Aid{% endblock %}
+{% block title %}{{ t("Preview the directory — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Preview the Verified Aid directory</h1>
-<p><strong>One place for every social service — for the professionals who find help for other people.</strong></p>
-<p>For social work professionals and every other profession that helps people — {{ professions }}.</p>
-<p>This page shows what is inside the directory: the real coverage, counted from the live database, and a small sample of real listings shown exactly as a paid account sees them. The full directory — searching and browsing every listing — is for approved, paid professionals only. There is no free access.</p>
+<h1>{{ t("Preview the Verified Aid directory") }}</h1>
+<p><strong>{{ t("One place for every social service — for the professionals who find help for other people.") }}</strong></p>
+<p>{{ t("For social work professionals and every other profession that helps people —") }} {{ professions }}.</p>
+<p>{{ t("This page shows what is inside the directory: the real coverage, counted from the live database, and a small sample of real listings shown exactly as a paid account sees them. The full directory — searching and browsing every listing — is for approved, paid professionals only. There is no free access.") }}</p>
 
-<h2>Coverage</h2>
-<p>The directory currently holds <strong>{{ total }} verified listings</strong> covering <strong>{{ county_count }} counties</strong> in <strong>{{ state_rows | length }} states</strong>, plus nationwide help lines. Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.</p>
+<h2>{{ t("Coverage") }}</h2>
+<p>{{ t("The directory currently holds") }} <strong>{{ total }} {{ t("verified listings") }}</strong> {{ t("covering") }} <strong>{{ county_count }} {{ t("counties") }}</strong> {{ t("in") }} <strong>{{ state_rows | length }} {{ t("states") }}</strong>{{ t(", plus nationwide help lines. Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.") }}</p>
 <div class="row">
   <div class="col-md-6">
-    <h3>Listings by state</h3>
+    <h3>{{ t("Listings by state") }}</h3>
     <ul>
       {% for row in state_rows %}
       <li>{{ state_name(row.state) }}: {{ row.n }}</li>
@@ -18,7 +18,7 @@
     </ul>
   </div>
   <div class="col-md-6">
-    <h3>Listings by kind of help</h3>
+    <h3>{{ t("Listings by kind of help") }}</h3>
     <ul>
       {% for code, label in categories.items() %}
       <li>{{ label }}: {{ category_counts[code] }}</li>
@@ -26,9 +26,9 @@
     </ul>
   </div>
 </div>
-<p>Listings are also tagged with <strong>every type of help they offer</strong> — one place can do rent, power bills, and food together. That includes <strong>Veterans Services: {{ help_type_counts['veterans_services'] }}</strong>, <strong>Rental Assistance: {{ help_type_counts['rental_assistance'] }}</strong>, and <strong>Power Bill Help: {{ help_type_counts['power_bill_help'] }}</strong>.</p>
+<p>{{ t("Listings are also tagged with") }} <strong>{{ t("every type of help they offer") }}</strong> {{ t("— one place can do rent, power bills, and food together. That includes") }} <strong>{{ t("Veterans Services:") }} {{ help_type_counts['veterans_services'] }}</strong>, <strong>{{ t("Rental Assistance:") }} {{ help_type_counts['rental_assistance'] }}</strong>{{ t(", and") }} <strong>{{ t("Power Bill Help:") }} {{ help_type_counts['power_bill_help'] }}</strong>.</p>
 <details class="mb-4">
-  <summary>See all {{ help_types | length }} types of help</summary>
+  <summary>{{ t("See all") }} {{ help_types | length }} {{ t("types of help") }}</summary>
   <div class="row mt-2">
     {% for code, label in help_types.items() %}
     <div class="col-md-4">{{ label }}: {{ help_type_counts[code] }}</div>
@@ -36,27 +36,27 @@
   </div>
 </details>
 
-<h2>Sample listings</h2>
-<p>These are {{ samples | length }} real listings out of {{ total }}, picked to show the range of help and intake details where published — who can use it, what to bring, how intake works, what it costs, or call to ask. Domestic violence listings never show a street address, here or anywhere on Verified Aid.</p>
+<h2>{{ t("Sample listings") }}</h2>
+<p>{{ t("These are") }} {{ samples | length }} {{ t("real listings out of") }} {{ total }}{{ t(", picked to show the range of help and intake details where published — who can use it, what to bring, how intake works, what it costs, or call to ask. Domestic violence listings never show a street address, here or anywhere on Verified Aid.") }}</p>
 {% for r in samples %}
 {% include "_sample_card.html" %}
 {% endfor %}
 
-<h2>What a paid account unlocks</h2>
+<h2>{{ t("What a paid account unlocks") }}</h2>
 <ul>
-  <li><strong>Search the full directory</strong> — all {{ total }} listings — by ZIP code (results ranked: places that serve the ZIP first, then the ZIP's county, then nationwide), by county and city, by every type of help — veterans services, rental assistance, power bill help, food, shelter, and more — and by who the help is for: children, seniors, families, veterans, women and children, and more.</li>
-  <li><strong>Intake details where published</strong>, with call to ask where they are not, plus source and check date.</li>
-  <li><strong>Real help right now.</strong> A Right Now screen by ZIP or county: winter shelters and warming stations first, who answers 24/7, open now from published hours, hours not published shown as "call", last intake and after-hours numbers, barrier filters, situation pages, printable handouts and county cheat sheets, and honest county gaps, approximate ZIP-center distance across the NC/VA line, and a one-tap Tonight plan.</li>
-  <li><strong>Checked honestly.</strong> Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.</li>
-  <li><strong>Safety built in.</strong> Domestic violence listings never show a street address — only the organization, the general area, and a real way to reach intake.</li>
+  <li><strong>{{ t("Search the full directory") }}</strong> {{ t("— all") }} {{ total }} {{ t("listings — by ZIP code (results ranked: places that serve the ZIP first, then the ZIP's county, then nationwide), by county and city, by every type of help — veterans services, rental assistance, power bill help, food, shelter, and more — and by who the help is for: children, seniors, families, veterans, women and children, and more.") }}</li>
+  <li><strong>{{ t("Intake details where published") }}</strong>{{ t(", with call to ask where they are not, plus source and check date.") }}</li>
+  <li><strong>{{ t("Real help right now.") }}</strong> {{ t("A Right Now screen by ZIP or county: winter shelters and warming stations first, who answers 24/7, open now from published hours, hours not published shown as \"call\", last intake and after-hours numbers, barrier filters, situation pages, printable handouts and county cheat sheets, and honest county gaps, approximate ZIP-center distance across the NC/VA line, and a one-tap Tonight plan.") }}</li>
+  <li><strong>{{ t("Checked honestly.") }}</strong> {{ t("Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.") }}</li>
+  <li><strong>{{ t("Safety built in.") }}</strong> {{ t("Domestic violence listings never show a street address — only the organization, the general area, and a real way to reach intake.") }}</li>
 </ul>
-<p><a class="btn btn-outline-primary" href="{{ url_for('proof_index') }}">Check your county — counts only</a></p><p>{{ no_paid_placement }}</p>
-<p><a class="btn btn-outline-primary" href="{{ url_for('proof_index') }}">Check your county — counts only</a></p><p>{{ no_paid_placement }}</p>
+<p><a class="btn btn-outline-primary" href="{{ url_for('proof_index') }}">{{ t("Check your county — counts only") }}</a></p><p>{{ no_paid_placement }}</p>
+<p><a class="btn btn-outline-primary" href="{{ url_for('proof_index') }}">{{ t("Check your county — counts only") }}</a></p><p>{{ no_paid_placement }}</p>
 {% include "_pricing.html" %}
 <p>
-  <a class="btn btn-primary" href="{{ url_for('subscribe') }}">See pricing and subscribe</a>
-  <a class="btn btn-outline-primary" href="{{ url_for('pro_signup') }}">Request access</a>
-  <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">Log in</a>
+  <a class="btn btn-primary" href="{{ url_for('subscribe') }}">{{ t("See pricing and subscribe") }}</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('pro_signup') }}">{{ t("Request access") }}</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">{{ t("Log in") }}</a>
 </p>
-<p class="text-muted">If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.</p>
+<p class="text-muted">{{ t("If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.") }}</p>
 {% endblock %}

@@ -1,38 +1,38 @@
 {% extends "base.html" %}
-{% block title %}Admin — Verified Aid{% endblock %}
+{% block title %}{{ t("Admin — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Admin</h1>
-<p><a class="btn btn-outline-primary" href="{{ url_for('admin_data_quality') }}">Data quality, corrections, and action log</a></p>
-<p><a class="btn btn-primary" href="{{ url_for('admin_questions') }}">Questions others asked{% if questions_waiting %} &mdash; {{ questions_waiting }} waiting for you{% endif %}</a></p>
-<p>Database: <strong>{{ "Turso (live database)" if using_turso else "Local SQLite file" }}</strong></p>
+<h1>{{ t("Admin") }}</h1>
+<p><a class="btn btn-outline-primary" href="{{ url_for('admin_data_quality') }}">{{ t("Data quality, corrections, and action log") }}</a></p>
+<p><a class="btn btn-primary" href="{{ url_for('admin_questions') }}">{{ t("Questions others asked") }}{% if questions_waiting %} {{ t("&mdash;") }} {{ questions_waiting }} {{ t("waiting for you") }}{% endif %}</a></p>
+<p>{{ t("Database:") }} <strong>{{ t("Turso (live database)") if using_turso else t("Local SQLite file") }}</strong></p>
 <p>
   {% for status, n in counts.items() %}
   {{ n }} {{ status }}{% if not loop.last %}, {% endif %}
   {% endfor %}
 </p>
-<h2>Daily check</h2>
+<h2>{{ t("Daily check") }}</h2>
 {% if check_state.is_running %}
-<p><strong>A daily check is running now:</strong> {{ check_state.checked }} of {{ check_state.total }} listings checked — {{ check_state.flagged }} flagged, {{ check_state.removed }} removed, {{ check_state.restored }} restored so far. It started at {{ check_state.started_at }}. Refresh this page to see the progress; you can keep using Verified Aid while it runs.</p>
-<p class="mb-4"><button class="btn btn-primary" type="button" disabled>Daily check already running</button></p>
+<p><strong>{{ t("A daily check is running now:") }}</strong> {{ check_state.checked }} {{ t("of") }} {{ check_state.total }} {{ t("listings checked —") }} {{ check_state.flagged }} {{ t("flagged,") }} {{ check_state.removed }} {{ t("removed,") }} {{ check_state.restored }} {{ t("restored so far. It started at") }} {{ check_state.started_at }}{{ t(". Refresh this page to see the progress; you can keep using Verified Aid while it runs.") }}</p>
+<p class="mb-4"><button class="btn btn-primary" type="button" disabled>{{ t("Daily check already running") }}</button></p>
 {% else %}
 {% if check_state.is_stale %}
-<p><strong>The last daily check was interrupted</strong> after {{ check_state.checked }} of {{ check_state.total }} listings, probably by a restart. It is safe to run it again.</p>
+<p><strong>{{ t("The last daily check was interrupted") }}</strong> {{ t("after") }} {{ check_state.checked }} {{ t("of") }} {{ check_state.total }} {{ t("listings, probably by a restart. It is safe to run it again.") }}</p>
 {% elif check_state.status == 'failed' %}
-<p><strong>The last daily check stopped</strong> after {{ check_state.checked }} of {{ check_state.total }} listings.{% if check_state.last_error %} What happened: {{ check_state.last_error }}{% endif %} It is safe to try again.</p>
+<p><strong>{{ t("The last daily check stopped") }}</strong> {{ t("after") }} {{ check_state.checked }} {{ t("of") }} {{ check_state.total }} {{ t("listings.") }}{% if check_state.last_error %} {{ t("What happened:") }} {{ check_state.last_error }}{% endif %} {{ t("It is safe to try again.") }}</p>
 {% elif check_state.status == 'finished' %}
-<p>Last daily check finished at {{ check_state.finished_at }}: {{ check_state.checked }} of {{ check_state.total }} listings checked — {{ check_state.flagged }} flagged, {{ check_state.removed }} removed, {{ check_state.restored }} restored.</p>
+<p>{{ t("Last daily check finished at") }} {{ check_state.finished_at }}: {{ check_state.checked }} {{ t("of") }} {{ check_state.total }} {{ t("listings checked —") }} {{ check_state.flagged }} {{ t("flagged,") }} {{ check_state.removed }} {{ t("removed,") }} {{ check_state.restored }} {{ t("restored.") }}</p>
 {% else %}
-<p>No daily check is running.</p>
+<p>{{ t("No daily check is running.") }}</p>
 {% endif %}
 <form action="{{ url_for('admin_run_check') }}" method="post" class="mb-4">
-  <button class="btn btn-primary" type="submit">Run daily check now</button>
+  <button class="btn btn-primary" type="submit">{{ t("Run daily check now") }}</button>
 </form>
 {% endif %}
 
-<h2>Access requests waiting for approval</h2>
+<h2>{{ t("Access requests waiting for approval") }}</h2>
 {% if pending %}
 <table class="table">
-  <thead><tr><th>Name</th><th>Organization</th><th>Work email</th><th>Role</th><th>When</th><th></th></tr></thead>
+  <thead><tr><th>{{ t("Name") }}</th><th>{{ t("Organization") }}</th><th>{{ t("Work email") }}</th><th>{{ t("Role") }}</th><th>{{ t("When") }}</th><th></th></tr></thead>
   <tbody>
     {% for p in pending %}
     <tr>
@@ -43,10 +43,10 @@
       <td>{{ p.created_at }}</td>
       <td>
         <form action="{{ url_for('admin_pro_approve', pro_id=p.id) }}" method="post" class="d-inline">
-          <button class="btn btn-sm btn-primary" type="submit">Approve</button>
+          <button class="btn btn-sm btn-primary" type="submit">{{ t("Approve") }}</button>
         </form>
         <form action="{{ url_for('admin_pro_reject', pro_id=p.id) }}" method="post" class="d-inline">
-          <button class="btn btn-sm btn-outline-danger" type="submit">Reject</button>
+          <button class="btn btn-sm btn-outline-danger" type="submit">{{ t("Reject") }}</button>
         </form>
       </td>
     </tr>
@@ -54,14 +54,14 @@
   </tbody>
 </table>
 {% else %}
-<p>No requests waiting.</p>
+<p>{{ t("No requests waiting.") }}</p>
 {% endif %}
 
-<h2>Approved professionals</h2>
-<p>An approved account can only use the directory when it is also marked <strong>Paid</strong> — individual access is $15.00/month for one person; organizations with 2 or more people are $12.00 per person/month. Mark an account paid only after checking that person is covered, and unpaid if the subscription lapses.</p>
+<h2>{{ t("Approved professionals") }}</h2>
+<p>{{ t("An approved account can only use the directory when it is also marked") }} <strong>{{ t("Paid") }}</strong> {{ t("— individual access is $15.00/month for one person; organizations with 2 or more people are $12.00 per person/month. Mark an account paid only after checking that person is covered, and unpaid if the subscription lapses.") }}</p>
 {% if approved_pros %}
 <table class="table">
-  <thead><tr><th>Name</th><th>Organization</th><th>Work email</th><th>Role</th><th>Subscription</th><th></th></tr></thead>
+  <thead><tr><th>{{ t("Name") }}</th><th>{{ t("Organization") }}</th><th>{{ t("Work email") }}</th><th>{{ t("Role") }}</th><th>{{ t("Subscription") }}</th><th></th></tr></thead>
   <tbody>
     {% for p in approved_pros %}
     <tr>
@@ -69,15 +69,15 @@
       <td>{{ p.organization }}</td>
       <td>{{ p.work_email }}</td>
       <td>{{ p.role }}</td>
-      <td>{% if p.paid %}<strong>Paid</strong>{% else %}Not paid{% endif %}</td>
+      <td>{% if p.paid %}<strong>{{ t("Paid") }}</strong>{% else %}{{ t("Not paid") }}{% endif %}</td>
       <td>
         {% if p.paid %}
         <form action="{{ url_for('admin_pro_unpaid', pro_id=p.id) }}" method="post" class="d-inline">
-          <button class="btn btn-sm btn-outline-danger" type="submit">Mark unpaid</button>
+          <button class="btn btn-sm btn-outline-danger" type="submit">{{ t("Mark unpaid") }}</button>
         </form>
         {% else %}
         <form action="{{ url_for('admin_pro_paid', pro_id=p.id) }}" method="post" class="d-inline">
-          <button class="btn btn-sm btn-primary" type="submit">Mark paid</button>
+          <button class="btn btn-sm btn-primary" type="submit">{{ t("Mark paid") }}</button>
         </form>
         {% endif %}
       </td>
@@ -86,13 +86,13 @@
   </tbody>
 </table>
 {% else %}
-<p>None yet.</p>
+<p>{{ t("None yet.") }}</p>
 {% endif %}
 
-<h2>Reports from professionals</h2>
+<h2>{{ t("Reports from professionals") }}</h2>
 {% if reports %}
 <table class="table">
-  <thead><tr><th>Listing</th><th>Reason</th><th>Note</th><th>When</th><th></th></tr></thead>
+  <thead><tr><th>{{ t("Listing") }}</th><th>{{ t("Reason") }}</th><th>{{ t("Note") }}</th><th>{{ t("When") }}</th><th></th></tr></thead>
   <tbody>
     {% for r in reports %}
     <tr>
@@ -102,18 +102,18 @@
       <td>{{ r.created_at }}</td>
       <td>
         {% if r.resource_status == 'flagged' %}
-        <span class="badge bg-warning text-dark">Flagged — re-check pending</span>
+        <span class="badge bg-warning text-dark">{{ t("Flagged — re-check pending") }}</span>
         <form action="{{ url_for('admin_resource_unflag', resource_id=r.resource_id) }}" method="post" class="mt-1">
-          <button class="btn btn-sm btn-outline-primary" type="submit">Checked — back to verified</button>
+          <button class="btn btn-sm btn-outline-primary" type="submit">{{ t("Checked — back to verified") }}</button>
         </form>
         {% elif r.resource_status == 'removed' %}
-        <span class="badge bg-danger">Removed</span>
+        <span class="badge bg-danger">{{ t("Removed") }}</span>
         {% endif %}
         {% if r.handled %}
-        Handled
+        {{ t("Handled") }}
         {% else %}
         <form action="{{ url_for('admin_report_handled', report_id=r.id) }}" method="post">
-          <button class="btn btn-sm btn-outline-secondary" type="submit">Mark handled</button>
+          <button class="btn btn-sm btn-outline-secondary" type="submit">{{ t("Mark handled") }}</button>
         </form>
         {% endif %}
       </td>
@@ -122,13 +122,13 @@
   </tbody>
 </table>
 {% else %}
-<p>No reports yet.</p>
+<p>{{ t("No reports yet.") }}</p>
 {% endif %}
 
-<h2>Daily check history</h2>
+<h2>{{ t("Daily check history") }}</h2>
 {% if checks %}
 <table class="table">
-  <thead><tr><th>When</th><th>Checked</th><th>Flagged</th><th>Notes</th></tr></thead>
+  <thead><tr><th>{{ t("When") }}</th><th>{{ t("Checked") }}</th><th>{{ t("Flagged") }}</th><th>{{ t("Notes") }}</th></tr></thead>
   <tbody>
     {% for c in checks %}
     <tr><td>{{ c.checked_at }}</td><td>{{ c.total }}</td><td>{{ c.flagged }}</td><td>{{ c.notes or "" }}</td></tr>
@@ -136,18 +136,18 @@
   </tbody>
 </table>
 {% else %}
-<p>No checks run yet.</p>
+<p>{{ t("No checks run yet.") }}</p>
 {% endif %}
 
-<h2>All listings</h2>
+<h2>{{ t("All listings") }}</h2>
 <table class="table">
-  <thead><tr><th>Name</th><th>Kind</th><th>Place</th><th>Service ZIPs</th><th>Status</th><th>Last checked</th><th></th></tr></thead>
+  <thead><tr><th>{{ t("Name") }}</th><th>{{ t("Kind") }}</th><th>{{ t("Place") }}</th><th>{{ t("Service ZIPs") }}</th><th>{{ t("Status") }}</th><th>{{ t("Last checked") }}</th><th></th></tr></thead>
   <tbody>
     {% for r in resources %}
     <tr>
       <td><a href="{{ url_for('resource_detail', resource_id=r.id) }}">{{ r.name }}</a></td>
       <td>{{ category_name(r.category) }}</td>
-      <td>{{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}{% if r.is_national %} (Nationwide){% endif %}</td>
+      <td>{{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}{% if r.is_national %} {{ t("(Nationwide)") }}{% endif %}</td>
       <td>{{ r.service_zips or "" }}</td>
       <td>{{ r.status }}</td>
       <td>{{ r.last_checked or "" }}</td>
@@ -155,11 +155,11 @@
         {% if r.status != 'removed' %}
         <form action="{{ url_for('admin_resource_remove', resource_id=r.id) }}" method="post" class="d-inline">
           <input type="hidden" name="reason" value="Removed by owner">
-          <button class="btn btn-sm btn-outline-danger" type="submit">Remove</button>
+          <button class="btn btn-sm btn-outline-danger" type="submit">{{ t("Remove") }}</button>
         </form>
         {% else %}
         <form action="{{ url_for('admin_resource_restore', resource_id=r.id) }}" method="post" class="d-inline">
-          <button class="btn btn-sm btn-outline-secondary" type="submit">Restore</button>
+          <button class="btn btn-sm btn-outline-secondary" type="submit">{{ t("Restore") }}</button>
         </form>
         {% endif %}
       </td>
@@ -168,11 +168,11 @@
   </tbody>
 </table>
 
-<h2>Removed listings</h2>
-<p>Listings that came off the public list — a website that did not answer on two daily checks, or a place a professional reported closed. The rows are kept, so a place that reopens can come back.</p>
+<h2>{{ t("Removed listings") }}</h2>
+<p>{{ t("Listings that came off the public list — a website that did not answer on two daily checks, or a place a professional reported closed. The rows are kept, so a place that reopens can come back.") }}</p>
 {% if removed %}
 <table class="table">
-  <thead><tr><th>Name</th><th>Place</th><th></th></tr></thead>
+  <thead><tr><th>{{ t("Name") }}</th><th>{{ t("Place") }}</th><th></th></tr></thead>
   <tbody>
     {% for r in removed %}
     <tr>
@@ -180,7 +180,7 @@
       <td>{{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}</td>
       <td>
         <form action="{{ url_for('admin_resource_restore', resource_id=r.id) }}" method="post">
-          <button class="btn btn-sm btn-outline-secondary" type="submit">Restore</button>
+          <button class="btn btn-sm btn-outline-secondary" type="submit">{{ t("Restore") }}</button>
         </form>
       </td>
     </tr>
@@ -188,12 +188,12 @@
   </tbody>
 </table>
 {% else %}
-<p>Nothing removed.</p>
+<p>{{ t("Nothing removed.") }}</p>
 {% endif %}
 {% if removed_log %}
-<h3>Removed log</h3>
+<h3>{{ t("Removed log") }}</h3>
 <table class="table">
-  <thead><tr><th>Listing</th><th>Reason</th><th>Removed</th><th>Restored</th></tr></thead>
+  <thead><tr><th>{{ t("Listing") }}</th><th>{{ t("Reason") }}</th><th>{{ t("Removed") }}</th><th>{{ t("Restored") }}</th></tr></thead>
   <tbody>
     {% for entry in removed_log %}
     <tr>
@@ -208,25 +208,25 @@
 {% endif %}
 
 {% include "_place_datalist.html" %}
-<h2>New candidates</h2>
-<p>Possible new listings found during research — new 211 entries, new food bank partners, small outfits found in community guides. Check each one, add it to the directory if it is real, then mark it reviewed.</p>
+<h2>{{ t("New candidates") }}</h2>
+<p>{{ t("Possible new listings found during research — new 211 entries, new food bank partners, small outfits found in community guides. Check each one, add it to the directory if it is real, then mark it reviewed.") }}</p>
 <form action="{{ url_for('admin_candidate_add') }}" method="post" class="card p-3 mb-3">
   <div class="row g-2">
-    <div class="col-md-4"><input class="form-control" type="text" name="name" placeholder="Name" required></div>
-    <div class="col-md-2"><label class="visually-hidden" for="candidate-category">Category</label><select class="form-select" id="candidate-category" name="category">{% for code, name in categories.items() %}<option value="{{ code }}"{% if code == "other" %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
-    <div class="col-md-2"><input class="form-control" type="text" name="city" list="city-list" autocomplete="off" placeholder="City"></div>
-    <div class="col-md-2"><input class="form-control" type="text" name="county" list="county-list" autocomplete="off" placeholder="County"></div>
-    <div class="col-md-2"><label class="visually-hidden" for="candidate-state">State</label><select class="form-select" id="candidate-state" name="state"><option value="">Choose a state…</option>{% for code, name in states.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
+    <div class="col-md-4"><input class="form-control" type="text" name="name" placeholder="{{ t('Name') }}" required></div>
+    <div class="col-md-2"><label class="visually-hidden" for="candidate-category">{{ t("Category") }}</label><select class="form-select" id="candidate-category" name="category">{% for code, name in categories.items() %}<option value="{{ code }}"{% if code == "other" %} selected{% endif %}>{{ name }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><input class="form-control" type="text" name="city" list="city-list" autocomplete="off" placeholder="{{ t('City') }}"></div>
+    <div class="col-md-2"><input class="form-control" type="text" name="county" list="county-list" autocomplete="off" placeholder="{{ t('County') }}"></div>
+    <div class="col-md-2"><label class="visually-hidden" for="candidate-state">{{ t("State") }}</label><select class="form-select" id="candidate-state" name="state"><option value="">{{ t("Choose a state…") }}</option>{% for code, name in states.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
   </div>
   <div class="row g-2 mt-2">
-    <div class="col-md-6"><input class="form-control" type="text" name="source_url" placeholder="Source URL"></div>
-    <div class="col-md-4"><input class="form-control" type="text" name="notes" placeholder="Notes"></div>
-    <div class="col-md-2"><button class="btn btn-primary" type="submit">Add candidate</button></div>
+    <div class="col-md-6"><input class="form-control" type="text" name="source_url" placeholder="{{ t('Source URL') }}"></div>
+    <div class="col-md-4"><input class="form-control" type="text" name="notes" placeholder="{{ t('Notes') }}"></div>
+    <div class="col-md-2"><button class="btn btn-primary" type="submit">{{ t("Add candidate") }}</button></div>
   </div>
 </form>
 {% if candidates %}
 <table class="table">
-  <thead><tr><th>Name</th><th>Kind</th><th>Place</th><th>Source</th><th>Notes</th><th></th></tr></thead>
+  <thead><tr><th>{{ t("Name") }}</th><th>{{ t("Kind") }}</th><th>{{ t("Place") }}</th><th>{{ t("Source") }}</th><th>{{ t("Notes") }}</th><th></th></tr></thead>
   <tbody>
     {% for c in candidates %}
     <tr>
@@ -236,9 +236,9 @@
       <td>{% if c.source_url %}<a href="{{ c.source_url }}" target="_blank" rel="noopener">{{ c.source_url }}</a>{% endif %}</td>
       <td>{{ c.notes or "" }}</td>
       <td>
-        {% if c.reviewed %}Reviewed{% else %}
+        {% if c.reviewed %}{{ t("Reviewed") }}{% else %}
         <form action="{{ url_for('admin_candidate_reviewed', candidate_id=c.id) }}" method="post">
-          <button class="btn btn-sm btn-outline-secondary" type="submit">Mark reviewed</button>
+          <button class="btn btn-sm btn-outline-secondary" type="submit">{{ t("Mark reviewed") }}</button>
         </form>
         {% endif %}
       </td>
@@ -247,7 +247,7 @@
   </tbody>
 </table>
 {% else %}
-<p>No candidates waiting.</p>
+<p>{{ t("No candidates waiting.") }}</p>
 {% endif %}
-<p><a href="{{ url_for('admin_logout') }}">Log out</a></p>
+<p><a href="{{ url_for('admin_logout') }}">{{ t("Log out") }}</a></p>
 {% endblock %}
