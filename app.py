@@ -83,6 +83,7 @@ import nationwide as nwmod
 import safe_spaces as spmod
 import claim_it as cimod
 import funding_watch as fwmod
+import deadlines as dlmod
 import upgrades as upmod
 import mode_tools as mtmod
 import official_forms as ofmod
@@ -2345,6 +2346,19 @@ def funding_watch():
         points=fwmod.POINTS, date=fwmod.DATE,
         checked=fwmod.CHECKED, source=fwmod.SOURCE,
         url=fwmod.URL)
+
+
+@app.route("/deadlines")
+@approved_professional_required
+def deadlines():
+    """What's due: the deadline calendar (deadlines.py) --
+    verified calendar dates, with per-person rhythms kept
+    honestly separate from universal dates.  A curated
+    resource page -- it changes no listing counts."""
+    return render_template(
+        "deadlines.html",
+        dated=sorted(dlmod.DATED, key=lambda d: d["sort"]),
+        rhythms=dlmod.RHYTHMS, checked=dlmod.CHECKED)
 
 
 @app.route("/zip")
