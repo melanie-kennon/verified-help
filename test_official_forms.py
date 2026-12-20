@@ -13,15 +13,17 @@ import upgrades as u
 
 class DataTests(unittest.TestCase):
     def test_counts_and_mappings(self):
-        self.assertEqual(o.counts(), {"records": 103, "official": 70,
-                                      "gaps": 33, "playbooks": 22})
+        self.assertEqual(o.counts(), {"records": 118, "official": 79,
+                                      "gaps": 39, "playbooks": 22})
         self.assertEqual({f["area"] for f in o.FORMS},
                          set(o.AREA_GROUPS))
         for f in o.FORMS:
             self.assertTrue(set(f["situations"])
                             <= set(situations.SITUATIONS))
             self.assertTrue(set(f["professions"]) <= set(u.MODES))
-            self.assertEqual(f["checked"], "2026-12-16")
+            # Original library checked 2026-12-16; the Dec 19, 2026
+            # job-categories additions were checked 2026-12-19.
+            self.assertIn(f["checked"], ("2026-12-16", "2026-12-19"))
             if f["official_url"]:
                 self.assertTrue(f["official_url"].startswith("http"))
         for p in o.playbooks():
@@ -116,7 +118,7 @@ class ClientTests(unittest.TestCase):
 
         body = c.get("/forms").get_data(as_text=True)
         self.assertIn("Forms &amp; step by step", body)
-        self.assertIn("70 official", body)
+        self.assertIn("79 official", body)
         for p in o.playbooks():
             self.assertIn("/forms/" + p["slug"], body)
             r = c.get("/forms/" + p["slug"])

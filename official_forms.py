@@ -58,7 +58,8 @@ AREA_GROUPS = {
     "child-support": [12, 17], "school-mckinney": [13],
     "reentry": [14], "disaster": [15], "burial": [16],
     "wic": [17], "childcare": [17], "transport": [18, 20],
-    "lifeline": [19],
+    "lifeline": [19], "employment": [12, 14],
+    "long-term-care": [2, 20],
 }
 
 HOW_LABELS = {"both": "Online or paper", "online": "Online",

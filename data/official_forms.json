@@ -2581,5 +2581,354 @@
   "official_form_exists": true,
   "checked": "2026-12-16",
   "source_page": "https://www.dmas.virginia.gov/media/3214/authorized-representative-form-2021-05-21.pdf"
+ },
+ {
+  "state": "NC",
+  "area": "long-term-care",
+  "form_name": "Adult Care Home FL-2 / Long Term Care FL-2 (level of care)",
+  "form_number": "NC Medicaid 372-124",
+  "plain_purpose": "One-page medical summary a physician, PA or NP signs to state the level of care a person needs. Used for NC Medicaid nursing facility level-of-care requests, adult care home admission and State/County Special Assistance.",
+  "official_url": "https://medicaid.ncdhhs.gov/fl2-form-nc-medicaid-372-124-ach-ia-9-2018/open",
+  "online_or_paper": "paper",
+  "situations": [
+   "medical-respite",
+   "senior-alone",
+   "caregiver-breaking-point",
+   "no-insurance"
+  ],
+  "professions": [
+   "er-discharge",
+   "aging-disability",
+   "social-worker"
+  ],
+  "warning": "Signed by the medical provider, not the family. For nursing facility requests the physician signature must be current (within 30 days for NCTracks submission); managed care plans return their own DHB-2039 level-of-care notice instead.",
+  "official_form_exists": true,
+  "checked": "2026-12-19",
+  "source_page": "https://medicaid.ncdhhs.gov/nc-medicaid-direct-and-nc-medicaid-managed-carenursing-facility-local-dss-process/open"
+ },
+ {
+  "state": "NC",
+  "area": "long-term-care",
+  "form_name": "No public paper PASRR form - the Level I screening is submitted online in NCMUST by the referring or admitting agency",
+  "form_number": "NCMUST",
+  "plain_purpose": "Federally required screening before anyone enters a Medicaid-certified nursing facility, identifying serious mental illness, intellectual/developmental disability or a related condition. Hospitals and nursing facilities submit it; there is no form for the person or family to fill in.",
+  "official_url": "https://medicaid.ncdhhs.gov/providers/programs-and-services/long-term-care/pre-admission-screening-and-resident-review-pasrr",
+  "online_or_paper": "online",
+  "situations": [
+   "medical-respite",
+   "no-insurance"
+  ],
+  "professions": [
+   "er-discharge",
+   "aging-disability",
+   "social-worker"
+  ],
+  "warning": "A valid PASRR number must exist before admission and is entered on the FL-2. NC PASRR helpdesk 1-888-245-0179.",
+  "official_form_exists": false,
+  "checked": "2026-12-19",
+  "source_page": "https://medicaid.ncdhhs.gov/providers/programs-and-services/long-term-care/pre-admission-screening-and-resident-review-pasrr"
+ },
+ {
+  "state": "VA",
+  "area": "long-term-care",
+  "form_name": "Virginia Uniform Assessment Instrument (UAI)",
+  "form_number": "UAI Parts A and B",
+  "plain_purpose": "Virginia's standard assessment of function, health and needs, completed by the local screening team (a public health nurse and a social worker) for Medicaid long-term services, assisted living and Auxiliary Grant decisions.",
+  "official_url": "https://dars.virginia.gov/wp-content/uploads/2025/07/UAI-Uniform-Assessment-Instrument-Virginia-large-type.pdf",
+  "online_or_paper": "paper",
+  "situations": [
+   "senior-alone",
+   "caregiver-breaking-point",
+   "medical-respite"
+  ],
+  "professions": [
+   "aging-disability",
+   "social-worker",
+   "er-discharge"
+  ],
+  "warning": "Completed by the screening team after an LTSS screening is requested at the local department of social services - families do not file it themselves. Request the screening first; the team completes the assessment, generally within 30 days of the request.",
+  "official_form_exists": true,
+  "checked": "2026-12-19",
+  "source_page": "https://ris.dls.virginia.gov/uploads/12VAC30/forms/UAI%20Assessment%20Instrustment-20220117092316-20231006132131-20231006140108.pdf"
+ },
+ {
+  "state": "NC",
+  "area": "employment",
+  "form_name": "No public paper VR application - a referral to the local EIPD office starts the application",
+  "form_number": "",
+  "plain_purpose": "NC vocational rehabilitation (the Division of Employment and Independence for People with Disabilities, EIPD, formerly DVRS) starts with a referral to the local office; a counselor then completes the application with the person. Free to apply.",
+  "official_url": "https://nccareers.org/vocational-blind-centers",
+  "online_or_paper": "in-person",
+  "situations": [
+   "starting-a-job",
+   "lost-job-no-money",
+   "child-with-disability"
+  ],
+  "professions": [
+   "aging-disability",
+   "social-worker",
+   "school"
+  ],
+  "warning": "Referral line 1-800-215-7227 on the state careers page. Anyone may refer with the person's consent; eligibility is decided within 60 days of the application.",
+  "official_form_exists": false,
+  "checked": "2026-12-19",
+  "source_page": "https://nccareers.org/vocational-blind-centers"
+ },
+ {
+  "state": "VA",
+  "area": "employment",
+  "form_name": "Vocational Rehabilitation referral form (DARS)",
+  "form_number": "",
+  "plain_purpose": "Online referral form that starts Virginia DARS vocational rehabilitation: a counselor is assigned and helps the person complete the full application for services.",
+  "official_url": "https://dars.virginia.gov/employment-services/for-individuals/get-started/",
+  "online_or_paper": "online",
+  "situations": [
+   "starting-a-job",
+   "lost-job-no-money",
+   "child-with-disability"
+  ],
+  "professions": [
+   "aging-disability",
+   "social-worker",
+   "school"
+  ],
+  "warning": "Or call 1-800-552-5019 (TTY 1-800-464-9950). People who are blind or vision-impaired are served by the Department for the Blind and Vision Impaired instead.",
+  "official_form_exists": true,
+  "checked": "2026-12-19",
+  "source_page": "https://dars.virginia.gov/employment-services/for-individuals/vocational-rehabilitation-process"
+ },
+ {
+  "state": "NC",
+  "area": "employment",
+  "form_name": "No paper WIOA enrollment form - register on NCWorks Online, then intake at a NCWorks Career Center",
+  "form_number": "",
+  "plain_purpose": "NCWorks registration is the front door to WIOA Adult, Dislocated Worker and Youth services. A career center case manager decides WIOA eligibility one-on-one; training money (an Individual Training Account) follows an employment plan.",
+  "official_url": "https://www.commerce.nc.gov/jobs-training/resources-job-seekers/ncworks-career-centers",
+  "online_or_paper": "online",
+  "situations": [
+   "lost-job-no-money",
+   "starting-a-job",
+   "jail-release-nothing"
+  ],
+  "professions": [
+   "social-worker",
+   "jail-release",
+   "library",
+   "peer-support"
+  ],
+  "warning": "Bring photo ID, Social Security card, work-authorization papers and income or layoff papers to intake; veterans bring the DD-214. Registration itself is at ncworks.gov.",
+  "official_form_exists": false,
+  "checked": "2026-12-19",
+  "source_page": "https://www.commerce.nc.gov/jobs-training/resources-job-seekers/ncworks-career-centers"
+ },
+ {
+  "state": "NC",
+  "area": "employment",
+  "form_name": "No public referral form - SNAP Employment & Training (More Than A Job NC) referral is made through county DSS",
+  "form_number": "",
+  "plain_purpose": "Voluntary employment and training for people receiving Food and Nutrition Services: job search, skills training and support money for transportation, work clothes and supplies. The county DSS worker makes the referral; the screening and referral form is completed by the worker, not the participant.",
+  "official_url": "https://www.fna.usda.gov/snap-et/participant",
+  "online_or_paper": "in-person",
+  "situations": [
+   "no-food-today",
+   "lost-job-no-money",
+   "starting-a-job"
+  ],
+  "professions": [
+   "social-worker",
+   "peer-support",
+   "jail-release"
+  ],
+  "warning": "NC's program is called More Than A Job NC (MTAJ-NC) and is voluntary - joining or declining does not change FNS benefits. Ask the FNS caseworker or county DSS for the referral.",
+  "official_form_exists": false,
+  "checked": "2026-12-19",
+  "source_page": "https://www.fna.usda.gov/snap-et/stateplan/northcarolina"
+ },
+ {
+  "state": "VA",
+  "area": "employment",
+  "form_name": "No public referral form - SNAP E&T referral is made by the local department of social services through VaCMS",
+  "form_number": "",
+  "plain_purpose": "Voluntary Virginia SNAP Employment & Training: job search help, career certificates, training and supports such as bus passes, gas cards, work clothing and minor car repairs, in the localities that run it.",
+  "official_url": "https://www.dss.virginia.gov/relief/food-assistance/snap/snap-employment-and-training-et",
+  "online_or_paper": "in-person",
+  "situations": [
+   "no-food-today",
+   "lost-job-no-money",
+   "starting-a-job"
+  ],
+  "professions": [
+   "social-worker",
+   "peer-support",
+   "jail-release"
+  ],
+  "warning": "Only about 32 of Virginia's local agencies run SNAP E&T - ask the local department of social services whether it is offered where the person lives. Participation is voluntary.",
+  "official_form_exists": false,
+  "checked": "2026-12-19",
+  "source_page": "https://www.dss.virginia.gov/relief/food-assistance/snap/snap-employment-and-training-et"
+ },
+ {
+  "state": "NC",
+  "area": "id-documents",
+  "form_name": "Application for a Copy of a North Carolina Birth Certificate",
+  "form_number": "DHHS-VR-B",
+  "plain_purpose": "Mail-in application for a certified copy of a North Carolina birth certificate from NC Vital Records - the document employers and DMV ask for when someone starts work or replaces ID.",
+  "official_url": "https://vitalrecords.nc.gov/forms.htm",
+  "online_or_paper": "paper",
+  "situations": [
+   "no-id-documents",
+   "starting-a-job",
+   "jail-release-nothing"
+  ],
+  "professions": [
+   "social-worker",
+   "library",
+   "jail-release"
+  ],
+  "warning": "Search and first copy $24, non-refundable; the requester's photo ID is required; cashier's check or money order only by mail. A Spanish version is listed on the same forms page.",
+  "official_form_exists": true,
+  "checked": "2026-12-19",
+  "source_page": "https://vitalrecords.nc.gov/forms.htm"
+ },
+ {
+  "state": "NC",
+  "area": "reentry",
+  "form_name": "Petition And Order Of Expunction Under G.S. 15A-145.4 (Nonviolent Felony Under Age 18)",
+  "form_number": "AOC-CR-279",
+  "plain_purpose": "Court petition to expunge a first nonviolent felony committed before age 18 - the kind of record that blocks jobs, housing and licenses years later.",
+  "official_url": "https://www.nccourts.gov/documents/forms?field_form_type_target_id=80&page=4",
+  "online_or_paper": "paper",
+  "situations": [
+   "criminal-record",
+   "starting-a-job",
+   "jail-release-nothing"
+  ],
+  "professions": [
+   "jail-release",
+   "social-worker"
+  ],
+  "warning": "Filing fee $175 unless the petitioner is indigent; affidavits are required and the petition must be served on the district attorney. Instructions (Rev. 3/25) are on the same court forms site. Other expunction statutes use other AOC-CR forms - match the form to the statute.",
+  "official_form_exists": true,
+  "checked": "2026-12-19",
+  "source_page": "https://www.nccourts.gov/documents/forms?field_form_type_target_id=80&page=4"
+ },
+ {
+  "state": "NC",
+  "area": "reentry",
+  "form_name": "Interlock Limited Driving Privilege - Impaired Driving (N.C. Convictions Only)",
+  "form_number": "AOC-CR-340",
+  "plain_purpose": "Court order form letting a person whose license was revoked for impaired driving drive for work, school, treatment and household needs under G.S. 20-179.3 - often the difference between keeping and losing a job.",
+  "official_url": "https://www.nccourts.gov/documents/forms?field_form_type_target_id=80&page=4",
+  "online_or_paper": "paper",
+  "situations": [
+   "criminal-record",
+   "starting-a-job",
+   "car-broke-job-at-risk"
+  ],
+  "professions": [
+   "jail-release",
+   "social-worker",
+   "peer-support"
+  ],
+  "warning": "A judge signs it - it is never self-granted. Needs form DL-123 proof of financial responsibility and any required substance abuse assessment. Out-of-state or federal convictions use AOC-CV-352 instead.",
+  "official_form_exists": true,
+  "checked": "2026-12-19",
+  "source_page": "https://www.nccourts.gov/documents/forms?field_form_type_target_id=80&page=4"
+ },
+ {
+  "state": "Federal",
+  "area": "disability-ssi",
+  "form_name": "Application for Extra Help with Medicare Prescription Drug Plan Costs",
+  "form_number": "SSA-1020",
+  "plain_purpose": "Social Security application for Extra Help (the Part D Low Income Subsidy), worth about $5,700 a year toward drug plan premiums, deductibles and copayments. Filing it can also start a Medicare Savings Program application with the state.",
+  "official_url": "https://ssa.gov/forms/ssa-1020-ocr-sm.pdf",
+  "online_or_paper": "both",
+  "situations": [
+   "no-medicine",
+   "senior-alone",
+   "no-insurance"
+  ],
+  "professions": [
+   "aging-disability",
+   "social-worker",
+   "library"
+  ],
+  "warning": "Apply free online at ssa.gov/medicare/part-d-extra-help or by phone at 1-800-772-1213 (TTY 1-800-325-0778). People with Medicaid, SSI or a Medicare Savings Program usually get Extra Help automatically and do not need this form. Anyone charging a fee to apply is not legitimate.",
+  "official_form_exists": true,
+  "checked": "2026-12-19",
+  "source_page": "https://www.ssa.gov/pubs/EN-05-10508.pdf"
+ },
+ {
+  "state": "NC",
+  "area": "medicaid",
+  "form_name": "Medicare Savings Programs (MQB) - apply on the NC Medicaid application (DHB-5200)",
+  "form_number": "DHB-5200",
+  "plain_purpose": "North Carolina's Medicare Savings Programs (MQB-Q, MQB-B and MQB-E) pay some or all Medicare premiums for people with limited income. There is no separate MQB form: apply on DHB-5200 or ePASS and write MQB / Medicare Savings Program on the application.",
+  "official_url": "https://policies.ncdhhs.gov/wp-content/uploads/dhb-5200-ia-9-2020.pdf",
+  "online_or_paper": "both",
+  "situations": [
+   "no-insurance",
+   "senior-alone",
+   "no-medicine"
+  ],
+  "professions": [
+   "aging-disability",
+   "social-worker"
+  ],
+  "warning": "The county DSS decides. SHIIP counselors at the NC Department of Insurance (1-855-408-1212) help free with whether and how to apply.",
+  "official_form_exists": true,
+  "checked": "2026-12-19",
+  "source_page": "https://medicaid.ncdhhs.gov/apply"
+ },
+ {
+  "state": "NC",
+  "area": "commitment",
+  "form_name": "First Examination for Involuntary Commitment",
+  "form_number": "DMH 5-72-19",
+  "plain_purpose": "Professional reference only: the form a certified commitment examiner completes at the first examination under G.S. 122C, recording criteria, findings and the recommendation. It is not a form families fill in, and nothing here is legal advice.",
+  "official_url": "https://www.ncdhhs.gov/divisions/mental-health-developmental-disabilities-and-substance-use-services/ivc/involuntary-commitment-forms-and-processes",
+  "online_or_paper": "paper",
+  "situations": [
+   "suicidal-adult",
+   "mental-health-crisis",
+   "psychosis-family",
+   "suicidal-teen",
+   "detox-wanted-now",
+   "detox-no-bed-tonight",
+   "overdose-survivor"
+  ],
+  "professions": [
+   "patrol",
+   "ems",
+   "er-discharge",
+   "social-worker",
+   "peer-support"
+  ],
+  "warning": "Revised 12-1-26 per NC DHHS; a new Examination for Outpatient Commitment (DMH 5-72-26) applies from December 1, 2026. Commitment documents are filed electronically through eCourts in all 100 counties since October 13, 2025.",
+  "official_form_exists": true,
+  "checked": "2026-12-19",
+  "source_page": "https://www.ncdhhs.gov/divisions/mental-health-developmental-disabilities-and-substance-use-services/ivc/involuntary-commitment-forms-and-processes"
+ },
+ {
+  "state": "NC",
+  "area": "school-mckinney",
+  "form_name": "No state application form - the Free and Reduced-Price School Meals household application comes from the child's school district",
+  "form_number": "",
+  "plain_purpose": "One household application per family, issued by the school or district each year. Children in FNS (SNAP) or Cash Assistance households, and homeless, foster, runaway and migrant children, are eligible for free meals without an income application.",
+  "official_url": "https://www.dpi.nc.gov/news/press-releases/2026/07/01/eligibility-free-or-reduced-price-meals-national-school-lunch-program",
+  "online_or_paper": "paper",
+  "situations": [
+   "family-with-kids",
+   "no-food-today",
+   "kinship-caregiver"
+  ],
+  "professions": [
+   "school",
+   "social-worker"
+  ],
+  "warning": "In North Carolina, students approved for reduced-price meals eat at no cost - the state pays the copay. A new application is needed every school year unless the school says the child is directly certified.",
+  "official_form_exists": false,
+  "checked": "2026-12-19",
+  "source_page": "https://www.dpi.nc.gov/news/press-releases/2026/07/01/eligibility-free-or-reduced-price-meals-national-school-lunch-program"
  }
 ]
