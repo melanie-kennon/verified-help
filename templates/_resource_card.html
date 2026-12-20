@@ -38,6 +38,9 @@
     {% if r.hours %}<p class="mb-1 text-muted">{{ t("Hours:") }} {{ r.hours }} — <strong>{{ open_label(r, when if when is defined and when else eastern_now) }}</strong></p>
     {% else %}<p class="mb-1"><strong>{{ t("Hours not published — call.") }}</strong></p>{% endif %}
     {% if r.last_intake %}<p class="mb-1">{{ t("Last intake:") }} {{ r.last_intake }}</p>{% endif %}
+    {% if r.check_in_time %}<p class="mb-1"><strong>{{ t("Be in by:") }} {{ r.check_in_time }}</strong></p>{% endif %}
+    {% if r.intake_hours %}<p class="mb-1">{{ t("Intake hours:") }} {{ r.intake_hours }}</p>{% endif %}
+    {% if r.after_hours_access %}<p class="mb-1"><strong>{{ t("After hours:") }}</strong> {{ r.after_hours_access }}</p>{% endif %}
     {% if r.after_hours_phone %}<p class="mb-1">{{ t("After hours:") }} {{ r.after_hours_phone }}</p>{% endif %}
     {% if is_winter(r) or r.season_status %}<p class="mb-1"><strong>{{ season_label(r) or t("Season not confirmed on this listing — call to confirm before sending anyone.") }}</strong>{% if r.temp_threshold %} {{ t("Temperature rule:") }} {{ r.temp_threshold }}.{% endif %}</p>{% endif %}
     {% if origin_zip is defined and origin_zip and distance_text(r, origin_zip) %}<p class="mb-1"><strong>{{ distance_text(r, origin_zip) }}</strong></p>{% endif %}

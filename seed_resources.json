@@ -42458,11 +42458,12 @@
    "hygiene_showers_laundry",
    "winter_shelter"
   ],
+  "hours": "Winter season: open 5:30 PM - 7:30 AM",
   "intake_hours": "Overnight 5:30 PM-7:30 AM during the winter season",
   "intake_how": "SHOWERS: for winter-shelter guests (hot evening meal, showers, sleeping facilities), referral through IRC 336-332-0824; no published non-resident shower-only access.",
   "intake_process": "Contact the Interactive Resource Center (336-332-0824) for shelter referral.",
   "languages": "",
-  "last_checked": "2026-12-10",
+  "last_checked": "2026-12-19",
   "last_verified": "2026-12-10",
   "name": "WE! Shelter for Women (First Baptist Church Greensboro)",
   "phone": "336-332-0824",

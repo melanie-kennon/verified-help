@@ -19,3 +19,8 @@ UI_ES.update({
     "Narrow it down — state, kind of help, and more":
         "Reduzca la búsqueda — estado, tipo de ayuda y más",
 })
+
+# Hours build (Dec 19): the check-in deadline label.
+UI_ES.update({
+    "Be in by:": "Llegue antes de:",
+})

@@ -20,6 +20,8 @@
   {% if r.hours %}<p class="mb-1">{{ t("Hours:") }} {{ r.hours }} — <strong>{{ open_label(r, w) }}</strong></p>
   {% else %}<p class="mb-1"><strong>{{ t("Hours not published — call.") }}</strong></p>{% endif %}
   {% if r.last_intake %}<p class="mb-1">{{ t("Last intake:") }} {{ r.last_intake }}</p>{% endif %}
+  {% if r.check_in_time and not (is_winter(r) or r.season_status or r.season_dates) %}<p class="mb-1"><strong>{{ t("Be in by:") }} {{ r.check_in_time }}</strong></p>{% endif %}
+  {% if r.after_hours_access %}<p class="mb-1"><strong>{{ t("After hours:") }}</strong> {{ r.after_hours_access }}</p>{% endif %}
   {% if r.category in ('mental_health', 'addiction') %}
   <p class="mb-1"><strong>{{ t("Check-in / intake:") }}</strong> {{ r.intake_how or t("Call to ask — walk-in or call first not published.") }}{% if r.intake_hours %} {{ t("Intake hours:") }} {{ r.intake_hours }}.{% endif %}{% if r.what_to_bring %} {{ t("Bring:") }} {{ r.what_to_bring }}.{% endif %}{% if r.cost %} {{ t("Cost / insurance:") }} {{ r.cost }}.{% endif %}{% if r.waitlist %} {{ t("Waitlist:") }} {{ r.waitlist }}.{% endif %}</p>
   {% endif %}
@@ -27,7 +29,7 @@
   <p class="mb-1">
     {% if r.season_dates %}{{ t("Season:") }} {{ r.season_dates }}. {% endif %}
     {% if r.temp_threshold %}{{ t("Temperature rule:") }} {{ r.temp_threshold }}. {% endif %}
-    {% if r.check_in_time %}{{ t("Check-in:") }} {{ r.check_in_time }}. {% endif %}
+    {% if r.check_in_time %}{{ t("Be in by:") }} {{ r.check_in_time }}. {% endif %}
     {% if r.pickup_points %}{{ t("Pickup points / transport:") }} {{ r.pickup_points }}. {% endif %}
     <strong>{{ season_label(r) or t("Season not confirmed on this listing — call to confirm before sending anyone.") }}</strong>
   </p>{% endif %}

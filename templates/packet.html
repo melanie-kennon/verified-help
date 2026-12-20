@@ -25,9 +25,12 @@
     <p class="mb-1">{{ t("No street address is printed for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.") }}</p>
   {% endif %}
   {% if r.what_to_bring %}<p class="mb-1"><strong>{{ t("Bring:") }}</strong> {{ r.what_to_bring }}</p>{% endif %}
+  {% if r.check_in_time %}<p class="mb-1"><strong>{{ t("Be in by:") }} {{ r.check_in_time }}</strong></p>{% endif %}
+  {% if r.intake_hours %}<p class="mb-1">{{ t("Intake hours:") }} {{ r.intake_hours }}</p>{% endif %}
   {% if r.intake_how %}<p class="mb-1"><strong>{{ t("How to get help:") }}</strong> {{ r.intake_how }}</p>{% endif %}
   <p class="mb-1"><strong>{{ t("What to say when you call:") }}</strong></p>
   <ol class="mb-1">{% for line in call_script(r) %}<li>{{ line }}</li>{% endfor %}</ol>
+  {% if r.after_hours_access %}<p class="mb-1"><strong>{{ t("After hours:") }}</strong> {{ r.after_hours_access }}</p>{% endif %}
   {% if r.after_hours_phone %}<p class="mb-1">{{ t("After hours:") }} {{ r.after_hours_phone }}</p>{% endif %}
   {% if is_winter(r) or r.season_status %}<p class="mb-1"><strong>{{ season_label(r) or t("Season not confirmed on this listing — call to confirm before sending anyone.") }}</strong>{% if r.temp_threshold %} {{ t("Temperature rule:") }} {{ r.temp_threshold }}.{% endif %}</p>{% endif %}
   <p class="mb-0 text-muted">{{ source_date_label(r) }}</p>

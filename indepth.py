@@ -67,6 +67,7 @@ EASTERN = ZoneInfo("America/New_York")
 # seed.py can never drift apart.
 INDEPTH_FIELDS = [
     "answers_24_7", "last_intake", "after_hours_phone", "same_day",
+    "after_hours_access",
     "barriers", "referral_accepts", "drop_off", "referral_phone",
     "check_method", "funding_status",
     "season_dates", "temp_threshold", "check_in_time",
@@ -77,8 +78,8 @@ SEASON_FIELDS = ("season_dates", "temp_threshold", "check_in_time",
                  "pickup_points", "season_status")
 
 YES_NO_FIELDS = ("answers_24_7", "same_day", "drop_off")
-TEXT_FIELDS = ("last_intake", "after_hours_phone", "referral_phone",
-               "funding_status") + SEASON_FIELDS
+TEXT_FIELDS = ("last_intake", "after_hours_phone", "after_hours_access",
+               "referral_phone", "funding_status") + SEASON_FIELDS
 
 # Barrier key -> (plain question, filter label, value the filter
 # needs). Most filters need an explicit "yes". Two need an
