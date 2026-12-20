@@ -8,7 +8,7 @@
           <input class="form-control form-control-lg" id="smart-need" name="need" autocomplete="off" maxlength="300"
                  value="{{ smart_need or '' }}" placeholder="{{ t('Try: a family in Eden needs food and help with the power bill') }}"></div>
         <div class="col-md-7"><label class="visually-hidden" for="smart-location">{{ t("ZIP, city, or county (optional)") }}</label>
-          <input class="form-control smart-place" id="smart-location" name="location" list="place-list" autocomplete="off"
+          <input class="form-control smart-place shared-place" id="smart-location" name="location" list="place-list" autocomplete="off"
                  value="{{ smart_location or '' }}" placeholder="{{ t('ZIP, city, or county — if it\'s not in your sentence') }}"></div>
         <div class="col-md-5"><button class="btn smart-go w-100" type="submit">{{ t("Find help") }}</button></div>
       </div>

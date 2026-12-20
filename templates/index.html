@@ -11,15 +11,12 @@
 <form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
   <div class="row g-2 align-items-end">
     <div class="col-md-5"><label class="form-label" for="q">{{ t("What do you need?") }}</label><input class="form-control" id="q" name="q" list="help-list" autocomplete="off" maxlength="300" placeholder="{{ t('Shelter tonight, food stamps, lights cut off') }}"></div>
-    <div class="col-md-3"><label class="form-label" for="zip">{{ t("Type a ZIP, city, or county") }}</label><input class="form-control" id="zip" name="location" list="place-list" autocomplete="off" placeholder="{{ t('27288, Eden, or Rockingham') }}"></div>
-    <div class="col-md-4">{% set picker_id = 'search-choice' %}{% set picker_name = 'location_choice' %}{% set picker_bare = false %}{% set picker_value = '' %}{% set picker_states = none %}{% set picker_label = 'Or choose a county from the list' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = '' %}{% include "_county_picker.html" %}</div>
+    <div class="col-md-7"><input type="hidden" name="location" class="shared-place" value=""><p class="form-text mb-0 pt-md-4">{{ t("Uses the place in the box at the top of this page.") }}</p></div>
     <div class="col-12"><button class="btn btn-primary w-100" type="submit">{{ t("Search") }}</button></div>
   </div>
-  <details class="mt-2"><summary>{{ t("Narrow it down — state, county, city, kind of help") }}</summary>
+  <details class="mt-2"><summary>{{ t("Narrow it down — state, kind of help, and more") }}</summary>
   <div class="row g-2 mt-1">
     <div class="col-md-3"><label class="form-label" for="state">{{ t("State") }}</label><select class="form-select" id="state" name="state"><option value="">{{ t("Any state") }}</option>{% for code, name in states.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
-    <div class="col-md-3">{% set picker_id = 'county' %}{% set picker_name = 'county' %}{% set picker_bare = true %}{% set picker_value = '' %}{% set picker_states = none %}{% set picker_label = 'County' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = '' %}{% include "_county_picker.html" %}</div>
-    <div class="col-md-3">{% set picker_id = 'city' %}{% set picker_name = 'city' %}{% set picker_label = 'City' %}{% include "_city_picker.html" %}</div>
     <div class="col-md-3"><label class="form-label" for="category">{{ t("Kind of help") }}</label><select class="form-select" id="category" name="category"><option value="">{{ t("All kinds") }}</option>{% for code, name in categories.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
     <div class="col-md-6"><label class="form-label" for="help-type">{{ t("Type of help") }}</label><select class="form-select" id="help-type" name="help_type"><option value="">{{ t("All types of help") }}</option>{% for code, name in help_types.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
     <div class="col-md-6"><label class="form-label" for="audience">{{ t("Who it is for") }}</label><select class="form-select" id="audience" name="audience"><option value="">{{ t("Anyone") }}</option>{% for code, name in audiences.items() %}{% if code != 'everyone' %}<option value="{{ code }}">{{ name }}</option>{% endif %}{% endfor %}</select></div>
@@ -28,11 +25,8 @@
 
 <h2>{{ t("Quick help — one tap") }}</h2>
 <form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
-  <div class="row g-2 align-items-end mb-2">
-    <div class="col-md-4"><label class="form-label" for="quick-zip">{{ t("Type a ZIP, city, or county (optional)") }}</label><input class="form-control" id="quick-zip" name="location" list="place-list" autocomplete="off" placeholder="{{ t('27288, Eden, or Rockingham') }}"></div>
-    <div class="col-md-4">{% set picker_id = 'quick-choice' %}{% set picker_name = 'location_choice' %}{% set picker_bare = false %}{% set picker_value = '' %}{% set picker_states = none %}{% set picker_label = 'Or choose a county from the list' %}{% set picker_empty = 'Choose a county…' %}{% set picker_state = '' %}{% include "_county_picker.html" %}</div>
-    <div class="col-md-4 text-muted">{{ t("Add a place for local first, or just tap what you need.") }}</div>
-  </div>
+  <input type="hidden" name="location" class="shared-place" value="">
+  <p class="text-muted mb-2">{{ t("Uses the place in the box at the top of this page.") }} {{ t("Add a place for local first, or just tap what you need.") }}</p>
   <div class="row g-2">
     <div class="col-6 col-md-4"><button class="btn btn-danger big-choice w-100" name="help_type" value="domestic_violence">{{ t("Domestic Violence") }}</button></div>
     <div class="col-6 col-md-4"><button class="btn btn-primary big-choice w-100" name="help_type" value="hot_meals">{{ t("Meals / Bag Lunches") }}</button></div>
@@ -51,8 +45,8 @@
 
 <details class="mb-4"><summary><strong>{{ t("What do I do right now?") }}</strong> {{ t("Situation guides ·") }} {{ t("Right Now") }}</summary>
 <form action="{{ url_for('right_now') }}" method="get" class="card p-3 mb-3">
-  {% set zip_code = '' %}{% set county = '' %}{% set state = '' %}{% set location = '' %}{% set location_button = "Show real help right now" %}
-  {% include "_location_fields.html" %}
+  <input type="hidden" name="location" class="shared-place" value="">
+  <p class="text-muted">{{ t("Uses the place in the box at the top of this page.") }}</p>
   <div class="row g-2 mt-1">
     <div class="col-md-6"><label class="form-label" for="rn-situation">{{ t("Situation (optional)") }}</label>
       <select class="form-select" id="rn-situation" name="situation"><option value="">{{ t("Everything right now — open, 24/7, winter help") }}</option>
@@ -62,6 +56,7 @@
       <option value="winter_shelter">{{ t("Winter / Cold-Weather Shelter") }}</option><option value="warming_station">{{ t("Warming Station / Center") }}</option>
       {% for code, name in help_types.items() %}{% if code not in ('winter_shelter','warming_station') %}<option value="{{ code }}">{{ name }}</option>{% endif %}{% endfor %}</select></div>
   </div>
+  <button class="btn btn-primary w-100 mt-2" type="submit">{{ t("Show real help right now") }}</button>
   <p class="text-muted mb-0 mt-2">{{ t("Open now comes only from published hours, Eastern time.") }} <strong>{{ t("hours not published — call") }}</strong>{{ t(", never hidden.") }}</p>
 </form>
 <p><a class="btn btn-outline-primary" href="{{ url_for('situations_index') }}">{{ t("See all situation guides") }}</a></p>

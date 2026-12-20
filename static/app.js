@@ -63,3 +63,22 @@ document.addEventListener("change", function (event) {
     if (box) box.value = picker.value;
   }
 });
+
+// One place per page (Melanie, Dec 19, 2026): every tool on a page
+// shares the place typed in the page's place box. Fields marked
+// .shared-place stay in sync -- the visible box at the top of the
+// home page fills the hidden place fields of the search, quick
+// help and Right Now forms, so nobody is asked for a place twice.
+document.addEventListener("input", function (event) {
+  var box = event.target;
+  if (!box.classList || !box.classList.contains("shared-place")) return;
+  document.querySelectorAll(".shared-place").forEach(function (el) {
+    if (el !== box) el.value = box.value;
+  });
+});
+document.addEventListener("DOMContentLoaded", function () {
+  var boxes = document.querySelectorAll(".shared-place");
+  var filled = "";
+  boxes.forEach(function (el) { if (el.value) filled = el.value; });
+  if (filled) boxes.forEach(function (el) { el.value = filled; });
+});

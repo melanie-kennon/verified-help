@@ -3966,6 +3966,13 @@ def tonight():
 def border():
     """NC/VA border mode: the state line is not a filter."""
     db = get_db(); zip_code = (request.args.get("zip") or "").strip()
+    # One typed place box (Dec 19, 2026 dedupe): "location" carries
+    # a ZIP or a place name; zip and location_choice from older
+    # links keep working.
+    location = ((request.args.get("location") or "").strip()
+                or (request.args.get("location_choice") or "").strip())
+    if len(location) == 5 and location.isdigit():
+        zip_code = location
     help_type = requested_help_type(); when = requested_time(); rows = []; places = set()
     if len(zip_code) == 5 and zip_code.isdigit():
         clause, params, places, nearby = zip_sql(db, zip_code)
@@ -3973,18 +3980,19 @@ def border():
                            + " AND " + clause, params).fetchall()
         found = [r for r in found if zip_tier(r, zip_code, places, nearby) is not None]
         rows = distance_sort_rows(filter_by_help_type(found, help_type), zip_code)[:50]
-    elif (request.args.get("location_choice") or "").strip():
-        # Or a county picked from the dropdown: that county and the
-        # counties linked to it, across the state line, no distance
-        # claimed without a ZIP.
+    elif location:
+        # A typed county or city: that place and the places linked
+        # to it, across the state line, no distance claimed without
+        # a ZIP.
         places, _label, _problem = resolve_location(
-            db, "", "", (request.args.get("location_choice") or "").strip())
+            db, "", "", location)
         if places:
             found, scope, _nearby = listings_for_places(db, places)
             rows = sorted(filter_by_help_type(found, help_type),
                           key=lambda r: (scope.get(r["id"], 2),
                                          (r["name"] or "").lower()))[:50]
     return render_template("border.html", zip_code=zip_code, origin_zip=zip_code,
+                           location=location,
                            rows=rows, help_type=help_type, when=when, places=places)
 
 

@@ -1,11 +1,17 @@
-"""Tests for visible dropdowns on every list box (Melanie, Dec 10).
+"""Tests for place boxes and dropdowns (Melanie, Dec 10 + Dec 19).
 
 Run with: python3 test_dropdowns.py
 
-Throwaway fixtures. The rule: where a real list exists, a person
-sees an obvious dropdown with a down arrow and can pick from the
-full list without knowing to click inside a typing box -- and
-typing a ZIP, city, or county still works exactly as before.
+Throwaway fixtures. Dec 10 rule: where a real list exists, a
+person sees an obvious dropdown. Dec 19, 2026 rule (Melanie's own
+live review): the same place was asked three times on the home
+page and twice on On Scene -- now each page asks for a place ONCE,
+in one typed box with suggestions (the datalist), shared by every
+tool on the page, and the county dropdown is gone as a duplicate
+control. Single-purpose county filters that were never a second
+place ask (benefits door, season calendar, admin phone checks)
+keep their dropdowns. Old links with location_choice / county /
+state parameters must keep working exactly as before.
 """
 import os
 import sys
@@ -87,14 +93,21 @@ client.post("/login", data={"work_email": "pro@test.gov",
                             "password": "pro-test-password"})
 
 home = client.get("/").get_data(as_text=True)
-check("home: visible county dropdowns, full covered list",
-      home.count("Choose a county") >= 3
+check("home: ONE place ask -- the hero box, with the full "
+      "suggestion list",
+      'id="smart-location"' in home
       and 'value="Rockingham, NC"' in home
       and 'value="Rockingham, VA"' in home
       and 'value="Danville, VA"' in home
-      and "<optgroup" in home)
-check("home: city dropdown and typing lists",
-      "Choose a city" in home and 'id="place-list"' in home
+      and "Or choose a county" not in home
+      and 'name="location_choice"' not in home
+      and 'name="county"' not in home and 'name="city"' not in home)
+check("home: every other tool shares the one place",
+      home.count("shared-place") >= 4
+      and "Uses the place in the box at the top of this page."
+      in home)
+check("home: typing lists for need and place",
+      'id="place-list"' in home
       and 'value="Eden, NC"' in home and 'list="place-list"' in home
       and 'list="help-list"' in home)
 check("DV city never in a picker", "Secretville" not in home)
@@ -108,8 +121,9 @@ for path in ("/tonight", "/right-now", "/situations",
     if r.status_code == 404:
         continue
     body = r.get_data(as_text=True)
-    check("county dropdown on %s" % path,
-          "Choose a county" in body and "Type a ZIP" in body)
+    check("one typed place box, no duplicate dropdown on %s" % path,
+          "Type a ZIP" in body and "Or choose a county" not in body
+          and 'id="loc-state"' not in body)
 body = client.get("/situations").get_data(as_text=True)
 check("situation dropdown grouped, filter kept",
       "Choose a situation" in body and "data-situation-filter" in body)
@@ -120,10 +134,19 @@ check("picked situation opens with the place",
 for path, needle in (("/season-calendar", "Choose a county"),
                      ("/benefits", "Choose a county"),
                      ("/changes", "How far back"),
-                     ("/border", "Choose a county"),
+                     ("/border", "Type a ZIP"),
                      ("/questions", "Choose a kind of help")):
     check("dropdown on %s" % path,
           needle in client.get(path).get_data(as_text=True))
+check("border: one typed place box, no county dropdown",
+      "Or choose a county" not in client.get(
+          "/border").get_data(as_text=True))
+check("border by typed place, no ZIP needed",
+      "Eden Food Pantry" in client.get(
+          "/border?location=Rockingham,%20NC").get_data(as_text=True))
+check("border by typed ZIP in the one box",
+      "Eden Food Pantry" in client.get(
+          "/border?location=27288").get_data(as_text=True))
 check("changes days is a dropdown",
       'value="365"' in client.get("/changes").get_data(as_text=True))
 

@@ -1,19 +1,18 @@
 {% include "_place_datalist.html" %}
+{# One place ask per page (Melanie, Dec 19, 2026): the typed box
+   with suggestions is the only location control. The county
+   dropdown and the separate State select that used to sit beside
+   it are gone -- "Name, ST" in the one box carries the state, and
+   the server still honors state/county/location_choice on old
+   links. The prefill keeps a known county's state attached so
+   resubmitting never loses it. #}
+{% set _lv = location if location is defined and location else (zip_code if zip_code is defined and zip_code else '') %}
+{% if not _lv and county is defined and county %}{% set _lv = county ~ (', ' ~ state if state is defined and state else '') %}{% endif %}
 <div class="row g-2 align-items-end">
-  <div class="col-md-4">
+  <div class="col-md-8">
     <label class="form-label" for="loc-place">{{ t("Type a ZIP, city, or county") }}</label>
-    <input class="form-control" id="loc-place" name="location" list="place-list" autocomplete="off" placeholder="{{ t('27288, Eden, or Rockingham') }}" value="{{ location if location is defined and location else (zip_code if zip_code is defined and zip_code else (county if county is defined else '')) }}">
+    <input class="form-control" id="loc-place" name="location" list="place-list" autocomplete="off" placeholder="{{ t('27288, Eden, or Rockingham') }}" value="{{ _lv }}">
+    <div class="form-text">{{ t("Start typing and pick from the list — or just type it and go.") }}</div>
   </div>
-  <div class="col-md-4">
-    {% set picker_id = 'loc-choice' %}{% set picker_name = 'location_choice' %}{% set picker_bare = false %}{% set picker_value = '' %}{% set picker_states = none %}{% set picker_label = 'Or choose a county from the list' %}{% set picker_empty = 'Choose a county…' %}
-    {% include "_county_picker.html" %}
-  </div>
-  <div class="col-md-2">
-    <label class="form-label" for="loc-state">{{ t("State") }}</label>
-    <select class="form-select" id="loc-state" name="state">
-      <option value="">{{ t("Any state") }}</option>
-      {% for code, names in place_options().counties %}<option value="{{ code }}" {% if (state if state is defined else '') == code %}selected{% endif %}>{{ states[code] }}</option>{% endfor %}
-    </select>
-  </div>
-  <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">{{ t(location_button or "Show real help right now") }}</button></div>
+  <div class="col-md-4"><button class="btn btn-primary w-100" type="submit">{{ t(location_button or "Show real help right now") }}</button></div>
 </div>
