@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% block title %}{{ p.title }} — Forms &amp; step by step — Verified Aid{% endblock %}
+{% block title %}{{ p.title }} {{ t("— Forms &amp; step by step — Verified Aid") }}{% endblock %}
 {% block content %}
-<p><a href="{{ url_for('forms_index') }}">All forms &amp; step by step</a></p>
+<p><a href="{{ url_for('forms_index') }}">{{ t("All forms &amp; step by step") }}</a></p>
 <h1>{{ p.title }}</h1>
 <p class="alert alert-warning">{{ disclaimer }}</p>
-<p><a class="btn btn-primary" href="{{ url_for('form_worksheet', slug=p.slug) }}">Blank printable sheet</a>
-<a class="btn btn-outline-primary" href="{{ url_for('form_worksheet', slug=p.slug, large=1) }}">Large print</a></p>
-<h2 class="mt-4">Step by step</h2>
+<p><a class="btn btn-primary" href="{{ url_for('form_worksheet', slug=p.slug) }}">{{ t("Blank printable sheet") }}</a>
+<a class="btn btn-outline-primary" href="{{ url_for('form_worksheet', slug=p.slug, large=1) }}">{{ t("Large print") }}</a></p>
+<h2 class="mt-4">{{ t("Step by step") }}</h2>
 {% for s in p.steps %}
 <h3 class="h5 mt-3">{{ loop.index }}. {{ s.heading }}</h3>
 <ol>{% for i in s['items'] %}<li>{{ i }}</li>{% endfor %}</ol>
 {% endfor %}
-<h2 class="mt-4">Official forms for this situation</h2>
-<p>These links go to the official NC, Virginia, or federal site. Verified Aid does not host copies. Check the date on each link and call the agency if anything looks old.</p>
+<h2 class="mt-4">{{ t("Official forms for this situation") }}</h2>
+<p>{{ t("These links go to the official NC, Virginia, or federal site. Verified Aid does not host copies. Check the date on each link and call the agency if anything looks old.") }}</p>
 {% for f in forms %}{% include "_official_form.html" %}
-{% else %}<p>No official statewide form is listed for this group. Use the blank printable sheet and the local agency's own form.</p>{% endfor %}
-<h2 class="mt-4">Related situations</h2>
+{% else %}<p>{{ t("No official statewide form is listed for this group. Use the blank printable sheet and the local agency's own form.") }}</p>{% endfor %}
+<h2 class="mt-4">{{ t("Related situations") }}</h2>
 <ul>{% for slug in p.situations %}{% if situations.get(slug) %}<li><a href="{{ url_for('situation_detail', slug=slug) }}">{{ situations[slug].title }}</a></li>{% endif %}{% endfor %}</ul>
 {% endblock %}

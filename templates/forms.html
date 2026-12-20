@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Forms &amp; step by step — Verified Aid{% endblock %}
+{% block title %}{{ t("Forms &amp; step by step — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Forms &amp; step by step</h1>
-<p class="lead">Not 100% certain what to do? Pick the situation. Plain steps, the real official form, and a blank sheet to print.</p>
+<h1>{{ t("Forms &amp; step by step") }}</h1>
+<p class="lead">{{ t("Not 100% certain what to do? Pick the situation. Plain steps, the real official form, and a blank sheet to print.") }}</p>
 <p class="alert alert-warning">{{ disclaimer }}</p>
-<p>{{ counts.official }} official NC, Virginia, and federal forms or online applications, {{ counts.gaps }} honest gaps where no statewide public form was shown, and {{ counts.playbooks }} step-by-step guides. Shelter has no statewide NC or VA application form — it is 211 and the local county system, so the blank call sheet is the right tool there.</p>
+<p>{{ counts.official }} {{ t("official NC, Virginia, and federal forms or online applications,") }} {{ counts.gaps }} {{ t("honest gaps where no statewide public form was shown, and") }} {{ counts.playbooks }} {{ t("step-by-step guides. Shelter has no statewide NC or VA application form — it is 211 and the local county system, so the blank call sheet is the right tool there.") }}</p>
 <div class="row g-2">
 {% for p in playbooks %}
-<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('form_playbook', slug=p.slug) }}">{{ p.title }}<br><small>Step by step · official forms · blank printable sheet</small></a></div>
+<div class="col-md-6"><a class="btn btn-outline-primary big-choice" href="{{ url_for('form_playbook', slug=p.slug) }}">{{ p.title }}<br><small>{{ t("Step by step · official forms · blank printable sheet") }}</small></a></div>
 {% endfor %}
 </div>
 {% endblock %}

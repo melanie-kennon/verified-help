@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block title %}Browse by state — Verified Aid{% endblock %}
+{% block title %}{{ t("Browse by state — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Browse by state</h1>
-<p>Pick a state, then a county, then a city.</p>
+<h1>{{ t("Browse by state") }}</h1>
+<p>{{ t("Pick a state, then a county, then a city.") }}</p>
 {% if states_with %}
 <ul>
   {% for s in states_with %}
@@ -10,6 +10,6 @@
   {% endfor %}
 </ul>
 {% else %}
-<p>No local listings yet — more places are being added every day. The national help lines on the home page work anywhere in the US.</p>
+<p>{{ t("No local listings yet — more places are being added every day. The national help lines on the home page work anywhere in the US.") }}</p>
 {% endif %}
 {% endblock %}

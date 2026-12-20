@@ -1,13 +1,13 @@
 {% extends "base.html" %}
-{% block title %}Admin log in — Verified Aid{% endblock %}
+{% block title %}{{ t("Admin log in — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Admin log in</h1>
-<p>This page is for the owner only.</p>
+<h1>{{ t("Admin log in") }}</h1>
+<p>{{ t("This page is for the owner only.") }}</p>
 <form method="post">
   <div class="mb-3">
-    <label class="form-label" for="password">Password</label>
+    <label class="form-label" for="password">{{ t("Password") }}</label>
     <input class="form-control" type="password" id="password" name="password" required>
   </div>
-  <button class="btn btn-primary" type="submit">Log in</button>
+  <button class="btn btn-primary" type="submit">{{ t("Log in") }}</button>
 </form>
 {% endblock %}

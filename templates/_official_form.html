@@ -1,9 +1,9 @@
 <div class="card p-3 mb-2">
 <p class="mb-1"><span class="badge verified-badge">{{ f.state }}</span>
 {% if f.official_form_exists %}<strong>{{ f.form_name }}</strong>{% if f.form_number %} · {{ f.form_number }}{% endif %}
-{% else %}<strong>No form to hand out here — {{ f.form_name }}</strong>{% endif %}</p>
+{% else %}<strong>{{ t("No form to hand out here —") }} {{ f.form_name }}</strong>{% endif %}</p>
 <p class="mb-1">{{ f.plain_purpose }}</p>
 {% if f.warning %}<p class="mb-1"><small>{{ f.warning }}</small></p>{% endif %}
-<p class="mb-0"><small>{{ f.how }} · Checked {{ f.checked }}</small><br>
-{% if f.official_url %}<a href="{{ f.official_url }}" rel="noopener" target="_blank">{% if f.official_form_exists %}Official form / application{% else %}Official page{% endif %}</a> <small>(official site, checked {{ f.checked }})</small>{% else %}<small>No working official link was verified — call the agency or 211.</small>{% endif %}</p>
+<p class="mb-0"><small>{{ f.how }} {{ t("· Checked") }} {{ f.checked }}</small><br>
+{% if f.official_url %}<a href="{{ f.official_url }}" rel="noopener" target="_blank">{% if f.official_form_exists %}{{ t("Official form / application") }}{% else %}{{ t("Official page") }}{% endif %}</a> <small>{{ t("(official site, checked") }} {{ f.checked }})</small>{% else %}<small>{{ t("No working official link was verified — call the agency or 211.") }}</small>{% endif %}</p>
 </div>

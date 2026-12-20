@@ -1,14 +1,14 @@
 {% extends "base.html" %}
-{% block title %}Subscription not active — Verified Aid{% endblock %}
+{% block title %}{{ t("Subscription not active — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Your subscription is not active</h1>
-<p>Good news first: your account <strong>is approved</strong>. But Verified Aid is a paid product, and your account has not been marked paid yet, so the directory stays closed for now.</p>
-<p>Once you or your organization subscribes and Melanie marks your account paid, this same login opens the full directory: the verified listings, intake details where published, and source and check date on every listing.</p>
+<h1>{{ t("Your subscription is not active") }}</h1>
+<p>{{ t("Good news first: your account") }} <strong>{{ t("is approved") }}</strong>{{ t(". But Verified Aid is a paid product, and your account has not been marked paid yet, so the directory stays closed for now.") }}</p>
+<p>{{ t("Once you or your organization subscribes and Melanie marks your account paid, this same login opens the full directory: the verified listings, intake details where published, and source and check date on every listing.") }}</p>
 {% include "_pricing.html" %}
 <p>
-  <a class="btn btn-outline-primary" href="{{ url_for('subscribe') }}">See pricing and subscribe</a>
-  <a class="btn btn-outline-secondary" href="{{ url_for('pro_logout') }}">Log out</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('subscribe') }}">{{ t("See pricing and subscribe") }}</a>
+  <a class="btn btn-outline-secondary" href="{{ url_for('pro_logout') }}">{{ t("Log out") }}</a>
 </p>
-<p>If you or your organization has already subscribed, tell Melanie — she activates paid accounts by hand.</p>
-<p class="text-muted">If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.</p>
+<p>{{ t("If you or your organization has already subscribed, tell Melanie — she activates paid accounts by hand.") }}</p>
+<p class="text-muted">{{ t("If you are in danger right now, call 911. If you feel overwhelmed, call or text 988. Those help lines are free and open to everyone, day and night.") }}</p>
 {% endblock %}

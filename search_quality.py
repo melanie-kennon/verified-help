@@ -765,3 +765,256 @@ def did_you_mean(q):
     """The corrected query string, or ``None`` when nothing was
     confidently corrected.  Never invents a different need."""
     return expand_query(q)["suggestion"]
+
+
+# ---------------------------------------------------------------------------
+# Spanish need words (Dec 19, 2026, dedicated Spanish build).
+# The normaliser strips accents, so every key here is written the
+# way _normalise produces it: "pañales" arrives as "panales",
+# "frío" as "frio".  Spanish phrases map to the same help-type
+# codes as their English equivalents, so a Spanish sentence and
+# its English twin return the same listings.  Ambiguous words are
+# left unmapped on purpose, exactly like the English table: "luz"
+# alone can be a light or the power bill, so only "factura de
+# luz" / "factura de electricidad" map to power bill help.
+# ---------------------------------------------------------------------------
+
+_PHRASES_ES = {
+    "comida caliente": ("hot_meals",),
+    "comidas calientes": ("hot_meals",),
+    "banco de alimentos": ("food_pantry_groceries",),
+    "banco de comida": ("food_pantry_groceries",),
+    "despensa de alimentos": ("food_pantry_groceries",),
+    "despensa de comida": ("food_pantry_groceries",),
+    "cupones de alimentos": ("food_benefits",),
+    "cupones de comida": ("food_benefits",),
+    "beneficios de alimentos": ("food_benefits",),
+    "sin seguro": ("no_insurance_help",),
+    "sin seguro medico": ("no_insurance_help",),
+    "clinica gratuita": ("no_insurance_help", "medical_care"),
+    "clinica gratis": ("no_insurance_help", "medical_care"),
+    "atencion medica": ("medical_care",),
+    "atencion dental": ("dental_care",),
+    "cuidado de ninos": ("childcare",),
+    "cuidado de nino": ("childcare",),
+    "guarderia": ("childcare",),
+    "panales para bebe": ("diapers_baby_supplies",),
+    "articulos para bebe": ("diapers_baby_supplies",),
+    "violencia domestica": ("domestic_violence",),
+    "violencia familiar": ("domestic_violence",),
+    "agresion sexual": ("sexual_assault",),
+    "abuso sexual": ("sexual_assault",),
+    "trata de personas": ("human_trafficking",),
+    "salud mental": ("mental_health",),
+    "crisis suicida": ("crisis_suicide_help",),
+    "quiere morir": ("crisis_suicide_help",),
+    "quiere suicidarse": ("crisis_suicide_help",),
+    "tratamiento de adicciones": ("addiction_treatment",),
+    "tratamiento para drogas": ("addiction_treatment",),
+    "tratamiento para alcohol": ("addiction_treatment",),
+    "ayuda legal": ("legal_aid",),
+    "asistencia legal": ("legal_aid",),
+    "ayuda con el alquiler": ("rental_assistance",),
+    "ayuda para la renta": ("rental_assistance",),
+    "ayuda con la renta": ("rental_assistance",),
+    "pagar la renta": ("rental_assistance",),
+    "pagar el alquiler": ("rental_assistance",),
+    "factura de luz": ("power_bill_help",),
+    "factura de electricidad": ("power_bill_help",),
+    "factura de energia": ("power_bill_help",),
+    "factura del agua": ("water_sewer_bill_help",),
+    "factura de agua": ("water_sewer_bill_help",),
+    "factura de telefono": ("phone_internet_help",),
+    "factura de internet": ("phone_internet_help",),
+    "sin hogar": ("emergency_shelter",),
+    "persona sin hogar": ("emergency_shelter",),
+    "donde dormir": ("emergency_shelter",),
+    "lugar para dormir": ("emergency_shelter",),
+    "no tengo donde dormir": ("emergency_shelter",),
+    "no tiene donde dormir": ("emergency_shelter",),
+    "duerme en el carro": ("emergency_shelter",),
+    "durmiendo en el carro": ("emergency_shelter",),
+    "duerme en la calle": ("emergency_shelter", "street_outreach"),
+    "refugio de emergencia": ("emergency_shelter",),
+    "refugio para esta noche": ("emergency_shelter",),
+    "centro de calentamiento": ("warming_station",),
+    "lugar para calentarse": ("warming_station",),
+    "vivienda de transicion": ("transitional_housing",),
+    "vivienda asequible": ("permanent_affordable_housing",),
+    "vivienda publica": ("permanent_affordable_housing",),
+    "ayuda financiera de emergencia": ("emergency_financial_help",),
+    "ayuda de emergencia con dinero": ("emergency_financial_help",),
+    "beneficios publicos": ("public_benefits",),
+    "servicios para veteranos": ("veterans_services",),
+    "servicios para adultos mayores": ("seniors_aging_services",),
+    "servicios para personas con discapacidad": ("disability_services",),
+    "grupos de apoyo": ("support_groups",),
+    "grupo de apoyo": ("support_groups",),
+    "reunion de aa": ("support_groups",),
+    "reunion de na": ("support_groups",),
+    "alcoholicos anonimos": ("support_groups",),
+    "narcoticos anonimos": ("support_groups",),
+    "despues de una muerte": ("after_a_death",),
+    "alguien murio": ("after_a_death",),
+    "certificado de defuncion": ("after_a_death",),
+    "ayuda para funeral": ("burial_funeral_help",),
+    "ayuda para entierro": ("burial_funeral_help",),
+    "gastos de funeral": ("burial_funeral_help",),
+    "capacitacion laboral": ("job_training",),
+    "buscar trabajo": ("employment",),
+    "busca trabajo": ("employment",),
+    "busco trabajo": ("employment",),
+    "ayuda con impuestos": ("tax_help",),
+    "preparacion de impuestos": ("tax_help",),
+    "documentos de identificacion": ("id_documents",),
+    "tarjeta de identificacion": ("id_documents",),
+    "sin identificacion": ("id_documents",),
+    "no tengo identificacion": ("id_documents",),
+    "no tiene identificacion": ("id_documents",),
+    "certificado de nacimiento": ("id_documents",),
+    "acta de nacimiento": ("id_documents",),
+    "ayuda para mascotas": ("pet_help",),
+    "comida para mascotas": ("pet_help",),
+    "reparacion del auto": ("car_repair",),
+    "reparacion de autos": ("car_repair",),
+    "reparacion del hogar": ("home_repair_weatherization",),
+    "reparaciones en casa": ("home_repair_weatherization",),
+    "muebles para el hogar": ("furniture_household_goods",),
+    "articulos para el hogar": ("furniture_household_goods",),
+    "duchas y lavanderia": ("hygiene_showers_laundry",),
+    "productos de higiene": ("hygiene_showers_laundry",),
+    "segunda oportunidad de vivienda": ("second_chance_housing",),
+    "reinsercion despues de la carcel": ("reentry",),
+    "salio de la carcel": ("reentry",),
+    "salio de prision": ("reentry",),
+    "servicios para inmigrantes": ("immigrant_refugee_services",),
+    "servicios para refugiados": ("immigrant_refugee_services",),
+    "servicios para jovenes": ("youth_services",),
+    "apoyo familiar": ("family_support_case_management",),
+    "manejo de casos": ("family_support_case_management",),
+    "ayuda por desastres": ("disaster_relief",),
+    "alivio por desastre": ("disaster_relief",),
+    "articulos escolares": ("holiday_school_supplies",),
+    "utiles escolares": ("holiday_school_supplies",),
+    "relevo para cuidadores": ("caregiver_respite",),
+    "subsidio de cuidado de ninos": ("childcare_subsidy",),
+    "cancelacion de antecedentes": ("expungement",),
+    "limpieza de antecedentes": ("expungement",),
+    "empleo de oportunidad justa": ("fair_chance_employment",),
+    "ayuda sin seguro": ("no_insurance_help",),
+}
+
+_WORDS_ES = {
+    "comida": "food_pantry_groceries",
+    "comidas": "hot_meals",
+    "alimentos": "food_pantry_groceries",
+    "despensa": "food_pantry_groceries",
+    "despensas": "food_pantry_groceries",
+    "refugio": "emergency_shelter",
+    "refugios": "emergency_shelter",
+    "albergue": "emergency_shelter",
+    "albergues": "emergency_shelter",
+    "renta": "rental_assistance",
+    "alquiler": "rental_assistance",
+    "desalojo": "eviction_prevention",
+    "hipoteca": "mortgage_assistance",
+    "electricidad": "power_bill_help",
+    "calefaccion": "gas_heating_cooling_help",
+    "panales": "diapers_baby_supplies",
+    "transporte": "transportation",
+    "medicamentos": "pharmacy_prescription_help",
+    "medicinas": "pharmacy_prescription_help",
+    "medicina": "pharmacy_prescription_help",
+    "recetas": "pharmacy_prescription_help",
+    "farmacia": "pharmacy_prescription_help",
+    "ropa": "clothing",
+    "mantas": "blankets_warm_gear",
+    "abrigos": "blankets_warm_gear",
+    "abrigo": "blankets_warm_gear",
+    "dentista": "dental_care",
+    "dental": "dental_care",
+    "medico": "medical_care",
+    "medica": "medical_care",
+    "clinica": "medical_care",
+    "hospital": "medical_care",
+    "embarazo": "pregnancy_maternal",
+    "embarazada": "pregnancy_maternal",
+    "detox": "detox",
+    "desintoxicacion": "detox",
+    "adicciones": "addiction_treatment",
+    "adiccion": "addiction_treatment",
+    "abogado": "legal_aid",
+    "abogados": "legal_aid",
+    "empleo": "employment",
+    "trabajos": "employment",
+    "impuestos": "tax_help",
+    "identificacion": "id_documents",
+    "documentos": "id_documents",
+    "mascotas": "pet_help",
+    "mascota": "pet_help",
+    "funeral": "burial_funeral_help",
+    "entierro": "burial_funeral_help",
+    "muebles": "furniture_household_goods",
+    "ducha": "hygiene_showers_laundry",
+    "duchas": "hygiene_showers_laundry",
+    "lavanderia": "hygiene_showers_laundry",
+    "higiene": "hygiene_showers_laundry",
+    "vivienda": "permanent_affordable_housing",
+    "veteranos": "veterans_services",
+    "veterano": "veterans_services",
+    "jovenes": "youth_services",
+    "internet": "phone_internet_help",
+    "telefono": "phone_internet_help",
+    "wifi": "wifi_computers_charging",
+    "computadoras": "wifi_computers_charging",
+    "educacion": "education_ged",
+    "escuela": "education_ged",
+    "cuidadores": "caregiving_support",
+    "cuidador": "caregiving_support",
+}
+
+_PHRASES.update(_PHRASES_ES)
+_WORDS.update(_WORDS_ES)
+
+_INTENT_PATTERNS = _INTENT_PATTERNS + (
+    ("tonight", re.compile(
+        r"\b(esta noche|por la noche|toda la noche|"
+        r"a medianoche|medianoche)\b")),
+    ("open_now", re.compile(
+        r"\b(ahora mismo|de inmediato|inmediatamente|"
+        r"urgente|urgentemente|emergencia esta noche)\b")),
+    ("same_day", re.compile(
+        r"\b(hoy|esta manana|esta tarde|mismo dia)\b")),
+    ("winter", re.compile(
+        r"\b(invierno|frio|congelado|congelando|escarcha|"
+        r"hipotermia|nieve|bajo cero|calentamiento)\b")),
+    ("after_hours", re.compile(
+        r"\b(fuera de horario|tarde en la noche|esta noche|"
+        r"medianoche)\b")),
+)
+
+# Spanish filler words: dropped as residual tokens, never used
+# as name words, and never typo-"corrected" into English.
+_STOP_ES = frozenset("""
+el la los las un una unos unas de del al en y o u que es son
+para por con sin sobre entre hasta desde mi mis tu su sus
+necesito necesita necesito ayuda buscar busco busca buscan
+quiero quiere queremos tienen tiene tengo hay alguien cerca
+cercano cercana aqui alli donde cuando como cuanto favor
+gracias hoy noche dia dias este esta esto estos estas ese
+esa eso aquel aquella no se lo le les nos me te ya muy mas
+tambien puede pueden podria deberia ser estar tiene
+""".split())
+
+_STOP = _STOP | _STOP_ES
+_DROP_RESIDUAL = _DROP_RESIDUAL | _STOP_ES | {
+    "ahora", "esta", "noche", "hoy", "invierno", "frio"}
+_INTENT_WORDS = _INTENT_WORDS | frozenset(
+    "noche medianoche urgente urgentemente inmediatamente "
+    "hoy invierno frio congelado nieve".split())
+_VOCAB = _VOCAB | frozenset(_WORDS_ES) | frozenset(
+    w for p in _PHRASES_ES for w in p.split())
+_PROTECTED = _PROTECTED | _STOP_ES | frozenset(
+    "condado ciudad pueblo calle mujeres mujer hombres hombre "
+    "ninos nino ninas nina familia familias madre padre "
+    "carolina virginia".split())

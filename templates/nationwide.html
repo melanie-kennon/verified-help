@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block title %}Nationwide help — Verified Aid{% endblock %}
+{% block title %}{{ t("Nationwide help — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>Nationwide help — works no matter what state you're in</h1>
-<p class="lead">National hotlines, programs, and finders that serve people anywhere in the United States. For the client with no insurance, no local listing — or one who is moving or passing through. Every entry was checked on its official site {{ checked }}.</p>
+<h1>{{ t("Nationwide help — works no matter what state you're in") }}</h1>
+<p class="lead">{{ t("National hotlines, programs, and finders that serve people anywhere in the United States. For the client with no insurance, no local listing — or one who is moving or passing through. Every entry was checked on its official site") }} {{ checked }}.</p>
 <p>
 {% for g in groups %}<a class="btn btn-outline-primary btn-sm me-1 mb-1" href="#{{ g.id }}">{{ g.title }}</a> {% endfor %}
 </p>
@@ -16,18 +16,18 @@
     <div class="card mb-3"><div class="card-body">
       <h3 class="h5 card-title">{{ e.name }} <span class="badge bg-success ms-1">{{ e.acceptance }}</span></h3>
       <p class="mb-1">{{ e.what }}</p>
-      <p class="mb-1"><strong>For:</strong> {{ e.who }}</p>
+      <p class="mb-1"><strong>{{ t("For:") }}</strong> {{ e.who }}</p>
       {% if e.phone %}<p class="mb-1 fs-5"><strong>{{ e.phone }}</strong></p>{% endif %}
       {% if e.extra %}<p class="mb-1">{{ e.extra }}</p>{% endif %}
-      {% if e.ask %}<p class="mb-1 text-muted"><strong>Call to ask:</strong> {{ e.ask }}</p>{% endif %}
-      <p class="mb-0"><a class="btn btn-outline-primary" href="{{ e.url }}" target="_blank" rel="noopener">Official site</a>
-      <span class="text-muted ms-2">Source: {{ e.source }}.</span></p>
+      {% if e.ask %}<p class="mb-1 text-muted"><strong>{{ t("Call to ask:") }}</strong> {{ e.ask }}</p>{% endif %}
+      <p class="mb-0"><a class="btn btn-outline-primary" href="{{ e.url }}" target="_blank" rel="noopener">{{ t("Official site") }}</a>
+      <span class="text-muted ms-2">{{ t("Source:") }} {{ e.source }}.</span></p>
     </div></div>
     {% endfor %}
   </div>
 </section>
 {% endfor %}
 
-<p class="text-muted">Nothing on this page is a promise of help, money, or eligibility — each program decides under its own rules. No street addresses are listed here; for a local place, <a href="{{ url_for('index') }}#search">search the directory by ZIP</a>. Need a place that is safe to walk into, or a watched spot for a custody exchange? See <a href="{{ url_for('safe_spaces') }}">safe spaces</a>. Looking for money people miss — a $1,000 deposit for a baby, a savings match, tax credits? See <a href="{{ url_for('claim_it') }}">claim-it money</a>.</p>
-<p><a href="{{ url_for('index') }}">Back to the directory home</a></p>
+<p class="text-muted">{{ t("Nothing on this page is a promise of help, money, or eligibility — each program decides under its own rules. No street addresses are listed here; for a local place,") }} <a href="{{ url_for('index') }}#search">{{ t("search the directory by ZIP") }}</a>{{ t(". Need a place that is safe to walk into, or a watched spot for a custody exchange? See") }} <a href="{{ url_for('safe_spaces') }}">{{ t("safe spaces") }}</a>{{ t(". Looking for money people miss — a $1,000 deposit for a baby, a savings match, tax credits? See") }} <a href="{{ url_for('claim_it') }}">{{ t("claim-it money") }}</a>.</p>
+<p><a href="{{ url_for('index') }}">{{ t("Back to the directory home") }}</a></p>
 {% endblock %}

@@ -1,0 +1,1870 @@
+[
+  {
+    "group": 1,
+    "title": "Sin comida / SNAP",
+    "situations": [
+      "no-food-today",
+      "senior-alone",
+      "lost-job-no-money",
+      "baby-supplies"
+    ],
+    "professions": [
+      "social-worker",
+      "library",
+      "clergy",
+      "school",
+      "aging-disability",
+      "patrol"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Si la persona está desmayada, enferma o en peligro en este momento, llame al 911.",
+          "Si habla de suicidio o está en una crisis de salud mental, llame o envíe un mensaje de texto al 988.",
+          "Pregunte qué puede comer de forma segura y si tiene cocina, refrigerador y una manera de llevar la comida."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Esta noche, llame a un lugar de comidas o despensa de alimentos que pueda estar abierto ahora. Llame antes de ir.",
+          "Llame al 211 si los primeros lugares están cerrados o si no conoce la zona.",
+          "Para SNAP: en NC use NC ePASS o el Departamento de Servicios Sociales (DSS) del condado. En VA use Virginia CommonHelp o el Departamento de Servicios Sociales (DSS) local de la ciudad o el condado."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Están abiertos ahora, y a qué hora dejan de entregar comida hoy?\"",
+          "\"¿Necesitan identificación, una dirección o algo más para recibir comida?\"",
+          "\"¿Es una comida caliente, comida lista para comer, o comida que necesita una cocina?\"",
+          "\"¿Puede alguien recogerla por ellos si no tienen transporte?\"",
+          "\"Para SNAP, ¿qué documentos necesitan realmente, y podemos empezar sin un documento que falta?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Si están disponibles: identificación con foto, dirección o lugar donde se está quedando, nombres de los miembros del hogar, documentos de ingresos y recibos de alquiler o de servicios públicos.",
+          "No retrase la comida ni una solicitud solo porque falta un documento. Pregunte a la agencia qué necesita realmente.",
+          "Anote las alergias y las necesidades de alimentos para bebés o por razones médicas solo si la persona acepta compartirlas."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Solicitud oficial de SNAP: NC Food and Nutrition Services (SNAP) a través de ePASS, en papel o en el DSS del condado; SNAP de VA a través de CommonHelp, en papel o en el DSS local. [official form link from forms index]",
+          "Complétela con la persona, con sus propias palabras. No deje nada adivinado. Pregunte a la agencia cómo responder una pregunta que no entienda.",
+          "Envíela de la manera que indique la página oficial o la oficina. Guarde la confirmación o el recibo con la persona, no en Verified Aid."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "La comida de esta noche no espera a SNAP. Haga un plan de despensa y de transporte mientras la solicitud está pendiente.",
+          "Pregunte quién se comunicará con ellos, cómo, y qué documentos podrían pedirles todavía.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si está cerrado o se quedó sin comida, llame al siguiente lugar de comidas, despensa, iglesia o al 211. Pregunte por comida lista para comer esta noche.",
+          "Si SNAP es denegado o reducido, pida a la agencia el motivo por escrito y cómo pedir una apelación o una audiencia imparcial. Pida ayuda a asistencia legal.",
+          "Si no contestan, pruebe en persona en el DSS del condado o local y anote cada intento."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca le diga a una persona que una despensa tendrá comida en el estante. Las existencias y los horarios cambian.",
+          "Nunca complete datos de ingresos, del hogar o de dirección que no conoce.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 2,
+    "title": "Sin seguro / Medicaid y medicamentos",
+    "situations": [
+      "no-insurance",
+      "no-medicine",
+      "cancer-no-insurance",
+      "dental-pain"
+    ],
+    "professions": [
+      "er-discharge",
+      "ems",
+      "social-worker",
+      "library",
+      "aging-disability",
+      "peer-support"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de dificultad para respirar, dolor en el pecho, sangrado abundante, desmayo o cualquier peligro médico.",
+          "Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental o conversación sobre suicidio.",
+          "No adivine si es seguro no tomar un medicamento. Pregunte a un profesional de la salud, a un farmacéutico o al 911."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame primero a la clínica, al programa de ayuda con medicamentos o al lugar de medicamentos de la lista y diga que no hay seguro.",
+          "Llame al 211 para ayuda local con clínicas, medicamentos, transporte y cobertura.",
+          "Medicaid de NC: ePASS, el DSS del condado, por teléfono o las rutas en papel de la página oficial para solicitar. Medicaid/FAMIS de VA: CommonHelp, Cover Virginia, por correo o el DSS local."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"No tengo seguro y no sé por dónde empezar. ¿Cuánto costará esto, qué debo traer y quién me ayuda a solicitar?\"",
+          "\"¿Pueden atenderlos antes de que se decida la cobertura?\"",
+          "\"¿Qué se puede hacer hoy con este medicamento?\"",
+          "\"¿Qué documentos necesitan realmente, y qué pasa si falta uno?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Si están disponibles: identificación con foto, dirección, miembros del hogar, documentos de ingresos, frascos de medicamentos o una lista, y cualquier carta de cobertura o denegación.",
+          "No retrase la atención urgente ni una solicitud por un documento que falta."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Solicitud oficial de Medicaid para el estado donde vive la persona: Medicaid de NC o Medicaid/FAMIS de VA. [official form link from forms index]",
+          "Solicite en línea, en papel o en el DSS del condado o local, usando solo la ruta que indica la página oficial.",
+          "Responda con la persona. No adivine datos de ingresos, del hogar, de discapacidad o de inmigración."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte a la clínica qué hacer para la atención y los medicamentos mientras la cobertura está pendiente.",
+          "Pregunte cómo se enviará la decisión y qué hacer si el correo no es seguro o estable.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si la clínica está llena, llame a la siguiente clínica, al lugar del departamento de salud de la lista, a ayuda con medicamentos o al 211.",
+          "Si Medicaid es denegado, pida el motivo por escrito, cómo apelar o pedir una audiencia imparcial, y llame a asistencia legal o a un ayudante de cobertura.",
+          "Respaldo para esta noche: el peligro médico urgente es el 911, no una lista de espera."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa cobertura, un precio, ni que un medicamento será pagado.",
+          "Nunca comparta detalles médicos más allá de lo que el lugar necesita y lo que la persona acepta compartir.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 3,
+    "title": "Corte de electricidad, calefacción o agua (CIP/LIEAP de NC, asistencia de energía de VA)",
+    "situations": [
+      "utility-cut-off",
+      "no-water",
+      "older-person-no-heat",
+      "oxygen-power-outage",
+      "extreme-heat-cold"
+    ],
+    "professions": [
+      "social-worker",
+      "aging-disability",
+      "ems",
+      "clergy",
+      "library",
+      "patrol"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 si la casa está peligrosamente fría o caliente, si el oxígeno o un equipo médico eléctrico dejó de funcionar, o si alguien está enfermo.",
+          "Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental.",
+          "No use una estufa, parrilla o generador de una manera insegura. Pregunte a los bomberos o al 911 si no está seguro."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame primero a la compañía de servicios públicos y pregunte cuánto se debe, qué aviso se envió y qué detiene un corte.",
+          "NC: el DSS del condado para LIEAP (calefacción) y CIP (crisis de calefacción o refrigeración); ePASS es la puerta en línea para beneficios.",
+          "VA: el DSS local o CommonHelp para Virginia Energy Assistance, que indica las rutas de Fuel, Crisis, Cooling y Weatherization.",
+          "Para el agua, llame al proveedor de agua, luego al 211 y a los lugares de ayuda local de la lista. No suponga que la ayuda de energía paga una factura de agua."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿El servicio ya está cortado, o está programado para cortarse? ¿Qué fecha y qué cantidad aparecen en el aviso?\"",
+          "\"¿Qué debe pasar hoy para detener el corte o volver a conectar el servicio?\"",
+          "\"¿Queda alguna ayuda, y qué documentos exactamente necesitan?\"",
+          "\"Alguien aquí usa equipo médico eléctrico. ¿A quién debemos avisarle, y qué formulario necesitan?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Factura o cuenta de combustible, aviso de corte, dirección, miembros del hogar, documentos de ingresos e identificación si está disponible.",
+          "Documentos del propietario o del contrato de alquiler si la factura no está a nombre de la persona. Pregunte a la agencia qué acepta."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Solicitud oficial de asistencia de energía: LIEAP/CIP de NC o VA Energy Assistance. [official form link from forms index]",
+          "Consulte la página oficial para ver el período actual de solicitud y los documentos exactos antes de ir.",
+          "Envíela en línea, en papel o en el DSS del condado o local, como indique la página oficial. Entregue el recibo a la persona."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte si se avisará a la compañía de servicios públicos que se hizo una solicitud, y si la persona también debe llamar a la compañía.",
+          "Haga un plan para un lugar cálido o fresco para esta noche mientras espera.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si los fondos se acabaron, el período está cerrado o es denegado, pida el motivo por escrito y la puerta de apelación o audiencia imparcial. Luego llame al 211, a iglesias y a los lugares de ayuda con servicios públicos de la lista.",
+          "Si el agua está cortada, pregunte al proveedor y al 211 sobre ayuda local y un plan seguro de agua para esta noche.",
+          "Si la casa no es segura esta noche, use la guía de qué hacer cuando no hay dónde dormir."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa que la factura será pagada o que el servicio seguirá conectado.",
+          "Nunca deje a una persona en calor o frío peligroso mientras espera el papeleo.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 4,
+    "title": "Sin dónde dormir esta noche / refugio de invierno / Coordinated Entry",
+    "situations": [
+      "homeless-at-2am",
+      "living-in-car",
+      "family-with-kids",
+      "couple-together",
+      "extreme-heat-cold",
+      "stranded-traveler",
+      "person-with-dog",
+      "disabled-wheelchair"
+    ],
+    "professions": [
+      "patrol",
+      "ems",
+      "library",
+      "social-worker",
+      "clergy",
+      "peer-support",
+      "er-discharge"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de peligro, lesión, frío o calor peligroso, o problemas médicos.",
+          "Llame o envíe un mensaje de texto al 988 si hay conversación sobre suicidio o una crisis de salud mental.",
+          "Pregunte qué es lo más importante ahora mismo: dormir, seguridad, calor, medicamentos, los niños, una mascota o transporte."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Consulte Coordinated Entry y la ruta publicada del lugar de la lista antes de manejar a cualquier sitio.",
+          "Llame primero al refugio o refugio de invierno. Una lista de la temporada pasada no está actualizada hasta que el lugar lo confirme.",
+          "Llame al 211 si los primeros lugares dicen que no o no contestan."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Hay una cama o un lugar cálido esta noche, y cuál es la última hora de admisión?\"",
+          "\"¿Necesitan identificación? ¿Qué reglas sobre antecedentes, sobriedad, parejas, niños, mascotas o sillas de ruedas podrían rechazarlos?\"",
+          "\"¿Puede un trabajador o un oficial traerlos, y a dónde debemos ir?\"",
+          "\"Si están llenos, ¿a quién debo llamar después esta noche?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Identificación si la tienen, medicamentos, cargador de teléfono y documentos de los niños o de un animal de servicio si están disponibles.",
+          "No tener identificación es una pregunta para hacerle al lugar, no una razón para dejar de llamar."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Puede que esta noche no haya un solo formulario oficial. Si Coordinated Entry o el refugio tiene un formulario de admisión, use solo el suyo. [official form link from forms index]",
+          "Dé solo los datos que la persona acepta compartir. No invente una historia para conseguir una cama."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Escriba el lugar, el teléfono, la última hora de admisión y el plan de transporte en papel, para que el plan sobreviva si se apaga un teléfono.",
+          "Mañana: comida, ducha, ropa limpia, gestión de casos y ayuda con identificación.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Siga llamando a refugios de respaldo, lugares para calentarse, iglesias y al 211. Pregunte a cada lugar lleno a quién llamar después.",
+          "Si no se encuentra una cama, siga la política de su agencia para un plan seguro para esta noche y siga llamando. No se limite a imprimir una lista y detenerse."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca lleve en auto a una persona a un lugar al que no ha llamado.",
+          "Nunca separe a los niños, a una pareja, o a una persona y su mascota sin preguntar qué aceptará la persona.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 5,
+    "title": "Desalojado hoy / bloqueado fuera de la casa / asistencia legal",
+    "situations": [
+      "evicted-today",
+      "condemned-home",
+      "record-eviction-big-dog"
+    ],
+    "professions": [
+      "social-worker",
+      "patrol",
+      "library",
+      "clergy",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de violencia, amenazas, un niño o una persona mayor en peligro, o problemas médicos.",
+          "Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental.",
+          "No fuerce una puerta ni vuelva a entrar a una casa insegura o condenada."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame primero a asistencia legal por el bloqueo, los documentos de desalojo y las pertenencias.",
+          "Llame a Coordinated Entry, a los refugios de la lista o al 211 para esta noche al mismo tiempo. La ayuda de la corte no reemplaza una cama.",
+          "Pida al secretario de la corte solo información sobre el proceso público de la corte y los documentos. El secretario no es el abogado de la persona."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Qué documentos le entregaron, y qué fecha aparece en ellos?\"",
+          "\"¿Hubo una orden de la corte, o el propietario solo cambió la cerradura?\"",
+          "\"¿Cómo pueden recuperar de forma segura los medicamentos, la identificación, las cosas de los niños y las mascotas?\"",
+          "\"¿Qué deben presentar o hacer después, y para qué fecha?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Contrato de alquiler, avisos, documentos de la corte, recibos de alquiler, mensajes de texto o cartas, identificación y fotos que la persona ya tenga.",
+          "Haga una lista de los medicamentos, documentos, mascotas y herramientas de trabajo que aún están adentro."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Use solo el formulario de la corte o de asistencia legal que ellos indiquen para ese estado y esa corte. [official form link from forms index]",
+          "Complete los datos y las fechas de los documentos. No adivine palabras legales. Pregunte a asistencia legal o al secretario dónde y cómo presentarlo.",
+          "Guarde copias con la persona y anote cualquier fecha que dé la corte."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte a asistencia legal qué pasa después de presentarlo y a qué debe asistir la persona.",
+          "Mantenga en marcha el plan de esta noche para dormir, comer, la escuela y los medicamentos mientras el caso espera.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si asistencia legal está cerrada, deje el mensaje que pidan, llame al 211 y pruebe el siguiente lugar de ayuda legal de la lista. Cubra primero esta noche.",
+          "Si una solicitud es denegada, pregunte a asistencia legal sobre cualquier apelación o la siguiente puerta en la corte y la fecha."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca dé consejos legales como si fuera su abogado.",
+          "Nunca prometa que pueden quedarse, volver a entrar o recuperar sus pertenencias.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 6,
+    "title": "Violencia doméstica / orden de protección / compensación para víctimas",
+    "situations": [
+      "dv-fleeing-tonight",
+      "dv-wont-go-to-shelter",
+      "sexual-assault",
+      "human-trafficking"
+    ],
+    "professions": [
+      "victim-advocate",
+      "patrol",
+      "ems",
+      "er-discharge",
+      "social-worker",
+      "clergy"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Peligro en este momento significa llamar al 911.",
+          "Llame o envíe un mensaje de texto al 988 si hay conversación sobre suicidio o una crisis de salud mental.",
+          "Pregunte qué contacto es seguro: llamada, mensaje de texto o ninguno, y en qué horarios. Un teléfono rastreado puede revelar una ubicación."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame juntos, desde un teléfono seguro, a la línea local de ayuda para violencia doméstica o agresión sexual. Las líneas de ayuda hacen planes de seguridad incluso cuando su refugio está lleno.",
+          "Llame a asistencia legal o a un defensor de víctimas para una orden de protección.",
+          "La compensación para víctimas de NC es el NC Victim Compensation Program. En VA es el Virginia Victims Fund. Consulte la página oficial para saber quién puede solicitar y las fechas."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Qué contacto es seguro, y qué nunca debo dejar en un mensaje?\"",
+          "\"¿Cómo quiere su línea de ayuda que se maneje la admisión y un lugar seguro de encuentro?\"",
+          "\"¿Pueden ayudar a niños, mascotas y a una persona que usa silla de ruedas?\"",
+          "\"¿Qué documentos de orden de protección y qué pasos en la corte aplican aquí?\"",
+          "\"¿Qué documentos y fechas de compensación para víctimas debemos anotar?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Solo si es seguro llevarlos: identificación, medicamentos, teléfono, llaves, documentos de la corte o de la policía y documentos de los niños.",
+          "No envíe a la persona de vuelta por documentos. Pregunte a la línea de ayuda qué es lo importante."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Orden de protección: use el formulario de la corte para ese estado y esa corte, con un defensor o asistencia legal si es posible. [official form link from forms index]",
+          "Compensación para víctimas: la ruta de reclamo del NC Victim Compensation Program o del Virginia Victims Fund. [official form link from forms index]",
+          "Use solo una dirección postal segura y un contacto seguro. Pregunte antes de anotar cualquier dirección."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte al defensor qué fecha en la corte, servicio o paso del reclamo viene después y anótelo donde la persona diga que es seguro.",
+          "Planifique ropa, un teléfono seguro, ayuda para mascotas, la escuela y el trabajo en el orden que la persona elija.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si el refugio está lleno, quédese en la línea con la línea de ayuda para hacer un plan de seguridad y la siguiente llamada segura. No use una lista general como sustituto.",
+          "Si la compensación es denegada, pida al programa el motivo por escrito y cualquier puerta de apelación. Pregunte a un defensor o a asistencia legal."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca escriba, envíe por mensaje de texto, imprima ni diga la dirección de un refugio para violencia doméstica. Verified Aid nunca muestra una.",
+          "Nunca entregue documentos en papel a menos que la persona diga que es seguro llevarlos.",
+          "Nunca contacte a la persona que le hizo daño para verificar la historia.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 7,
+    "title": "Preocupación por abuso o negligencia infantil (CPS) y preocupación por un adulto mayor o con discapacidad (APS)",
+    "situations": [
+      "child-left-at-scene",
+      "child-removed-cps",
+      "elder-abuse-neglect",
+      "dementia-wandering",
+      "teen-runaway"
+    ],
+    "professions": [
+      "school",
+      "patrol",
+      "ems",
+      "social-worker",
+      "aging-disability",
+      "clergy",
+      "library"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame primero al 911 en caso de peligro inmediato, lesión, un niño desaparecido o una persona que no puede quedarse sola de forma segura.",
+          "Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental.",
+          "Su deber de reporte obligatorio y la política de su agencia van antes que esta guía."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Preocupación por un niño: repórtela a la ruta de servicios de protección infantil del DSS del condado o local del lugar donde vive el niño, como indique su política.",
+          "Preocupación por un adulto en NC: el DSS del condado donde vive el adulto con discapacidad. Preocupación por un adulto en VA: reporte en línea, el DSS local o la línea estatal de APS indicada en el índice de formularios.",
+          "Verified Aid nunca recibe el reporte."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"Necesito hacer un reporte. ¿Qué datos necesita de mí?\"",
+          "\"¿Qué debo hacer ahora mismo para mantener segura a esta persona mientras usted decide los próximos pasos?\"",
+          "\"¿Qué nombre, hora y referencia debo anotar para el registro de mi agencia?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Datos que usted vio o escuchó, fechas y horas, nombres y dirección si se conocen, y datos médicos o escolares que su función le permite compartir.",
+          "Separe los datos de las suposiciones. No investigue más allá de su trabajo."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Use la ruta oficial de reporte de CPS o APS para ese estado y condado o localidad. [official form link from forms index]",
+          "Reporte por teléfono, en línea o en persona solo como indiquen la ruta oficial y su política.",
+          "Guarde su registro en el sistema de su agencia, no en Verified Aid."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte qué debe hacer después en su función. Es posible que la agencia no pueda compartir su decisión.",
+          "Avise a un supervisor como lo exige la política.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si la línea no contesta y el peligro es inmediato, llame al 911. Siga intentando la ruta oficial de reporte y anote los intentos en el registro de su agencia.",
+          "Si le dicen que no es su puerta, pregunte de quién es la puerta y llame a esa agencia."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca espere a tener pruebas cuando su deber es reportar una preocupación.",
+          "Nunca prometa a un niño, a una familia o a un adulto lo que CPS o APS hará.",
+          "Nunca ponga el reporte ni el registro del cliente en Verified Aid.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 8,
+    "title": "Crisis de salud mental / suicidio / internamiento involuntario",
+    "situations": [
+      "suicidal-adult",
+      "suicidal-teen",
+      "mental-health-crisis",
+      "psychosis-family",
+      "veteran-crisis"
+    ],
+    "professions": [
+      "patrol",
+      "ems",
+      "er-discharge",
+      "peer-support",
+      "school",
+      "social-worker",
+      "clergy"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de peligro inmediato, un arma, un intento o problemas médicos.",
+          "Llame o envíe un mensaje de texto al 988 si hay conversación sobre suicidio o una crisis de salud mental.",
+          "Quédese con la persona si es seguro y su política lo permite. No deje sola a una persona en peligro inmediato para hacer llamadas."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Primero las rutas de crisis cuando encajan: el 988, la línea local de crisis móvil o de servicios comunitarios de la lista, o el 911.",
+          "Internamiento involuntario (IVC) en NC: la información pública en Verified Aid señala a un secretario de la corte superior o a un magistrado del condado, quien decide los próximos pasos.",
+          "ECO y TDO de VA: las fuerzas del orden, un magistrado y la puerta de servicios de emergencia de la junta local de servicios comunitarios."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Está pensando en el suicidio? ¿Tiene un plan o una manera de hacerlo?\"",
+          "\"¿Qué ayuda de crisis puede venir o hablar con ellos ahora?\"",
+          "\"¿Qué datos necesita el secretario, el magistrado o el equipo de servicios de emergencia?\"",
+          "\"¿A dónde debemos ir, y quién debe traerlos?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Datos que usted vio o escuchó, lista de medicamentos si está disponible, contacto de un profesional de la salud o de la familia que la persona acepte, e identificación si está disponible.",
+          "Escriba las palabras exactas y las horas en el registro de su agencia, no en Verified Aid."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "La ruta de petición y declaración jurada de IVC de NC, o la ruta de petición y evaluación de ECO/TDO de VA, solo en documentos oficiales. [official form link from forms index]",
+          "Indique datos, no diagnósticos que no está calificado para hacer. El secretario, el magistrado o el evaluador decide."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte quién decide, a dónde va la persona y qué debe hacer después la familia o el trabajador.",
+          "Planifique medicamentos, niños, mascotas, trabajo y transporte de regreso solo después de que el equipo de crisis diga qué está pasando.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si la crisis móvil no puede venir, llame de nuevo al 988, al lugar de crisis local de la lista, o al 911 si el peligro crece.",
+          "Si una petición no es concedida, pregunte al secretario, al magistrado o al equipo de crisis qué ayuda voluntaria y qué plan de seguridad probar después."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa una cama de hospital, un internamiento, ni que una persona será retenida o liberada.",
+          "Nunca use esta guía como consejo legal o clínico.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 9,
+    "title": "Desintoxicación o tratamiento deseado ahora",
+    "situations": [
+      "detox-wanted-now",
+      "detox-no-bed-tonight",
+      "overdose-survivor",
+      "intoxicated-tonight"
+    ],
+    "professions": [
+      "peer-support",
+      "ems",
+      "er-discharge",
+      "patrol",
+      "social-worker",
+      "clergy"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de sobredosis, dificultad para respirar, convulsiones, dolor en el pecho o una persona que no puede despertarse.",
+          "Llame o envíe un mensaje de texto al 988 si hay conversación sobre suicidio o una crisis de salud mental.",
+          "No adivine si la abstinencia es segura. Pregunte al 911, a un profesional de la salud o al lugar de desintoxicación."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame primero a los lugares de desintoxicación y tratamiento de la lista, con la persona presente si acepta.",
+          "Llame al 211 y a los lugares de apoyo entre pares o de recuperación de la lista si las camas están llenas.",
+          "Pregunte a la sala de emergencias o al lugar de crisis de la lista cuando pueda necesitarse primero atención médica."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Hay una cama de desintoxicación o tratamiento hoy, y cuál es la última hora de admisión?\"",
+          "\"¿Qué necesidades de atención por abstinencia, medicamentos, embarazo, silla de ruedas o médicas pueden manejar?\"",
+          "\"¿Qué identificación, seguro o documentos necesitan, y qué pasa si no tienen ninguno?\"",
+          "\"Si están llenos, ¿a quién debo llamar después, y pueden volver a llamarlos?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Identificación y tarjeta de seguro si están disponibles, frascos de medicamentos o una lista, y documentos de tratamiento o de la corte que la persona quiera compartir.",
+          "No tener documentos es una pregunta para hacer, no una razón para detenerse."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Use el formulario de admisión propio del lugar de tratamiento, o la ruta oficial estatal de tratamiento en el índice de formularios. [official form link from forms index]",
+          "Responda con honestidad, con la persona, las preguntas sobre sustancias, medicamentos y salud. No oculte datos para conseguir una cama."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Escriba la hora de admisión, la dirección que le dé el lugar, el plan de transporte y qué traer.",
+          "Pregunte qué pasa si llegan tarde o si primero necesitan autorización médica.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si todas las camas están llenas, pregunte a cada lugar a quién llamar después, llame a apoyo entre pares y al 211, y haga un plan seguro para esta noche.",
+          "El peligro médico esta noche es el 911 o la sala de emergencias, no esperar una llamada de regreso."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa una cama ni que el tratamiento será pagado.",
+          "Nunca le diga a una persona que deje de usar o que siga usando una sustancia como consejo médico.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 10,
+    "title": "Veterano sin dónde dormir o en crisis",
+    "situations": [
+      "veteran-homeless",
+      "veteran-crisis"
+    ],
+    "professions": [
+      "veterans",
+      "patrol",
+      "peer-support",
+      "social-worker",
+      "library",
+      "clergy"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de peligro inmediato o problemas médicos.",
+          "Llame o envíe un mensaje de texto al 988 en caso de conversación sobre suicidio o una crisis de salud mental, y pregunte por la ayuda de crisis para veteranos.",
+          "Pregunte qué se necesita más ahora: dormir, seguridad, medicamentos, comida o transporte."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame primero a los lugares de vivienda para veteranos y de Coordinated Entry de la lista. Llame antes de ir.",
+          "Llame al 211 si los lugares para veteranos están llenos o cerrados.",
+          "NC: NC Veterans Service Centers. VA: beneficios y servicios del Virginia Department of Veterans Services."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Hay una cama para veteranos esta noche, y cuál es la última hora de admisión?\"",
+          "\"¿Qué reglas sobre documentos de baja, identificación, antecedentes, parejas, mascotas o sillas de ruedas aplican?\"",
+          "\"Si no tienen documentos, ¿pueden ayudar esta noche o ayudar a reemplazarlos?\"",
+          "\"¿Quién ayuda después con beneficios y atención de salud para veteranos?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Identificación y documentos de baja si están disponibles, medicamentos y cualquier carta de veterano o de beneficios.",
+          "Los documentos que faltan no deben detener las llamadas de esta noche."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Use el formulario de admisión del programa para veteranos o la ruta oficial estatal para veteranos que ellos indiquen. [official form link from forms index]",
+          "No adivine el estado de baja, las fechas de servicio ni los beneficios. El programa decide qué puede hacer."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Escriba en papel el lugar de esta noche, el teléfono, la última hora de admisión y el plan de transporte.",
+          "Pregunte quién dará seguimiento a vivienda, documentos, atención de salud y beneficios.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si las camas para veteranos están llenas, use esta noche el refugio general, el refugio de invierno, Coordinated Entry y el 211.",
+          "Si un programa dice que no, pregunte por qué, qué documento o puerta lo cambiaría, y a quién llamar después."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa vivienda, beneficios o atención de salud para veteranos.",
+          "Nunca haga que un veterano vuelva a contar un trauma para probar que necesita una cama.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 11,
+    "title": "Sin identificación ni documentos",
+    "situations": [
+      "no-id-documents",
+      "stranded-no-phone-id",
+      "scam-account-emptied"
+    ],
+    "professions": [
+      "social-worker",
+      "library",
+      "jail-release",
+      "clergy",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de peligro o problemas médicos. Los documentos esperan.",
+          "Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental.",
+          "Si un robo de identidad o una estafa aún está ocurriendo, pregunte al banco o a la agencia y a la ruta no urgente de la policía, según su política, qué congelar o reportar."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Empiece con el documento que la siguiente oficina diga que necesita. A menudo eso significa primero el acta de nacimiento, luego la tarjeta del Seguro Social, luego la identificación estatal.",
+          "Acta de nacimiento de NC: NC Vital Records o el Register of Deeds del condado de nacimiento. VA: Virginia Office of Vital Records.",
+          "Luego la SSA para una tarjeta del Seguro Social, luego NCDMV en NC o el Virginia DMV en VA. Llame al 211 para lugares de ayuda con identificación de la lista y ayuda con tarifas."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"No tengo ninguna identificación. ¿Qué aceptan, y qué debemos conseguir primero?\"",
+          "\"¿Cuál es la tarifa actual, y hay alguna exención o ayuda sobre la que debamos preguntar?\"",
+          "\"¿A dónde se enviará por correo, y qué dirección postal podemos usar?\"",
+          "\"¿Qué documentos exactos debemos traer para que no nos rechacen?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Todo lo que tengan: identificación vieja, acta de nacimiento, tarjeta del Seguro Social, documentos de la escuela, médicos, de salida de la cárcel, de un refugio o de beneficios.",
+          "Resuelva la dirección postal antes de la visita. Pregunte a la oficina que lo emite qué acepta, en lugar de adivinar."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Solicitud oficial de acta de nacimiento, ruta de reemplazo de tarjeta de la SSA y solicitud de identificación de NCDMV o del Virginia DMV. [official form link from forms index]",
+          "Consulte las tarifas actuales y las listas de documentos en la página oficial ese día. Las tarifas y las listas cambian.",
+          "Complete solo datos conocidos. No invente un lugar de nacimiento, una fecha ni una dirección."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Guarde los recibos con la persona. Pregunte cómo sabrán si se necesitan más documentos.",
+          "Mientras espera, pregunte a refugios, al DSS y a clínicas qué aceptan sin identificación.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si lo rechazan, pida el elemento que falta por escrito y quién puede ayudar a conseguirlo.",
+          "Si nació en otro estado, use la ruta de registros vitales de ese estado en el índice de formularios o pregunte al 211 y a los lugares de ayuda con identificación de la lista."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca pague a un sitio web parecido solo porque apareció primero. Use el enlace oficial.",
+          "Nunca guarde copias de documentos de identificación en Verified Aid.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 12,
+    "title": "Sin ingresos / trabajo perdido / beneficios cortados / SSI-SSDI / desempleo",
+    "situations": [
+      "lost-job-no-money",
+      "benefits-cut-no-income",
+      "scam-account-emptied"
+    ],
+    "professions": [
+      "social-worker",
+      "library",
+      "clergy",
+      "aging-disability",
+      "peer-support"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de peligro o problemas médicos.",
+          "Llame o envíe un mensaje de texto al 988 si hay conversación sobre suicidio o una crisis de salud mental.",
+          "Cubra esta noche la comida, los medicamentos, la calefacción y el sueño antes de las solicitudes largas."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame al 211 para ayuda hoy con comida, alquiler, servicios públicos y trabajo.",
+          "Beneficios de NC: ePASS o el DSS del condado. Beneficios de VA: CommonHelp o el DSS local. Ambos indican rutas de dinero y comida en sus puertas oficiales.",
+          "Desempleo: la ruta oficial estatal de desempleo. SSI/SSDI: la ruta oficial del Seguro Social. Pregunte a asistencia legal cuando corten beneficios."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Qué puede ayudar esta semana mientras las solicitudes están pendientes?\"",
+          "\"¿Qué documentos exactamente necesitan, y podemos empezar sin uno que falta?\"",
+          "\"¿Por qué cortaron los beneficios, y cómo apelamos o pedimos una audiencia imparcial?\"",
+          "\"¿Qué fecha no debemos perder?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Identificación, dirección, documentos del hogar, de ingresos y de trabajo, cartas de corte o denegación, recibos de alquiler y de servicios públicos, y documentos médicos solo si el programa los pide.",
+          "Guarde cada carta y cada sobre. Las fechas de las cartas importan."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Solicitudes oficiales: beneficios por NC ePASS o VA CommonHelp, reclamo estatal de desempleo, o solicitud de SSI/SSDI del Seguro Social. [official form link from forms index]",
+          "Solicite con la persona. No adivine fechas de trabajo, ingresos, datos de discapacidad ni del hogar.",
+          "Guarde las confirmaciones con la persona."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte qué entrevistas, reportes o documentos vienen después y cómo se enviarán los avisos.",
+          "Haga un plan de comida, facturas y transporte mientras espera.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si es denegado o cortado, pida el motivo por escrito, la puerta de apelación o audiencia imparcial y la fecha. Llame a asistencia legal.",
+          "Si lo en línea falla, vaya al DSS del condado o local, a la ruta de la oficina de desempleo o a la ruta del Seguro Social que indica la página oficial."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa dinero, una cantidad de beneficio ni una aprobación.",
+          "Nunca use su propia dirección, banco o teléfono como los de la persona, a menos que la política de la agencia lo permita claramente.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 13,
+    "title": "Niño en edad escolar sin hogar (McKinney-Vento)",
+    "situations": [
+      "school-kid-homeless",
+      "family-with-kids",
+      "teen-runaway",
+      "lgbtq-youth"
+    ],
+    "professions": [
+      "school",
+      "social-worker",
+      "library",
+      "clergy",
+      "patrol"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de peligro inmediato o de un niño que no está seguro.",
+          "Llame o envíe un mensaje de texto al 988 si hay conversación sobre suicidio o una crisis de salud mental.",
+          "El reporte obligatorio, las reglas de los tutores y la política escolar van primero."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame primero al enlace McKinney-Vento de la escuela o del distrito. Cada distrito debe designar uno.",
+          "VA también tiene Project HOPE-Virginia, con un buscador de enlaces. NC señala NC Homeless Education y los McKinney-Vento Programs.",
+          "Llame a Coordinated Entry o al 211 para que la familia duerma esta noche. La ayuda escolar no es una cama."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Quién es el enlace McKinney-Vento de nuestro distrito, y qué puede empezar hoy aunque falten documentos?\"",
+          "\"¿Cómo funcionan aquí la inscripción, la escuela de origen, el transporte y las comidas?\"",
+          "\"¿Qué debe hacer la familia si el distrito no está de acuerdo?\"",
+          "\"¿Quién ayuda esta noche con dormir, comida, ropa y útiles?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Cualquier documento escolar, de nacimiento, de vacunas o de dirección que la familia tenga. Los documentos que faltan son una pregunta para el enlace.",
+          "Escriba dónde durmió el niño anoche solo en su registro escolar o de la agencia, como lo permita la política."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Use el formulario McKinney-Vento del enlace del distrito o la ruta oficial estatal de educación para personas sin hogar. [official form link from forms index]",
+          "El enlace decide la elegibilidad. Esta guía no es un verificador de elegibilidad.",
+          "Ponga la fecha junto a cualquier nombre de enlace que anote. La rotación de personal es alta."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte cómo funcionarán el transporte y las comidas y a quién llama la familia cuando se mude.",
+          "Mantenga separado y en marcha el plan de esta noche para cama, comida y transporte.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si el enlace no contesta, llame a la oficina del distrito y a la ruta estatal de educación para personas sin hogar.",
+          "Si el distrito no está de acuerdo, pida su proceso de disputa por escrito."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca le diga a una familia que califica antes de que el enlace decida.",
+          "Nunca comparta el lugar donde duerme un niño más allá de las personas que lo necesitan para la escuela o la seguridad.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 14,
+    "title": "Salida de la cárcel / regreso a casa desde prisión",
+    "situations": [
+      "jail-release-nothing",
+      "reentry-housing-denied",
+      "criminal-record",
+      "sex-offender-housing"
+    ],
+    "professions": [
+      "jail-release",
+      "peer-support",
+      "social-worker",
+      "patrol",
+      "clergy",
+      "library"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de peligro o problemas médicos.",
+          "Llame o envíe un mensaje de texto al 988 si hay conversación sobre suicidio o una crisis de salud mental.",
+          "Lea primero los documentos de salida. Preséntese exactamente donde y cuando dicen. Eso está por encima de todo lo demás."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame primero a los lugares para dormir de la lista y a Coordinated Entry, y pregunte las reglas sobre antecedentes en voz alta.",
+          "NC: consulte la lista actual de consejos locales de reingreso del NC DAC antes de nombrar uno. La cobertura no es en todo el estado.",
+          "VA: recursos de reingreso del Virginia DOC; el oficial de probatoria o el consejero es la puerta para los programas residenciales comunitarios."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Hay una cama esta noche para alguien que salió hoy, y cuál es la última hora de admisión?\"",
+          "\"¿Qué reglas sobre antecedentes, identificación, registro, sobriedad o supervisión podrían rechazarlos?\"",
+          "\"¿Qué medicamentos o tratamiento deben continuar, y a quién llamamos?\"",
+          "\"¿Dónde y cuándo deben presentarse, y qué número de teléfono debe tener supervisión?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Documentos de salida, identificación si se la dieron, medicamentos, documentos de supervisión y de la corte, y un número de teléfono donde supervisión pueda localizarlos.",
+          "Guarde las fechas de la corte y de supervisión con la persona, no en Verified Aid."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Use formularios de reingreso, vivienda, beneficios e identificación solo del programa o la agencia oficial. [official form link from forms index]",
+          "Beneficios de NC a través de ePASS o el DSS del condado. VA a través de CommonHelp o el DSS local. La agencia decide.",
+          "No oculte una regla sobre antecedentes o registro para conseguir una cama."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Esta noche: dormir, comida, medicamentos, teléfono. Después: identificación, beneficios, cobertura de salud, vivienda, trabajo y citas.",
+          "Pregunte a quién llama la persona si un plan de transporte o de presentarse se cae.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si la vivienda dice que no, pregunte qué regla, si otro programa encaja, y llame a reingreso, al 211 y al siguiente refugio.",
+          "Si no se encuentra una cama, avise a supervisión como lo exijan la política y los documentos de salida, y siga llamando."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa una identificación, beneficios, vivienda ni un trabajo al salir.",
+          "Nunca busque ni guarde en caché nombres de la corte en Verified Aid. Las fechas de la corte son solo enlaces externos.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 15,
+    "title": "Incendio en la casa / inundación / tormenta / FEMA",
+    "situations": [
+      "house-fire",
+      "flood-storm-disaster",
+      "disaster-with-pets",
+      "extreme-heat-cold"
+    ],
+    "professions": [
+      "ems",
+      "patrol",
+      "social-worker",
+      "clergy",
+      "library",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame primero al 911. Nadie vuelve a entrar hasta que el departamento de bomberos o los funcionarios lo digan.",
+          "Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental.",
+          "No maneje ni camine a través de agua de inundación ni cables caídos."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Pregunte al departamento que responde o a la gestión de emergencias del condado quién está ayudando esta noche, y llame a la ruta de la Cruz Roja en el lugar de la lista.",
+          "Llame al 211 para refugio, comida, medicamentos, mascotas y ayuda local.",
+          "La ayuda de FEMA depende de una ruta oficial de desastre. Pregunte a gestión de emergencias o a la página oficial de FEMA si este evento y este condado están en la lista."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Dónde pueden dormir esta noche, y pueden venir mascotas, niños y una persona que usa silla de ruedas?\"",
+          "\"¿Qué ayuda hay ahora para medicamentos, oxígeno o equipo?\"",
+          "\"¿Hay una solicitud oficial de FEMA o del estado para este evento y condado?\"",
+          "\"¿Qué documentos o fotos deben guardar, y qué no deben tirar?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Identificación, seguro, documentos de alquiler o propiedad, lista de medicamentos y fotos solo si es seguro y ya es posible.",
+          "Haga una lista de medicamentos, equipo, documentos y mascotas perdidos, y de necesidades de trabajo o escuela."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Solicitud oficial de desastre de la Cruz Roja, del estado o de FEMA, solo si esa ruta del evento está abierta. [official form link from forms index]",
+          "Complete con honestidad los datos de daños y del hogar. No adivine pérdidas.",
+          "Guarde las confirmaciones y las cartas con la persona."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "En orden: lugar seguro, medicamentos y equipo, identificación, mascotas, servicios públicos, propietario o aseguradora, correo, escuela o trabajo.",
+          "Pregunte cómo se enviarán los avisos si la dirección de la casa no puede recibir correo.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si FEMA no está abierto o dice que no, pida el motivo por escrito y cualquier puerta de apelación, luego llame al 211, al DSS, a iglesias y a los lugares locales de desastre de la lista.",
+          "Si los refugios están llenos, pregunte a gestión de emergencias y al 211 a quién llamar después."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa noches de hotel, dinero, ayuda de FEMA ni una colocación.",
+          "Nunca envíe a una persona a referidos comerciales de limpieza, remolque o moteles desde esta guía.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 16,
+    "title": "Alguien murió, sin dinero para el entierro",
+    "situations": [
+      "death-no-money",
+      "after-a-death",
+      "suicide-loss",
+      "miscarriage-stillbirth"
+    ],
+    "professions": [
+      "clergy",
+      "social-worker",
+      "ems",
+      "patrol",
+      "library",
+      "aging-disability"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 si una muerte acaba de ocurrir, si no se conoce la causa, o si alguien está en peligro.",
+          "Llame o envíe un mensaje de texto al 988 si hay conversación sobre suicidio o una crisis de salud mental.",
+          "Vaya despacio. Pregunte a quién quiere la familia que se llame y qué necesidades religiosas o culturales importan."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame al hospital, hospicio, médico forense o funeraria ya involucrados y pregunte qué debe pasar primero.",
+          "Llame al 211, al DSS del condado o local, a iglesias y a los lugares de ayuda para entierro de la lista. Pregunte qué ayuda existe aquí.",
+          "Pregunte por las rutas del Seguro Social, de veteranos o de compensación para víctimas solo si los datos pueden encajar. El programa decide."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Qué debe decidirse hoy, y qué puede esperar?\"",
+          "\"¿Cuál es la opción de entierro o cremación de menor costo, por escrito?\"",
+          "\"¿Hay ayuda del condado, del estado, de veteranos o de caridad sobre la que debamos preguntar antes de firmar?\"",
+          "\"¿Qué documentos necesitan, y quién puede firmar?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Identificación de la persona que murió y del familiar, documentos de defunción cuando se emitan, documentos de veterano, seguro y documentos de ingresos si un programa los pide.",
+          "Mantenga privados los números del Seguro Social y los certificados. Esté atento a estafas."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Use el formulario oficial del condado, del estado, del Seguro Social, de veteranos o de compensación para víctimas que la agencia indique. [official form link from forms index]",
+          "No firme un contrato funerario por la familia. Pida primero los precios por escrito."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte quién pide los certificados de defunción, cómo se manejan el correo y los beneficios, y a qué debe avisar la familia.",
+          "Ofrezca lugares de la lista para duelo, duelo de niños, comida y transporte. El apoyo por duelo de hospicio puede estar abierto aunque no se haya usado hospicio; pregunte.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si una funeraria es demasiado cara, llame a otra, al DSS, al 211 y a iglesias antes de firmar.",
+          "Si la ayuda es denegada, pida el motivo por escrito y cualquier puerta de apelación o siguiente puerta."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa dinero para el entierro ni un precio.",
+          "Nunca apure a una familia a vaciar una casa a menos que un contrato o una corte lo diga por escrito.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 17,
+    "title": "Bebé / embarazo / WIC / cuidado de niños",
+    "situations": [
+      "baby-supplies",
+      "pregnant-no-care",
+      "pregnant-nowhere",
+      "family-with-kids"
+    ],
+    "professions": [
+      "school",
+      "social-worker",
+      "er-discharge",
+      "library",
+      "clergy",
+      "ems"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de trabajo de parto, sangrado abundante, dificultad para respirar, un bebé muy enfermo o cualquier peligro médico.",
+          "Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental.",
+          "No adivine sobre fórmula, medicamentos o síntomas del embarazo. Pregunte a un profesional de la salud o al 911."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame primero a los lugares de la lista de artículos para bebés, clínicas, departamento de salud y refugios para hoy.",
+          "Llame al 211 para pañales, fórmula, atención prenatal, transporte y ayuda con cuidado de niños.",
+          "WIC: use la ruta oficial estatal de WIC. Beneficios de NC: ePASS o el DSS del condado. Beneficios y rutas de cuidado de niños de VA: CommonHelp o el DSS local."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Qué pañales, fórmula o comida para bebés tienen hoy, y qué necesitan traer?\"",
+          "\"¿Puede ser atendida una persona embarazada sin seguro, y cuánto costará?\"",
+          "\"¿Cómo solicitamos WIC y ayuda con cuidado de niños, y qué documentos necesitan realmente?\"",
+          "\"¿Hay un lugar seguro esta noche para una persona embarazada o una familia con un bebé?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Identificación, dirección o lugar donde se están quedando, documentos de ingresos, documentos del bebé o del embarazo y lista de medicamentos si están disponibles.",
+          "Los documentos que faltan no deben detener las llamadas de hoy para comida, pañales o clínica."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Solicitud oficial de WIC, beneficios por NC ePASS o VA CommonHelp, y la solicitud estatal o local de cuidado de niños que ellos indiquen. [official form link from forms index]",
+          "Complétela con el padre o la madre. La agencia decide la elegibilidad y cualquier lista de espera."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte dónde son las citas, cómo funciona el transporte y qué traer.",
+          "Haga un plan de pañales, comida, sueño y clínica mientras las solicitudes esperan.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si los artículos se acabaron, llame a la siguiente despensa, iglesia, lugar del departamento de salud de la lista y al 211.",
+          "Si WIC, Medicaid o el cuidado de niños es denegado, pida el motivo por escrito y la puerta de apelación o audiencia imparcial."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa WIC, cuidado de niños, cobertura ni una cama en un refugio.",
+          "Nunca comparta detalles del embarazo o de la salud del bebé más allá de lo necesario y acordado.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 18,
+    "title": "Sin transporte / transporte de Medicaid",
+    "situations": [
+      "no-ride",
+      "medical-equipment-broke",
+      "disabled-wheelchair",
+      "car-towed-impounded"
+    ],
+    "professions": [
+      "er-discharge",
+      "aging-disability",
+      "social-worker",
+      "ems",
+      "library",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de una emergencia médica. Un programa de transporte no es una ambulancia.",
+          "Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental.",
+          "Pregunte si la cita puede esperar de forma segura. Solo un profesional de la salud puede decidir el riesgo médico."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame primero al refugio, la clínica, el centro de diálisis o el lugar de la cita y dígales que no hay transporte.",
+          "Si la persona tiene Medicaid, pregunte por la ruta oficial de transporte de Medicaid de NC o VA en el índice de formularios o en su tarjeta de cobertura.",
+          "Llame al 211 y a los lugares locales de la lista de transporte, tránsito, iglesias y envejecimiento o discapacidad."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Puede moverse esta cita, o deben estar allí hoy?\"",
+          "\"¿Cómo funciona el transporte de Medicaid para este viaje, y qué necesitan para reservarlo?\"",
+          "\"¿El vehículo es accesible para sillas de ruedas, y puede alguien viajar con ellos?\"",
+          "\"¿A qué hora es la recogida, exactamente dónde, y a qué número de teléfono llamará el conductor?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Documento de la cita, tarjeta de Medicaid o de seguro si está disponible, dirección, teléfono y necesidades de movilidad o equipo.",
+          "Escriba en papel los planes de recogida y de regreso."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Reserva o formulario oficial de transporte de Medicaid para ese estado o plan de cobertura. [official form link from forms index]",
+          "Reserve solo el viaje que el programa permite. No invente una cita."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Pregunte cómo cancelar, qué pasa si el transporte llega tarde y cómo funciona el viaje de regreso.",
+          "Confirme el transporte antes de que la persona renuncie a una cama o salga de un lugar seguro.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si el transporte dice que no, pregunte por qué, cualquier puerta de apelación o de un supervisor, luego llame a la clínica, al 211 y a los lugares locales de transporte de la lista.",
+          "Respaldo para esta noche: pregunte al trabajador social del refugio o del hospital qué plan seguro pueden ayudar a hacer."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa un transporte hasta que esté reservado.",
+          "Nunca ponga a una persona en un vehículo que no pueda llevarla de forma segura a ella o a su equipo.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 19,
+    "title": "Sin teléfono / Lifeline",
+    "situations": [
+      "no-phone",
+      "stranded-no-phone-id"
+    ],
+    "professions": [
+      "library",
+      "social-worker",
+      "clergy",
+      "jail-release",
+      "peer-support"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Llame al 911 en caso de peligro o problemas médicos.",
+          "Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental.",
+          "Pregunte si es seguro llevar un teléfono, especialmente después de violencia o acoso."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Hagan juntos las llamadas urgentes de hoy desde un teléfono de una agencia o biblioteca, si la política lo permite.",
+          "Llame al 211 para lugares de ayuda con teléfono, carga, internet e identificación de la lista.",
+          "Lifeline: use solo la ruta oficial de solicitud de Lifeline en el índice de formularios."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Qué llamadas deben hacerse hoy antes de hablar de un programa de teléfono?\"",
+          "\"¿Qué documentos necesita realmente Lifeline, y qué pasa si falta la identificación?\"",
+          "\"¿Dónde pueden cargar un teléfono y recibir mensajes de forma segura?\"",
+          "\"¿Qué número deben usar el DSS, el refugio, la clínica o supervisión hasta entonces?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Identificación, dirección o dirección postal, y documentos de beneficios o ingresos solo si el programa oficial los pide.",
+          "Resuelva la dirección postal y el contacto seguro antes de solicitar."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Solicitud oficial de Lifeline. [official form link from forms index]",
+          "Complétela con la persona solo por la ruta oficial. No use un vendedor parecido.",
+          "El programa decide la elegibilidad."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Escriba en papel los números clave, las citas y los lugares para cargar.",
+          "Pregunte cómo llegarán los avisos y qué hacer si se pierde el teléfono.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si Lifeline dice que no, pida el motivo por escrito y cualquier puerta de apelación o de nueva solicitud.",
+          "Respaldo: internet de la biblioteca, plan de mensajes de la agencia si la política lo permite, el 211 y folletos impresos."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa un teléfono, minutos ni una aprobación.",
+          "Nunca dé su teléfono personal como contacto para un cliente a menos que la política de la agencia lo permita claramente.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 20,
+    "title": "Alta del hospital sin hogar",
+    "situations": [
+      "hospital-discharge-no-home",
+      "disabled-wheelchair",
+      "medical-equipment-broke",
+      "oxygen-power-outage"
+    ],
+    "professions": [
+      "er-discharge",
+      "ems",
+      "social-worker",
+      "aging-disability",
+      "patrol"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "El juicio clínico y la política del hospital dicen si el alta es segura. Llame al 911 en caso de un nuevo peligro médico.",
+          "Llame o envíe un mensaje de texto al 988 si hay conversación sobre suicidio o una crisis de salud mental.",
+          "No dé el alta hacia un lugar de la lista al que no ha llamado."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame a Coordinated Entry, a respiro médico, refugios y lugares de vivienda de la lista con el panorama médico real.",
+          "Llame al 211 si los lugares están llenos.",
+          "Medicaid de NC a través de ePASS o el DSS del condado. Medicaid de VA a través de CommonHelp, Cover Virginia o el DSS local."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿Pueden recibir a este paciente esta noche con las necesidades médicas que acabo de describir?\"",
+          "\"¿Esto es respiro médico, o una colchoneta en un refugio sin atención médica?\"",
+          "\"¿Qué límites tienen: oxígeno, heridas, silla de ruedas, medicamentos, abstinencia o ayuda con el cuidado diario?\"",
+          "\"¿Cuál es la última hora de admisión, y cómo debe llegar el transporte?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Documentos de alta, lista y suministro de medicamentos, identificación y seguro si están disponibles, equipo, citas de seguimiento y plan de transporte.",
+          "Comparta solo los datos médicos que el lugar necesita y que el paciente o la política permiten."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "Use el formulario de refugio, respiro, Coordinated Entry, Medicaid o transporte que ese programa indique. [official form link from forms index]",
+          "No suavice las necesidades médicas para conseguir un sí. Un sí equivocado puede dejar al paciente varado en la puerta."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Escriba en papel para el paciente el lugar, el teléfono, la hora de admisión, el transporte, los medicamentos y el seguimiento.",
+          "Pregunte quién llamará mañana sobre vivienda, cobertura, salud en el hogar y citas.",
+          "Pregúnteles cuánto tiempo tomará, qué pasa después, y anote la fecha, la hora y el nombre de la persona que se lo dijo."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si está lleno o no puede atender médicamente, llame al siguiente respiro, refugio, Coordinated Entry, al 211 y a la ruta de trabajo social o supervisor del hospital.",
+          "Si no se encuentra un lugar seguro, siga la política del hospital. No trate una lista impresa como un plan de alta."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa una cama, atención médica en un refugio ni transporte hasta que estén confirmados.",
+          "Nunca envíe a un paciente a un lugar que no pueda manejar el panorama médico que usted describió.",
+          "Nunca prometa una cama, dinero, una aprobación, ni que la persona califica. La agencia o el lugar decide.",
+          "Siga primero la política de su agencia y las obligaciones de reporte obligatorio. No guarde ningún registro de clientes en Verified Aid."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 21,
+    "title": "Reglas de trabajo de Medicaid — mantener la cobertura en 2027",
+    "situations": [
+      "no-insurance",
+      "lost-job-no-money",
+      "no-medicine"
+    ],
+    "professions": [
+      "social-worker",
+      "er-discharge",
+      "library",
+      "aging-disability",
+      "peer-support",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Perder Medicaid no es una emergencia de esta noche, pero no deje de tomar medicamentos ni de recibir atención mientras esto se resuelve. Pregunte a la clínica o a la farmacia qué se puede hacer hoy.",
+          "Llame al 911 en caso de cualquier peligro médico. Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental.",
+          "Mantener Medicaid es gratis. Cualquiera que pida dinero para “arreglar” o “salvar” el Medicaid de una persona es una señal de alerta. Use en su lugar el DSS del condado o local."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame a la oficina del DSS que tiene el caso de Medicaid de la persona — el DSS del condado en North Carolina, el DSS local en Virginia. Esa oficina decide el caso, no un sitio web.",
+          "North Carolina: la página de reglas de trabajo de NC Medicaid es medicaid.nc.gov/changes. Las personas también pueden usar ePASS o su DSS del condado.",
+          "Virginia: Cover Virginia al 1-855-242-8282 (TTY 1-888-221-1590), CommonHelp o el DSS local.",
+          "Llame al 211 si no sabe qué oficina tiene el caso."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "\"¿La nueva regla de trabajo aplica a esta persona, o está exenta?\"",
+          "\"¿Qué meses revisarán, y qué prueba necesitan de nosotros?\"",
+          "\"¿Ya revisaron sus propios registros, antes de pedirnos documentos?\"",
+          "\"Si las horas no alcanzan, ¿qué más cuenta aquí — voluntariado, escuela, un programa de trabajo?\"",
+          "\"¿Cuál es la fecha límite para responder, y qué pasa si la perdemos?\""
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "Documentos de pago: talones de pago, una carta de un empleador o registros de trabajo por cuenta propia.",
+          "Documentos de horas: un registro sencillo de horas de trabajo, escuela, capacitación o voluntariado, con fechas y quién puede confirmarlas.",
+          "Documentos de exención, si una aplica: prueba de embarazo, una decisión de discapacidad, prueba de que la persona cuida a un niño de 13 años o menos o a una persona con discapacidad, o documentos de un programa de tratamiento.",
+          "Asegúrese de que Medicaid tenga la dirección postal y el número de teléfono actuales de la persona. Muchas pérdidas de cobertura empiezan con una carta que nunca llegó.",
+          "Guarde copias con la persona, no en Verified Aid. Nada aquí guarda documentos de clientes."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "No hay un formulario separado de la regla de trabajo para entregar. La regla se revisa al solicitar y al renovar, a través de las rutas normales estatales de Medicaid.",
+          "North Carolina: solicite, renueve o reporte a través de ePASS, el DSS del condado o las páginas oficiales de NC Medicaid. Los enlaces oficiales están indicados debajo de esta guía.",
+          "Virginia: solicite, renueve o reporte a través de CommonHelp, Cover Virginia o el DSS local. Los enlaces oficiales están indicados debajo de esta guía.",
+          "Responda con la persona, con sus propias palabras. No adivine horas, ingresos ni datos de salud."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "Qué está cambiando: una nueva ley federal — la sección 71119 de la Public Law 119-21, la ley de presupuesto de 2025 — añade una regla de trabajo para algunos adultos de Medicaid. CMS, la agencia federal de Medicaid, emitió su regla el 1 de junio de 2026. Cada estado debe empezar a más tardar el 1 de enero de 2027.",
+          "A quién cubre: adultos de 19 a 64 años cubiertos a través de la expansión de Medicaid (el grupo de adultos) que no están embarazadas ni tienen Medicare. No añade esta regla para niños ni para personas con Medicare. Si no está seguro de en qué grupo está una persona, pregunte al DSS.",
+          "Qué cuenta cada mes: 80 horas de trabajo, servicio comunitario o un programa de trabajo, en cualquier combinación; o estar en la escuela al menos a medio tiempo; o ingresos mensuales de al menos $580 — eso es 80 horas por el salario mínimo federal. Los trabajadores de temporada se promedian en seis meses.",
+          "Quién no tiene que cumplirla: personas embarazadas o en cobertura posparto; padres, tutores y cuidadores de un niño de 13 años o menos o de una persona con discapacidad; personas médicamente frágiles o con necesidades médicas especiales; jóvenes que estuvieron en cuidado temporal (foster care); indios americanos y nativos de Alaska; veteranos con una calificación de discapacidad total; personas en un programa de tratamiento de drogas o alcohol; personas que ya cumplen las reglas de trabajo de TANF o SNAP; y algunas otras. Solo el estado puede decir que una exención aplica — nunca prometa una.",
+          "Tiempos cortos y difíciles: un estado también puede contar a una persona como si cumpliera la regla durante una estancia en el hospital, un desastre declarado, desempleo local muy alto, o un viaje fuera de casa para atención médica grave. Virginia ha dicho que usará todas estas excusas por dificultades. En North Carolina, pregunte al DSS qué se ofrece.",
+          "North Carolina: la regla empieza el 1 de enero de 2027, y las renovaciones de NC Medicaid pasan a ser cada 6 meses. North Carolina eligió un período de gracia: del 1 de enero al 30 de junio de 2027, nadie pierde Medicaid solo por no cumplir la regla de trabajo, siempre que siga calificando bajo las demás reglas. Las personas deben aun así empezar a seguir la regla el 1 de enero y responder cada carta.",
+          "North Carolina: en una renovación el 1 de julio de 2027 o después, la persona debe haber cumplido la regla en al menos 3 de los 6 meses antes de esa renovación. Una persona que solicite el 1 de julio de 2027 o después debe haberla cumplido durante 3 meses seguidos antes de solicitar.",
+          "Virginia: la regla empieza el 1 de enero de 2027 para la expansión de Medicaid (Cardinal Care), y las renovaciones pasan a ser cada 6 meses. Virginia también eligió el período de gracia: hasta el 30 de junio de 2027, nadie que sea elegible por lo demás pierde cobertura solo por no cumplir la regla de trabajo.",
+          "Virginia: el estado revisa la regla al solicitar y al renovar. Al renovar, la persona debe haber cumplido la regla, o una exención, en al menos un mes del período que se revisa.",
+          "Si el estado no puede confirmar las horas o una exención con sus propios registros, debe enviar un aviso y dar a la persona 30 días para responder. Guarde cada carta que Medicaid envíe."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si la cobertura es denegada o terminada por la regla de trabajo, la persona puede apelar. El aviso dice cómo y para cuándo. Pregunte al DSS o a asistencia legal enseguida — los plazos de apelación son cortos.",
+          "Una persona que pierde cobertura por la regla de trabajo puede volver a solicitar en cualquier momento. No hay un período de espera para volver a solicitar.",
+          "Si nadie contesta en el DSS, llame al 211 o al plan de salud de la persona, y anote la fecha, la hora y el nombre de la persona con quien habló.",
+          "Mientras se resuelve la cobertura, pregunte a la clínica sobre atención con escala de pago según ingresos y ayuda con medicamentos, para que la atención no se detenga."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca prometa a una persona que está exenta, ni que sus horas cuentan. Solo el estado decide eso.",
+          "Nunca adivine horas, ingresos ni datos de salud en una solicitud o renovación.",
+          "Nunca pague a una persona o a un sitio web que ofrezca mantener activo Medicaid por una tarifa.",
+          "Nunca guarde en Verified Aid los documentos, las horas ni los detalles de salud de un cliente.",
+          "Nunca le diga a alguien que ignore una carta de renovación por el período de gracia. El período de gracia termina el 30 de junio de 2027, y las demás reglas de Medicaid siguen aplicando."
+        ]
+      }
+    ]
+  },
+  {
+    "group": 22,
+    "title": "Renovaciones de Medicaid en 2027 — cada 6 meses, y el correo importa",
+    "situations": [
+      "no-insurance",
+      "lost-job-no-money",
+      "no-medicine"
+    ],
+    "professions": [
+      "social-worker",
+      "er-discharge",
+      "library",
+      "aging-disability",
+      "peer-support",
+      "school"
+    ],
+    "steps": [
+      {
+        "heading": "La seguridad primero",
+        "items": [
+          "Una renovación es papeleo, no una emergencia de esta noche — pero no deje de tomar medicamentos ni de recibir atención mientras se resuelve. Pregunte a la clínica o a la farmacia qué se puede hacer hoy.",
+          "Llame al 911 en caso de cualquier peligro médico. Llame o envíe un mensaje de texto al 988 en caso de una crisis de salud mental.",
+          "Renovar Medicaid es gratis. Cualquiera que pida dinero para “arreglar” o “salvar” el Medicaid de una persona es una señal de alerta. Use en su lugar el DSS del condado o local."
+        ]
+      },
+      {
+        "heading": "A quién llamar primero",
+        "items": [
+          "Llame a la oficina del DSS que tiene el caso de Medicaid de la persona — el DSS del condado en North Carolina, el DSS local en Virginia. Esa oficina fija la fecha de renovación y la fecha límite, no un sitio web.",
+          "North Carolina: la página de cambios de NC Medicaid es medicaid.nc.gov/changes. Las personas también pueden usar ePASS o su DSS del condado.",
+          "Virginia: Cover Virginia al 1-855-242-8282 (TTY 1-888-221-1590), CommonHelp o el DSS local.",
+          "Llame al 211 si no sabe qué oficina tiene el caso."
+        ]
+      },
+      {
+        "heading": "Preguntas exactas para hacer en voz alta",
+        "items": [
+          "“¿Cuándo es la próxima fecha de renovación de esta persona, y cuál es la fecha límite para responder?”",
+          "“¿Qué necesitan todavía de nosotros?”",
+          "“¿Ya revisaron sus propios registros, antes de pedirnos documentos?” (Los estados deben intentar renovar usando la información que ya tienen.)",
+          "“Si perdemos la fecha, ¿cuál es el período de 90 días para enviar los documentos y recuperar la cobertura sin una nueva solicitud?”",
+          "“¿Podemos tener eso por escrito, con la fecha?”"
+        ]
+      },
+      {
+        "heading": "Documentos que debe reunir",
+        "items": [
+          "La carta de renovación en sí, con su fecha límite — y cada otra carta del DSS o de Medicaid, abierta el día que llega.",
+          "Prueba de que la dirección postal y el número de teléfono de la persona están actualizados con el DSS. Dígaselo directamente al DSS — no cuente con que una clínica o un plan de salud lo pase. Muchas pérdidas de cobertura empiezan con una carta que nunca llegó.",
+          "Copias de lo que pide la carta: documentos de pago, registros de horas o documentos de exención. Envíe copias y guarde los originales.",
+          "Prueba de envío, guardada con la persona: una foto de la copia sellada, un recibo de fax, o el nombre de la persona que recibió los documentos, con la fecha."
+        ]
+      },
+      {
+        "heading": "Qué formulario oficial y cómo completarlo y enviarlo",
+        "items": [
+          "No hay un formulario de renovación separado para entregar con anticipación. Cuando una renovación vence, el estado envía o publica el formulario de renovación; respóndalo a través de las rutas normales del estado, con la persona, con sus propias palabras.",
+          "North Carolina: renueve o reporte a través de ePASS, el DSS del condado o las páginas oficiales de NC Medicaid. Los enlaces oficiales están indicados debajo de esta guía.",
+          "Virginia: renueve o reporte a través de CommonHelp, Cover Virginia o el DSS local. Los enlaces oficiales están indicados debajo de esta guía.",
+          "No adivine ingresos, horas ni datos de salud. Si una pregunta no encaja con la vida de la persona, pregunte al DSS cómo responderla y anote lo que dijeron."
+        ]
+      },
+      {
+        "heading": "Qué pasa después",
+        "items": [
+          "A partir de las renovaciones programadas el 1 de enero de 2027 o después, los adultos de 19 a 64 años cubiertos a través de la expansión de Medicaid renuevan cada 6 meses en lugar de una vez al año. Esto es la sección 71107 de la Public Law 119-21; la carta de CMS a los estados es SMD 26-001, del 6 de marzo de 2026.",
+          "Los niños, las personas embarazadas, los adultos mayores y las personas cubiertas a través de un grupo de discapacidad mantienen renovaciones anuales. Los nuevos solicitantes de la expansión cuya cobertura empieza el 1 de enero de 2027 o después reciben un período de cobertura de 6 meses desde el inicio.",
+          "Los estados eligen cómo pasar a las personas ya cubiertas al ciclo de 6 meses, así que no hay un solo día de cambio para todos. La fecha de renovación en el aviso propio de la persona es la fecha que cuenta.",
+          "El período de gracia NO cubre las renovaciones. North Carolina y Virginia dan ambos un período de gracia hasta el 30 de junio de 2027, pero cubre solo la nueva regla de trabajo. Una persona aún puede perder cobertura durante el período de gracia por perder una carta de renovación, una fecha límite o un documento que el estado pidió.",
+          "La cobertura retroactiva es más corta: para solicitudes hechas el 1 de enero de 2027 o después, Medicaid puede pagar atención de solo 1 mes antes del mes de solicitud para adultos de la expansión, y 2 meses antes para todos los demás, en lugar de hasta 3 meses (sección 71112 de la Public Law 119-21). La persona debe haber calificado aun así en esos meses, y una cobertura retroactiva más corta nunca promete que una factura será pagada."
+        ]
+      },
+      {
+        "heading": "Si está cerrado, lleno, denegado o no contestan",
+        "items": [
+          "Si la cobertura terminó solo porque faltaba información de renovación, las reglas federales dan un período de reconsideración de 90 días: envíe los documentos dentro de 90 días y pida al DSS que reabra el caso sin una nueva solicitud.",
+          "Si los 90 días ya pasaron, vuelva a solicitar enseguida — la cobertura retroactiva es más corta ahora, así que cada semana de retraso puede perder un mes de facturas. Avise al DSS de las facturas sin pagar cuando solicite.",
+          "Una persona que no está de acuerdo con una decisión puede pedir una audiencia imparcial. Pregunte al DSS cómo, y guarde cada carta.",
+          "Si nadie contesta, llame al 211 y pida el contacto de Medicaid o del DSS del condado, y pruebe las rutas estatales de arriba — ePASS o CommonHelp — el mismo día."
+        ]
+      },
+      {
+        "heading": "Lo que nunca debe hacer",
+        "items": [
+          "Nunca le diga a alguien que ignore una carta de renovación por el período de gracia. El período de gracia termina el 30 de junio de 2027, cubre solo la regla de trabajo, y las reglas de renovación siguen aplicando todo el tiempo.",
+          "Nunca pague a nadie para renovar, arreglar o salvar Medicaid, y nunca use un sitio web parecido que cobra por un servicio estatal gratis.",
+          "Nunca guarde en Verified Aid los documentos, las cartas ni los detalles de salud de un cliente.",
+          "Nada en esta guía promete cobertura, una exención ni una factura pagada — nunca prometa una. El DSS decide cada caso bajo las reglas de arriba."
+        ]
+      }
+    ]
+  }
+]

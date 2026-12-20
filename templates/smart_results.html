@@ -1,20 +1,20 @@
 {% extends "base.html" %}
-{% block title %}Tell us what you need — Verified Aid{% endblock %}
+{% block title %}{{ t("Tell us what you need — Verified Aid") }}{% endblock %}
 {% block content %}
 {% include "_place_datalist.html" %}
 {% set smart_need = need %}{% set smart_location = '' %}
 {% include "_smart_hero.html" %}
 
-<h1 class="h3">You said: &ldquo;{{ need }}&rdquo;</h1>
+<h1 class="h3">{{ t("You said: &ldquo;") }}{{ need }}{{ t("&rdquo;") }}</h1>
 <p>
-  {% if place_label %}<span class="badge bg-dark">Near {{ place_label }}</span> {% endif %}
-  {% if parsed.urgent %}<span class="badge bg-danger">Tonight / urgent first</span> {% endif %}
+  {% if place_label %}<span class="badge bg-dark">{{ t("Near") }} {{ place_label }}</span> {% endif %}
+  {% if parsed.urgent %}<span class="badge bg-danger">{{ t("Tonight / urgent first") }}</span> {% endif %}
   {% for code in parsed.needs %}<span class="badge bg-primary">{{ help_types.get(code, code) }}</span> {% endfor %}
 </p>
-{% if parsed.suggestion %}<p>Did you mean <a href="{{ suggestion_url }}"><strong>{{ parsed.suggestion }}</strong></a>?</p>{% endif %}
-{% if parsed.place_correction %}<p class="text-muted">Showing results for <strong>{{ parsed.place_correction[1] }}</strong> (you typed &ldquo;{{ parsed.place_correction[0] }}&rdquo;).</p>{% endif %}
-{% if problem %}<p class="alert alert-warning">{{ problem }} Showing verified help from the whole directory below — add a ZIP, city, or county to see local help first.</p>{% endif %}
-{% if not place_label and not problem %}<p class="alert alert-info">No place was in that sentence, so this is the whole directory ranked by fit. Add a ZIP, city, or county to see local help first.</p>{% endif %}
+{% if parsed.suggestion %}<p>{{ t("Did you mean") }} <a href="{{ suggestion_url }}"><strong>{{ parsed.suggestion }}</strong></a>?</p>{% endif %}
+{% if parsed.place_correction %}<p class="text-muted">{{ t("Showing results for") }} <strong>{{ parsed.place_correction[1] }}</strong> {{ t("(you typed &ldquo;") }}{{ parsed.place_correction[0] }}{{ t("&rdquo;).") }}</p>{% endif %}
+{% if problem %}<p class="alert alert-warning">{{ problem }} {{ t("Showing verified help from the whole directory below — add a ZIP, city, or county to see local help first.") }}</p>{% endif %}
+{% if not place_label and not problem %}<p class="alert alert-info">{{ t("No place was in that sentence, so this is the whole directory ranked by fit. Add a ZIP, city, or county to see local help first.") }}</p>{% endif %}
 
 {% include "_ce.html" %}
 {% set gt_state = parsed.state %}{% include "_getting_there.html" %}
@@ -29,19 +29,19 @@
     {% if grp.rows %}
       {% set packet_mode = true %}
       {% for r in grp.rows %}{% include "_resource_card.html" %}{% endfor %}
-      {% if grp.total > grp.rows|length %}<p><a class="btn btn-outline-primary" href="{{ grp.more_url }}">See all {{ grp.total }} for {{ grp.label }} &rarr;</a></p>{% endif %}
+      {% if grp.total > grp.rows|length %}<p><a class="btn btn-outline-primary" href="{{ grp.more_url }}">{{ t("See all") }} {{ grp.total }} {{ t("for") }} {{ grp.label }} {{ t("&rarr;") }}</a></p>{% endif %}
     {% else %}
-      <p><strong>No verified {{ grp.label }} found{% if place_label %} near {{ place_label }}{% endif %} yet.</strong> That does not mean no help exists — it means nothing in Verified Aid is verified for it there right now.</p>
-      <p><a class="btn btn-primary" href="{{ url_for('tonight', zip=origin_zip) }}">Try tonight's plan</a>
-      <a class="btn btn-outline-primary" href="{{ url_for('right_now', zip=origin_zip) }}">Right Now</a>
-      <a class="btn btn-outline-primary" href="{{ url_for('nationwide') }}">Nationwide help — any state</a>
-      <a class="btn btn-outline-primary" href="tel:211">Call 211</a></p>
-      {% if origin_zip %}<div class="form-check no-print"><label class="form-check-label"><input class="form-check-input packet-gap" type="checkbox" data-code="{{ grp.code }}" data-zip="{{ origin_zip }}"> <strong>Put this gap in the tonight packet</strong> — the printed handout will say there is no verified {{ grp.label }} near ZIP {{ origin_zip }} and name the nearest verified one.</label></div>{% endif %}
+      <p><strong>{{ t("No verified") }} {{ grp.label }} {{ t("found") }}{% if place_label %} {{ t("near") }} {{ place_label }}{% endif %} {{ t("yet.") }}</strong> {{ t("That does not mean no help exists — it means nothing in Verified Aid is verified for it there right now.") }}</p>
+      <p><a class="btn btn-primary" href="{{ url_for('tonight', zip=origin_zip) }}">{{ t("Try tonight's plan") }}</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('right_now', zip=origin_zip) }}">{{ t("Right Now") }}</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('nationwide') }}">{{ t("Nationwide help — any state") }}</a>
+      <a class="btn btn-outline-primary" href="tel:211">{{ t("Call 211") }}</a></p>
+      {% if origin_zip %}<div class="form-check no-print"><label class="form-check-label"><input class="form-check-input packet-gap" type="checkbox" data-code="{{ grp.code }}" data-zip="{{ origin_zip }}"> <strong>{{ t("Put this gap in the tonight packet") }}</strong> {{ t("— the printed handout will say there is no verified") }} {{ grp.label }} {{ t("near ZIP") }} {{ origin_zip }} {{ t("and name the nearest verified one.") }}</label></div>{% endif %}
     {% endif %}
   </div>
 </section>
 {% endfor %}
 
-<p><a href="{{ url_for('index') }}#search">Back to search</a> &middot; <a href="{{ url_for('tonight', zip=origin_zip) }}">Tonight's plan</a> &middot; <a href="{{ url_for('nationwide') }}">Nationwide help — works in any state</a> &middot; <a href="{{ url_for('safe_spaces') }}">Safe spaces</a></p>
+<p><a href="{{ url_for('index') }}#search">{{ t("Back to search") }}</a> {{ t("&middot;") }} <a href="{{ url_for('tonight', zip=origin_zip) }}">{{ t("Tonight's plan") }}</a> {{ t("&middot;") }} <a href="{{ url_for('nationwide') }}">{{ t("Nationwide help — works in any state") }}</a> {{ t("&middot;") }} <a href="{{ url_for('safe_spaces') }}">{{ t("Safe spaces") }}</a></p>
 {% include "_packet_bar.html" %}
 {% endblock %}

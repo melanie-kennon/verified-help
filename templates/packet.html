@@ -1,59 +1,59 @@
 {% extends "base.html" %}
-{% block title %}Tonight packet — Verified Aid{% endblock %}
+{% block title %}{{ t("Tonight packet — Verified Aid") }}{% endblock %}
 {% block content %}
 <div class="no-print mb-3">
-  <button type="button" class="btn btn-primary" onclick="window.print()">Print this packet</button>
-  <a class="btn btn-outline-primary" href="{{ url_for('index') }}#smart">Back to search</a>
-  <p class="text-muted mt-2">One page to hand to the person in front of you. Nothing about them is stored — the notes box below never leaves this screen and does not print.</p>
-  <label class="form-label" for="packetNotes"><strong>Your working notes (this screen only — never saved, never sent, does not print)</strong></label>
-  <textarea class="form-control" id="packetNotes" rows="2" placeholder="Names, callbacks, what you already tried…"></textarea>
+  <button type="button" class="btn btn-primary" onclick="window.print()">{{ t("Print this packet") }}</button>
+  <a class="btn btn-outline-primary" href="{{ url_for('index') }}#smart">{{ t("Back to search") }}</a>
+  <p class="text-muted mt-2">{{ t("One page to hand to the person in front of you. Nothing about them is stored — the notes box below never leaves this screen and does not print.") }}</p>
+  <label class="form-label" for="packetNotes"><strong>{{ t("Your working notes (this screen only — never saved, never sent, does not print)") }}</strong></label>
+  <textarea class="form-control" id="packetNotes" rows="2" placeholder="{{ t('Names, callbacks, what you already tried…') }}"></textarea>
 </div>
 
-<h1>Tonight packet</h1>
-<p><strong>Verified Aid</strong> — Real help, right now — built for the person who needs help tonight.<br>
-Printed {{ printed_on }}. Every listing below was verified by Verified Aid; the check date is printed with each one. <strong>Call before you go</strong> — hours and openings change.</p>
+<h1>{{ t("Tonight packet") }}</h1>
+<p><strong>{{ t("Verified Aid") }}</strong> {{ t("— Real help, right now — built for the person who needs help tonight.") }}<br>
+{{ t("Printed") }} {{ printed_on }}{{ t(". Every listing below was verified by Verified Aid; the check date is printed with each one.") }} <strong>{{ t("Call before you go") }}</strong> {{ t("— hours and openings change.") }}</p>
 
 {% for r in rows %}
 <div class="card mb-3"><div class="card-body">
   <h2 class="h4">{{ loop.index }}. {{ r.name }}</h2>
-  <p class="mb-1"><strong>{{ category_name(r.category) }}</strong> &middot; {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}{% if r.is_national %} &middot; Nationwide{% endif %}</p>
-  {% if r.phone %}<p class="mb-1 fs-5"><strong>Call: {{ r.phone }}</strong></p>{% endif %}
-  {% if r.hours %}<p class="mb-1">Hours: {{ r.hours }} — <strong>{{ open_label(r, when) }}</strong></p>{% else %}<p class="mb-1"><strong>Hours not published — call.</strong></p>{% endif %}
+  <p class="mb-1"><strong>{{ category_name(r.category) }}</strong> {{ t("&middot;") }} {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}{% if r.is_national %} {{ t("&middot; Nationwide") }}{% endif %}</p>
+  {% if r.phone %}<p class="mb-1 fs-5"><strong>{{ t("Call:") }} {{ r.phone }}</strong></p>{% endif %}
+  {% if r.hours %}<p class="mb-1">{{ t("Hours:") }} {{ r.hours }} — <strong>{{ open_label(r, when) }}</strong></p>{% else %}<p class="mb-1"><strong>{{ t("Hours not published — call.") }}</strong></p>{% endif %}
   {% if can_show_address(r) %}
     {% if r.address %}<p class="mb-1">{{ r.address }}{% if r.zip %}, {{ r.zip }}{% endif %}</p>{% endif %}
   {% elif r.category == 'domestic_violence' %}
-    <p class="mb-1">No street address is printed for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.</p>
+    <p class="mb-1">{{ t("No street address is printed for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.") }}</p>
   {% endif %}
-  {% if r.what_to_bring %}<p class="mb-1"><strong>Bring:</strong> {{ r.what_to_bring }}</p>{% endif %}
-  {% if r.intake_how %}<p class="mb-1"><strong>How to get help:</strong> {{ r.intake_how }}</p>{% endif %}
-  <p class="mb-1"><strong>What to say when you call:</strong></p>
+  {% if r.what_to_bring %}<p class="mb-1"><strong>{{ t("Bring:") }}</strong> {{ r.what_to_bring }}</p>{% endif %}
+  {% if r.intake_how %}<p class="mb-1"><strong>{{ t("How to get help:") }}</strong> {{ r.intake_how }}</p>{% endif %}
+  <p class="mb-1"><strong>{{ t("What to say when you call:") }}</strong></p>
   <ol class="mb-1">{% for line in call_script(r) %}<li>{{ line }}</li>{% endfor %}</ol>
-  {% if r.after_hours_phone %}<p class="mb-1">After hours: {{ r.after_hours_phone }}</p>{% endif %}
-  {% if is_winter(r) or r.season_status %}<p class="mb-1"><strong>{{ season_label(r) or "Season not confirmed on this listing — call to confirm before sending anyone." }}</strong>{% if r.temp_threshold %} Temperature rule: {{ r.temp_threshold }}.{% endif %}</p>{% endif %}
+  {% if r.after_hours_phone %}<p class="mb-1">{{ t("After hours:") }} {{ r.after_hours_phone }}</p>{% endif %}
+  {% if is_winter(r) or r.season_status %}<p class="mb-1"><strong>{{ season_label(r) or t("Season not confirmed on this listing — call to confirm before sending anyone.") }}</strong>{% if r.temp_threshold %} {{ t("Temperature rule:") }} {{ r.temp_threshold }}.{% endif %}</p>{% endif %}
   <p class="mb-0 text-muted">{{ source_date_label(r) }}</p>
 </div></div>
 {% endfor %}
 
 {% if nemt %}
 <div class="card mb-3"><div class="card-body">
-  <h2 class="h4">Getting there — Medicaid rides to medical care</h2>
-  <p class="mb-1">For Medicaid members going to Medicaid-covered appointments. The ride is booked with the member's own plan or office — book ahead where it says to.</p>
+  <h2 class="h4">{{ t("Getting there — Medicaid rides to medical care") }}</h2>
+  <p class="mb-1">{{ t("For Medicaid members going to Medicaid-covered appointments. The ride is booked with the member's own plan or office — book ahead where it says to.") }}</p>
   {% for b in nemt %}
   <p class="mb-1"><strong>{{ b.title }}</strong></p>
   <ul class="mb-1">{% for line in b.lines %}<li>{{ line }}</li>{% endfor %}</ul>
-  <p class="mb-2 text-muted">Source: {{ b.source }}, checked {{ rides.CHECKED }}.</p>
+  <p class="mb-2 text-muted">{{ t("Source:") }} {{ b.source }}{{ t(", checked") }} {{ rides.CHECKED }}.</p>
   {% endfor %}
-  <p class="mb-0">Buses, ride programs, and volunteer or senior drivers: search "transportation" with the ZIP in Verified Aid — what each program offers is on its listing; if a listing does not say, call to ask.</p>
+  <p class="mb-0">{{ t("Buses, ride programs, and volunteer or senior drivers: search \"transportation\" with the ZIP in Verified Aid — what each program offers is on its listing; if a listing does not say, call to ask.") }}</p>
 </div></div>
 {% endif %}
 
 {% if gaps %}
 <div class="card mb-3"><div class="card-body">
-  <h2 class="h4">Needs with no verified option nearby</h2>
+  <h2 class="h4">{{ t("Needs with no verified option nearby") }}</h2>
   <ul class="mb-0">{% for line in gaps %}<li>{{ line }}</li>{% endfor %}</ul>
 </div></div>
 {% endif %}
 
-<p><strong>If nothing here works tonight:</strong> call or text <strong>988</strong> for a mental-health crisis, <strong>211</strong> for local help of any kind, or <strong>911</strong> in danger. More options, including help that works in any state: verifiedaid.org.</p>
-<p class="text-muted">This packet was printed from Verified Aid by a professional. It holds no information about the person receiving it.</p>
+<p><strong>{{ t("If nothing here works tonight:") }}</strong> {{ t("call or text") }} <strong>988</strong> {{ t("for a mental-health crisis,") }} <strong>211</strong> {{ t("for local help of any kind, or") }} <strong>911</strong> {{ t("in danger. More options, including help that works in any state: verifiedaid.org.") }}</p>
+<p class="text-muted">{{ t("This packet was printed from Verified Aid by a professional. It holds no information about the person receiving it.") }}</p>
 {% endblock %}

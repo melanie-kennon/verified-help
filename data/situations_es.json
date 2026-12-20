@@ -1,0 +1,1213 @@
+{
+  "disclaimer": "Esta página no sustituye al 911, las políticas de su agencia, el criterio clínico ni la obligación de denunciar. Si alguien está en peligro ahora mismo, llame al 911. Para una crisis de salud mental, llame o envíe un mensaje de texto al 988. Los listados muestran lo que publican las organizaciones; los horarios, las camas y los fondos cambian, así que llame antes de enviar o llevar a una persona a cualquier lugar. Nada de lo aquí incluido es un tablero en vivo de camas o fondos.",
+  "groups": {
+    "Tonight and safety": "Esta noche y seguridad",
+    "Health and crisis": "Salud y crisis",
+    "Children, family, and older people": "Niños, familia y personas mayores",
+    "Home, money, and food": "Hogar, dinero y comida",
+    "Papers, records, and coming home": "Documentos, registros y regreso a casa",
+    "Rides, pets, and everyday needs": "Transporte, mascotas y necesidades diarias"
+  },
+  "situations": {
+    "homeless-at-2am": {
+      "group": "Esta noche y seguridad",
+      "title": "Persona sin ningún lugar donde dormir, tarde en la noche",
+      "who": "Policía, despacho, servicios médicos de emergencia (EMS), trabajadores de alcance comunitario, clero, personal de refugios",
+      "summary": "Es mitad de la noche y una persona que está frente a usted no tiene ningún lugar seguro donde dormir.",
+      "tonight": [
+        "Pregunte qué necesita más la persona ahora mismo: dormir, seguridad, abrigo, medicamentos o transporte. Compruebe primero si hay peligro médico y llame al 911 si lo hay.",
+        "Llame al refugio antes de ir. Pregunte por la última hora de admisión, la identificación, las parejas, las mascotas, el acceso para sillas de ruedas y si un agente o un trabajador puede llevar a la persona.",
+        "Si el primer lugar dice que no o no responde, siga con la lista de alternativas y luego llame al 211 para hablar con un especialista en vivo.",
+        "Entregue a la persona el folleto impreso para que el plan sobreviva aunque se le acabe la batería del teléfono."
+      ],
+      "tomorrow": [
+        "Comida, una ducha y ropa limpia primero: hacen posible todas las demás citas.",
+        "Gestión de casos y ayuda con la identificación, para que la cama de esta noche pueda convertirse en un plan de vivienda."
+      ],
+      "notes": "Los refugios de invierno y las estaciones de calentamiento abren según las fechas de la temporada y las reglas de temperatura, y un listado de la temporada pasada nunca está vigente hasta que la organización lo confirme. Revise la línea de temporada en cada listado y llame antes de ir."
+    },
+    "dv-wont-go-to-shelter": {
+      "group": "Esta noche y seguridad",
+      "title": "Víctima de violencia doméstica que no quiere ir a un refugio",
+      "who": "Policía, defensores de víctimas, servicios médicos de emergencia (EMS), personal de hospitales, clero",
+      "summary": "La persona no está segura en casa, pero no quiere ir a un refugio. La planificación de seguridad sigue siendo importante.",
+      "tonight": [
+        "Si hay peligro ahora mismo, llame al 911. Siga la política de violencia doméstica de su agencia y cualquier obligación de denuncia que tenga.",
+        "Ofrezca llamar juntos a la línea de ayuda local. Una línea de ayuda puede hacer un plan de seguridad con alguien que nunca entra en un refugio.",
+        "Pregunte qué le ayudaría esta noche: un teléfono seguro, transporte para ir con su familia, un cambio de cerradura, un lugar para el perro, atención médica.",
+        "Imprima o entregue papel solo si la persona dice que es seguro llevarlo. El papel puede poner a una persona en peligro."
+      ],
+      "tomorrow": [
+        "Ayuda legal para una orden de protección y preguntas sobre la custodia.",
+        "Defensa de víctimas, fondos de emergencia y ayuda para mascotas, en el orden que elija la persona."
+      ],
+      "notes": "Ninguna dirección de violencia doméstica se muestra jamás en Verified Aid, ni siquiera en papel impreso. No escriba ninguna en un folleto."
+    },
+    "overdose-survivor": {
+      "group": "Salud y crisis",
+      "title": "Sobreviviente de una sobredosis que se niega a ir al hospital",
+      "who": "Servicios médicos de emergencia (EMS), bomberos, policía, acompañantes pares, consejeros de adicciones",
+      "summary": "La persona sobrevivió y está despierta, pero no quiere ir al hospital. Las próximas horas importan.",
+      "tonight": [
+        "El peligro médico va primero: siga su protocolo clínico y llame de nuevo al 911 si la persona empeora. Esta página no es asesoramiento médico.",
+        "Ofrezca números de admisión de desintoxicación y tratamiento que respondan día y noche, y llamen juntos si la persona acepta.",
+        "Pregunte por la admisión el mismo día, las reglas para personas sin seguro y si un acompañante par puede hacer seguimiento.",
+        "Deje información sobre la naloxona y el folleto impreso donde su política lo permita."
+      ],
+      "tomorrow": [
+        "Admisión a tratamiento, vivienda de recuperación y una revisión médica, reservados mientras la motivación es alta.",
+        "Ayuda con beneficios e identificación si el seguro es el obstáculo."
+      ],
+      "notes": "Nunca prometa una cama de desintoxicación. Las respuestas de admisión cambian cada hora; la llamada telefónica es la verdadera comprobación."
+    },
+    "suicidal-teen": {
+      "group": "Salud y crisis",
+      "title": "Adolescente que habla de suicidio",
+      "who": "Consejeros escolares, policía, servicios médicos de emergencia (EMS), clero, trabajadores juveniles",
+      "summary": "Una persona joven está hablando de quitarse la vida, o alguien teme que pueda hacerlo.",
+      "tonight": [
+        "Si el adolescente puede actuar ahora o tiene un plan y los medios, llame al 911 y quédese con él. Llamen o envíen un mensaje de texto juntos al 988.",
+        "Siga exactamente la política de su escuela o agencia, las reglas de notificación a los tutores y la obligación de denuncia.",
+        "Llame a los listados locales de crisis o de crisis móvil y pregunte por la admisión de jóvenes y las reglas de edad.",
+        "No prometa un secreto que no pueda guardar."
+      ],
+      "tomorrow": [
+        "Una cita de salud mental reservada, no solo un número de teléfono, y un contacto de apoyo escolar o familiar.",
+        "Servicios juveniles si el hogar es parte del problema."
+      ],
+      "notes": "Esta página no evalúa el riesgo. El criterio clínico y la política de su agencia deciden la respuesta."
+    },
+    "older-person-no-heat": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Persona mayor en casa sin calefacción",
+      "who": "Servicios médicos de emergencia (EMS), bomberos, policía, servicios para personas mayores, clero, personal de compañías de servicios públicos",
+      "summary": "Una persona mayor pasa frío en casa: sin calefacción, sin electricidad o con una caldera que dejó de funcionar.",
+      "tonight": [
+        "Compruebe a la persona, no solo la casa: la confusión, los escalofríos, los medicamentos, el oxígeno y el riesgo de monóxido de carbono van primero. Llame al 911 ante peligro médico.",
+        "Llame a los listados de ayuda para calefacción y facturas de electricidad y pregunte por la ayuda de crisis o fuera del horario habitual y qué documentos se necesitan.",
+        "Si la casa no puede hacerse segura esta noche, use las alternativas de refugio y fondos de emergencia y llame al 211.",
+        "Las preocupaciones de protección de adultos siguen su obligación de denuncia y la política de su agencia."
+      ],
+      "tomorrow": [
+        "Aislamiento térmico, reparación del hogar, comidas y servicios para personas mayores, para que la próxima noche fría no sea una emergencia."
+      ],
+      "notes": "El dinero de crisis para calefacción se agota y se repone. Una nota de financiación con fecha en un listado no es un saldo en vivo."
+    },
+    "jail-release-nothing": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Liberado de la cárcel sin nada",
+      "who": "Personal de la cárcel y de reinserción, libertad condicional, policía, clero",
+      "summary": "Sin hogar, sin identificación, sin teléfono, sin medicamentos, sin transporte, y puede ser de noche.",
+      "tonight": [
+        "Dormir primero. Llame a los refugios y pregunte en voz alta por las reglas sobre antecedentes, identificación y última hora de admisión: no envíe a una persona a una puerta que la va a rechazar.",
+        "Ropa, comida y transporte si un listado los publica.",
+        "Imprima el folleto. Una persona sin teléfono necesita papel."
+      ],
+      "tomorrow": [
+        "Identificación y documentos primero; los beneficios, el trabajo y la vivienda normalmente los necesitan.",
+        "Medicamentos y atención médica, y luego ayuda legal para preguntas sobre la licencia, los antecedentes o el tribunal."
+      ],
+      "notes": "Las reglas sobre antecedentes difieren según el programa y cambian. Los campos de obstáculos muestran solo lo que está publicado; «llame para preguntar» significa que debe llamar."
+    },
+    "child-left-at-scene": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Niño dejado solo en el lugar de los hechos",
+      "who": "Policía, servicios médicos de emergencia (EMS), servicios de protección infantil, escuelas",
+      "summary": "Un niño está solo después de un arresto, un accidente o una llamada, y todavía no se puede localizar a la familia.",
+      "tonight": [
+        "La política de su agencia y la obligación de denuncia deciden este caso. Llame a los servicios de protección infantil y al 911 como exija su política; esta página nunca sustituye esa llamada.",
+        "Mantenga al niño abrigado, alimentado y con un adulto seguro mientras avanza el proceso oficial.",
+        "Los familiares por parentesco que puedan acoger al niño pueden necesitar hoy camas, comida, pañales y cuidado infantil: los listados siguientes son para esa ayuda práctica."
+      ],
+      "tomorrow": [
+        "Suministros y cuidado infantil para el familiar que se hizo cargo, y ayuda legal para preguntas sobre la custodia."
+      ],
+      "notes": "Ningún listado aquí es una colocación. La colocación corresponde a los servicios de protección infantil y al tribunal."
+    },
+    "stranded-traveler": {
+      "group": "Esta noche y seguridad",
+      "title": "Viajero varado sin dinero",
+      "who": "Policía, despacho, clero, bibliotecarios, personal de moteles y estaciones",
+      "summary": "Coche averiado, autobús perdido, sin dinero para gasolina, lejos de casa.",
+      "tonight": [
+        "Pregunte qué llevará a la persona a casa: gasolina, un billete de autobús, una noche de motel o una reparación del coche. Cada opción tiene reglas distintas.",
+        "Llame a los listados de fondos de emergencia y pregunte por los vales, la identificación y si la ayuda es solo para residentes.",
+        "Si no hay nada abierto, refugio y una comida caliente esta noche, y las oficinas de fondos por la mañana. Llame al 211 para hablar con un especialista."
+      ],
+      "tomorrow": [
+        "Reparación del coche y oficinas de fondos cuando abran, con los documentos que sus listados digan que hay que llevar."
+      ],
+      "notes": "El dinero de los vales es poco y se agota. Llame antes de prometer un motel o un billete."
+    },
+    "hospital-discharge-no-home": {
+      "group": "Salud y crisis",
+      "title": "Alta hospitalaria sin hogar al que ir",
+      "who": "Personal de altas y urgencias del hospital, trabajadores sociales, servicios médicos de emergencia (EMS)",
+      "summary": "El paciente va a recibir el alta, puede seguir enfermo y no tiene hogar.",
+      "tonight": [
+        "Llame al refugio con el cuadro médico real: oxígeno, heridas, silla de ruedas, medicamentos, seguimiento. Una colchoneta de refugio no es un respiro médico.",
+        "Pregunte quién acepta derivaciones hospitalarias y qué documentos deben viajar con el paciente.",
+        "Reserve el transporte y la parada en la farmacia antes del alta, no después."
+      ],
+      "tomorrow": [
+        "Ayuda con recetas, beneficios, gestión de casos y un plan de vivienda con la cita de seguimiento escrita."
+      ],
+      "notes": "Los límites médicos los decide el refugio. Los campos de obstáculos muestran solo las reglas publicadas; llame y describa al paciente."
+    },
+    "dv-fleeing-tonight": {
+      "group": "Esta noche y seguridad",
+      "title": "Huir de la violencia doméstica esta noche",
+      "who": "Policía, defensores de víctimas, servicios médicos de emergencia (EMS), personal de hospitales, clero",
+      "summary": "La persona tiene que irse ahora y necesita un lugar seguro que el agresor no pueda encontrar.",
+      "tonight": [
+        "Peligro ahora mismo significa llamar al 911. Siga la política de violencia doméstica de su agencia y cualquier obligación de denuncia, especialmente cuando hay niños involucrados.",
+        "Llamen juntos a la línea de ayuda local desde un teléfono seguro. Pregunte por los niños, las mascotas, el acceso para sillas de ruedas y cómo puede llegar la persona sin que la sigan.",
+        "No ponga la dirección de un refugio en un mensaje de texto, en un informe que el agresor pudiera ver ni en papel. Verified Aid nunca muestra ninguna.",
+        "Entregue papel solo si la persona dice que es seguro llevarlo. Un teléfono rastreado puede revelar una ubicación: pregunte a la línea de ayuda sobre la seguridad del teléfono."
+      ],
+      "tomorrow": [
+        "Ayuda legal para una orden de protección, y luego ropa, un teléfono seguro y ayuda para mascotas, en el orden que elija la persona."
+      ],
+      "notes": "Nunca prometa una cama de refugio. Las líneas de ayuda hacen planes de seguridad incluso cuando su propio refugio está lleno, así que llame de todos modos."
+    },
+    "house-fire": {
+      "group": "Esta noche y seguridad",
+      "title": "Incendio en la casa: el hogar ha desaparecido o es inhabitable",
+      "who": "Bomberos, policía, servicios médicos de emergencia (EMS), clero, personal escolar y del condado",
+      "summary": "Una familia está fuera de una casa quemada con lo que lleva puesto.",
+      "tonight": [
+        "Primero el 911 y el departamento de bomberos. Nadie vuelve a entrar hasta que los bomberos digan que puede hacerlo: ni por medicamentos, documentos ni mascotas.",
+        "Compruebe los medicamentos, las gafas, los artículos para bebés y las mascotas. Llame a los listados de ayuda por desastres y de refugios y pregunte qué hacen la primera noche y qué pruebas necesitan.",
+        "Llame al 211 si los primeros listados no responden."
+      ],
+      "tomorrow": [
+        "Identificación y documentos, ropa y muebles, ayuda para el alquiler y ayuda legal para preguntas sobre el propietario o el seguro."
+      ],
+      "notes": "Las reglas y el dinero de la ayuda por desastres difieren según el incendio y el condado. Llame antes de prometer un motel o fondos."
+    },
+    "living-in-car": {
+      "group": "Esta noche y seguridad",
+      "title": "Vivir o dormir en un coche",
+      "who": "Policía, trabajadores de alcance comunitario, clero, bibliotecarios, personal escolar",
+      "summary": "El coche es el hogar. Puede hacer frío, no ser seguro o estar a punto de ser remolcado.",
+      "tonight": [
+        "Compruebe primero el frío, el calor, el monóxido de carbono, los medicamentos y los niños. Llame al 911 ante peligro médico.",
+        "Llame a los refugios antes de ir y pregunte por la última hora de admisión, la identificación, las mascotas, las parejas y si el coche puede aparcar allí.",
+        "Algunas personas no querrán dejar el coche. Una comida, una ducha y un folleto impreso siguen ayudando."
+      ],
+      "tomorrow": [
+        "Gestión de casos, reparación del coche, identificación y ayuda para el alquiler, para que el coche deje de ser el plan."
+      ],
+      "notes": "Las reglas de aparcamiento seguro son locales y cambian. Envíe a una persona solo a un aparcamiento que un listado publique de verdad."
+    },
+    "couple-together": {
+      "group": "Esta noche y seguridad",
+      "title": "Pareja que necesita permanecer junta",
+      "who": "Policía, trabajadores de alcance comunitario, personal de refugios y hospitales, clero",
+      "summary": "Dos adultos no quieren separarse, y muchos refugios separan a hombres y mujeres.",
+      "tonight": [
+        "Pregunte la regla sobre parejas en voz alta en cada llamada: misma habitación, mismo edificio o rechazo. Revise el campo de obstáculo sobre parejas y luego llame de todos modos.",
+        "Pregunte por documentos de matrimonio, identificación, mascotas y necesidades médicas antes de que nadie viaje.",
+        "Si ningún lugar acepta parejas, llame al 211 y a los listados de fondos de emergencia antes de pedirles que se separen."
+      ],
+      "tomorrow": [
+        "Gestión de casos y ayuda para el alquiler juntos, no dos planes separados."
+      ],
+      "notes": "«Llame para preguntar» en el campo de parejas significa que el listado no lo publica. No lo adivine."
+    },
+    "veteran-homeless": {
+      "group": "Esta noche y seguridad",
+      "title": "Veterano sin ningún lugar donde dormir",
+      "who": "Policía, trabajadores de alcance comunitario, trabajadores de veteranos, clero, servicios médicos de emergencia (EMS)",
+      "summary": "Un veterano necesita una cama esta noche y puede reunir los requisitos para una ayuda que otras personas no pueden obtener.",
+      "tonight": [
+        "Dormir primero. Llame a los listados de veteranos y a los refugios y pregunte qué prueba de servicio se necesita esta noche y qué ocurre si la persona no tiene documentos.",
+        "Para una crisis de salud mental, llame o envíe un mensaje de texto al 988; para peligro ahora mismo, llame al 911.",
+        "No haga que la persona vuelva a contar su servicio para conseguir una cama."
+      ],
+      "tomorrow": [
+        "Vivienda y beneficios para veteranos, atención médica y de salud mental, e identificación o documentos de baja."
+      ],
+      "notes": "Las reglas sobre el tipo de baja difieren según el programa. Pregunte en la llamada; nunca decida usted mismo la elegibilidad."
+    },
+    "intoxicated-tonight": {
+      "group": "Esta noche y seguridad",
+      "title": "Persona intoxicada que necesita un lugar seguro",
+      "who": "Policía, servicios médicos de emergencia (EMS), bomberos, personal de refugios y urgencias",
+      "summary": "La persona está borracha o drogada, los refugios pueden rechazarla y el clima puede matarla.",
+      "tonight": [
+        "El peligro médico va primero, y no dé por hecho que es solo alcohol o drogas: una lesión en la cabeza, la diabetes y el frío pueden parecer lo mismo. Siga el protocolo y llame al 911.",
+        "Pregunte la regla sobre sobriedad en voz alta antes de ir. Revise los campos de obstáculo sobre intoxicación y sobriedad, y luego llame.",
+        "Ofrezca números de desintoxicación sin hacer que el tratamiento sea el precio de un lugar cálido esta noche."
+      ],
+      "tomorrow": [
+        "Admisión a desintoxicación o tratamiento si la persona lo desea, una comida y una revisión médica."
+      ],
+      "notes": "Un refugio que aceptó a alguien intoxicado el invierno pasado puede no hacerlo esta noche. La llamada telefónica lo decide."
+    },
+    "sexual-assault": {
+      "group": "Esta noche y seguridad",
+      "title": "Agresión sexual: ayuda ahora mismo",
+      "who": "Policía, defensores de víctimas, servicios médicos de emergencia (EMS), personal de hospitales y escuelas",
+      "summary": "Alguien fue agredido, o acaba de decirle que lo fue. Sus decisiones mandan.",
+      "tonight": [
+        "Peligro o lesiones ahora mismo significan llamar al 911. Siga exactamente la política de su agencia y la obligación de denuncia, especialmente en el caso de un niño o un adulto vulnerable.",
+        "Ofrezca la línea de ayuda y un defensor antes de hacer preguntas. Un defensor puede explicar la atención médica y las opciones de examen.",
+        "La atención médica y los exámenes pueden depender del tiempo, así que pregunte pronto a la línea de ayuda o al hospital, pero la persona decide qué ocurre con su cuerpo y si denuncia, donde la ley y la política permitan esa elección.",
+        "Entregue papel solo si es seguro llevarlo."
+      ],
+      "tomorrow": [
+        "Defensa, seguimiento médico, consejería y ayuda legal, en el orden que elija la persona."
+      ],
+      "notes": "Nunca prometa un examen, una cama ni el resultado de un caso. Ninguna dirección de violencia doméstica se muestra jamás aquí."
+    },
+    "human-trafficking": {
+      "group": "Esta noche y seguridad",
+      "title": "Posible trata de personas",
+      "who": "Policía, servicios médicos de emergencia (EMS), personal de hospitales, escuelas y refugios, clero",
+      "summary": "Alguien puede estar controlado, obligado a trabajar o sin poder irse ni hablar libremente.",
+      "tonight": [
+        "Peligro inmediato significa llamar al 911. Siga la política sobre trata de personas de su agencia y la obligación de denuncia: un menor cambia la obligación, así que conozca la suya.",
+        "No confronte a un presunto traficante ni intente un rescate por su cuenta. Hable a solas con la persona solo si es seguro, y use un intérprete de verdad, nunca a la persona que la acompañó.",
+        "Llame a un listado sobre trata de personas para hacer un plan de seguridad. La persona puede no estar lista para irse; un número seguro que pueda usar más tarde sigue importando."
+      ],
+      "tomorrow": [
+        "Ayuda legal, atención médica y de salud mental, y ayuda con la identificación a través de un defensor, al ritmo de la persona."
+      ],
+      "notes": "Esta página no decide si hubo trata de personas. Lo deciden la política, la formación y los defensores."
+    },
+    "suicidal-adult": {
+      "group": "Salud y crisis",
+      "title": "Adulto que habla de suicidio",
+      "who": "Policía, servicios médicos de emergencia (EMS), despacho, clero, consejeros, personal de refugios",
+      "summary": "Un adulto está hablando de quitarse la vida, o alguien teme que pueda hacerlo.",
+      "tonight": [
+        "Si la persona puede actuar ahora o tiene un plan y los medios, llame al 911 y quédese con ella si es seguro. Llamen o envíen un mensaje de texto juntos al 988.",
+        "Siga exactamente la política de crisis y custodia de su agencia. Esta página no evalúa el riesgo.",
+        "Llame a los listados locales de crisis o de crisis móvil y pregunte quién puede venir, adónde y con qué rapidez.",
+        "No prometa un secreto que no pueda guardar."
+      ],
+      "tomorrow": [
+        "Una cita de salud mental reservada y una persona que hará seguimiento, no solo un número de teléfono."
+      ],
+      "notes": "Una persona tranquila puede seguir estando en peligro. El criterio clínico y la política deciden la respuesta."
+    },
+    "mental-health-crisis": {
+      "group": "Salud y crisis",
+      "title": "Crisis de salud mental, sin ideación suicida",
+      "who": "Policía, servicios médicos de emergencia (EMS), despacho, clero, personal de refugios y escuelas",
+      "summary": "Pánico, psicosis, manía o una crisis nerviosa: la persona necesita ayuda, no solo una cama.",
+      "tonight": [
+        "Peligro para alguien ahora mismo significa llamar al 911. Llame o envíe un mensaje de texto al 988 ante una crisis, aunque no se mencione el suicidio.",
+        "Descarten primero el peligro médico: una infección, una lesión en la cabeza y un medicamento no tomado pueden parecer una enfermedad mental.",
+        "Llame a los listados de crisis y salud mental y pregunte por la atención sin cita, la crisis móvil, la entrega de la persona y las reglas del seguro.",
+        "Manténgalo tranquilo y sencillo: una sola persona hablando, palabras claras, sin multitud."
+      ],
+      "tomorrow": [
+        "Una cita reservada, ayuda con los medicamentos y gestión de casos, para que la próxima crisis tenga un nombre al que llamar."
+      ],
+      "notes": "Esta página no es un diagnóstico. Las reglas de admisión y las camas cambian cada hora; llame antes de ir."
+    },
+    "detox-wanted-now": {
+      "group": "Salud y crisis",
+      "title": "Desintoxicación o tratamiento deseado ahora",
+      "who": "Servicios médicos de emergencia (EMS), policía, acompañantes pares, consejeros, personal de urgencias, clero",
+      "summary": "La persona está pidiendo desintoxicación o tratamiento hoy. Esa oportunidad puede cerrarse rápido.",
+      "tonight": [
+        "La abstinencia puede ser médicamente peligrosa. Siga el protocolo clínico y llame al 911 ante convulsiones, confusión u otro peligro médico. Esta página no es asesoramiento médico.",
+        "Llamen juntos a los números de admisión mientras la persona está con usted. Pregunte por la admisión el mismo día, las reglas para personas sin seguro, qué llevar y cómo llega la persona hasta allí.",
+        "Si el primer lugar está lleno, pregunte a quién llaman ellos después y siga llamando por la lista."
+      ],
+      "tomorrow": [
+        "Vivienda de recuperación, beneficios e identificación si el seguro es el obstáculo, y un contacto par o de apoyo."
+      ],
+      "notes": "Nunca prometa una cama de desintoxicación ni una fecha de inicio. Las respuestas de admisión cambian cada hora."
+    },
+    "no-medicine": {
+      "group": "Salud y crisis",
+      "title": "Sin medicamentos: insulina, inhalador o pastillas diarias",
+      "who": "Servicios médicos de emergencia (EMS), personal de hospitales y clínicas, farmacéuticos, clero",
+      "summary": "El medicamento se perdió, fue robado, no se puede pagar o quedó en una casa a la que la persona no puede entrar.",
+      "tonight": [
+        "Síntomas ahora —dificultad para respirar, confusión, dolor en el pecho— significan llamar al 911, no consultar un directorio. Esta página no es asesoramiento médico.",
+        "Llame primero a quien recetó el medicamento o a la farmacia si se conocen; luego, a los listados de ayuda con recetas y de clínicas. Pregunte por las renovaciones de emergencia, el costo y qué prueba se necesita.",
+        "Nunca comparta el medicamento de otra persona ni adivine una dosis."
+      ],
+      "tomorrow": [
+        "Una clínica habitual, ayuda con beneficios o cobertura, y un plan de transporte para que las renovaciones dejen de ser emergencias."
+      ],
+      "notes": "El dinero para recetas se agota y las reglas difieren según el medicamento. Llame antes de prometer que una renovación estará cubierta."
+    },
+    "dental-pain": {
+      "group": "Salud y crisis",
+      "title": "Dolor dental fuerte sin dentista",
+      "who": "Personal de clínicas y urgencias, enfermeras escolares, clero, trabajadores de casos",
+      "summary": "Un diente duele mucho y la persona no tiene dentista, ni seguro, ni dinero.",
+      "tonight": [
+        "Hinchazón con fiebre, o dificultad para respirar o tragar, es peligro médico: llame al 911 o busque atención de emergencia. Esta página no es asesoramiento médico.",
+        "Llame a los listados dentales y pregunte por los espacios de emergencia, las reglas para presentarse sin cita, el costo según una escala ajustada a los ingresos y qué llevar.",
+        "Pregunte qué cubre realmente la primera visita; un examen no siempre es un diente extraído o arreglado."
+      ],
+      "tomorrow": [
+        "Ayuda con cobertura y beneficios, ayuda con recetas y transporte para la cita."
+      ],
+      "notes": "Los espacios dentales de bajo costo se llenan rápido y las listas de espera son reales. Un listado no es una cita."
+    },
+    "disabled-wheelchair": {
+      "group": "Salud y crisis",
+      "title": "Persona con discapacidad o usuaria de silla de ruedas sin ningún lugar adonde ir",
+      "who": "Policía, servicios médicos de emergencia (EMS), personal de hospitales, de discapacidad y de refugios",
+      "summary": "Una cama no es ayuda si la puerta, el baño o el transporte no funcionan para la persona.",
+      "tonight": [
+        "Pregunte a la persona qué necesita: entrada sin escalones, baño accesible, una cama de verdad, electricidad para el equipo, un animal de servicio, un intérprete, ayuda con los medicamentos.",
+        "Diga esas necesidades en voz alta en cada llamada a un refugio. Una colchoneta en el suelo al final de un tramo de escaleras no es una colocación.",
+        "Reserve un transporte que se ajuste a la silla o al equipo, no cualquier transporte. Llame al 911 ante peligro médico."
+      ],
+      "tomorrow": [
+        "Servicios de discapacidad, vivienda accesible, beneficios y salud en el hogar."
+      ],
+      "notes": "Un animal de servicio no es una mascota, y los campos de accesibilidad muestran solo lo que está publicado. Llame y pregunte."
+    },
+    "after-a-death": {
+      "group": "Hogar, dinero y comida",
+      "title": "Después de una muerte: no saber qué hacer",
+      "who": "Policía, servicios médicos de emergencia (EMS), personal de hospitales y hospicio, clero, trabajadores de casos",
+      "summary": "Alguien ha muerto y la familia no conoce el primer paso, o no tiene dinero para el entierro.",
+      "tonight": [
+        "Primeras 24 horas: si la muerte es inesperada o sin testigos, llame al 911 y no mueva ni limpie nada hasta que los socorristas digan que puede hacerlo. Si intervino el hospicio, llame al número de hospicio que le dio el equipo. Que intervenga un médico forense en algunas muertes es rutinario, no una acusación.",
+        "Llame a la familia cercana y pida a una persona que avise a todos los demás. Esta noche: ¿quién tiene a los niños, a los adultos dependientes, a las mascotas, los medicamentos y las llaves? Asegure la casa y el coche si es legal hacerlo; no tire ningún documento.",
+        "Hoy no hay que comprar ningún paquete funerario. Regla Funeraria de la FTC: compre solo lo que desee, obtenga los precios por teléfono, conserve una Lista General de Precios escrita y detallada, y obtenga el total por escrito antes de pagar. Ninguna ley exige un ataúd para la cremación. consumer.ftc.gov/articles/ftc-funeral-rule",
+        "Sin dinero: dígalo claramente y pida la opción legal de menor costo, detallada, antes de firmar. Compruebe la VA para un veterano, la compensación a víctimas tras un delito violento, y llame al DSS del condado o a la localidad sobre las reglas para cuerpos no reclamados o para quienes no pueden pagar: las leyes de NC y VA no son una promesa de pagar el funeral de una familia. Pregunte al 211, al hospicio y a los trabajadores sociales del hospital qué ayuda local existe ahora mismo.",
+        "Palabras que puede usar: Mi ser querido murió. No sé qué hacer. ¿Cuál es el primer paso, qué debo llevar y cuánto cuesta? Por favor, póngalo por escrito."
+      ],
+      "tomorrow": [
+        "Primera semana: certificados de defunción certificados: el Registro de Escrituras (Register of Deeds) de NC del lugar donde ocurrió la muerte suele ser lo más rápido; la búsqueda estatal de NC cuesta $24 con una copia, $15 por cada copia adicional de la misma búsqueda (vitalrecords.nc.gov). En Virginia, el departamento de salud local; las tarifas difieren según la página, llame y confirme antes de ir (vdh.virginia.gov). Lleve una identificación con foto.",
+        "Seguro Social: informe de la muerte, pregunte por los beneficios para sobrevivientes y el pago único de $255 para un cónyuge o hijo elegible (solicítelo en un plazo de 2 años); no gaste el pago del mes de la muerte sin preguntar a la SSA. ssa.gov/personal-record/when-someone-dies",
+        "Veterano: informe a la VA, pregunte por la ayuda para sobrevivientes y el subsidio de entierro (las cantidades y los plazos cambian: lea va.gov/burials-memorials/veterans-burial-allowance). Recursos Humanos del empleador para el pago final, el seguro y la pensión; cada aseguradora; el banco y las tarjetas: pregunte qué documentos judiciales se necesitan.",
+        "Tribunal: el secretario del tribunal superior (clerk of superior court) de NC para testamentos y herencias; en Virginia, el secretario del tribunal de circuito (circuit court clerk) del lugar donde vivía la persona. Los secretarios explican el procedimiento, no dan asesoramiento legal. No pague las deudas de la persona con su dinero ni firme documentos de la herencia que no entienda hasta hablar con el secretario o con un abogado.",
+        "Primer mes: el correo necesita una prueba de que usted es el ejecutor o administrador, no solo un certificado de defunción. Avise a las agencias de crédito, cancele las suscripciones una a una, mantenga en privado los certificados y el número de Seguro Social, y tenga cuidado con las estafas relacionadas con los obituarios. Esta semana no hay que vaciar nada, salvo que un contrato de alquiler o un tribunal lo diga por escrito. Mascotas, consejero escolar, duelo y duelo de los niños: el apoyo por duelo del hospicio suele estar abierto aunque nunca se haya usado el hospicio. Pérdida por suicidio: pregunte a los listados y llame o envíe un mensaje de texto al 988 en caso de crisis."
+      ],
+      "notes": "Solo información oficial, no asesoramiento legal. Los costos, los plazos y la ayuda local para entierros cambian; llame al listado. Ninguna funeraria recibe recomendación ni pago por estar aquí. Imprima este folleto para la familia."
+    },
+    "no-insurance": {
+      "group": "Salud y crisis",
+      "title": "Sin seguro y sin saber por dónde empezar",
+      "who": "Personal de clínicas, hospitales, escuelas, bibliotecas, refugios y del condado, clero",
+      "summary": "Enfermo, con dolor, sin medicamentos o necesitando atención sin seguro y sin saber adónde ir.",
+      "tonight": [
+        "Emergencia: 911. Crisis de salud mental: llame o envíe un mensaje de texto al 988. Los departamentos de urgencias deben examinar y estabilizar las emergencias; eso no es atención continua gratuita, así que pida también asesoramiento financiero.",
+        "Solicite Medicaid aunque crea que gana demasiado: NC, ePASS.nc.gov; Virginia, commonhelp.virginia.gov. Los niños y las personas embarazadas suelen reunir los requisitos con ingresos más altos; pregunte por la elegibilidad presunta. Los navegadores gratuitos de los listados ayudan con Medicaid y el Mercado (Marketplace).",
+        "Al mismo tiempo, llame a un centro de salud comunitario (FQHC) o a una clínica gratuita. Pregunte: tarifa ajustada a los ingresos para personas sin seguro, prueba de ingresos o de falta de ingresos, servicios dentales, de la vista, medicamentos y con qué rapidez. El departamento de salud del condado, para vacunas, pruebas, embarazo, salud infantil y detección del cáncer.",
+        "Medicamentos: pregunte en la clínica por los precios internos o del programa 340B, MedAssist, genéricos con descuento y ayuda de las compañías farmacéuticas. Salud mental o adicciones: en NC, la LME-MCO; en Virginia, la Junta de Servicios Comunitarios (Community Services Board); pregunte por la admisión para personas sin seguro.",
+        "Lleve identificación, prueba de domicilio e ingresos, la lista de medicamentos y las facturas si las tiene; si no, pregunte qué aceptan en su lugar. No espere a tener una tarjeta de seguro si necesita atención ahora."
+      ],
+      "tomorrow": [
+        "Factura del hospital: llame enseguida al asesoramiento financiero: evaluación para Medicaid, atención caritativa, factura detallada y una pausa en el cobro mientras presenta la solicitud. Conserve cada carta y cada nombre.",
+        "Detección y orientación sobre el cáncer, reutilización de equipos, transporte (el transporte de Medicaid es distinto de los traslados para personas sin seguro), servicios dentales y gafas en los listados. La diálisis sin seguro es difícil y aquí no se promete ningún centro; primero, el trabajador social del hospital y las preguntas sobre Medicare por ESRD.",
+        "Llame al 211 para transporte, equipos, comida y ayuda local. Guion: No tengo seguro y no sé por dónde empezar. ¿Cuánto me costará, qué debo llevar y quién me ayuda a presentar la solicitud?"
+      ],
+      "notes": "Las tarifas ajustadas y la elegibilidad cambian y solo se imprimen donde están publicadas; llame para preguntar. Solo información oficial, no asesoramiento médico ni legal. Imprima este folleto."
+    },
+    "everyday-help": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Ayuda diaria en casa: tareas, recados, trámites, compañía",
+      "who": "Trabajadores de servicios para personas mayores, bibliotecas, clero, clínicas, escuelas y trabajadores de casos",
+      "summary": "Lo pequeño es todo el problema: un grifo, un formulario, un currículum, un traslado, una semana de soledad.",
+      "tonight": [
+        "Nombre la tarea exacta y la fecha límite, luego llame al listado y pregunte quién reúne los requisitos, el costo y la espera. Muchos programas de tareas y recados se basan en la edad, la discapacidad o los ingresos.",
+        "Vacío honesto: nadie verificado aquí espera a un técnico de reparación, hace devoluciones ni ofrece servicios gratuitos generales de mudanza, corte de césped, limpieza profunda, eliminación de programas maliciosos o recuperación de contraseñas. No lo prometa; llame al 211 y a las iglesias."
+      ],
+      "tomorrow": [
+        "La ayuda tecnológica de la biblioteca, el asesoramiento sobre impuestos y seguros, la práctica para currículums y entrevistas, la elaboración de presupuestos, la cocina, las llamadas amistosas y la mediación están en las categorías."
+      ],
+      "notes": "Solo ayuda gratuita o de bajo costo de organizaciones sin fines de lucro, del gobierno, bibliotecas, iglesias y voluntarios. Ningún manitas, empresa de mudanzas o servicio de limpieza comercial recibe pago por estar aquí."
+    },
+    "sensory-accessibility": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Necesidades sensoriales y de accesibilidad: multitudes, audición, visión, equilibrio",
+      "who": "Trabajadores de discapacidad, personas mayores, bibliotecas, clínicas, transporte y trabajadores de casos",
+      "summary": "Tiendas ruidosas, escaleras, no oír al cajero o no ver los colores y las etiquetas.",
+      "tonight": [
+        "Pregunte qué necesita realmente la persona: horarios tranquilos, una silla de ruedas o acompañamiento en un aeropuerto, servicio de retransmisión o intérprete, o una aplicación de comprobación visual. Los centros de vida independiente son la primera llamada local.",
+        "Seguridad: un termómetro, no una aplicación, dice si la carne está cocida; un moretón preocupante necesita a un profesional clínico. Los intérpretes suelen ser organizados por el lugar o la agencia, no por ayuda gratuita de una tienda."
+      ],
+      "tomorrow": [
+        "Servicios para personas sordas y ciegas, libros hablados, préstamos de tecnología de asistencia, teléfonos con subtítulos y recursos sobre autismo en los listados."
+      ],
+      "notes": "Vacío honesto: ningún programa local verificado publica como servicio con nombre a una persona que sirva de barrera frente a las multitudes, un brazo para las compras, alguien que repita lo que dice el cajero ni comprobaciones de calcetines. Las respuestas reales más cercanas están etiquetadas con sus límites."
+    },
+    "flood-storm-disaster": {
+      "group": "Esta noche y seguridad",
+      "title": "Inundación, tornado o tormenta: el hogar es inhabitable",
+      "who": "Bomberos, policía, servicios médicos de emergencia (EMS), despacho, personal del condado y de escuelas, clero, trabajadores de alcance comunitario",
+      "summary": "El agua, el viento o un árbol caído hicieron insegura la casa, y la familia puede haberse ido con casi nada.",
+      "tonight": [
+        "Peligro ahora mismo significa llamar al 911. Siga las órdenes de evacuación de las autoridades locales y nunca camine ni conduzca a través del agua de una inundación ni alrededor de una barrera: el agua oculta carreteras arrasadas, escombros y cables con corriente.",
+        "Nadie vuelve hasta que las autoridades locales digan que la zona es segura. Que una carretera reabra no prueba que una casa sea segura: olor a gas, agua estancada, cables caídos o un techo o una pared desplazados significan quedarse fuera y preguntar a las autoridades. Nunca ponga en marcha un generador ni una parrilla dentro de casa ni en un garaje.",
+        "Compruebe los medicamentos, las gafas, los artículos para bebés, el equipo médico y su alimentación eléctrica, y las mascotas. Llame a los listados de ayuda por desastres y de refugios, luego al 211, y pregunte qué refugio está realmente abierto para esta tormenta, no solo listado.",
+        "Documentos, si los tiene: identificación con foto, prueba del domicilio, como un contrato de alquiler o una factura de servicios, documentos del seguro y tarjetas de beneficios o medicamentos. No tener documentos es frecuente después de una tormenta: pregunte qué más acepta cada lugar.",
+        "Advierta sobre las estafas con claridad: la verdadera ayuda federal por desastres no cobra una tarifa por solicitarla ni por hacer una inspección, y nadie puede prometer una subvención a cambio de dinero por adelantado. Pida a cualquier trabajador una identificación oficial con foto antes de dar datos personales."
+      ],
+      "tomorrow": [
+        "Informe de los daños como pidan las autoridades locales, avise pronto a una aseguradora o al propietario si los hay, y pregunte si se ha abierto ayuda estatal o federal por desastres para este condado y esta tormenta. Fotografíe los daños y conserve los recibos solo cuando las autoridades digan que es seguro.",
+        "Identificación y documentos, ayuda legal para preguntas sobre el propietario, el seguro o los contratistas, y luego ayuda para el alquiler, las reparaciones y los muebles. Obtenga el trabajo de reparación y el precio por escrito; no pague un trabajo completo por adelantado."
+      ],
+      "notes": "Vacíos honestos: la ayuda por desastres depende de la tormenta, del condado y de si la ayuda se declara siquiera, y no sustituye al seguro ni cubre todas las pérdidas. Los lugares listados pueden estar inundados, sin electricidad o cerrados ellos mismos, y un refugio habitual no siempre es el refugio abierto para este evento. Llame al 211 y siga a las autoridades locales por encima de cualquier listado."
+    },
+    "extreme-heat-cold": {
+      "group": "Esta noche y seguridad",
+      "title": "Calor peligroso o frío congelante, dentro o fuera",
+      "who": "Policía, servicios médicos de emergencia (EMS), bomberos, despacho, trabajadores de alcance comunitario, clero, personal de servicios para personas mayores y de refugios",
+      "summary": "Una ola de calor o una noche congelante, y la persona está fuera o en una casa que no tiene una temperatura segura.",
+      "tonight": [
+        "Compruebe a la persona, no solo el clima. Confusión, habla arrastrada, desmayos, convulsiones, piel muy caliente, escalofríos que cesan o piel blanca e insensible pueden significar peligro médico: llame al 911 y siga su protocolo. Esta página no es asesoramiento médico.",
+        "Lleve primero a la persona a una temperatura más segura. Llame a los listados de estaciones de calentamiento, refugios y alcance comunitario y haga la verdadera pregunta de hoy: ¿está abierto ahora, tiene calefacción o aire acondicionado, cuál es la última hora de admisión, hay transporte, mascotas, acceso para sillas de ruedas y puede una persona simplemente sentarse dentro?",
+        "En casa, compruebe la electricidad, el oxígeno y el equipo médico, los bebés, las personas mayores, los medicamentos que deben mantenerse fríos y el agua. Nunca use una parrilla, un horno ni un generador para calentar el interior. Si la casa no puede hacerse segura, traslade a la persona y llame al 211.",
+        "Documentos, si los tiene: identificación con foto, una factura de servicios o un aviso de corte, prueba del domicilio y tarjetas de beneficios o medicamentos. Una persona que está fuera sin documentos sigue necesitando que se haga la llamada.",
+        "Si la persona no quiere entrar, deje lo que su política permita —agua, mantas y ropa de abrigo, calcetines secos, una comida y un folleto impreso— y pida al equipo de alcance comunitario que vuelva a comprobarlo. La ropa seca importa en el frío."
+      ],
+      "tomorrow": [
+        "Ayuda para calefacción y refrigeración, aislamiento térmico y un plan para las facturas antes del próximo día extremo, no durante ese día.",
+        "Un contacto de servicios para personas mayores o de gestión de casos, comidas y un plan de transporte para alguien que estuvo solo en una casa insegura."
+      ],
+      "notes": "Vacíos honestos: las estaciones de calentamiento abren según reglas de temporada y temperatura, y un listado de calentamiento de invierno no prueba que exista un lugar de refrigeración en verano. Un lugar diurno con computadoras o carga puede ser fresco y estar abierto, o puede no serlo: llame y pregunte. Nunca prometa una cama, un traslado ni que un lugar esté abierto esta noche."
+    },
+    "condemned-home": {
+      "group": "Hogar, dinero y comida",
+      "title": "Casa condenada o inhabitable, o cerrada con llave por el propietario",
+      "who": "Policía, bomberos, inspectores, personal de tribunales y del condado, clero, trabajadores de casos",
+      "summary": "Un inspector declaró insegura la casa, el techo o el alcantarillado falló, o el propietario cambió las cerraduras sin un desalojo judicial del que la persona tenga conocimiento.",
+      "tonight": [
+        "Averigüe cuál de estos casos es, porque el plan difiere: una condena gubernamental o un aviso de casa insegura, un desalojo judicial o un cierre por el propietario, un corte de servicios o una puerta retirada. Lea el aviso colocado y fotografíelo si es seguro.",
+        "No envíe a nadie dentro de una casa condenada o insegura, y no fuerce una cerradura ni inicie una pelea en la puerta. Peligro, un niño o una mascota atrapados dentro o peligro médico significan llamar al 911.",
+        "Primero una cama. Llame a los refugios con el cuadro real: niños, mascotas, identificación, medicamentos y documentos dejados dentro, y cuánto tiempo puede estar cerrada la casa. Llame al 211 si los refugios están llenos.",
+        "Llame a la ayuda legal tan pronto como abra, y antes si un listado publica una admisión urgente. Pregunte sobre volver a entrar legalmente, las pertenencias y los medicamentos, el alquiler y el depósito, las reparaciones y cualquier plazo corto. No dé usted mismo asesoramiento legal.",
+        "Documentos, si los tiene: el aviso colocado o los documentos judiciales, el contrato de alquiler, los recibos de alquiler, las facturas de servicios, fotos del estado de la casa y mensajes con el propietario. Guarde copias en un lugar al que el propietario no pueda llegar."
+      ],
+      "tomorrow": [
+        "Primero la ayuda legal, luego el inspector o la oficina del condado que colocó el aviso en la casa: quién lo ordenó, qué debe arreglarse y cómo se recuperan legalmente las pertenencias.",
+        "Ayuda para el alquiler y vivienda de segunda oportunidad, identificación, muebles y un gestor de casos si la casa no va a volver pronto."
+      ],
+      "notes": "Vacíos honestos: esta no es la página de «desalojado hoy» ni es asesoramiento legal. Que un cierre fuera legal, quién paga un motel y qué alquiler o depósito se debe dependen del estado, del contrato y de los hechos: lo decide un abogado, no esta página. Puede que en el condado no exista ningún dinero para reubicación."
+    },
+    "car-towed-impounded": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Coche remolcado o incautado: el hogar, los medicamentos o el trabajo están dentro",
+      "who": "Policía, despacho, trabajadores de alcance comunitario, clero, trabajadores de casos, personal de refugios",
+      "summary": "El coche ha desaparecido, y con él pueden estar la cama, los medicamentos, los documentos, los asientos para niños, las herramientas o la única manera de ir a trabajar.",
+      "tonight": [
+        "Averigüe quién tiene el coche y por qué antes de que nadie pague: un remolque policial, un remolque de un aparcamiento, una retención judicial o por multas, o que un prestamista lo recupere son problemas distintos con reglas distintas. Si puede haber sido robado, o hay un niño o una mascota dentro, llame al 911.",
+        "Pregunte al depósito o a la agencia, con palabras claras: el total para sacarlo hoy, cuál es el cargo diario de almacenamiento, qué identificación y prueba de propiedad aceptan, el horario y si se pueden recuperar medicamentos, documentos o un asiento para niños sin pagar toda la factura. Obtenga los nombres y las respuestas por escrito cuando pueda.",
+        "Dormir, los medicamentos y la comida no pueden esperar al coche. Llame esta noche a los refugios y a la ayuda con recetas, y llame al 211 si los primeros listados no responden.",
+        "Documentos, si los tiene: identificación con foto o licencia, título o registro, tarjeta del seguro, documentos del préstamo o del tribunal y el aviso de remolque. Fotografíe el coche y los documentos del depósito cuando los vea.",
+        "No entre a la fuerza en un depósito, no saque un coche conduciéndolo sin autorización y no entregue dinero en efectivo a alguien que solo prometa recuperarlo. Pregunte a la ayuda legal antes de firmar la entrega del coche."
+      ],
+      "tomorrow": [
+        "Ayuda legal sobre tarifas, retenciones, multas, un prestamista o un remolque que parezca incorrecto, y pronto, porque los cargos de almacenamiento y los plazos de venta pueden correr mientras una persona espera.",
+        "Un plan de transporte para el trabajo, la escuela y las citas, ayuda con la identificación y reparación del coche solo cuando el coche esté realmente de vuelta."
+      ],
+      "notes": "Vacíos honestos: es posible que los fondos de emergencia no paguen en absoluto las facturas de remolque, almacenamiento, multas o préstamos, y ningún listado aquí puede ordenar a un depósito que libere un coche. Las tarifas y las reglas difieren según el depósito, la localidad y el motivo del remolque. Nunca prometa que el coche volverá ni que se perdonará una tarifa."
+    },
+    "lost-job-no-money": {
+      "group": "Hogar, dinero y comida",
+      "title": "Trabajo perdido hoy y nada de dinero",
+      "who": "Trabajadores de casos, clero, personal del condado y de escuelas, bibliotecarios, trabajadores de alcance comunitario",
+      "summary": "Despedido, cesado o con las horas reducidas a nada hoy, con el alquiler, la comida y las facturas ya vencidos.",
+      "tonight": [
+        "Primero la comida de hoy, luego las facturas que tienen una fecha: alquiler, aviso de corte, coche, medicamentos. Llame a los listados de comida y fondos de emergencia y llame al 211; pregunte qué está abierto hoy, no solo qué existe.",
+        "Ayude a la persona a iniciar cuanto antes la solicitud estatal de desempleo, en el estado donde se realizó el trabajo. Esperar puede costar semanas, y la solicitud suele necesitar un seguimiento semanal después de presentarla. Un listado de computadoras y carga puede ser la oficina para esto.",
+        "Pregunte al empleador, por escrito cuando sea posible, sobre el último cheque de pago, las vacaciones no usadas, los documentos de separación y cuándo termina la cobertura de salud. Conserve cada carta; no renuncie a una reclamación con prisa sin ayuda legal.",
+        "Documentos, si los tiene: identificación con foto, recibos de pago recientes o formularios fiscales de salarios, nombre y dirección del empleador, fechas de trabajo, carta de separación, contrato de alquiler y facturas de servicios. Que falten documentos no debe detener la primera llamada ni la solicitud.",
+        "Llame al propietario y a la compañía de servicios antes de que pase una fecha límite y pregunte qué plan de pago o pausa ofrecen realmente. Escriba quién dijo qué. Una promesa por teléfono no es un plan por escrito."
+      ],
+      "tomorrow": [
+        "Beneficios y beneficios de alimentos, ayuda para el alquiler y la factura de electricidad, y ayuda legal si se retiene el pago o el despido parece ilegal.",
+        "Empleo y formación laboral con un próximo paso real: una cita reservada, un teléfono y un correo electrónico que funcionen, y un plan de transporte."
+      ],
+      "notes": "Vacíos honestos: el desempleo no es dinero el mismo día, no todo el mundo reúne los requisitos, y el motivo por el que terminó el trabajo, los salarios anteriores y estar capacitado y disponible para trabajar importan. Esta página no decide la elegibilidad ni da asesoramiento legal. Los fondos de emergencia se agotan; llame antes de prometer que el alquiler o una factura estarán cubiertos."
+    },
+    "stranded-no-phone-id": {
+      "group": "Esta noche y seguridad",
+      "title": "Varado en la localidad sin teléfono, sin identificación y sin dinero",
+      "who": "Policía, despacho, clero, bibliotecarios, trabajadores de alcance comunitario, personal de estaciones y moteles",
+      "summary": "Todo a la vez: sin teléfono con el que llamar, sin identificación que mostrar, sin dinero y quizá sin nadie que sepa dónde está la persona.",
+      "tonight": [
+        "La seguridad primero: peligro médico, un niño solo o alguien perseguido o controlado significa llamar al 911. Pregunte en privado si la persona está huyendo de alguien antes de llamar a la familia o entregar papel.",
+        "Haga las llamadas con la persona, no para un teléfono que no tiene. Diga el cuadro completo en voz alta en cada llamada: sin identificación, sin dinero, sin teléfono, niños o mascotas, medicamentos, silla de ruedas y última hora de admisión. No la envíe a una puerta que la va a rechazar.",
+        "Si los refugios dicen que no, siga con el alcance comunitario, las comidas y los fondos de emergencia, luego llamen juntos al 211 y pregunten qué acepta a una persona sin identificación esta noche.",
+        "Documentos, si los tiene: cualquier cosa con un nombre: una tarjeta de beneficios o medicamentos, un documento judicial o del hospital, correo antiguo, una foto de una identificación. No tener documentos es aquí el punto de partida, no un motivo para detenerse.",
+        "Imprima el folleto con direcciones, horarios y el orden en que probarlos, y compruebe que la persona puede leerlo y llegar hasta allí. Un teléfono cargado más tarde no ayuda esta noche."
+      ],
+      "tomorrow": [
+        "Identificación y documentos en el orden correcto, un teléfono o un número fiable para mensajes, y una dirección postal que la persona pueda usar de verdad: la mayoría de las demás ayudas necesita una de estas cosas.",
+        "Transporte a casa o con la familia si eso es seguro y deseado, gestión de casos si no lo es, además de comida, ropa y beneficios."
+      ],
+      "notes": "Vacíos honestos: algunos refugios, moteles y programas de vales pueden exigir identificación, y la identificación de reemplazo tiene sus propias reglas de prueba y espera y puede costar dinero. «Llame para preguntar» en un campo de identificación significa que debe llamar. Ninguna dirección de violencia doméstica se muestra jamás aquí, ni siquiera en papel impreso."
+    },
+    "scam-account-emptied": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Estafa o robo de identidad: cuenta o beneficios vaciados",
+      "who": "Policía, trabajadores de casos, clero, servicios para personas mayores, bibliotecarios, personal del condado",
+      "summary": "Una llamada de estafa, una tarjeta robada o datos de una tarjeta copiados se llevaron el alquiler, el cheque de pago o los beneficios de alimentos del mes.",
+      "tonight": [
+        "Detenga primero la pérdida. Termine el contacto con el estafador y luego llame al banco, a la compañía de la tarjeta o a la oficina de beneficios usando un número de la tarjeta, de un extracto o de un sitio oficial, nunca un número del mensaje de la estafa. Pida que congelen o cierren lo afectado y que abran una reclamación por fraude.",
+        "Cambie las contraseñas y los PIN de las tarjetas desde un dispositivo seguro, empezando por el correo electrónico y la banca. No use un dispositivo ni un enlace que el estafador haya tocado hasta que sea revisado.",
+        "La comida y los medicamentos de hoy no pueden esperar a una reclamación por fraude. Llame a los listados de comida y al 211, y avise pronto al propietario y a la compañía de servicios si el alquiler o una factura no se pagará.",
+        "Documentos, si los tiene: extractos que muestren los cargos, cartas de beneficios, los mensajes de texto o correos de la estafa y una identificación con foto. Guarde capturas de pantalla y escriba las fechas, las cantidades y a quién se llamó. No borre las pruebas por vergüenza.",
+        "Diga con claridad que las estafas están hechas para engañar a personas cuidadosas. Nadie real necesita tarjetas regalo, transferencias de dinero ni una tarifa para recuperar dinero robado: una segunda llamada que ofrezca recuperarlo puede ser la misma estafa."
+      ],
+      "tomorrow": [
+        "Un informe federal de robo de identidad y un plan de recuperación si se usaron datos personales, un congelamiento de crédito gratuito o una alerta de fraude, y un informe policial donde su política o un acreedor lo necesite. La ayuda legal puede ordenar las cartas.",
+        "Seguimiento por escrito con la oficina de beneficios, tarjeta de reemplazo y nuevo PIN, ayuda con la identificación, y ayuda para el alquiler o la factura de electricidad mientras se deciden las reclamaciones."
+      ],
+      "notes": "Vacíos honestos: la recuperación no está garantizada para dinero en efectivo robado, tarjetas regalo o dinero transferido; las reglas de reembolso de bancos y beneficios difieren y cambian, y los beneficios reemplazados nunca están garantizados. Esta página no es asesoramiento legal ni financiero. Nunca prometa que se devolverá el dinero ni que se aprobará una reclamación."
+    },
+    "disaster-with-pets": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Evacuar un desastre con mascotas",
+      "who": "Bomberos, policía, servicios médicos de emergencia (EMS), despacho, personal de animales y del condado, clero, trabajadores de alcance comunitario",
+      "summary": "La familia debe irse ahora y no quiere, o no puede, dejar atrás al perro, al gato u otros animales.",
+      "tonight": [
+        "Las personas y los animales se van juntos cuando las autoridades dicen que hay que evacuar, si puede hacerse de forma segura. Peligro ahora mismo significa llamar al 911. Nadie vuelve a entrar en agua de inundación, en un incendio ni en una casa insegura por un animal: diga a los socorristas exactamente dónde está el animal.",
+        "Llame antes de viajar y pregunte la regla sobre mascotas en voz alta: animales con la familia, animales alojados cerca, solo animales de servicio o ningún animal. Diga el tipo, el tamaño y el número de animales, y pregunte por jaulas, correas y registros de vacunas. Luego llame al 211 si los primeros lugares dicen que no.",
+        "Un animal de servicio no es una mascota. Dígalo en la llamada y no haga que la persona demuestre una discapacidad para salir del peligro.",
+        "Documentos, si los tiene: identificación con foto, registros de vacunas o del veterinario, una foto de la persona con cada animal y listas de medicamentos para las personas y las mascotas. Los collares, las correas, los transportines, la comida y el agua importan más que unos documentos perfectos.",
+        "Si ningún refugio acepta a los animales, siga las alternativas en orden: familia o amigos fuera de la zona, listados de ayuda para mascotas, fondos de emergencia para un motel que acepte mascotas de verdad, y un transporte en el que quepan las jaulas. Nunca deje a un animal en un coche caliente o que se está inundando."
+      ],
+      "tomorrow": [
+        "Comida para mascotas, atención veterinaria y un lugar seguro que dure más que la primera noche, con el paradero del animal escrito si la familia se separó.",
+        "Ayuda para el alquiler que acepte a los animales, identificación y documentos, y ayuda legal si un propietario o una aseguradora es el obstáculo."
+      ],
+      "notes": "Vacíos honestos: muchos refugios públicos aceptan solo animales de servicio, el espacio para mascotas en un desastre puede llenarse rápido, y los animales grandes, de granja o inusuales pueden no tener ningún lugar listado en el condado. Un listado que admite mascotas de una semana normal no es una prueba para esta tormenta. Nunca prometa que la familia y las mascotas permanecerán juntas."
+    },
+    "child-removed-cps": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Padre o madre cuyo hijo acaba de ser retirado",
+      "who": "Trabajadores sociales, policía, clero, personal escolar y judicial",
+      "summary": "El niño ya no está, puede haber documentos en la mano del padre o la madre, y nadie ha explicado el próximo paso con palabras claras.",
+      "tonight": [
+        "Vaya despacio y obtenga los datos exactos: qué condado, qué tribunal, el número de caso o de petición si lo hay, el nombre del trabajador, y la fecha, la hora y el lugar de la primera audiencia. Esa audiencia puede llegar en pocos días, así que no deje que el padre o la madre lo adivine.",
+        "Diga al padre o la madre que pregunte enseguida al tribunal por un abogado, incluido un abogado de oficio si no puede pagar. Los listados de ayuda legal siguientes son una segunda llamada, no un sustituto del abogado del caso.",
+        "Pregunte al trabajador, por escrito cuando sea posible, cómo funcionan las visitas o las llamadas con el niño, qué necesita el niño esta noche y qué familiares o adultos de confianza pueden ser evaluados para el cuidado por parentesco. La colocación corresponde a los servicios de protección infantil y al tribunal, no a esta página ni a usted.",
+        "No prometa que el niño volverá a casa y no dé usted mismo asesoramiento legal. Un abogado puede explicar los documentos que el padre o la madre no entienda antes de que acepte nada.",
+        "Compruebe también al padre o la madre: una crisis de salud mental significa llamar al 988, y peligro ahora mismo significa llamar al 911. Su obligación de denuncia y la política de su agencia siguen aplicándose.",
+        "Documentos, si los tiene: todos los documentos entregados en la retirada, identificación con foto, el certificado de nacimiento del niño, información sobre medicamentos y la escuela, nombres y números de teléfono de familiares, y prueba de vivienda o ingresos. Que falten documentos es un trabajo para mañana, no un motivo para faltar al tribunal."
+      ],
+      "tomorrow": [
+        "Un abogado con el que el padre o la madre haya hablado de verdad, transporte para ir al tribunal y la fecha de la audiencia escrita en papel.",
+        "Lo que el plan del caso probablemente pedirá —tratamiento, consejería, vivienda, beneficios, identificación— iniciado, no solo listado, con la prueba de cada paso conservada."
+      ],
+      "notes": "Vacíos honestos: los plazos, las reglas de visita y las reglas sobre abogados difieren según el estado y el caso, y una retirada por la noche puede dejar a un padre o una madre con casi ninguna información hasta que abran las oficinas. Los documentos judiciales y el propio abogado del padre o la madre son la verdadera fuente. Esta página no es asesoramiento legal."
+    },
+    "dementia-wandering": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Persona con demencia desaparecida, deambulando o encontrada confundida",
+      "who": "Policía, despacho, servicios médicos de emergencia (EMS), servicios para personas mayores, clero, personas que llaman en nombre de cuidadores",
+      "summary": "Alguien que no puede encontrar el camino a casa está ahí fuera, o acaba de ser encontrado y no puede decir quién es.",
+      "tonight": [
+        "Desaparecida significa llamar al 911 ahora, no después de que fracase una búsqueda familiar. Las fuerzas del orden deciden si corresponde una alerta estatal de persona desaparecida, y esa decisión necesita primero un informe.",
+        "Dé a despacho el cuadro real: último lugar y hora en que fue vista, ropa, una foto reciente, el coche y la matrícula si puede estar conduciendo, los medicamentos que no puede saltarse y los lugares de su pasado a los que puede dirigirse.",
+        "Encontrada y confundida es primero una cuestión médica. El frío, el calor, una caída, una infección o un medicamento no tomado pueden sumarse a la demencia. Llame al 911 ante peligro médico y siga el protocolo; esta página no es asesoramiento médico.",
+        "Manténgalo tranquilo y sencillo: una sola persona hablando, palabras claras, sin discutir sobre en qué año estamos. Revise los bolsillos, una cartera, las joyas o un teléfono en busca de un nombre o de un cuidador, como permita la política.",
+        "Si el hogar puede no ser seguro, o si nadie está cuidando realmente a esta persona, las preocupaciones de protección de adultos siguen su obligación de denuncia y la política de su agencia.",
+        "Documentos, si los tiene: una foto reciente, identificación, una lista de medicamentos, el número de teléfono del cuidador y cualquier documento de tutela o poder notarial. Una familia que no tenga nada de esto sigue llamando primero al 911."
+      ],
+      "tomorrow": [
+        "Una revisión médica, servicios para personas mayores y ayuda en el hogar, para que la próxima salida por la puerta se detecte pronto.",
+        "Respiro y apoyo para el cuidador. Deambular a menudo significa que el cuidador ha superado lo que una sola persona puede cargar."
+      ],
+      "notes": "Vacíos honestos: las reglas de las alertas tienen pruebas de edad y diagnóstico y difieren según el estado, así que nunca prometa que se emitirá una alerta. La noche, el clima, el agua y las carreteras hacen que los minutos importen más que el papeleo."
+    },
+    "elder-abuse-neglect": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Abuso de personas mayores, negligencia o dinero que les están quitando",
+      "who": "Servicios médicos de emergencia (EMS), bomberos, policía, personal de servicios para personas mayores y salud en el hogar, clero, personal de bancos y clínicas",
+      "summary": "Moretones, falta de comida o medicamentos, una casa que no es segura o alguien que se está llevando el dinero de una persona mayor.",
+      "tonight": [
+        "Peligro o daño médico ahora mismo significa llamar al 911. Luego, informe a los servicios de protección de adultos del condado o la ciudad donde vive el adulto, como exijan su obligación de denuncia y la política de su agencia. Esta página nunca sustituye ese informe.",
+        "Hable a solas con la persona si es seguro, nunca a través del cuidador o del familiar que le preocupa. Use un intérprete de verdad donde se necesite uno.",
+        "No lo investigue usted mismo ni confronte a nadie. Escriba lo que vio y oyó, con fechas, y entréguelo a las personas cuyo trabajo es hacerlo.",
+        "El dinero que se llevan se mueve rápido. Con el acuerdo de la persona cuando pueda darlo, la ayuda legal y su propio banco son llamadas del mismo día; pregunte qué puede congelarse o vigilarse y qué documentos se necesitan.",
+        "Compruebe esta noche lo básico: comida, medicamentos, calefacción, agua y un lugar seguro donde dormir. Ninguna dirección de violencia doméstica se muestra jamás aquí.",
+        "Documentos, si los tiene: identificación, una lista de medicamentos, cartas de beneficios o del banco, cualquier documento de poder notarial y los nombres de las personas que entran en la casa. No se lleve los originales de la persona."
+      ],
+      "tomorrow": [
+        "Ayuda legal, salud en el hogar, comida y beneficios, con una persona con nombre que vuelva a comprobarlo.",
+        "Ayuda para el cuidador cuando la negligencia es en realidad un cuidador que se ha derrumbado bajo el peso del trabajo."
+      ],
+      "notes": "Vacíos honestos: a quién pueden atender los servicios de protección de adultos y qué pueden lograr difiere según el estado, y un adulto que puede decidir por sí mismo puede rechazar parte de la ayuda. Informe de todos modos donde su obligación diga que informe, y nunca prometa un resultado. Esta página no es asesoramiento legal."
+    },
+    "oxygen-power-outage": {
+      "group": "Salud y crisis",
+      "title": "Oxígeno o equipo médico eléctrico y se ha ido la luz",
+      "who": "Servicios médicos de emergencia (EMS), bomberos, despacho, personal de salud en el hogar y de servicios para personas mayores, clero",
+      "summary": "Al concentrador, al respirador, a la bomba o a la silla eléctrica solo les queda la batería o el tanque que queda.",
+      "tonight": [
+        "Si la persona depende del equipo para seguir viva, o tiene dificultad para respirar u otro peligro médico, llame al 911 ahora. No espere a ver cuánto dura una batería. Esta página no es asesoramiento médico.",
+        "Llame al proveedor del equipo y a la compañía eléctrica. Diga con claridad qué equipo es, cuánta batería o tanque queda, y pregunte por tanques de reserva, un cambio y cualquier lista de necesidades médicas. Una lista no es una promesa de que la electricidad volverá primero para esa persona.",
+        "Nada de velas, lámparas de gas ni fumar cerca del oxígeno: solo luces de batería. Nunca ponga en marcha un generador dentro de una casa, un sótano o un garaje, ni fuera de una ventana o puerta abierta por donde puedan entrar los gases de escape.",
+        "Pregunte antes de trasladar a alguien: ¿el refugio o el lugar de calentamiento tiene realmente electricidad, enchufes y espacio para el equipo, y el transporte se ajusta a él? Llame al 211 si los primeros listados no responden.",
+        "Documentos, si los tiene: el número del proveedor que figura en el equipo, una lista de medicamentos y equipos, tarjetas de cobertura y el nombre de quien recetó el equipo. No tener documentos nunca retrasa la llamada al 911."
+      ],
+      "tomorrow": [
+        "Un plan escrito para apagones con el proveedor y el equipo de atención: tanques o baterías de reserva, cuánto duran y adónde va la persona cuando se agotan.",
+        "Ayuda para la factura de electricidad y los beneficios si el verdadero problema es un corte, no una tormenta."
+      ],
+      "notes": "Vacíos honestos: el tiempo de la batería y del tanque depende del dispositivo y de sus ajustes, los refugios pueden no tener electricidad tampoco, y un apagón generalizado puede desbordar a todos los proveedores a la vez. Cuando el equipo mantiene viva a una persona, los servicios de emergencia van primero."
+    },
+    "medical-equipment-broke": {
+      "group": "Salud y crisis",
+      "title": "Silla de ruedas o equipo médico averiado y la persona varada",
+      "who": "Policía, servicios médicos de emergencia (EMS), personal de discapacidad y salud en el hogar, personal de transporte y refugios",
+      "summary": "Una silla, un elevador, una férula u otro equipo dejó de funcionar, y la persona no puede moverse, llegar a casa ni salir de la cama.",
+      "tonight": [
+        "Pregunte a la persona qué necesita y qué es seguro. Conoce su equipo y su cuerpo. Peligro médico, una caída o estar atrapada en un lugar inseguro significa llamar al 911.",
+        "No levante, traslade ni desarme equipo de una manera que la persona diga que no es segura, y no deje a alguien en una silla o una cama sin forma de alcanzar comida, agua, medicamentos o un baño.",
+        "Llame primero al proveedor que suministró el equipo, luego al plan de cobertura si lo hay. Pregunte por la reparación fuera del horario habitual, la garantía, un equipo de préstamo y quién paga: el equipo alquilado y el propio pueden seguir reglas distintas.",
+        "Llame a los listados de discapacidad y pregunte por los armarios de préstamo y la ayuda para reparaciones, diciendo el tamaño y el tipo reales. Una silla prestada que no se ajusta puede lesionar a alguien.",
+        "Reserve solo un transporte que se ajuste a la persona y al equipo averiado, y dígalo en voz alta en la llamada.",
+        "Documentos, si los tiene: el nombre del proveedor que figura en el equipo, tarjetas de cobertura, el nombre de quien lo recetó y cualquier documento de garantía o entrega. Una foto de la pieza rota ayuda en una llamada de reparación."
+      ],
+      "tomorrow": [
+        "Reparación o reemplazo iniciado por escrito, ayuda con beneficios si la cobertura es el muro, y ayuda legal si hay que responder a una denegación.",
+        "Un plan de reserva: una batería cargada, una fuente de equipos de préstamo y una persona a la que se pueda llamar de noche."
+      ],
+      "notes": "Vacíos honestos: las piezas, la aprobación previa y los talleres de reparación pueden tardar días o más, las sillas a medida rara vez tienen una gemela el mismo día, y muchos condados no tienen ningún armario de préstamo. Nunca prometa una fecha de reparación ni que la cobertura pagará."
+    },
+    "pregnant-no-care": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Embarazada sin atención prenatal y sin seguro",
+      "who": "Personal de clínicas y escuelas, clero, trabajadores de casos, personal de comida y refugios",
+      "summary": "La persona puede tener un lugar donde dormir, pero no ha tenido visitas prenatales ni forma de pagarlas. Si no tiene cama esta noche, use también el plan para embarazadas sin ningún lugar donde dormir.",
+      "tonight": [
+        "Parto, sangrado, dolor fuerte u otro peligro médico significa llamar al 911, con seguro o sin él. Esta página no es asesoramiento médico.",
+        "Llame a los listados de embarazo y clínicas, incluido el departamento de salud local, y pida la primera cita prenatal real, cuánto cuesta sin seguro y hasta qué punto del embarazo aceptan a alguien nuevo.",
+        "Inicie la solicitud de cobertura el mismo día. Pregunte si existe cobertura temporal para la atención prenatal mientras se decide una solicitud, y si el embarazo cambia las reglas de ingresos: a menudo lo hace, pero solo la oficina de beneficios puede decirlo para esta persona.",
+        "Pregunte en privado sobre la seguridad en casa, la comida, los medicamentos y el consumo de sustancias, sin juzgar, y siga la obligación de denuncia y la política de la agencia.",
+        "Documentos, si los tiene: identificación con foto, prueba de domicilio e ingresos, cualquier prueba de embarazo o documento médico, y una lista de medicamentos. Una persona sin documentos debe llamar igualmente y preguntar qué llevar en su lugar."
+      ],
+      "tomorrow": [
+        "Beneficios de alimentos, un plan de transporte para cada visita, artículos para bebés y un contacto con nombre que conozca la fecha prevista del parto.",
+        "La cobertura seguida hasta una respuesta real, no dejada como una solicitud que nadie revisa."
+      ],
+      "notes": "Vacíos honestos: algunos condados no tienen ningún proveedor prenatal que acepte a pacientes nuevas sin seguro, las esperas son reales y las reglas de cobertura difieren según el estado, los ingresos y la situación migratoria. Un listado no es una cita, y nadie aquí puede prometer cobertura."
+    },
+    "miscarriage-stillbirth": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Aborto espontáneo o muerte fetal",
+      "who": "Personal de hospitales y clínicas, clero, consejeros, personal escolar y trabajadores de casos",
+      "summary": "Un bebé ha muerto antes o durante el nacimiento. La atención médica, el duelo y preguntas prácticas difíciles llegan a la vez.",
+      "tonight": [
+        "Sangrado abundante, dolor fuerte, fiebre, desmayo u otro peligro médico significa llamar al 911 o buscar atención de emergencia ahora. Esta página no es asesoramiento médico, y solo el equipo de atención puede decir qué atención médica se necesita.",
+        "Use las palabras que usa la familia, incluido el nombre del bebé si lo hay. No explique por qué ocurrió, no asigne culpas y no apure a nadie en las primeras horas.",
+        "Pregunte al equipo de atención qué opciones existen realmente —tiempo con el bebé, fotos o recuerdos, pruebas, y entierro o cremación— y qué opciones tienen una fecha límite. Escriba las respuestas para la familia.",
+        "Una crisis de salud mental significa llamar al 988. Las parejas, los demás niños y los abuelos también sufren, y pueden necesitar su propia llamada.",
+        "Documentos, si los tiene: identificación con foto, tarjetas de cobertura, cualquier documento médico y el nombre del contacto de la clínica o el hospital. El papeleo puede esperar detrás de la atención médica."
+      ],
+      "tomorrow": [
+        "Una cita médica de seguimiento realmente reservada, apoyo para el duelo que elija la familia y ayuda para el entierro o el funeral cuando el dinero es el muro.",
+        "Beneficios, fondos de emergencia y ayuda legal para preguntas sobre permisos laborales, facturas o registros, al ritmo de la familia."
+      ],
+      "notes": "Vacíos honestos: muchos condados no tienen ningún grupo de apoyo para la pérdida de un embarazo, el dinero para funerales y entierros es poco y las reglas difieren, y las pruebas no siempre encuentran una causa. Nunca prometa una respuesta, un pago ni que el duelo seguirá un calendario."
+    },
+    "cancer-no-insurance": {
+      "group": "Salud y crisis",
+      "title": "Diagnóstico de cáncer sin seguro",
+      "who": "Personal de hospitales y clínicas, trabajadores sociales, clero, trabajadores de casos",
+      "summary": "El diagnóstico es real, el tratamiento no puede esperar para siempre y no hay cobertura para pagarlo.",
+      "tonight": [
+        "Peligro médico significa llamar al 911. Esta página no es asesoramiento médico y no juzga con qué rapidez debe empezar el tratamiento: lo hace el equipo de atención, así que pregúntele con claridad.",
+        "Incorpore hoy al caso a un trabajador social del hospital o a un asesor financiero con nombre. Pregunte por la atención caritativa o de costo reducido, los planes de pago y quién ayuda con las solicitudes de cobertura.",
+        "Solicite enseguida la cobertura pública y pregunte si la discapacidad, los ingresos o el tipo de cáncer abren una puerta. El cáncer de mama y de cuello uterino puede tener una cobertura especial de tratamiento, con reglas estrictas sobre dónde y cómo se hizo el diagnóstico, así que pregunte antes de suponer cualquier cosa.",
+        "Pregunte al equipo de atención por la ayuda con medicamentos y si un ensayo clínico es una opción real para esta persona. Un ensayo es una decisión médica, nunca una promesa de tratamiento gratuito.",
+        "Documentos, si los tiene: identificación con foto, registros del diagnóstico y de las pruebas, prueba de domicilio e ingresos, cartas del banco o de beneficios, y una lista de medicamentos. Los registros viajan mal, así que ayude a la persona a conservar una sola carpeta."
+      ],
+      "tomorrow": [
+        "La cobertura seguida hasta una respuesta real, transporte y comida para los días de tratamiento, y ayuda con recetas.",
+        "Ayuda legal para preguntas sobre el trabajo, la discapacidad o las deudas, y el apoyo que la persona realmente desee."
+      ],
+      "notes": "Vacíos honestos: la atención caritativa, la cobertura y la ayuda con medicamentos tienen cada uno sus propias pruebas y aun así pueden dejar facturas; el tratamiento rural puede significar traslados largos y noches fuera, y los fondos se abren y se cierran. Nunca prometa cobertura, una fecha de inicio ni un resultado."
+    },
+    "deaf-blind-crisis": {
+      "group": "Salud y crisis",
+      "title": "Sordo, ciego o sin inglés en una crisis",
+      "who": "Policía, servicios médicos de emergencia (EMS), despacho, personal de hospitales, refugios y escuelas, clero",
+      "summary": "La ayuda puede estar en la habitación, pero la persona no puede oírla, verla ni entender el idioma en que se ofrece.",
+      "tonight": [
+        "Peligro ahora mismo significa llamar al 911, y diga a despacho la necesidad de comunicación en la misma frase. Una crisis de salud mental significa llamar al 988; pregunte cómo puede hacerse esa llamada en la propia forma de comunicarse de la persona.",
+        "Pregunte a la persona cómo se comunica mejor, y crea la respuesta: lengua de señas, escritura, subtítulos, letra grande, Braille, un lector, el tacto, un dispositivo de comunicación u otro idioma hablado.",
+        "Consiga un intérprete cualificado para cualquier cosa médica, legal o relacionada con la seguridad, en persona o por video o teléfono donde eso funcione de verdad. Nunca use a un niño, y nunca al familiar, la pareja o el conductor que pueda preocuparle. Una aplicación de traducción por sí sola no basta donde un error puede dañar a alguien.",
+        "Los servicios telefónicos de retransmisión permiten a las personas sordas, con dificultades auditivas, sordociegas o con discapacidad del habla hacer y recibir llamadas a través de un intermediario capacitado. Acepte las llamadas de retransmisión como cualquier otra llamada, y hable a la persona, no al intérprete.",
+        "Diga la necesidad en voz alta en cada llamada a un refugio, un hospital y un transporte, y pregunte qué habrá realmente al llegar. Un animal de servicio permanece con la persona. La obligación de denuncia y la política de la agencia siguen aplicándose, en un idioma y una forma que la persona pueda entender.",
+        "Documentos, si los tiene: identificación, una tarjeta de comunicación, tarjetas de cobertura, una lista de medicamentos y el nombre de un contacto de confianza. No tener documentos nunca retrasa a un intérprete ni la llamada al 911."
+      ],
+      "tomorrow": [
+        "Servicios de discapacidad o para inmigrantes con el intérprete reservado antes de la cita, no buscado después.",
+        "Ayuda legal cuando se haya denegado la comunicación, y un plan escrito o grabado en la forma que usa la persona."
+      ],
+      "notes": "Vacíos honestos: los intérpretes cualificados, especialmente de noche, en condados rurales y para idiomas menos comunes o la comunicación sordociega, pueden tardar un tiempo real en encontrarse, y la interpretación por video falla sin pantalla, señal o vista. Nunca prometa que uno está en camino hasta que alguien lo haya reservado de verdad. Esta página no es asesoramiento legal sobre los derechos de acceso."
+    },
+    "detox-no-bed-tonight": {
+      "group": "Salud y crisis",
+      "title": "Quiere desintoxicación, pero todas las camas están ocupadas esta noche",
+      "who": "Servicios médicos de emergencia (EMS), policía, acompañantes pares, consejeros, personal de urgencias, clero",
+      "summary": "La persona está pidiendo desintoxicación ahora, todos los lugares llamados están llenos y esperar puede no ser médicamente seguro.",
+      "tonight": [
+        "El peligro médico decide primero, no el espacio en las camas. La abstinencia del alcohol puede ser grave y puede matar, y otras abstinencias también pueden necesitar atención médica. Una convulsión, confusión, ver cosas que no están ahí, dolor en el pecho, dificultad para respirar, vómitos repetidos o pensamientos de suicidio significan llamar al 911 o buscar atención de emergencia ahora. Siga el protocolo clínico; esta página no es asesoramiento médico.",
+        "No dé a la persona alcohol, drogas ni el medicamento de otra persona, y no invente un plan de reducción gradual. Solo un profesional clínico puede decir si esperar en casa o en un refugio es seguro.",
+        "Sigan llamando juntos y amplíen el mapa. Pregunte a cada lugar por una lista de cancelaciones, la próxima hora de evaluación, las reglas para personas sin seguro, el embarazo, medicamentos para la abstinencia o los antojos, y a quién llaman cuando están llenos. Llame también al 211 y a los listados de crisis.",
+        "Si un profesional clínico dice que esta noche puede esperarse, haga un plan real: un lugar seguro bajo techo, una persona que hará seguimiento, un teléfono cargado, la primera llamada que hacer por la mañana y un transporte. Una cama de refugio no es desintoxicación y el personal del refugio puede no poder vigilar la abstinencia.",
+        "Documentos, si los tiene: identificación con foto, tarjeta de cobertura, una lista de medicamentos y documentos de tratamiento o de alta. Que falten documentos no debe detener las llamadas."
+      ],
+      "tomorrow": [
+        "Llame de nuevo en cuanto abra la admisión; una cama que estaba ocupada anoche puede liberarse, y una devolución de llamada prometida puede no llegar. Reserve juntos el tratamiento posterior a la desintoxicación y el transporte.",
+        "Cobertura, beneficios y vivienda de recuperación, para que el dinero y no tener adónde ir no cierren la oportunidad otra vez."
+      ],
+      "notes": "Aquí no hay ningún tablero en vivo de camas de desintoxicación. «Lleno» es una respuesta para esa hora, no un plan, y ningún listado promete una cama, una fecha de inicio ni una abstinencia segura."
+    },
+    "veteran-crisis": {
+      "group": "Salud y crisis",
+      "title": "Veterano en crisis",
+      "who": "Policía, servicios médicos de emergencia (EMS), despacho, trabajadores de veteranos, clero, personal de hospitales y refugios",
+      "summary": "Un veterano está en una crisis de salud mental o de suicidio, con o sin hogar, cobertura o documentos.",
+      "tonight": [
+        "Peligro ahora mismo, un arma o un plan que la persona pueda llevar a cabo significa llamar al 911. No manipule usted mismo un arma; siga la política de su agencia y quédese solo si es seguro.",
+        "Llamen juntos al 988 y pulsen 1 para hablar con socorristas capacitados para ayudar a los veteranos. Esa ayuda es para los veteranos estén o no inscritos en la atención de salud para veteranos.",
+        "Ante una crisis de suicidio, la sala de urgencias más cercana es una puerta real, sea o no un centro para veteranos. Diga al personal cuanto antes que la persona es veterana y pregunte por la cobertura de atención de emergencia por suicidio. No prometa que será gratuita; lo deciden las reglas de servicio y médicas.",
+        "Compruebe el dolor, el sueño, los medicamentos, el alcohol o las drogas, y si la persona tiene un lugar seguro después de la crisis. No le haga volver a contar su servicio ni demostrar un tipo de baja para obtener ayuda en una crisis.",
+        "Documentos, si los tiene: identificación con foto, documentos de baja, tarjeta de cobertura y una lista de medicamentos. No tener documentos no cierra el 988 ni una sala de urgencias."
+      ],
+      "tomorrow": [
+        "Una cita de salud mental reservada y una persona con nombre que hará seguimiento, no solo un número de teléfono.",
+        "Beneficios para veteranos, atención de salud, vivienda y documentos de baja, en el orden que el veterano pueda afrontar."
+      ],
+      "notes": "Las reglas de baja y de servicio difieren según el programa, y una línea de crisis no es una cama. Nunca decida usted mismo la elegibilidad ni prometa que la atención será pagada."
+    },
+    "death-no-money": {
+      "group": "Hogar, dinero y comida",
+      "title": "Alguien murió y no hay dinero para el entierro ni la cremación",
+      "who": "Personal de hospitales y hospicio, clero, policía, trabajadores del condado y de casos",
+      "summary": "Ha ocurrido una muerte, la familia no puede pagar una funeraria y nadie sabe quién se supone que debe ayudar.",
+      "tonight": [
+        "Una muerte inesperada, o una persona encontrada muerta, significa llamar primero al 911. Siga a las fuerzas del orden y al médico forense; puede que su autorización deba llegar antes de cualquier arreglo.",
+        "No deje que el duelo firme un contrato con prisa. Una familia puede pedir a las funerarias los precios por teléfono y una lista de precios escrita y detallada, y puede comparar la cremación directa o el entierro inmediato solo con los bienes y servicios que elija.",
+        "Pregunte a los servicios sociales del condado o al gobierno local del lugar donde vivía la persona y donde murió qué ayuda existe, si la hay, para una familia que no puede pagar, y pregunte antes de firmar. La ayuda del condado y las reglas sobre cuerpos no reclamados no son lo mismo, y difieren según el lugar.",
+        "Diga la parte difícil con claridad: un proceso de cuerpo no reclamado no es una subvención gratuita para un funeral. Puede quitar a la familia la elección del entierro o la cremación, el momento o la devolución de las cenizas. Pregunte exactamente qué ocurriría, y antes de qué fecha límite, antes de que alguien decida no reclamar el cuerpo.",
+        "Documentos, si los tiene: la identificación de la persona, el certificado de defunción cuando exista, los documentos de baja, los documentos de matrimonio, los documentos del seguro o de un funeral prepagado, un testamento y una prueba de ingresos o de la herencia. Guarde los originales en un lugar seguro."
+      ],
+      "tomorrow": [
+        "Pregunte a los listados de beneficios por la ayuda para sobrevivientes y para entierros de veteranos; ambas tienen reglas estrictas y ninguna debe prometerse. Conserve cada recibo.",
+        "Ayuda legal para la herencia, las deudas y quién puede tomar decisiones, además de apoyo para el duelo y ayuda práctica para la familia."
+      ],
+      "notes": "Muchos condados no publican ningún fondo de entierro para un cuerpo reclamado, el dinero de caridad se agota y un listado no es un pago. Llame antes de prometer una cremación, una tumba, las cenizas o una cantidad de dinero."
+    },
+    "suicide-loss": {
+      "group": "Salud y crisis",
+      "title": "Familia después de un suicidio",
+      "who": "Policía, servicios médicos de emergencia (EMS), clero, personal de hospitales, escuelas y trabajadores de casos",
+      "summary": "Alguien ha muerto por suicidio y las personas que quedan necesitan seguridad, ayuda práctica y que nadie les eche la culpa.",
+      "tonight": [
+        "Si alguien más puede actuar según pensamientos de suicidio, llame al 911 ante peligro ahora mismo y llamen o envíen un mensaje de texto juntos al 988. Siga la política de su agencia y la obligación de denuncia.",
+        "Deje que las fuerzas del orden y el médico forense dirijan el lugar de los hechos. No mueva ni limpie nada hasta que digan que el lugar ha sido liberado, y advierta a la familia antes de que alguien vuelva a entrar.",
+        "No adivine por qué ocurrió, no asigne culpas y no repita detalles del método ni del lugar a la familia, la escuela, el trabajo ni las redes sociales. Los niños necesitan una verdad clara y adecuada a su edad, dicha por un adulto de confianza, no detalles y no una mentira que se romperá después.",
+        "Haga las cosas prácticas: una persona de contacto, comida, niños cuidados, medicamentos, un lugar seguro donde dormir y ayuda para decir a la escuela o al trabajo solo lo que necesitan saber.",
+        "Documentos, si los tiene: identificación, documentos del seguro o de un funeral prepagado, documentos de baja y un testamento. El certificado de defunción y la mayor parte del papeleo pueden esperar hasta mañana."
+      ],
+      "tomorrow": [
+        "Pregunte si un grupo de duelo es realmente para la pérdida por suicidio o para el duelo en general, y deje que la familia elija. Reserve consejería para quien la desee.",
+        "Dinero para el funeral, beneficios para sobrevivientes, ayuda legal y un contacto de la escuela o el trabajo, un paso cada vez."
+      ],
+      "notes": "El apoyo específico para el suicidio escasea en muchos condados y un listado de duelo general no debe venderse como si fuera lo mismo. Esta página no evalúa el riesgo de nadie."
+    },
+    "missing-person": {
+      "group": "Esta noche y seguridad",
+      "title": "Adulto o niño desaparecido: las primeras horas",
+      "who": "Policía, despacho, personal escolar y del condado, clero, personal de refugios y hospitales",
+      "summary": "No se encuentra a alguien. El primer informe y los primeros datos importan más que un plan de búsqueda perfecto.",
+      "tonight": [
+        "Llame ahora al 911 o a las fuerzas del orden locales. No espere un día para informar de un niño, una persona mayor o alguien que pueda estar en peligro, y no dé por hecho que un adulto debe llevar desaparecido un número determinado de horas primero.",
+        "Mientras una persona llama, compruebe los lugares peligrosos inmediatos si es seguro: el agua, los coches, los armarios, los cobertizos y el último lugar donde se vio a la persona. Luego deje su habitación, sus dispositivos y sus pertenencias como indiquen las fuerzas del orden.",
+        "Dé datos exactos: una foto reciente, edad, estatura, ropa, medicamentos o discapacidad, teléfono y coche, última hora y lugar en que fue vista, y con quién puede estar. Diga con claridad si hay suicidio, demencia, trata de personas o violencia en casa.",
+        "Pida el número de caso, el contacto del investigador, si el informe se ha introducido en las bases de datos de personas desaparecidas y si una alerta se ajusta a las reglas. Una alerta nunca se promete; cada tipo tiene criterios.",
+        "Documentos, si los tiene: una foto reciente y clara, identificación o documentos escolares, lista de medicamentos, datos del teléfono y del coche, y documentos de custodia de un niño."
+      ],
+      "tomorrow": [
+        "Un contacto familiar, una cronología escrita y actualizaciones a través de las fuerzas del orden antes de las publicaciones públicas. Pregunte qué debe y qué no debe compartirse.",
+        "Apoyo familiar, consejería, ayuda legal y defensa contra la trata de personas donde los hechos lo requieran."
+      ],
+      "notes": "Un adulto puede haberse ido para estar seguro. Si se encuentra a una persona, su ubicación no es automáticamente algo que quien informó tenga derecho a saber, y ninguna dirección de violencia doméstica se muestra jamás aquí."
+    },
+    "sex-offender-housing": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Vivienda con registro de delincuentes sexuales y reglas de residencia",
+      "who": "Personal de libertad condicional y reinserción, policía, clero, trabajadores de casos",
+      "summary": "Una persona que debe registrarse necesita una dirección legal, y una dirección incorrecta puede ser un nuevo delito.",
+      "tonight": [
+        "La supervisión y el registro van antes que la vivienda. Obtenga las condiciones escritas exactas de la persona y sus plazos de informe del agente supervisor o de la oficina del registro; esta página no puede deducirlos del nombre de un cargo.",
+        "Las reglas de residencia y presencia dependen del estado, del delito, de su fecha, de las reglas locales y de las condiciones de supervisión, que pueden ser más estrictas que la ley estatal. Haga que el agente o la oficina del registro apruebe la dirección exacta antes de un contrato, un depósito o una mudanza. Una suposición sobre un mapa acerca de una escuela o un centro de cuidado infantil no es una aprobación.",
+        "Nunca use la dirección de otra persona, oculte dónde duerme la persona, la instruya para mentir a un propietario o a un agente, ni la ayude a evadir el registro o la supervisión. Si esta noche no hay una cama legal, dígalo con claridad a la supervisión y pregunte qué hacer.",
+        "Pregunte a cada refugio y programa su regla sobre el registro en voz alta, incluidos los niños en el lugar y las reglas de direcciones aprobadas, antes de que nadie viaje. La vivienda subvencionada puede tener prohibiciones estrictas; pregunte, no suponga en ningún sentido.",
+        "Documentos, si los tiene: condiciones de supervisión, prueba del registro, identificación con foto, prueba de ingresos y cualquier aprobación escrita de una dirección."
+      ],
+      "tomorrow": [
+        "Reinserción y vivienda de segunda oportunidad con las condiciones escritas en la mano, y ayuda legal si una regla o un registro no está claro o es incorrecto.",
+        "Identificación, trabajo que se ajuste a las condiciones, beneficios y un calendario de informes para que no se pase una fecha límite."
+      ],
+      "notes": "Esto no es asesoramiento legal y Verified Aid no puede aprobar una dirección. Las camas legales escasean y muchos programas dicen que no; un listado nunca es una aprobación."
+    },
+    "record-eviction-big-dog": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Antecedentes, un desalojo y un perro grande o de raza prohibida",
+      "who": "Trabajadores de casos, personal de reinserción y refugios, clero, orientadores de vivienda",
+      "summary": "Cada obstáculo por separado recibe un no. Juntos, las tarifas de solicitud pueden agotar el dinero antes de que se abra una puerta.",
+      "tonight": [
+        "Ponga los tres obstáculos sobre la mesa antes de pagar ninguna tarifa: qué delito y de cuándo, si el desalojo fue una presentación o una sentencia y qué se debe todavía, y el peso, la raza y el comportamiento reales del perro. Pida las reglas de evaluación por escrito.",
+        "No pague una tarifa de solicitud no reembolsable hasta que el lugar diga que estos antecedentes, este desalojo y este perro pueden pasar. «Admite mascotas» a menudo sigue significando un límite de peso, una lista de razas o una regla del seguro.",
+        "Trabaje en dos planes a la vez: una vivienda que acepte al perro y una acogida temporal o residencia si primero se abre una cama. Un animal de servicio o de asistencia no es una mascota; la ayuda legal puede explicar las reglas. Nunca falsifique documentos para un perro.",
+        "Si esta noche no hay ninguna puerta, llame a los refugios con el cuadro completo y llame al 211. No envíe a la persona a un lugar que la rechazará a ella o al perro en la admisión.",
+        "Documentos, si los tiene: identificación con foto, prueba de ingresos, documentos judiciales y del desalojo, prueba de pago o de finalización, referencias, y los registros veterinarios y de vacunas del perro."
+      ],
+      "tomorrow": [
+        "Ayuda legal para errores en los antecedentes, la eliminación o limpieza de antecedentes, y lo que realmente muestra un registro de desalojo.",
+        "Propietarios de segunda oportunidad, ayuda para el alquiler, ayuda veterinaria y trabajo, con las tarifas gastadas solo donde las reglas se ajusten."
+      ],
+      "notes": "Puede que en el condado no haya ningún lugar verificado que acepte las tres cosas. Dígalo con claridad, amplíe el mapa con la persona y nunca prometa un propietario, una excepción por raza ni unos antecedentes limpios."
+    },
+    "couple-pet-intoxicated": {
+      "group": "Esta noche y seguridad",
+      "title": "Pareja con una mascota, uno o ambos intoxicados",
+      "who": "Policía, servicios médicos de emergencia (EMS), trabajadores de alcance comunitario, personal de refugios y hospitales, clero",
+      "summary": "Dos adultos, una mascota y alcohol o drogas: la colocación más difícil de hacer antes de que cierre la admisión.",
+      "tonight": [
+        "Peligro médico primero para ambas personas, y no dé por hecho que es solo alcohol o drogas. Una lesión en la cabeza, la diabetes, el frío y la abstinencia pueden parecer lo mismo. Siga el protocolo, llame al 911 donde haya peligro, y ninguna persona intoxicada conduce.",
+        "Hable a solas con cada persona si es seguro. Una pareja no está automáticamente segura junta, y una persona puede querer una puerta distinta. Violencia o miedo significa una línea de ayuda y la política de su agencia, no una colocación compartida.",
+        "Pregunte cada regla en una sola llamada antes de que nadie viaje: parejas en la misma habitación o edificio, tamaño de la mascota y jaula, regla sobre sobriedad o intoxicación, última hora de admisión, identificación y necesidades de silla de ruedas o médicas.",
+        "Si ningún lugar acepta a los tres, siga las alternativas en el orden que elijan las personas: un lugar de calentamiento, fondos de emergencia, residencia o acogida temporal para la mascota, desintoxicación si se desea, o camas separadas solo con un consentimiento real. Llame al 211 antes de que la calle o un coche se conviertan en el plan.",
+        "Documentos, si los tiene: identificación con foto de ambos, documentos de matrimonio solo si un lugar los pide, listas de medicamentos y los registros veterinarios y de vacunas de la mascota."
+      ],
+      "tomorrow": [
+        "Un gestor de casos para el hogar, una comida, ayuda para la mascota y tratamiento o desintoxicación si alguna de las personas lo desea.",
+        "Ayuda para el alquiler que acepte a la mascota, iniciada mientras los noes de anoche siguen escritos."
+      ],
+      "notes": "Muchos condados no tienen ninguna cama que acepte a la vez a una pareja, una mascota y la intoxicación. Ninguna dirección de violencia doméstica se muestra jamás aquí, y ningún motel ni cama debe prometerse antes de la llamada."
+    },
+    "psychosis-family": {
+      "group": "Salud y crisis",
+      "title": "Familia: un ser querido está psicótico y se niega a recibir ayuda",
+      "who": "Policía, servicios médicos de emergencia (EMS), trabajadores de crisis y de casos, clero, personal de hospitales",
+      "summary": "La familia puede ver que la persona empeora, la persona dice que no le pasa nada y se niega a recibir ayuda voluntaria.",
+      "tonight": [
+        "Peligro para alguien ahora mismo significa llamar al 911. Llame o envíe un mensaje de texto al 988 y pregunte por la crisis móvil, aunque no se mencione el suicidio. Una infección, una lesión en la cabeza, un medicamento no tomado y las drogas pueden parecer psicosis, así que el peligro médico va primero.",
+        "Manténgalo tranquilo y sencillo: una sola persona hablando, palabras claras, espacio para moverse, los niños en un lugar seguro. No discuta sobre las creencias, no acorrale ni sujete a la persona, y no manipule usted mismo un arma.",
+        "Pruebe primero la ayuda voluntaria y diga exactamente qué se ofrece: un trabajador de crisis, una clínica o una sala de urgencias, y quién acompañaría. Negarse a tomar medicamentos o comportarse de forma extraña, por sí solo, puede no cumplir la prueba legal para obligar a un examen.",
+        "En Carolina del Norte y Virginia, la familia puede pedir a un magistrado, o a un secretario en Carolina del Norte, información sobre una petición jurada de custodia para un examen. Las reglas difieren, pero los hechos recientes importan: peligro para sí mismo o para otros, o daño grave por no satisfacer las necesidades básicas. Un examinador decide entonces; la liberación es posible. Esto es información general, no asesoramiento legal.",
+        "Documentos, si los tiene: una cronología con fechas, con palabras y actos exactos, una lista de medicamentos, los nombres de los proveedores y hospitales que la familia ya conoce, la tarjeta del seguro y cualquier documento de directivas anticipadas o de tutela."
+      ],
+      "tomorrow": [
+        "Una cita reservada o un seguimiento de crisis, ayuda con los medicamentos y un grupo de apoyo familiar, se haya retenido a la persona o no.",
+        "Gestión de casos, beneficios y ayuda legal para preguntas sobre tutela o directivas anticipadas, a un ritmo que la familia pueda mantener."
+      ],
+      "notes": "Esta página no es un diagnóstico y no puede decir si se cumple la prueba legal. Las camas, los examinadores y los horarios de la crisis móvil difieren según el condado, y a una familia pueden decirle que no esta noche. Escriba los hechos de todos modos."
+    },
+    "pregnant-nowhere": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Embarazada sin ningún lugar donde dormir",
+      "who": "Personal de hospitales y clínicas, policía, clero, trabajadores de casos",
+      "summary": "Una persona embarazada necesita una cama segura, atención y comida esta noche, no después de una lista de espera.",
+      "tonight": [
+        "Parto, sangrado, dolor fuerte u otro peligro médico significa llamar al 911. Esta página no es asesoramiento médico.",
+        "Llame a los listados de embarazo y refugios y pregunte por las reglas sobre el embarazo, otros niños, parejas y hasta qué punto del embarazo aceptan a alguien.",
+        "Pregunte en privado si el hogar no es seguro. Ninguna dirección de violencia doméstica se muestra jamás aquí."
+      ],
+      "tomorrow": [
+        "Atención prenatal, beneficios de alimentos, artículos para bebés y una vivienda que siga funcionando después de que nazca el bebé."
+      ],
+      "notes": "Algunos programas aceptan solo ciertas etapas del embarazo. Pregunte en la llamada; nunca prometa una cama."
+    },
+    "family-with-kids": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Familia con niños y sin ningún lugar donde dormir",
+      "who": "Policía, personal escolar, clero, personal de refugios y del condado",
+      "summary": "Un padre o una madre y sus hijos necesitan un solo lugar seguro juntos, además de comida y la escuela mañana.",
+      "tonight": [
+        "Llame antes de ir y diga el cuadro real: edades, cuántos adultos, un bebé, una mascota, una silla de ruedas, identificación o ninguna.",
+        "Pregunte por la última hora de admisión y si toda la familia permanece junta. Separar a una familia es un último recurso, y las obligaciones de seguridad infantil siguen aplicándose.",
+        "Si los refugios dicen que no, llame al 211 y a los listados de fondos de emergencia antes de que un coche o la calle se conviertan en el plan."
+      ],
+      "tomorrow": [
+        "Contacto con la escuela, cuidado infantil, comida y ayuda para el alquiler, con un solo gestor de casos si es posible."
+      ],
+      "notes": "Las camas para familias son las camas más escasas. Un listado no es una habitación; la llamada telefónica es la verdadera comprobación."
+    },
+    "baby-supplies": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Bebé sin pañales ni fórmula",
+      "who": "Personal de clínicas y escuelas, clero, policía, trabajadores de casos",
+      "summary": "El bebé necesita comer y ser cambiado hoy, y al padre o la madre no le queda nada.",
+      "tonight": [
+        "Un bebé enfermo, deshidratado o difícil de despertar es peligro médico: llame al 911. Esta página no es asesoramiento médico.",
+        "Llame a los listados de artículos para bebés y de despensas y pregunte por el tipo de fórmula, la talla de los pañales, la identificación y con qué frecuencia puede venir una familia.",
+        "No diga a un padre o una madre que diluya la fórmula con agua. Si no hay nada abierto, llame al 211 y a los listados de fondos de emergencia."
+      ],
+      "tomorrow": [
+        "Beneficios de alimentos, una fuente habitual de pañales, cuidado infantil y un contacto en una clínica."
+      ],
+      "notes": "Los tipos de fórmula no son todos iguales y el inventario cambia. Pregunte qué hay realmente en el estante."
+    },
+    "teen-runaway": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Adolescente que se escapó o fue echado de casa",
+      "who": "Policía, personal escolar, trabajadores juveniles, clero, bibliotecarios",
+      "summary": "Una persona joven está fuera esta noche y puede no ser seguro que vuelva a casa.",
+      "tonight": [
+        "La política de su agencia, las reglas sobre tutores y la obligación de denuncia deciden este caso. Llame al 911 o a los servicios de protección infantil como exija la política.",
+        "Pregunte por qué el hogar no es seguro antes de que nadie devuelva al adolescente. Un refugio para adultos no suele ser el lugar para un menor: pregunte las reglas de edad en cada llamada.",
+        "Llame a los listados juveniles sobre las reglas para jóvenes que se escapan y los lugares seguros, y esté atento al peligro de trata de personas."
+      ],
+      "tomorrow": [
+        "Contacto con la escuela, consejería, ayuda legal y un adulto seguro que conozca el plan."
+      ],
+      "notes": "Ningún listado aquí es una colocación. La colocación corresponde a los servicios de protección infantil y al tribunal."
+    },
+    "lgbtq-youth": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Joven LGBTQ echado de casa o inseguro en casa",
+      "who": "Personal escolar, trabajadores juveniles, policía, clero, consejeros",
+      "summary": "Una persona joven fue echada de casa, o el hogar no es seguro por quién es.",
+      "tonight": [
+        "La política, las reglas sobre tutores y la obligación de denuncia siguen aplicándose. Peligro ahora significa llamar al 911; una crisis significa llamar al 988.",
+        "Use el nombre y las palabras que le dé la persona joven. No revele su identidad a la familia, la escuela ni un refugio.",
+        "Pregunte con claridad a cada listado si los jóvenes LGBTQ están seguros y son bienvenidos allí, y cuáles son las reglas para dormir."
+      ],
+      "tomorrow": [
+        "Contacto con la escuela, consejería en la que la persona joven confíe, ayuda legal y grupos de apoyo."
+      ],
+      "notes": "Que un lugar sea acogedor es una pregunta que hay que hacer, no una suposición que se pueda hacer a partir de un nombre o una tradición de fe."
+    },
+    "school-kid-homeless": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Niño en edad escolar sin hogar",
+      "who": "Maestros, consejeros, enfermeras escolares, personal de autobuses y del condado",
+      "summary": "Un estudiante está en un coche, un motel, un refugio o alojado con otros, y aun así tiene escuela mañana.",
+      "tonight": [
+        "Avise al enlace para estudiantes sin hogar del distrito escolar. Pregunte por los derechos de McKinney-Vento: la inscripción, los registros, las comidas y el transporte a la escuela de origen pueden estar cubiertos, y el enlace conoce las verdaderas reglas.",
+        "Siga la obligación de denuncia y la política escolar. No tener hogar no es lo mismo que sufrir negligencia; conozca la diferencia.",
+        "Encuentre para la familia una cama y comida esta noche en los verdaderos listados siguientes."
+      ],
+      "tomorrow": [
+        "Artículos escolares, ropa, un plan de transporte y ayuda de vivienda para toda la familia."
+      ],
+      "notes": "Esta página no es asesoramiento legal sobre los derechos escolares. El enlace del distrito es la verdadera fuente."
+    },
+    "senior-alone": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Persona mayor sola, sin comida ni ayuda",
+      "who": "Servicios médicos de emergencia (EMS), bomberos, policía, servicios para personas mayores, clero, personas que llaman en nombre de vecinos",
+      "summary": "Una persona mayor está sola, no está comiendo y puede estar sin medicamentos ni cuidados.",
+      "tonight": [
+        "Compruebe primero a la persona: confusión, caídas, medicamentos, calefacción, agua y si alguien se está llevando su dinero. Peligro médico significa llamar al 911.",
+        "Las preocupaciones de protección de adultos siguen su obligación de denuncia y la política de su agencia.",
+        "Llame a los listados de servicios para personas mayores y de comida y pregunte por las comidas a domicilio, no solo por una despensa al otro lado de la localidad."
+      ],
+      "tomorrow": [
+        "Salud en el hogar, beneficios, transporte, reparación del hogar y un seguimiento habitual, para que estar solo deje de significar no ser visto."
+      ],
+      "notes": "Las listas de espera de comidas y cuidados en el hogar son reales. Pregunte qué empieza esta semana, no solo qué existe."
+    },
+    "evicted-today": {
+      "group": "Hogar, dinero y comida",
+      "title": "Desalojado hoy o cerrado fuera de casa",
+      "who": "Policía, personal de tribunales y del condado, clero, trabajadores de casos",
+      "summary": "Las cerraduras cambiaron, vino el sheriff o el propietario echó hoy a la familia.",
+      "tonight": [
+        "Primero una cama, luego los documentos. Llame a los refugios con el cuadro real: niños, mascotas, identificación, medicamentos dejados dentro.",
+        "Pregunte a la ayuda legal sobre las pertenencias, los medicamentos y los documentos que siguen dentro de la casa, y cualquier fecha límite. No dé usted mismo asesoramiento legal ni envíe a nadie de vuelta al interior.",
+        "Llame al 211 y a los listados de fondos de emergencia si los refugios están llenos."
+      ],
+      "tomorrow": [
+        "Ayuda legal, ayuda para el alquiler y vivienda de segunda oportunidad, identificación y muebles cuando vuelva a haber una puerta."
+      ],
+      "notes": "La ley de desalojos y los plazos difieren según el estado y el caso. El dinero para el alquiler se agota; llame antes de prometerlo."
+    },
+    "utility-cut-off": {
+      "group": "Hogar, dinero y comida",
+      "title": "Electricidad o gas cortados, o a punto de serlo",
+      "who": "Personal del condado, clero, servicios médicos de emergencia (EMS), trabajadores de servicios para personas mayores y de casos",
+      "summary": "La luz o la calefacción están cortadas, o un aviso de corte tiene una fecha.",
+      "tonight": [
+        "El oxígeno, el equipo médico, los bebés y las personas mayores van primero. Peligro médico o riesgo de monóxido de carbono significa llamar al 911: nunca una parrilla ni un generador dentro de casa.",
+        "Llame a los listados de electricidad y calefacción con la fecha y la cantidad del corte. Pregunte por las reglas de crisis, los documentos necesarios y si la ayuda va a la compañía de servicios o a la persona.",
+        "Si la casa no es segura esta noche, use las alternativas de calentamiento y refugio y llame al 211."
+      ],
+      "tomorrow": [
+        "Aislamiento térmico, beneficios y ayuda legal si la factura o el propietario es el verdadero problema."
+      ],
+      "notes": "El dinero de crisis para servicios se agota y se repone. Una nota de financiación con fecha no es un saldo en vivo."
+    },
+    "no-water": {
+      "group": "Hogar, dinero y comida",
+      "title": "Sin agua en casa",
+      "who": "Personal del condado, servicios médicos de emergencia (EMS), clero, personal escolar y trabajadores de casos",
+      "summary": "El agua está cortada, las tuberías fallaron o el pozo o el sistema séptico dejó de funcionar.",
+      "tonight": [
+        "Los bebés, los medicamentos, la diálisis y las personas mayores van primero. Peligro médico significa llamar al 911.",
+        "Llame a los listados de ayuda para la factura del agua y de fondos de emergencia con la cantidad y la fecha del corte. Pregunte qué documentos se necesitan.",
+        "Un listado de duchas y lavandería ayuda hoy, aunque la reparación tarde más. No beba agua que nadie haya dicho que es segura."
+      ],
+      "tomorrow": [
+        "Reparación del hogar, ayuda legal para un propietario que no lo arregle y ayuda con beneficios."
+      ],
+      "notes": "La ayuda para facturas no arregla tuberías, y los programas de reparación tienen listas de espera. Pregunte qué problema resuelve cada listado."
+    },
+    "no-food-today": {
+      "group": "Hogar, dinero y comida",
+      "title": "Sin comida hoy",
+      "who": "Cualquiera que ayude: policía, escuelas, clero, clínicas, bibliotecas",
+      "summary": "La persona o la familia no ha comido, o la cocina está vacía esta noche.",
+      "tonight": [
+        "Una comida abierta ahora es mejor que una despensa la semana que viene. Compruebe los horarios y luego llame: que los horarios no estén publicados significa que debe llamar.",
+        "Pregunte por la identificación, el domicilio y las reglas de frecuencia, y si la comida puede recogerla alguien para una persona sin transporte.",
+        "No tener cocina cambia la respuesta: comida lista para comer, no una bolsa que necesita una estufa."
+      ],
+      "tomorrow": [
+        "Beneficios de alimentos, una despensa habitual, artículos para bebés y un plan de transporte."
+      ],
+      "notes": "El inventario de las despensas y los días de comidas cambian. Un listado no es una promesa de que haya comida en el estante esta noche."
+    },
+    "benefits-cut-no-income": {
+      "group": "Hogar, dinero y comida",
+      "title": "Beneficios cortados o ningún ingreso en absoluto",
+      "who": "Personal del condado y de clínicas, clero, trabajadores de casos, escuelas",
+      "summary": "Un cheque se detuvo, los beneficios fueron cortados o un trabajo terminó y el alquiler está por vencer.",
+      "tonight": [
+        "Pregunte qué vence primero: comida, medicamentos, electricidad o alquiler. Resuelva el de esta noche y luego el papeleo.",
+        "Llame a los listados de beneficios y pregunte en voz alta por los plazos de apelación: un plazo perdido puede terminar el caso. Esta página no es asesoramiento legal ni sobre beneficios.",
+        "Los fondos de emergencia son pequeños y se agotan. Llame antes de prometer cualquier cantidad."
+      ],
+      "tomorrow": [
+        "Trabajo y formación, ayuda con los impuestos y ayuda para el alquiler o la electricidad mientras avanza la apelación o la solicitud."
+      ],
+      "notes": "La elegibilidad la decide la agencia, nunca esta página. Lleve la carta de corte o de denegación."
+    },
+    "criminal-record": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Antecedentes penales que bloquean una cama, un hogar o un trabajo",
+      "who": "Libertad condicional, personal de reinserción, policía, clero, trabajadores de casos",
+      "summary": "Cada puerta pregunta por los antecedentes, y la persona sigue oyendo que no.",
+      "tonight": [
+        "Pregunte la regla sobre antecedentes en voz alta en cada llamada: qué delitos, de cuándo, límites de la libertad condicional o la libertad bajo palabra. No envíe a una persona a una puerta que la va a rechazar.",
+        "Revise el campo de obstáculo sobre antecedentes penales y luego llame. «Llame para preguntar» significa que el listado no lo publica.",
+        "Las condiciones del tribunal y de la supervisión van primero; esta página nunca las anula."
+      ],
+      "tomorrow": [
+        "Vivienda de segunda oportunidad, trabajos con oportunidades justas y ayuda legal sobre la eliminación o limpieza de antecedentes."
+      ],
+      "notes": "Las reglas sobre antecedentes difieren según el programa y cambian. Comparta solo lo que la admisión necesite y la política permita."
+    },
+    "reentry-housing-denied": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Regreso de la prisión y la vivienda dijo que no",
+      "who": "Personal de reinserción y libertad condicional, clero, trabajadores familiares",
+      "summary": "La liberación está fijada, o ya ocurrió, y el plan de vivienda se vino abajo.",
+      "tonight": [
+        "Las condiciones de supervisión y las reglas de direcciones aprobadas van primero. Una cama que la persona no tiene permitido usar no es ayuda.",
+        "Llame a los listados de reinserción y de transición y pregunte por las reglas sobre antecedentes, las listas de espera, las tarifas y qué documentos viajan con la persona.",
+        "Si la liberación es esta noche y no hay nada aprobado, siga con las alternativas de refugio y llame al 211 con la persona."
+      ],
+      "tomorrow": [
+        "Primero la identificación, luego el trabajo, los beneficios, los medicamentos y la ayuda legal para limpiar los antecedentes."
+      ],
+      "notes": "Las camas de transición tienen listas de espera y tarifas. Pregunte el costo real y la fecha de inicio; nunca prometa ninguno de los dos."
+    },
+    "no-id-documents": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Sin identificación ni documentos",
+      "who": "Personal de refugios, cárceles, hospitales, escuelas y del condado, clero",
+      "summary": "Sin identificación con foto, sin certificado de nacimiento, sin tarjeta del Seguro Social, así que cada oficina dice que vuelva otro día.",
+      "tonight": [
+        "Una cama esta noche no debe esperar por los documentos. Revise el campo de obstáculo sobre falta de identificación y pregunte a cada refugio en voz alta.",
+        "Pregunte a los listados de identificación por el orden de los pasos, las tarifas y a qué dirección pueden enviarse los documentos por correo.",
+        "Imprima el plan. Una persona sin documentos a menudo tampoco tiene teléfono."
+      ],
+      "tomorrow": [
+        "Certificado de nacimiento, tarjeta del Seguro Social y luego identificación con foto, y después los beneficios, el trabajo y la vivienda que los necesitaban."
+      ],
+      "notes": "Las tarifas, los formularios y las reglas de prueba difieren según el estado. Esta página no promete que se emitirá ningún documento."
+    },
+    "immigrant-refugee-family": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Familia inmigrante o refugiada que necesita ayuda",
+      "who": "Personal de escuelas, clínicas, clero, del condado y de refugios",
+      "summary": "Una familia necesita una cama, comida o atención, y el idioma o los documentos están en el camino.",
+      "tonight": [
+        "Use un intérprete de verdad, nunca a un niño ni a un desconocido que haya venido con la familia. Peligro ahora significa llamar al 911.",
+        "Pregunte solo lo que la ayuda requiera. No pregunte por la situación migratoria por curiosidad, y siga la política de su agencia.",
+        "Llame a los listados y pregunte por los idiomas que se hablan, las reglas de identificación y si toda la familia puede permanecer junta."
+      ],
+      "tomorrow": [
+        "Ayuda legal de una verdadera fuente de inmigración, escuela y cuidado infantil, clases de inglés y ayuda para el trabajo."
+      ],
+      "notes": "La elegibilidad difiere según el programa y la situación migratoria, y esta página no es asesoramiento legal de inmigración."
+    },
+    "person-with-dog": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Persona que no quiere dejar a su perro ni a su mascota",
+      "who": "Policía, trabajadores de alcance comunitario, personal de refugios y hospitales, clero",
+      "summary": "La mascota es familia. Una cama que rechaza al perro es una cama que la persona rechazará.",
+      "tonight": [
+        "Pregunte la regla sobre mascotas en voz alta en cada llamada: tamaño, raza, jaula, vacunas y si la mascota duerme con la persona.",
+        "Un animal de servicio no es una mascota. Diga cuál de los dos es este.",
+        "Si ningún refugio acepta a la mascota, llame a los listados de ayuda para mascotas sobre residencia o acogida temporal antes de que gane la calle."
+      ],
+      "tomorrow": [
+        "Comida para mascotas y ayuda veterinaria, y una vivienda que acepte también a la mascota."
+      ],
+      "notes": "Las reglas sobre mascotas cambian con el espacio y la temporada. El campo de obstáculo sobre mascotas es un comienzo; la llamada lo decide."
+    },
+    "pet-in-crisis": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Mascota en crisis: veterinario, comida o un lugar seguro",
+      "who": "Policía, bomberos, defensores, personal de refugios y del condado",
+      "summary": "Una mascota está herida, tiene hambre o no tiene ningún lugar seguro mientras su persona recibe ayuda.",
+      "tonight": [
+        "Las personas en peligro van primero: el 911 para una persona, y la política sobre animales de su agencia para la mascota.",
+        "Llame a los listados de mascotas y pregunte por el costo veterinario de emergencia, la comida para mascotas y las reglas de residencia o acogida temporal.",
+        "En la violencia doméstica, pregunte también a la línea de ayuda por la mascota. Nunca revele una ubicación segura para recuperar a una mascota."
+      ],
+      "tomorrow": [
+        "Una fuente habitual de comida para mascotas y una vivienda que mantenga juntas a la persona y la mascota."
+      ],
+      "notes": "El dinero para veterinarios y el espacio en residencias se agotan. Pregunte el costo real antes de prometer atención."
+    },
+    "no-ride": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Sin transporte a un refugio, a la diálisis o a una cita",
+      "who": "Despacho, personal de hospitales y clínicas, policía, clero",
+      "summary": "La ayuda existe, pero está al otro lado de la localidad o en el condado vecino y no hay coche.",
+      "tonight": [
+        "Una diálisis perdida o un peligro médico no es un problema de transporte: llame al centro de tratamiento o al 911. Esta página no es asesoramiento médico.",
+        "Llame a los listados de transporte y pregunte por las reglas para el mismo día, el ajuste para sillas de ruedas, niños y mascotas, los límites entre condados y el costo.",
+        "Pregunte también al refugio o a la clínica: los puntos de recogida y los vales están a veces en el listado."
+      ],
+      "tomorrow": [
+        "Un plan habitual de transporte, beneficios que cubran los traslados médicos y reparación del coche si existe un coche."
+      ],
+      "notes": "La mayoría de los traslados deben reservarse con antelación. Un listado no es un traslado hasta que alguien confirme la recogida."
+    },
+    "no-phone": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Sin teléfono ni internet",
+      "who": "Personal de refugios, bibliotecas, escuelas, clínicas y del condado, clero",
+      "summary": "Sin teléfono significa sin llamadas de admisión, sin llamadas de trabajo y sin forma de que la ayuda devuelva la llamada.",
+      "tonight": [
+        "Hagan juntos las llamadas de esta noche, ahora, e impriman el plan para que sobreviva sin un teléfono.",
+        "Llame a los listados de teléfonos y pregunte por las reglas de identificación, beneficios y domicilio, y cuánto tarda realmente un teléfono.",
+        "Acuerden dónde pueden dejarse mensajes, con permiso, antes de que la persona se vaya."
+      ],
+      "tomorrow": [
+        "Identificación y beneficios si desbloquean un teléfono, y luego el trabajo y las clases que necesitaban un número para devolver la llamada."
+      ],
+      "notes": "Las reglas y el inventario de los teléfonos gratuitos cambian. Nunca prometa un teléfono hoy hasta que un listado lo confirme."
+    }
+  }
+}

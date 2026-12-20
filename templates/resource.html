@@ -1,14 +1,14 @@
 {% extends "base.html" %}
-{% block title %}{{ resource.name }} — Verified Aid{% endblock %}
+{% block title %}{{ resource.name }} {{ t("— Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>{{ resource.name }} <span class="badge verified-badge">Verified</span></h1>
-<p><strong>{{ category_name(resource.category) }}</strong> &middot; {{ place }}</p>
-<p>Who it serves: {{ audience_names(resource) | join(', ') }}</p>
-<p>Help offered: {{ help_type_names(resource) | join(', ') }}</p>
+<h1>{{ resource.name }} <span class="badge verified-badge">{{ t("Verified") }}</span></h1>
+<p><strong>{{ category_name(resource.category) }}</strong> {{ t("&middot;") }} {{ place }}</p>
+<p>{{ t("Who it serves:") }} {{ audience_names(resource) | join(', ') }}</p>
+<p>{{ t("Help offered:") }} {{ help_type_names(resource) | join(', ') }}</p>
 {% if resource.description %}<p>{{ resource.description }}</p>{% endif %}
 <ul>
   {% if resource.phone %}
-  <li>Phone:
+  <li>{{ t("Phone:") }}
     {% if tel_link(resource.phone) %}
       <a href="tel:{{ tel_link(resource.phone) }}">{{ resource.phone }}</a>
     {% else %}
@@ -17,91 +17,91 @@
   </li>
   {% endif %}
   {% if safe_url(resource.website) %}
-  <li>Website: <a href="{{ safe_url(resource.website) }}" target="_blank" rel="noopener">{{ safe_url(resource.website) }}</a></li>
+  <li>{{ t("Website:") }} <a href="{{ safe_url(resource.website) }}" target="_blank" rel="noopener">{{ safe_url(resource.website) }}</a></li>
   {% endif %}
   {% if can_show_address(resource) %}
-  <li>Address: {{ resource.address }}{% if resource.city %}, {{ resource.city }}{% endif %}{% if resource.state %}, {{ resource.state }}{% endif %}{% if resource.zip %} {{ resource.zip }}{% endif %}</li>
+  <li>{{ t("Address:") }} {{ resource.address }}{% if resource.city %}, {{ resource.city }}{% endif %}{% if resource.state %}, {{ resource.state }}{% endif %}{% if resource.zip %} {{ resource.zip }}{% endif %}</li>
   {% elif resource.category == 'domestic_violence' %}
-  <li>No street address is shown for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.</li>
+  <li>{{ t("No street address is shown for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.") }}</li>
   {% endif %}
-  {% if resource.service_zips %}<li>ZIP codes served (from the organization's published service area): {{ resource.service_zips }}</li>{% endif %}
-  <li>Hours: {{ resource.hours if resource.hours else "Hours not published — call." }}{% if resource.hours %} — <strong>{{ open_label(resource, when) }}</strong>{% endif %}</li>
-  {% if resource.after_hours_phone %}<li>After-hours phone: {{ resource.after_hours_phone }}</li>{% endif %}
-  {% if resource.last_intake %}<li>Last intake: {{ resource.last_intake }}</li>{% endif %}
-  {% if resource.answers_24_7 %}<li>Answers 24/7: {{ "Yes" if resource.answers_24_7 == 'yes' else "No" }}</li>{% endif %}
-  {% if resource.same_day %}<li>Same-day help: {{ "Yes" if resource.same_day == 'yes' else "No" }}</li>{% endif %}
-  {% if resource.funding_status %}<li>Funding status (dated note, not a live balance): {{ resource.funding_status }}</li>{% endif %}
-  {% if directions_url(resource) %}<li><a href="{{ directions_url(resource) }}" target="_blank" rel="noopener">Directions (external map)</a></li>{% endif %}
-  {% if resource.verified_on %}<li>Verified on: {{ resource.verified_on }}</li>{% endif %}
-  {% if resource.last_checked %}<li>Last checked: {{ resource.last_checked }}</li>{% endif %}
-  {% if resource.source %}<li>Source: {{ resource.source }}</li>{% endif %}
-  <li>Trust record: {{ source_date_label(resource) }}</li>
-  {% if resource.status == 'flagged' %}<li><strong>Re-check pending — call first.</strong></li>{% endif %}
+  {% if resource.service_zips %}<li>{{ t("ZIP codes served (from the organization's published service area):") }} {{ resource.service_zips }}</li>{% endif %}
+  <li>{{ t("Hours:") }} {{ resource.hours if resource.hours else t("Hours not published — call.") }}{% if resource.hours %} — <strong>{{ open_label(resource, when) }}</strong>{% endif %}</li>
+  {% if resource.after_hours_phone %}<li>{{ t("After-hours phone:") }} {{ resource.after_hours_phone }}</li>{% endif %}
+  {% if resource.last_intake %}<li>{{ t("Last intake:") }} {{ resource.last_intake }}</li>{% endif %}
+  {% if resource.answers_24_7 %}<li>{{ t("Answers 24/7:") }} {{ "Yes" if resource.answers_24_7 == 'yes' else "No" }}</li>{% endif %}
+  {% if resource.same_day %}<li>{{ t("Same-day help:") }} {{ "Yes" if resource.same_day == 'yes' else "No" }}</li>{% endif %}
+  {% if resource.funding_status %}<li>{{ t("Funding status (dated note, not a live balance):") }} {{ resource.funding_status }}</li>{% endif %}
+  {% if directions_url(resource) %}<li><a href="{{ directions_url(resource) }}" target="_blank" rel="noopener">{{ t("Directions (external map)") }}</a></li>{% endif %}
+  {% if resource.verified_on %}<li>{{ t("Verified on:") }} {{ resource.verified_on }}</li>{% endif %}
+  {% if resource.last_checked %}<li>{{ t("Last checked:") }} {{ resource.last_checked }}</li>{% endif %}
+  {% if resource.source %}<li>{{ t("Source:") }} {{ resource.source }}</li>{% endif %}
+  <li>{{ t("Trust record:") }} {{ source_date_label(resource) }}</li>
+  {% if resource.status == 'flagged' %}<li><strong>{{ t("Re-check pending — call first.") }}</strong></li>{% endif %}
 </ul>
 {% if is_winter(resource) or resource.season_status or resource.season_dates %}
-<h2>Winter / warming</h2>
-<p><strong>{{ season_label(resource) or "Season not confirmed on this listing — call to confirm before sending anyone." }}</strong></p>
+<h2>{{ t("Winter / warming") }}</h2>
+<p><strong>{{ season_label(resource) or t("Season not confirmed on this listing — call to confirm before sending anyone.") }}</strong></p>
 <ul>
-  <li>Season dates: {{ resource.season_dates or "Call to ask" }}</li>
-  <li>Temperature rule: {{ resource.temp_threshold or "Call to ask" }}</li>
-  <li>Check-in: {{ resource.check_in_time or "Call to ask" }}</li>
-  <li>Last intake: {{ resource.last_intake or "Call to ask" }}</li>
-  <li>Pickup points / transport: {{ resource.pickup_points or "Call to ask" }}</li>
+  <li>{{ t("Season dates:") }} {{ resource.season_dates or t("Call to ask") }}</li>
+  <li>{{ t("Temperature rule:") }} {{ resource.temp_threshold or t("Call to ask") }}</li>
+  <li>{{ t("Check-in:") }} {{ resource.check_in_time or t("Call to ask") }}</li>
+  <li>{{ t("Last intake:") }} {{ resource.last_intake or t("Call to ask") }}</li>
+  <li>{{ t("Pickup points / transport:") }} {{ resource.pickup_points or t("Call to ask") }}</li>
 </ul>
 {% endif %}
-<h2>Will they take this exact person?</h2>
-<p>Only what the organization publishes. "Call to ask" means nobody published the answer — it is never guessed.</p>
+<h2>{{ t("Will they take this exact person?") }}</h2>
+<p>{{ t("Only what the organization publishes. \"Call to ask\" means nobody published the answer — it is never guessed.") }}</p>
 <ul>
   {% for key, label, value in barrier_rows(resource) %}<li>{{ label }}: <strong>{{ value }}</strong></li>{% endfor %}
 </ul>
 {% if referral_accepts_of(resource) or resource.drop_off or resource.referral_phone %}
-<h2>Professional referral and drop-off</h2>
+<h2>{{ t("Professional referral and drop-off") }}</h2>
 <ul>
-  {% if referral_accepts_of(resource) %}<li>Accepts referrals from: {% for code in referral_accepts_of(resource) %}{{ referral_sources[code] }}{% if not loop.last %}, {% endif %}{% endfor %}</li>{% endif %}
-  {% if resource.drop_off %}<li>A professional can bring the person (drop-off): {{ "Yes" if resource.drop_off == 'yes' else "No" }}</li>{% endif %}
-  {% if resource.referral_phone %}<li>Referral phone (published): {{ resource.referral_phone }}</li>{% endif %}
+  {% if referral_accepts_of(resource) %}<li>{{ t("Accepts referrals from:") }} {% for code in referral_accepts_of(resource) %}{{ referral_sources[code] }}{% if not loop.last %}, {% endif %}{% endfor %}</li>{% endif %}
+  {% if resource.drop_off %}<li>{{ t("A professional can bring the person (drop-off):") }} {{ "Yes" if resource.drop_off == 'yes' else "No" }}</li>{% endif %}
+  {% if resource.referral_phone %}<li>{{ t("Referral phone (published):") }} {{ resource.referral_phone }}</li>{% endif %}
 </ul>
 {% endif %}
-<h2>How to get help</h2>
-<p>Everything below comes from what the organization itself publishes. Where it does not say, the page says "Call to ask" — nothing here is guessed.</p>
+<h2>{{ t("How to get help") }}</h2>
+<p>{{ t("Everything below comes from what the organization itself publishes. Where it does not say, the page says \"Call to ask\" — nothing here is guessed.") }}</p>
 <ul>
-  <li>Who can use it: {{ resource.eligibility if resource.eligibility else "Call to ask" }}</li>
-  <li>What to bring: {{ resource.what_to_bring if resource.what_to_bring else "Call to ask" }}</li>
-  <li>How intake works: {{ resource.intake_how if resource.intake_how else "Call to ask" }}</li>
-  <li>Intake hours: {{ resource.intake_hours if resource.intake_hours else "Call to ask" }}</li>
-  <li>Cost: {{ resource.cost if resource.cost else "Call to ask" }}</li>
-  <li>Waitlist: {{ resource.waitlist if resource.waitlist else "Call to ask" }}</li>
-  <li>Languages: {{ resource.languages if resource.languages else "Call to ask" }}</li>
-  <li>Accessibility: {{ resource.accessibility if resource.accessibility else "Call to ask" }}</li>
+  <li>{{ t("Who can use it:") }} {{ resource.eligibility if resource.eligibility else t("Call to ask") }}</li>
+  <li>{{ t("What to bring:") }} {{ resource.what_to_bring if resource.what_to_bring else t("Call to ask") }}</li>
+  <li>{{ t("How intake works:") }} {{ resource.intake_how if resource.intake_how else t("Call to ask") }}</li>
+  <li>{{ t("Intake hours:") }} {{ resource.intake_hours if resource.intake_hours else t("Call to ask") }}</li>
+  <li>{{ t("Cost:") }} {{ resource.cost if resource.cost else t("Call to ask") }}</li>
+  <li>{{ t("Waitlist:") }} {{ resource.waitlist if resource.waitlist else t("Call to ask") }}</li>
+  <li>{{ t("Languages:") }} {{ resource.languages if resource.languages else t("Call to ask") }}</li>
+  <li>{{ t("Accessibility:") }} {{ resource.accessibility if resource.accessibility else t("Call to ask") }}</li>
 </ul>
 {% if resource.category in ('mental_health', 'addiction') %}
-<h2>Getting them into treatment on the spot</h2>
-<p>Every requirement this organization publishes is above. Before you go, confirm on the phone anything marked "Call to ask" — especially: walk-in or call first, assessment and last intake time, detox or level of care, medical clearance, TB test, ID and documents, insurance / Medicaid / uninsured, age, pregnancy, co-occurring mental health and substance use, referral needed (police, EMS, hospital, or self), transport, same-day admission, and waitlist. Nothing here is guessed.</p>
+<h2>{{ t("Getting them into treatment on the spot") }}</h2>
+<p>{{ t("Every requirement this organization publishes is above. Before you go, confirm on the phone anything marked \"Call to ask\" — especially: walk-in or call first, assessment and last intake time, detox or level of care, medical clearance, TB test, ID and documents, insurance / Medicaid / uninsured, age, pregnancy, co-occurring mental health and substance use, referral needed (police, EMS, hospital, or self), transport, same-day admission, and waitlist. Nothing here is guessed.") }}</p>
 <ul>
-  <li>Same-day help published: {{ "Yes" if resource.same_day == 'yes' else ("No" if resource.same_day == 'no' else "Call to ask") }}</li>
-  <li>Answers 24/7: {{ "Yes" if resource.answers_24_7 == 'yes' else ("No" if resource.answers_24_7 == 'no' else "Call to ask") }}</li>
-  <li>Last intake: {{ resource.last_intake or "Call to ask" }}</li>
+  <li>{{ t("Same-day help published:") }} {{ "Yes" if resource.same_day == 'yes' else ("No" if resource.same_day == 'no' else t("Call to ask")) }}</li>
+  <li>{{ t("Answers 24/7:") }} {{ "Yes" if resource.answers_24_7 == 'yes' else ("No" if resource.answers_24_7 == 'no' else t("Call to ask")) }}</li>
+  <li>{{ t("Last intake:") }} {{ resource.last_intake or t("Call to ask") }}</li>
 </ul>
 {% endif %}
 {% if resource.category == 'domestic_violence' %}
-<p><strong>To get help, use the phone number or website above.</strong> No street address is ever shown for domestic violence services, to keep people safe.</p>
+<p><strong>{{ t("To get help, use the phone number or website above.") }}</strong> {{ t("No street address is ever shown for domestic violence services, to keep people safe.") }}</p>
 {% endif %}
-<details class="card p-3 mb-3 no-print"><summary><strong>What to say when you call</strong></summary><ol>{% for line in call_script(resource) %}<li>{{ line }}</li>{% endfor %}</ol><p class="text-muted">No client information is stored.</p></details>
-<h2>Hand it over</h2>
+<details class="card p-3 mb-3 no-print"><summary><strong>{{ t("What to say when you call") }}</strong></summary><ol>{% for line in call_script(resource) %}<li>{{ line }}</li>{% endfor %}</ol><p class="text-muted">{{ t("No client information is stored.") }}</p></details>
+<h2>{{ t("Hand it over") }}</h2>
 <p>
-  <a class="btn btn-primary" href="{{ url_for('resource_handout', resource_id=resource.id) }}">Printable handout</a>
-  <a class="btn btn-outline-primary" href="{{ url_for('resource_handout', resource_id=resource.id, large=1) }}">Large print</a>
-  <a class="btn btn-outline-primary" href="mailto:?subject={{ resource.name | urlencode }}&body={{ summary_quoted }}">Email it</a>
-  <a class="btn btn-outline-primary" href="sms:?&body={{ summary_quoted }}">Text it</a>
+  <a class="btn btn-primary" href="{{ url_for('resource_handout', resource_id=resource.id) }}">{{ t("Printable handout") }}</a>
+  <a class="btn btn-outline-primary" href="{{ url_for('resource_handout', resource_id=resource.id, large=1) }}">{{ t("Large print") }}</a>
+  <a class="btn btn-outline-primary" href="mailto:?subject={{ resource.name | urlencode }}&body={{ summary_quoted }}">{{ t("Email it") }}</a>
+  <a class="btn btn-outline-primary" href="sms:?&body={{ summary_quoted }}">{{ t("Text it") }}</a>
 </p>
-<p class="text-muted">Email and text open your own app — Verified Aid sends nothing and stores no client information. Check the recipient, and never add client details.{% if resource.category == 'domestic_violence' %} For domestic violence, only hand over paper or a text if the person says it is safe.{% endif %}</p>
-<label class="form-label" for="referral-summary">Referral summary to copy</label>
+<p class="text-muted">{{ t("Email and text open your own app — Verified Aid sends nothing and stores no client information. Check the recipient, and never add client details.") }}{% if resource.category == 'domestic_violence' %} {{ t("For domestic violence, only hand over paper or a text if the person says it is safe.") }}{% endif %}</p>
+<label class="form-label" for="referral-summary">{{ t("Referral summary to copy") }}</label>
 <textarea class="form-control" id="referral-summary" rows="8" readonly>{{ summary }}</textarea>
-<p class="mt-2"><button class="btn btn-outline-primary" type="button" data-copy-target="referral-summary">Copy referral summary</button></p>
+<p class="mt-2"><button class="btn btn-outline-primary" type="button" data-copy-target="referral-summary">{{ t("Copy referral summary") }}</button></p>
 <form method="post" action="{{ url_for('toggle_favorite', resource_id=resource.id) }}">
   <input type="hidden" name="next" value="{{ request.path }}">
   <button class="btn btn-outline-secondary" type="submit">{{ "Remove from saved" if is_favorite else "Save this listing" }}</button>
 </form>
-<p class="mt-3"><a class="btn btn-outline-secondary" href="{{ url_for('report_resource', resource_id=resource.id) }}">Report a problem with this listing</a></p>
-<p><a href="{{ url_for('index') }}">Back to search</a></p>
+<p class="mt-3"><a class="btn btn-outline-secondary" href="{{ url_for('report_resource', resource_id=resource.id) }}">{{ t("Report a problem with this listing") }}</a></p>
+<p><a href="{{ url_for('index') }}">{{ t("Back to search") }}</a></p>
 {% endblock %}

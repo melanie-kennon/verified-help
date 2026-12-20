@@ -92,6 +92,9 @@ _STATE_NAMES = {
     "north carolina": "NC", "south carolina": "SC",
     "virginia": "VA", "west virginia": "WV",
     "tennessee": "TN", "georgia": "GA",
+    # Spanish state names (normalised: accents stripped).
+    "carolina del norte": "NC", "carolina del sur": "SC",
+    "virginia occidental": "WV",
 }
 
 
@@ -121,7 +124,12 @@ def _match_place(words, places):
         size = len(key.split())
         is_county = (place.get("kind") == "county"
                      or joined[start + len(needle):].startswith(
-                         "county "))
+                         "county ")
+                     or joined[start + len(needle):].startswith(
+                         "condado ")
+                     # Spanish puts the marker first: "condado de X"
+                     or (start >= 10 and joined[max(0, start - 10):start]
+                         .endswith("condado de ")))
         rank = (size, 1 if is_county else 0)
         if best is None or rank > best[0]:
             best = (rank, place, key, is_county)
@@ -200,7 +208,8 @@ def parse_need(text, places=()):
 
     place_words = set(_norm(location["name"])) if location else set()
     tokens = [t for t in expanded["tokens"]
-              if t not in place_words and t != "county"]
+              if t not in place_words
+              and t not in ("county", "condado")]
 
     understood = bool(needs or expanded["zip"] or location or tokens)
     return {

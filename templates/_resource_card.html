@@ -2,59 +2,59 @@
   <div class="card-body">
     <h5 class="card-title">
       <a href="{{ url_for('resource_detail', resource_id=r.id) }}">{{ r.name }}</a>
-      <span class="badge verified-badge ms-1">Verified</span>
-      {% if r.is_national %}<span class="badge bg-secondary ms-1">Nationwide</span>{% endif %}
+      <span class="badge verified-badge ms-1">{{ t("Verified") }}</span>
+      {% if r.is_national %}<span class="badge bg-secondary ms-1">{{ t("Nationwide") }}</span>{% endif %}
       {% if tier_labels is defined and tier_labels and tier_labels.get(r.id) %}<span class="badge bg-info text-dark ms-1">{{ tier_labels[r.id] }}</span>{% endif %}
-      {% if r.status == 'flagged' %}<span class="badge bg-warning text-dark ms-1">Re-check pending — call first</span>{% endif %}
+      {% if r.status == 'flagged' %}<span class="badge bg-warning text-dark ms-1">{{ t("Re-check pending — call first") }}</span>{% endif %}
       {% if is_24_7(r) %}<span class="badge bg-success ms-1">24/7</span>{% endif %}
-      {% if is_winter(r) %}<span class="badge bg-primary ms-1">Winter / warming</span>{% endif %}
+      {% if is_winter(r) %}<span class="badge bg-primary ms-1">{{ t("Winter / warming") }}</span>{% endif %}
     </h5>
     <p class="mb-1"><strong>{{ category_name(r.category) }}</strong>
-      &middot; {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}</p>
-    <p class="mb-1 text-muted">For: {{ audience_names(r) | join(', ') }}</p>
-    <p class="mb-1">Help offered: {{ help_type_names(r) | join(', ') }}</p>
+      {{ t("&middot;") }} {{ r.city }}{% if r.city and r.state %}, {% endif %}{{ r.state }}</p>
+    <p class="mb-1 text-muted">{{ t("For:") }} {{ audience_names(r) | join(', ') }}</p>
+    <p class="mb-1">{{ t("Help offered:") }} {{ help_type_names(r) | join(', ') }}</p>
     {% if r.category == 'domestic_violence' %}
-      {% if r.phone %}<p class="mb-1 fs-5"><strong>Hotline / call first: <a href="tel:{{ tel_link(r.phone) }}">{{ r.phone }}</a></strong>{% if r.hours %} — {{ r.hours }}{% endif %}</p>{% endif %}
+      {% if r.phone %}<p class="mb-1 fs-5"><strong>{{ t("Hotline / call first:") }} <a href="tel:{{ tel_link(r.phone) }}">{{ r.phone }}</a></strong>{% if r.hours %} — {{ r.hours }}{% endif %}</p>{% endif %}
       {% if r.description %}<p class="mb-1">{{ r.description }}</p>{% endif %}
-      {% if r.intake_how %}<p class="mb-1"><strong>How to get help:</strong> {{ r.intake_how }}</p>{% endif %}
-    {% elif r.description %}<details><summary>More about this place</summary><p>{{ r.description }}</p></details>{% endif %}
+      {% if r.intake_how %}<p class="mb-1"><strong>{{ t("How to get help:") }}</strong> {{ r.intake_how }}</p>{% endif %}
+    {% elif r.description %}<details><summary>{{ t("More about this place") }}</summary><p>{{ r.description }}</p></details>{% endif %}
     <p class="mb-1">
       {% if r.phone %}
         {% if tel_link(r.phone) %}
-          Phone: <a href="tel:{{ tel_link(r.phone) }}">{{ r.phone }}</a>
+          {{ t("Phone:") }} <a href="tel:{{ tel_link(r.phone) }}">{{ r.phone }}</a>
         {% else %}
           {{ r.phone }}
         {% endif %}
       {% endif %}
       {% if safe_url(r.website) %}
-        &middot; <a href="{{ safe_url(r.website) }}" target="_blank" rel="noopener">Website</a>
+        {{ t("&middot;") }} <a href="{{ safe_url(r.website) }}" target="_blank" rel="noopener">{{ t("Website") }}</a>
       {% endif %}
     </p>
     {% if can_show_address(r) %}
       <p class="mb-1">{{ r.address }}{% if r.zip %}, {{ r.zip }}{% endif %}</p>
     {% elif r.category == 'domestic_violence' %}
-      <p class="mb-1 text-muted">No street address is shown for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.</p>
+      <p class="mb-1 text-muted">{{ t("No street address is shown for domestic violence services, to keep people safe. Call the hotline for help finding a safe place.") }}</p>
     {% endif %}
-    {% if r.hours %}<p class="mb-1 text-muted">Hours: {{ r.hours }} — <strong>{{ open_label(r, when if when is defined and when else eastern_now) }}</strong></p>
-    {% else %}<p class="mb-1"><strong>Hours not published — call.</strong></p>{% endif %}
-    {% if r.last_intake %}<p class="mb-1">Last intake: {{ r.last_intake }}</p>{% endif %}
-    {% if r.after_hours_phone %}<p class="mb-1">After hours: {{ r.after_hours_phone }}</p>{% endif %}
-    {% if is_winter(r) or r.season_status %}<p class="mb-1"><strong>{{ season_label(r) or "Season not confirmed on this listing — call to confirm before sending anyone." }}</strong>{% if r.temp_threshold %} Temperature rule: {{ r.temp_threshold }}.{% endif %}</p>{% endif %}
+    {% if r.hours %}<p class="mb-1 text-muted">{{ t("Hours:") }} {{ r.hours }} — <strong>{{ open_label(r, when if when is defined and when else eastern_now) }}</strong></p>
+    {% else %}<p class="mb-1"><strong>{{ t("Hours not published — call.") }}</strong></p>{% endif %}
+    {% if r.last_intake %}<p class="mb-1">{{ t("Last intake:") }} {{ r.last_intake }}</p>{% endif %}
+    {% if r.after_hours_phone %}<p class="mb-1">{{ t("After hours:") }} {{ r.after_hours_phone }}</p>{% endif %}
+    {% if is_winter(r) or r.season_status %}<p class="mb-1"><strong>{{ season_label(r) or t("Season not confirmed on this listing — call to confirm before sending anyone.") }}</strong>{% if r.temp_threshold %} {{ t("Temperature rule:") }} {{ r.temp_threshold }}.{% endif %}</p>{% endif %}
     {% if origin_zip is defined and origin_zip and distance_text(r, origin_zip) %}<p class="mb-1"><strong>{{ distance_text(r, origin_zip) }}</strong></p>{% endif %}
   {% if is_homeless_result(r) %}<p class="mb-1">{{ routing_label(r) }}</p>{% endif %}
   <p class="mb-0 text-muted">{{ source_date_label(r) }}</p>
-  <details class="no-print"><summary>What to say when you call</summary><ol>{% for line in call_script(r) %}<li>{{ line }}</li>{% endfor %}</ol><p class="text-muted">No client information is stored.</p></details>
-  {% if packet_mode is defined and packet_mode %}<div class="form-check no-print mt-2"><label class="form-check-label"><input class="form-check-input packet-pick" type="checkbox" value="{{ r.id }}"> <strong>Add to tonight packet</strong></label></div>{% endif %}
+  <details class="no-print"><summary>{{ t("What to say when you call") }}</summary><ol>{% for line in call_script(r) %}<li>{{ line }}</li>{% endfor %}</ol><p class="text-muted">{{ t("No client information is stored.") }}</p></details>
+  {% if packet_mode is defined and packet_mode %}<div class="form-check no-print mt-2"><label class="form-check-label"><input class="form-check-input packet-pick" type="checkbox" value="{{ r.id }}"> <strong>{{ t("Add to tonight packet") }}</strong></label></div>{% endif %}
   <form class="no-print mt-2 d-flex gap-2 align-items-center" method="post" action="{{ url_for('flag_resource', resource_id=r.id) }}">
-    <label class="visually-hidden" for="flag-{{ r.id }}">Flag a problem with {{ r.name }}</label>
+    <label class="visually-hidden" for="flag-{{ r.id }}">{{ t("Flag a problem with") }} {{ r.name }}</label>
     <select class="form-select form-select-sm w-auto" id="flag-{{ r.id }}" name="reason" required>
-      <option value="">Flag a problem…</option>
-      <option value="wrong_phone">Dead or wrong number</option>
-      <option value="wrong_hours">Wrong hours</option>
-      <option value="closed">Closed</option>
-      <option value="other">Something else</option>
+      <option value="">{{ t("Flag a problem…") }}</option>
+      <option value="wrong_phone">{{ t("Dead or wrong number") }}</option>
+      <option value="wrong_hours">{{ t("Wrong hours") }}</option>
+      <option value="closed">{{ t("Closed") }}</option>
+      <option value="other">{{ t("Something else") }}</option>
     </select>
-    <button class="btn btn-sm btn-outline-secondary" type="submit">Flag</button>
+    <button class="btn btn-sm btn-outline-secondary" type="submit">{{ t("Flag") }}</button>
   </form>
   </div>
 </div>
