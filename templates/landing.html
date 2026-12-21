@@ -15,12 +15,12 @@
 </p>
 {% include "_pricing.html" %}
 {% if waiting %}
-<div class="alert alert-info">{{ t("Your request is still waiting for approval. The owner reviews every request by hand. Please check back later.") }}</div>
+<div class="alert alert-info">{{ t("Your sign up is still waiting for approval. The owner reviews every sign up by hand. Please check back later.") }}</div>
 {% endif %}
-<h2>{{ t("Request access") }}</h2>
-<p>{{ t("If you help people for a living — in any of the professions above — request access with your name, organization, work email, and role. The owner reviews every request and approves it by hand — no account can see the directory until Melanie has approved it and marked it paid.") }}</p>
+<h2>{{ t("Sign up") }}</h2>
+<p>{{ t("If you help people for a living — in any of the professions above — sign up with your name, organization, work email, and role. The owner reviews every sign up and approves it by hand — no account can see the directory until Melanie has approved it and marked it paid.") }}</p>
 <p>
-  <a class="btn btn-primary" href="{{ url_for('pro_signup') }}">{{ t("Request access") }}</a>
+  <a class="btn btn-primary" href="{{ url_for('pro_signup') }}">{{ t("Sign up") }}</a>
   <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">{{ t("Log in") }}</a>
 </p>
 <h2>{{ t("How verification works") }}</h2>

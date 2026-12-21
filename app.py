@@ -1421,7 +1421,7 @@ SPANISH = {
     "Browse by State": "Ver por estado",
     "Saved": "Guardado",
     "How Verification Works": "Cómo se verifica",
-    "Request Access": "Solicitar acceso",
+    "Sign Up": "Registrarse",
     "Log in": "Iniciar sesión",
     "Log out": "Cerrar sesión",
     "In danger right now? Call": "¿En peligro ahora? Llame al",
@@ -2187,7 +2187,7 @@ def approved_professional_required(view):
         if not pro["approved"]:
             session.pop("professional_id", None)
             session.pop("professional_name", None)
-            flash("Your request is still waiting for approval.")
+            flash("Your sign up is still waiting for approval.")
             return redirect(url_for("pro_login"))
         if not pro_is_paid(pro):
             return redirect(url_for("subscription"))
@@ -4397,7 +4397,7 @@ def pro_signup():
             "SELECT id FROM professionals WHERE work_email = ?",
             (work_email,)).fetchone()
         if existing is not None:
-            flash("That email already has a request. Try logging in.")
+            flash("That email already has an account. Try logging in.")
             return render_template("signup.html")
         db.execute(
             "INSERT INTO professionals (name, organization, work_email,"
@@ -4430,8 +4430,8 @@ def pro_login():
             flash("Wrong email or password.")
             return render_template("login.html")
         if not pro["approved"]:
-            flash("Your request is still waiting for approval. "
-                  "The owner reviews every request by hand.")
+            flash("Your sign up is still waiting for approval. "
+                  "The owner reviews every sign up by hand.")
             return render_template("login.html")
         session["professional_id"] = pro["id"]
         session["professional_name"] = pro["name"]

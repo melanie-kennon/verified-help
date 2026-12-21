@@ -16,7 +16,7 @@ If you are in danger right now, call **911**. If you feel overwhelmed, call or t
 
 Verified Aid is for professionals only: social workers, addiction counselors, and other professionals who find help **for** a person they are trying to help. It is not for individuals to pull up themselves.
 
-Professionals sign up with their name, organization, work email, and role. The owner (Melanie) reviews every request by hand and approves it in the admin page — no account can see the directory until it is approved. Everyone else sees only a landing page explaining who the directory is for and how to request access. No resources are ever shown to a logged-out visitor, and the sitemap lists public pages only.
+Professionals sign up with their name, organization, work email, and role. The owner (Melanie) reviews every request by hand and approves it in the admin page — no account can see the directory until it is approved. Everyone else sees only a landing page explaining who the directory is for and how to sign up. No resources are ever shown to a logged-out visitor, and the sitemap lists public pages only.
 
 ## Paid access — how Melanie makes money from it
 

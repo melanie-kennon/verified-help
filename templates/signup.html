@@ -1,8 +1,8 @@
 {% extends "base.html" %}
-{% block title %}{{ t("Request access — Verified Aid") }}{% endblock %}
+{% block title %}{{ t("Sign up — Verified Aid") }}{% endblock %}
 {% block content %}
-<h1>{{ t("Request access") }}</h1>
-<p>{{ t("Verified Aid is only for social work professionals and every other profession that helps people —") }} {{ professions }} {{ t("— professionals who find help for a person in front of them. Tell us who you are, and the owner will review your request by hand. No account can see the directory until it is approved — and access is paid, so Melanie must also mark your account paid. Individual access is $15.00/month for one person; organizations with 2 or more people pay $12.00 per person/month.") }} <a href="{{ url_for('subscribe') }}">{{ t("See pricing") }}</a>.</p>
+<h1>{{ t("Sign up") }}</h1>
+<p>{{ t("Verified Aid is only for social work professionals and every other profession that helps people —") }} {{ professions }} {{ t("— professionals who find help for a person in front of them. Tell us who you are, and the owner will review your sign up by hand. No account can see the directory until it is approved — and access is paid, so Melanie must also mark your account paid. Individual access is $15.00/month for one person; organizations with 2 or more people pay $12.00 per person/month.") }} <a href="{{ url_for('subscribe') }}">{{ t("See pricing") }}</a>.</p>
 <form method="post">
   <div class="mb-3">
     <label class="form-label" for="name">{{ t("Your name") }}</label>
@@ -26,7 +26,7 @@
     <label class="form-label" for="password">{{ t("Choose a password") }}</label>
     <input class="form-control" type="password" id="password" name="password" required>
   </div>
-  <button class="btn btn-primary" type="submit">{{ t("Send my request") }}</button>
+  <button class="btn btn-primary" type="submit">{{ t("Sign up") }}</button>
 </form>
-<p class="mt-3"><a href="{{ url_for('pro_login') }}">{{ t("Already requested access? Log in") }}</a></p>
+<p class="mt-3"><a href="{{ url_for('pro_login') }}">{{ t("Already signed up? Log in") }}</a></p>
 {% endblock %}

@@ -79,7 +79,7 @@
         <li class="nav-item"><span class="nav-link">{{ t("Hi,") }} {{ pro_name }}</span></li>
         <li class="nav-item"><a class="nav-link" href="{{ url_for('pro_logout') }}">{{ t("Log out") }}</a></li>
         {% else %}
-        <li class="nav-item"><a class="nav-link" href="{{ url_for('pro_signup') }}">{{ t("Request Access") }}</a></li>
+        <li class="nav-item"><a class="nav-link" href="{{ url_for('pro_signup') }}">{{ t("Sign Up") }}</a></li>
         <li class="nav-item"><a class="nav-link" href="{{ url_for('pro_login') }}">{{ t("Log in") }}</a></li>
         {% endif %}
         <li class="nav-item">{% if ui_language == 'es' %}<a class="nav-link" href="{{ url_for('set_language', code='en', next=request.full_path) }}">{{ t("English") }}</a>{% else %}<a class="nav-link" href="{{ url_for('set_language', code='es', next=request.full_path) }}">{{ t("Español") }}</a>{% endif %}</li>

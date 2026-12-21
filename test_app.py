@@ -82,7 +82,7 @@ def add_resource(**fields):
 
 r = client.get("/")
 check("home loads", r.status_code == 200)
-check("home is the landing page", b"Request access" in r.data)
+check("home is the landing page", b"Sign up" in r.data)
 check("home says who the directory is for",
       b"social work professionals" in r.data)
 check("landing page shows no resource names",
@@ -129,14 +129,14 @@ check("unapproved account cannot log in yet",
       b"still waiting for approval" in r.data)
 r = client.get("/")
 check("unapproved account still sees only the landing page",
-      b"Request access" in r.data and b"988 Suicide" not in r.data)
+      b"Sign up" in r.data and b"988 Suicide" not in r.data)
 
 r = client.post("/signup", data={
     "name": "Test Social Worker", "organization": "Test County DSS",
     "work_email": "worker@testcounty.gov", "role": "Social worker",
     "password": "pro-test-password"}, follow_redirects=True)
 check("duplicate sign-up email is refused",
-      b"already has a request" in r.data)
+      b"already has an account" in r.data)
 
 r = client.post("/login", data={
     "work_email": "worker@testcounty.gov",
