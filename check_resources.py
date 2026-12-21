@@ -9,13 +9,22 @@ removed resource and keeps the directory honest:
   public list — a one-day network blip never hides a good
   listing. Running the check again on the same day never counts
   as another failed day.
-- two failed days in a row: the listing comes OFF the public
-  list (status "removed"). The row is never deleted: the removal
-  is written to the removed log with the reason and date, so the
-  listing can come back if the place reopens.
-- a removed listing is still checked every day. If its site
-  answers again, it comes back as verified and the removed log
-  records when it was restored.
+- the check NEVER takes a listing off the public list, however
+  many days in a row its website fails. A listing that keeps
+  failing stays flagged ("Re-check pending - call first") until
+  the owner re-checks it herself and either clears the flag or
+  removes the listing by hand; owner removals are written to the
+  removed log with the reason and date. Only the owner removes.
+- a "failed day" is counted only when the website is really
+  gone: an HTTP 404 or 410, or a domain that no longer resolves.
+  A site that refuses the check (403), asks it to slow down
+  (429), errors (5xx), times out, or cannot be reached counts as
+  "could not tell" - never a failure, never a flag. (On Dec 13,
+  2026 hundreds of good listings were flagged in one run because
+  sites blocking automated checks were counted as dead.)
+- a removed listing is still checked every day, but the check
+  never restores it: if its site answers again, the owner
+  decides whether it comes back.
 - a flagged listing whose site loads again clears its flag.
 - resources with no website are NOT marked checked: nothing was
   checked, so last_checked keeps the date the listing was really
@@ -147,22 +156,50 @@ def _write_with_retry(db_path, operation):
             db.close()
 
 
-def _default_fetch(url):
-    """Return True when the website answers, False when it does not,
-    None when the check itself could not run (network trouble).
+_CHECK_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+             "AppleWebKit/537.36 (KHTML, like Gecko) "
+             "Chrome/120.0 Safari/537.36")
 
-    A site that answers HEAD with 405/501 gets a GET try instead —
-    some sites refuse HEAD but load fine in a browser.
+_GONE_CODES = (404, 410)
+
+_DNS_FAILURE_MARKERS = (
+    "failed to resolve", "name or service not known",
+    "temporary failure in name resolution",
+    "nodename nor servname", "no address associated with hostname",
+)
+
+
+def _default_fetch(url):
+    """Return True when the website answers, False when the website
+    is really gone, None when the check cannot tell.
+
+    "Really gone" is only an HTTP 404 or 410, or a domain that no
+    longer resolves. Everything else that is not a clean answer -
+    403 (the site refuses automated checks), 429 (slow down), 5xx,
+    timeouts, connection trouble - is None: the listing is left
+    exactly as it was. A site that answers HEAD with 405/501 gets
+    a GET try instead - some sites refuse HEAD but load fine in a
+    browser.
     """
     import requests
 
     try:
-        response = requests.head(url, timeout=10, allow_redirects=True)
+        response = requests.head(url, timeout=10, allow_redirects=True,
+                                 headers={"User-Agent": _CHECK_UA})
         if response.status_code in (405, 501):
-            response = requests.get(url, timeout=10, allow_redirects=True)
-        return response.status_code < 400
-    except Exception:
+            response = requests.get(url, timeout=10,
+                                    allow_redirects=True,
+                                    headers={"User-Agent": _CHECK_UA})
+    except Exception as exc:
+        message = str(exc).lower()
+        if any(marker in message for marker in _DNS_FAILURE_MARKERS):
+            return False
         return None
+    if response.status_code < 400:
+        return True
+    if response.status_code in _GONE_CODES:
+        return False
+    return None
 
 
 def _resolve_db_path(db_path):
@@ -472,19 +509,24 @@ def _apply_batch(db_path, token, rows, cache, today, counts):
                 # listing — and never stamp it checked either.
                 continue
             if ok:
+                if row["status"] == "removed":
+                    # The check never restores a removed listing:
+                    # only the owner brings one back. Stamp the
+                    # check and clear the failure count, nothing
+                    # more.
+                    db.execute(
+                        "UPDATE resources SET consecutive_failures = 0,"
+                        " last_failure_date = NULL, last_checked = ?"
+                        " WHERE id = ?",
+                        (today, row["id"]))
+                    logs.append(
+                        "STILL REMOVED %s: website loads again, left"
+                        " removed for the owner to decide"
+                        % row["name"])
+                    continue
                 if row["status"] == "flagged":
                     logs.append(
                         "OK AGAIN %s: website loads again, flag cleared"
-                        % row["name"])
-                elif row["status"] == "removed":
-                    db.execute(
-                        "UPDATE removed_log SET restored_at = ?"
-                        " WHERE resource_id = ?"
-                        " AND restored_at IS NULL",
-                        (today, row["id"]))
-                    delta["restored"] += 1
-                    logs.append(
-                        "BACK %s: website loads again, listing restored"
                         % row["name"])
                 db.execute(
                     "UPDATE resources SET status = 'verified',"
@@ -501,38 +543,24 @@ def _apply_batch(db_path, token, rows, cache, today, counts):
                     (today, row["id"]))
                 continue
             failures = (row["failures"] or 0) + 1
-            if failures >= 2:
-                # Second failed day in a row: off the public list.
-                # The row stays, and the removal is logged so it
-                # can come back if the place reopens.
-                db.execute(
-                    "UPDATE resources SET status = 'removed',"
-                    " consecutive_failures = ?, last_failure_date = ?,"
-                    " last_checked = ? WHERE id = ?",
-                    (failures, today, today, row["id"]))
-                existing = db.execute(
-                    "SELECT id FROM removed_log WHERE resource_id = ?"
-                    " AND restored_at IS NULL",
-                    (row["id"],)).fetchone()
-                if existing is None:
-                    db.execute(
-                        "INSERT INTO removed_log (resource_id, name,"
-                        " reason, removed_at) VALUES (?, ?, ?, ?)",
-                        (row["id"], row["name"],
-                         "Website did not answer on two daily checks",
-                         today))
-                delta["removed"] += 1
-                logs.append("REMOVE %s: website %s did not answer twice"
-                            % (row["name"], website))
-            else:
-                db.execute(
-                    "UPDATE resources SET status = 'flagged',"
-                    " consecutive_failures = ?, last_failure_date = ?,"
-                    " last_checked = ? WHERE id = ?",
-                    (failures, today, today, row["id"]))
+            # However many days in a row the site stays gone, the
+            # listing stays flagged and on the public list. Only
+            # the owner takes a listing off, after re-checking it
+            # herself.
+            db.execute(
+                "UPDATE resources SET status = 'flagged',"
+                " consecutive_failures = ?, last_failure_date = ?,"
+                " last_checked = ? WHERE id = ?",
+                (failures, today, today, row["id"]))
+            if failures == 1:
                 delta["flagged"] += 1
                 logs.append("FLAG %s: website %s did not answer"
                             % (row["name"], website))
+            else:
+                logs.append(
+                    "STILL DOWN %s: website %s failed day %d - stays"
+                    " flagged, owner decides"
+                    % (row["name"], website, failures))
 
         db.execute(
             "UPDATE resource_check_state SET heartbeat_at = ?,"
@@ -718,6 +746,23 @@ def start_check(db_path=None, fetch=None, check_date=None,
              % (type(exc).__name__, exc))
         return _result(_fail_run(resolved, state["run_token"], exc), True)
     return _result(state, True)
+
+
+def ensure_daily_check(db_path=None):
+    """Start today's check if none has run today and none is
+    running. Returns the state dict either way.
+
+    The app calls this (in a background thread, and only when the
+    live Turso database is configured) so the daily check runs
+    every day on its own - nobody has to press the admin button.
+    start_check claims the run atomically, so two callers can
+    never start two runs.
+    """
+    state = check_status(db_path)
+    today = datetime.date.today().isoformat()
+    if state["is_running"] or state["check_date"] == today:
+        return state
+    return start_check(db_path)
 
 
 if __name__ == "__main__":

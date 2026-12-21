@@ -793,49 +793,44 @@ r = client.get("/resource/%d" % stale_id)
 check("flagged listing is still visible after day one",
       r.status_code == 200)
 
-# Day two: still dead — off the public list, kept in the removed log.
+# Day two: still dead - STILL flagged and on the public list.
+# The check never removes a listing; only the owner does, by hand.
 result = check_resources.run_check(db_path=TEST_DB, fetch=stale_only,
                                    check_date="2026-12-12")
-check("second failed day removes the listing", result["removed"] == 1)
+check("second failed day does not remove the listing",
+      result["removed"] == 0)
 with appmod.app.app_context():
     db = appmod.get_db()
-    row = db.execute("SELECT status FROM resources WHERE id = ?",
+    row = db.execute("SELECT status, consecutive_failures"
+                     " FROM resources WHERE id = ?",
                      (stale_id,)).fetchone()
-    check("stale listing is removed after day two",
-          row["status"] == "removed")
-    log = db.execute(
-        "SELECT * FROM removed_log WHERE resource_id = ?",
-        (stale_id,)).fetchone()
-    check("removal is logged with a reason and date",
-          log is not None and log["reason"] and log["removed_at"])
-    check("removed row is kept, not deleted",
-          db.execute("SELECT COUNT(*) FROM resources WHERE id = ?",
-                     (stale_id,)).fetchone()[0] == 1)
+    check("stale listing is still flagged after day two",
+          row["status"] == "flagged"
+          and row["consecutive_failures"] == 2)
+    check("the checker logs no removal",
+          db.execute("SELECT COUNT(*) FROM removed_log WHERE"
+                     " resource_id = ?",
+                     (stale_id,)).fetchone()[0] == 0)
 r = client.get("/resource/%d" % stale_id)
-check("removed listing is not visible to professionals",
-      r.status_code == 404)
+check("still-flagged listing is still visible after day two",
+      r.status_code == 200)
 r = client.get("/search?q=Stale")
-check("removed listing is not in search results",
-      b"Stale Pantry" not in r.data)
+check("still-flagged listing is still in search results",
+      b"Stale Pantry" in r.data)
 
-# The place reopens: its site answers again, and it comes back.
+# The place's site answers again: the flag clears on its own.
 result = check_resources.run_check(db_path=TEST_DB,
                                    fetch=lambda url: True,
                                    check_date="2026-12-13")
-check("reopened listing is restored", result["restored"] >= 1)
 with appmod.app.app_context():
     db = appmod.get_db()
     row = db.execute("SELECT status FROM resources WHERE id = ?",
                      (stale_id,)).fetchone()
-    check("restored listing is verified again",
+    check("listing is verified again once its site loads",
           row["status"] == "verified")
-    log = db.execute(
-        "SELECT * FROM removed_log WHERE resource_id = ?",
-        (stale_id,)).fetchone()
-    check("removed log records when it came back",
-          log["restored_at"] is not None)
 r = client.get("/resource/%d" % stale_id)
-check("restored listing is visible again", r.status_code == 200)
+check("listing is visible again after its site recovers",
+      r.status_code == 200)
 
 # A one-day network blip never hides a good listing.
 result = check_resources.run_check(db_path=TEST_DB, fetch=blip_only,
@@ -880,6 +875,103 @@ with appmod.app.app_context():
           after["status"] == before["status"]
           and after["consecutive_failures"]
           == before["consecutive_failures"])
+
+# A site that refuses the check (403), asks it to slow down (429),
+# or errors (5xx) is "could not tell", never a failure. Only a
+# 404/410 or a domain that no longer resolves counts as gone.
+class _FakeResponse:
+    def __init__(self, status_code):
+        self.status_code = status_code
+
+
+class _FakeRequests:
+    def __init__(self, status_code=None, exc=None):
+        self.status_code = status_code
+        self.exc = exc
+
+    def head(self, url, **kwargs):
+        if self.exc is not None:
+            raise self.exc
+        return _FakeResponse(self.status_code)
+
+    def get(self, url, **kwargs):
+        return _FakeResponse(self.status_code)
+
+
+import importlib.util as _ilu
+
+_spec = _ilu.spec_from_file_location("check_resources_real",
+                                     check_resources.__file__)
+_real_mod = _ilu.module_from_spec(_spec)
+_spec.loader.exec_module(_real_mod)
+_real_fetch = _real_mod._default_fetch
+
+_real_requests = sys.modules.get("requests")
+try:
+    sys.modules["requests"] = _FakeRequests(200)
+    check("a site that answers is ok",
+          _real_fetch("https://x.example") is True)
+    sys.modules["requests"] = _FakeRequests(404)
+    check("a 404 site is really gone",
+          _real_fetch("https://x.example") is False)
+    sys.modules["requests"] = _FakeRequests(410)
+    check("a 410 site is really gone",
+          _real_fetch("https://x.example") is False)
+    sys.modules["requests"] = _FakeRequests(403)
+    check("a 403 site is could-not-tell, not gone",
+          _real_fetch("https://x.example") is None)
+    sys.modules["requests"] = _FakeRequests(429)
+    check("a 429 site is could-not-tell, not gone",
+          _real_fetch("https://x.example") is None)
+    sys.modules["requests"] = _FakeRequests(500)
+    check("a 500 site is could-not-tell, not gone",
+          _real_fetch("https://x.example") is None)
+    sys.modules["requests"] = _FakeRequests(
+        exc=RuntimeError("Failed to resolve 'gone.example'"))
+    check("a domain that no longer resolves is really gone",
+          _real_fetch("https://gone.example")
+          is False)
+    sys.modules["requests"] = _FakeRequests(
+        exc=RuntimeError("Connection reset by peer"))
+    check("a connection error is could-not-tell, not gone",
+          _real_fetch("https://x.example") is None)
+finally:
+    if _real_requests is not None:
+        sys.modules["requests"] = _real_requests
+    else:
+        sys.modules.pop("requests", None)
+
+# ensure_daily_check starts a run only when today has none and
+# none is running.
+import datetime as _ensure_dt
+
+_ensure_calls = []
+_real_start_check = check_resources.start_check
+_real_check_status = check_resources.check_status
+check_resources.start_check = (
+    lambda db_path=None, **kw: _ensure_calls.append(1)
+    or {"started": True})
+try:
+    check_resources.check_status = lambda db_path=None, db=None: {
+        "is_running": False, "check_date": "2000-01-01"}
+    check_resources.ensure_daily_check(db_path=TEST_DB)
+    check("ensure_daily_check starts a run when today has none",
+          _ensure_calls == [1])
+    _ensure_calls.clear()
+    check_resources.check_status = lambda db_path=None, db=None: {
+        "is_running": False,
+        "check_date": _ensure_dt.date.today().isoformat()}
+    check_resources.ensure_daily_check(db_path=TEST_DB)
+    check("ensure_daily_check skips when today already ran",
+          _ensure_calls == [])
+    check_resources.check_status = lambda db_path=None, db=None: {
+        "is_running": True, "check_date": "2000-01-01"}
+    check_resources.ensure_daily_check(db_path=TEST_DB)
+    check("ensure_daily_check skips while a run is going",
+          _ensure_calls == [])
+finally:
+    check_resources.start_check = _real_start_check
+    check_resources.check_status = _real_check_status
 
 # --- new candidates and owner remove / restore ---------------------------
 

@@ -613,9 +613,9 @@ def inject_helpers():
 def public_where():
     """Only verified or flagged resources are shown to the public.
 
-    A flagged listing stays visible — it only comes off the
-    public list after a second failed daily check (status
-    'removed'). A one-day blip never hides a good listing.
+    A flagged listing stays visible — the daily check never
+    takes a listing off the public list. Only the owner removes
+    one, by hand, after re-checking it.
     """
     return "status IN ('verified', 'flagged')"
 
@@ -2209,6 +2209,45 @@ def subscription_context():
         "individual_qr_image": config.STRIPE_INDIVIDUAL_QR_IMAGE,
         "organization_qr_image": config.STRIPE_ORGANIZATION_QR_IMAGE,
     }
+
+
+# ---------------------------------------------------------------------------
+# The daily check starts itself
+# ---------------------------------------------------------------------------
+
+# The first request after a quiet spell asks check_resources to
+# begin today's website check when none has run yet, so the
+# directory is verified every day even if nobody presses the
+# admin button. Only on the live database (Turso) - local and
+# test databases are never auto-checked. The attempt is throttled
+# to once in ten minutes per process and runs in a thread, so it
+# never slows a page down; start_check claims the run atomically,
+# so two workers can never start two runs.
+_auto_check_lock = threading.Lock()
+_auto_check_last_attempt = 0.0
+
+
+def _auto_daily_check():
+    try:
+        import check_resources
+        check_resources.ensure_daily_check()
+    except Exception:
+        pass
+
+
+@app.before_request
+def auto_daily_check():
+    global _auto_check_last_attempt
+    if not dbmod.using_turso():
+        return
+    now = time.time()
+    if now - _auto_check_last_attempt < 600:
+        return
+    with _auto_check_lock:
+        if now - _auto_check_last_attempt < 600:
+            return
+        _auto_check_last_attempt = now
+    threading.Thread(target=_auto_daily_check, daemon=True).start()
 
 
 # ---------------------------------------------------------------------------
