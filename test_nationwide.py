@@ -23,7 +23,8 @@ ADDRESS_RE = re.compile(
 
 class Data(unittest.TestCase):
     def test_counts(self):
-        self.assertEqual(nw.counts(), {"entries": 23, "groups": 10})
+        self.assertEqual(nw.counts(), {"entries": 23, "groups": 10,
+                                       "state_routes": 2})
 
     def test_groups_in_order_and_all_filled(self):
         ids = [g[0] for g in nw.groups()]
@@ -89,6 +90,63 @@ class Data(unittest.TestCase):
             self.assertNotIn(promise, text)
 
 
+class StateRoutes(unittest.TestCase):
+    """The two state tools run by other groups (Dec 21, 2026):
+    Treatment Atlas for Virginia addiction treatment, and
+    MyFriendBen-NC for North Carolina benefits screening.
+    They are routing, not listings, and never Verified Aid's
+    own work."""
+
+    def test_two_routes_one_state_each(self):
+        routes = nw.state_routes()
+        self.assertEqual([r["name"] for r in routes],
+                         ["Treatment Atlas", "MyFriendBen-NC"])
+        self.assertEqual([r["state"] for r in routes],
+                         ["Virginia", "North Carolina"])
+        title, blurb = nw.STATE_ROUTES_HEADING
+        self.assertTrue(title.strip())
+        # The heading says plainly these are not ours.
+        self.assertIn("does not check their listings", blurb)
+
+    def test_every_route_is_complete_and_honest(self):
+        for r in nw.STATE_ROUTES:
+            with self.subTest(route=r["name"]):
+                for field in ("name", "state", "what", "who",
+                              "url", "acceptance", "source"):
+                    self.assertTrue(r[field].strip(), field)
+                self.assertTrue(r["url"].startswith("https://"))
+                # One state only, said in plain words.
+                self.assertIn(r["state"] + " only",
+                              r["acceptance"])
+                # Checked against an official source, today.
+                self.assertIn("checked Dec 21, 2026", r["source"])
+                # No street address anywhere, ever.
+                text = " ".join(str(v) for v in r.values())
+                self.assertIsNone(ADDRESS_RE.search(text), text)
+
+    def test_urls_and_runners_are_exact(self):
+        by_name = {r["name"]: r for r in nw.STATE_ROUTES}
+        atlas = by_name["Treatment Atlas"]
+        self.assertEqual(atlas["url"], "https://treatmentatlas.org")
+        # Named as Shatterproof's tool, with its Virginia
+        # launch partners -- never as Verified Aid's.
+        self.assertIn("Shatterproof", atlas["extra"])
+        self.assertIn("211 Virginia", atlas["extra"])
+        ben = by_name["MyFriendBen-NC"]
+        self.assertEqual(ben["url"], "https://bennc.org")
+        self.assertIn("Code the Dream", ben["extra"])
+        self.assertIn("NC 211", ben["extra"])
+        # The screener says likely; it approves nobody.
+        self.assertIn("does not approve", ben["ask"])
+
+    def test_no_promises(self):
+        text = " ".join(str(v) for r in nw.STATE_ROUTES
+                        for v in r.values()).lower()
+        for promise in ("you will qualify", "guaranteed",
+                        "you are eligible", "will be approved"):
+            self.assertNotIn(promise, text)
+
+
 TEST_DB = "/tmp/test_nationwide.db"
 if os.path.exists(TEST_DB):
     os.remove(TEST_DB)
@@ -146,6 +204,43 @@ class Routes(unittest.TestCase):
         self.assertIn(b"/nationwide#health", r.data)
         r = client.get("/situations/dv-fleeing-tonight")
         self.assertIn(b"/nationwide#safety", r.data)
+
+    def test_page_shows_state_routes(self):
+        r = client.get("/nationwide")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b'id="state-tools"', r.data)
+        self.assertIn(b"Treatment Atlas", r.data)
+        self.assertIn(b"MyFriendBen-NC", r.data)
+        self.assertIn(b"Virginia only", r.data)
+        self.assertIn(b"North Carolina only", r.data)
+        self.assertIn(b"https://treatmentatlas.org", r.data)
+        self.assertIn(b"https://bennc.org", r.data)
+
+    def test_addiction_situations_show_atlas_strip(self):
+        for slug in ("detox-wanted-now", "detox-no-bed-tonight",
+                     "overdose-survivor"):
+            r = client.get("/situations/" + slug)
+            self.assertEqual(r.status_code, 200, slug)
+            self.assertIn(b"Treatment Atlas", r.data, slug)
+            self.assertIn(b"/nationwide#state-tools", r.data, slug)
+
+    def test_money_situations_show_myfriendben_strip(self):
+        for slug in ("lost-job-no-money",
+                     "benefits-cut-no-income"):
+            r = client.get("/situations/" + slug)
+            self.assertEqual(r.status_code, 200, slug)
+            self.assertIn(b"MyFriendBen-NC", r.data, slug)
+
+    def test_other_situations_show_no_state_strip(self):
+        r = client.get("/situations/no-food-today")
+        self.assertEqual(r.status_code, 200)
+        self.assertNotIn(b"Treatment Atlas", r.data)
+        self.assertNotIn(b"MyFriendBen-NC", r.data)
+
+    def test_claim_it_links_to_myfriendben(self):
+        r = client.get("/claim-it")
+        self.assertEqual(r.status_code, 200)
+        self.assertIn(b"MyFriendBen-NC", r.data)
 
 
 if __name__ == "__main__":

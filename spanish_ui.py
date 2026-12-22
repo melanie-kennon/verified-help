@@ -24,3 +24,43 @@ UI_ES.update({
 UI_ES.update({
     "Be in by:": "Llegue antes de:",
 })
+
+# State routes (Dec 21): the situation-page strips and the
+# claim-it line that point at Treatment Atlas (Virginia) and
+# MyFriendBen-NC (North Carolina), tools run by other groups.
+UI_ES.update({
+    "In Virginia — treatment, compared:":
+        "En Virginia — tratamiento, comparado:",
+    "Treatment Atlas": "Treatment Atlas",
+    "— Shatterproof's free finder. It compares Virginia "
+    "addiction treatment programs by the care they offer, the "
+    "insurance they take, and more. It is another group's "
+    "tool — Verified Aid does not run it or check its listings.":
+        "— el buscador gratuito de Shatterproof. Compara los "
+        "programas de tratamiento de adicciones de Virginia por "
+        "la atención que ofrecen, el seguro que aceptan y más. "
+        "Es la herramienta de otro grupo — Verified Aid no la "
+        "maneja ni verifica sus listados.",
+    "In North Carolina — check what they can get:":
+        "En Carolina del Norte — revise lo que pueden recibir:",
+    "MyFriendBen-NC": "MyFriendBen-NC",
+    "— a free screener that checks a person against 18+ "
+    "benefits and tax credits in about six minutes and shows "
+    "what they likely qualify for. It is run by Code the "
+    "Dream with NC 211 — not by Verified Aid.":
+        "— un revisor gratuito que revisa a la persona contra "
+        "más de 18 beneficios y créditos de impuestos en unos "
+        "seis minutos y muestra para qué es probable que "
+        "califique. Lo manejan Code the Dream y NC 211 — no "
+        "Verified Aid.",
+    ". In North Carolina,": ". En Carolina del Norte,",
+    "checks a person against 18+ benefits and tax credits in "
+    "about six minutes, free, with no name asked — a tool run "
+    "by Code the Dream and NC 211, listed with the state "
+    "tools on the nationwide page":
+        "revisa a la persona contra más de 18 beneficios y "
+        "créditos de impuestos en unos seis minutos, gratis y "
+        "sin pedir nombre — una herramienta de Code the Dream "
+        "y NC 211, listada con las herramientas estatales en "
+        "la página de ayuda nacional",
+})

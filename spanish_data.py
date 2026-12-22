@@ -453,6 +453,27 @@ NW_ENTRIES_ES = [
      "source": "Administración para la Vida Comunitaria de los EE. UU. (acl.gov), verificado el 19 de diciembre de 2026"},
 ]
 
+# State routes (nationwide.py STATE_ROUTES) — entries parallel
+# by index. name/phone/url/state stay as source.
+NW_STATE_ROUTES_HEADING_ES = (
+    "Un estado cada uno — herramientas de otros grupos",
+    "Dos trabajos que este directorio no hace por sí mismo: comparar programas de tratamiento de adicciones y revisar para qué beneficios califica una persona. Otros grupos hicieron buenas herramientas para esos trabajos, una para Virginia y una para Carolina del Norte. Verified Aid no las hizo y no verifica sus listados — cada grupo mantiene su propia herramienta. Cada entrada nombra su fuente y la fecha en que se verificó.")
+
+NW_STATE_ROUTES_ES = [
+    {"what": "Un buscador gratuito y confidencial de tratamiento de adicciones en Virginia. Escriba un lugar y compare los programas lado a lado: la atención que ofrecen, el seguro que aceptan, si ofrecen medicamentos para el trastorno por uso de opioides, las personas para las que están preparados y ayuda con transporte. Lista todos los sitios con licencia para dar tratamiento de adicciones en Virginia.",
+     "who": "Cualquier persona que busque tratamiento de adicciones en Virginia — la persona, su familia o el profesional que la ayuda.",
+     "extra": "Lo maneja Shatterproof, una organización nacional sin fines de lucro, con el Departamento de Servicios Sociales de Virginia y 211 Virginia. En Virginia también puede marcar 211 y pedir a un especialista que lo busque con usted.",
+     "acceptance": "Solo Virginia — sitios de tratamiento de adicciones con licencia en todo Virginia.",
+     "ask": "Llame al programa para preguntar por espacios, costo y qué llevar.",
+     "source": "Shatterproof (shatterproof.org) y Treatment Atlas (treatmentatlas.org), verificado el 21 de diciembre de 2026"},
+    {"what": "Un revisor gratuito de beneficios de Carolina del Norte. En unos seis minutos de preguntas sencillas, revisa a la persona contra más de 18 beneficios, créditos de impuestos y programas sin fines de lucro — ayuda de comida, seguro de salud, ayuda de cuidado de niños y más — y muestra para qué es probable que califique, más o menos cuánto vale cada uno y cómo solicitarlo. No pide nombre ni número de Seguro Social, y la persona puede quedarse anónima.",
+     "who": "Cualquier persona en Carolina del Norte que quiera saber para qué beneficios puede calificar — y los profesionales que la ayudan.",
+     "extra": "Lo maneja en Carolina del Norte Code the Dream, una organización sin fines de lucro de Durham, con MyFriendBen y NC 211. La encuesta está en 12 idiomas.",
+     "acceptance": "Solo Carolina del Norte — el revisor está hecho con los programas de Carolina del Norte.",
+     "ask": "El reporte dice probable — no aprueba a nadie. Cada programa todavía decide bajo sus propias reglas.",
+     "source": "NC 211 (nc211.org) y MyFriendBen-NC (bennc.org), verificado el 21 de diciembre de 2026"},
+]
+
 # ---------------------------------------------------------------------------
 # Safe spaces (safe_spaces.py)
 # ---------------------------------------------------------------------------

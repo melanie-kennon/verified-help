@@ -138,6 +138,8 @@ class SpanishData(unittest.TestCase):
 
     def test_dec19_pages_parallel(self):
         self.assertEqual(len(es.NW_ENTRIES_ES), len(nwmod.ENTRIES))
+        self.assertEqual(len(es.NW_STATE_ROUTES_ES),
+                         len(nwmod.STATE_ROUTES))
         self.assertEqual(set(es.NW_GROUPS_ES),
                          {g[0] for g in nwmod.groups()})
         self.assertEqual(len(es.SS_ZONES_ES),

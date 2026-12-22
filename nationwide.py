@@ -19,6 +19,13 @@ Rules that shaped this data:
   shelter information: the national hotline only.
 - This is a resource page, not listings: it does not change the
   directory's listing, help-type, or situation counts.
+- Below the national entries sits a short STATE_ROUTES list:
+  good tools other groups run, one state each, for two jobs
+  this directory does not do itself -- comparing addiction
+  treatment programs, and screening a person for benefits.
+  Verified Aid did not build them and does not check their
+  listings; each entry names the group that runs it, in plain
+  words, so nobody mistakes them for Verified Aid's own work.
 """
 
 CHECKED = "2026-12-19"
@@ -484,6 +491,81 @@ ENTRIES = [
 ]
 
 
+# --- One state each: tools run by other groups ------------------
+# Two jobs this directory does not do itself.  Other groups built
+# good tools for them, and the honest thing is to point at those
+# tools -- not to copy their listings or act like we checked them.
+STATE_ROUTES_HEADING = (
+    "One state each — tools run by other groups",
+    "Two jobs this directory does not do itself: comparing "
+    "addiction treatment programs, and screening a person for "
+    "benefits. Other groups built good tools for those jobs, "
+    "one for Virginia and one for North Carolina. Verified Aid "
+    "did not build them and does not check their listings — "
+    "each group keeps its own tool. Each entry names its "
+    "source and the date it was checked.")
+
+STATE_ROUTES = [
+    {
+        "name": "Treatment Atlas",
+        "state": "Virginia",
+        "what": "A free, confidential finder for addiction "
+                "treatment in Virginia. Put in a place, then "
+                "compare programs side by side: the care they "
+                "offer, the insurance they take, whether they "
+                "offer medicines for opioid use disorder, the "
+                "people they are set up to serve, and help "
+                "with rides. It lists every site licensed to "
+                "give addiction treatment in Virginia.",
+        "who": "Anyone looking for addiction treatment in "
+               "Virginia — the person, their family, or the "
+               "professional helping them.",
+        "phone": "",
+        "extra": "Run by Shatterproof, a national nonprofit, "
+                 "with the Virginia Department of Social "
+                 "Services and 211 Virginia. In Virginia you "
+                 "can also dial 211 and ask a specialist to "
+                 "search it with you.",
+        "url": "https://treatmentatlas.org",
+        "acceptance": "Virginia only — licensed addiction "
+                      "treatment sites across Virginia.",
+        "ask": "Call the program to ask about openings, cost, "
+               "and what to bring.",
+        "source": "Shatterproof (shatterproof.org) and "
+                  "Treatment Atlas (treatmentatlas.org), "
+                  "checked Dec 21, 2026",
+    },
+    {
+        "name": "MyFriendBen-NC",
+        "state": "North Carolina",
+        "what": "A free screener for North Carolina benefits. "
+                "In about six minutes of plain questions, it "
+                "checks a person against 18+ benefits, tax "
+                "credits, and nonprofit programs — food help, "
+                "health insurance, child care help, and more — "
+                "and shows what they likely qualify for, about "
+                "what each is worth, and how to apply. It asks "
+                "for no name and no Social Security number, "
+                "and a person can stay anonymous.",
+        "who": "Anyone in North Carolina who wants to know "
+               "what benefits they may qualify for — and the "
+               "professionals helping them.",
+        "phone": "",
+        "extra": "Run in North Carolina by Code the Dream, a "
+                 "Durham nonprofit, with MyFriendBen and "
+                 "NC 211. The survey is in 12 languages.",
+        "url": "https://bennc.org",
+        "acceptance": "North Carolina only — the screener is "
+                      "built on North Carolina's programs.",
+        "ask": "The report says likely — it does not approve "
+               "anyone. Each program still decides under its "
+               "own rules.",
+        "source": "NC 211 (nc211.org) and MyFriendBen-NC "
+                  "(bennc.org), checked Dec 21, 2026",
+    },
+]
+
+
 def groups():
     """[(group_id, title, blurb)] in display order."""
     return list(GROUPS)
@@ -493,5 +575,10 @@ def entries_for(group_id):
     return [e for e in ENTRIES if e["group"] == group_id]
 
 
+def state_routes():
+    return list(STATE_ROUTES)
+
+
 def counts():
-    return {"entries": len(ENTRIES), "groups": len(GROUPS)}
+    return {"entries": len(ENTRIES), "groups": len(GROUPS),
+            "state_routes": len(STATE_ROUTES)}

@@ -1684,6 +1684,17 @@ def es_nationwide_groups():
     return groups
 
 
+def es_state_routes():
+    title, blurb = nwmod.STATE_ROUTES_HEADING
+    entries = nwmod.state_routes()
+    if es_active():
+        title, blurb = esmod.NW_STATE_ROUTES_HEADING_ES
+        entries = [_merged(e, esmod.NW_STATE_ROUTES_ES[i])
+                   if i < len(esmod.NW_STATE_ROUTES_ES) else e
+                   for i, e in enumerate(entries)]
+    return {"title": title, "blurb": blurb, "entries": entries}
+
+
 def es_safe_place():
     if not es_active():
         return spmod.SAFE_PLACE
@@ -2861,7 +2872,28 @@ def nationwide():
     directory listings -- it changes no listing counts."""
     return render_template("nationwide.html",
                            groups=es_nationwide_groups(),
+                           state_routes=es_state_routes(),
                            checked=nwmod.CHECKED)
+
+
+# Situation slugs where Virginia's Treatment Atlas is the
+# honest next step: the person is looking for addiction
+# treatment, and Atlas (run by Shatterproof, not Verified Aid)
+# compares Virginia's licensed programs in a way this
+# directory does not.
+SITUATION_ATLAS = {
+    "detox-wanted-now", "detox-no-bed-tonight",
+    "overdose-survivor",
+}
+
+# Situation slugs where North Carolina's benefits screener is
+# the honest next step: the person's money ran out, and
+# MyFriendBen-NC (run by Code the Dream with NC 211, not
+# Verified Aid) screens for benefits this directory does not
+# screen for.
+SITUATION_MYFRIENDBEN = {
+    "lost-job-no-money", "benefits-cut-no-income",
+}
 
 
 # Situation slugs where a published safe place matters most.
@@ -3702,6 +3734,8 @@ def situation_detail(slug):
         official_forms=es_forms(ofmod.forms_for_situation(slug)),
         nationwide_group=SITUATION_NATIONWIDE.get(slug, ""),
         show_safe_spaces=slug in SITUATION_SAFE_SPACES,
+        show_atlas=slug in SITUATION_ATLAS,
+        show_myfriendben=slug in SITUATION_MYFRIENDBEN,
         show_claim_it=slug in ("lost-job-no-money",
                                 "benefits-cut-no-income"),
         county_options=_county_options(db), **loc)
