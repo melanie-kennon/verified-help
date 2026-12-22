@@ -969,6 +969,13 @@ try:
     check_resources.ensure_daily_check(db_path=TEST_DB)
     check("ensure_daily_check skips while a run is going",
           _ensure_calls == [])
+    _ensure_calls.clear()
+    check_resources.check_status = lambda db_path=None, db=None: {
+        "is_running": False, "is_stale": True,
+        "check_date": _ensure_dt.date.today().isoformat()}
+    check_resources.ensure_daily_check(db_path=TEST_DB)
+    check("ensure_daily_check restarts a stalled run from today",
+          _ensure_calls == [1])
 finally:
     check_resources.start_check = _real_start_check
     check_resources.check_status = _real_check_status

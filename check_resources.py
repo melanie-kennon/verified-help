@@ -749,7 +749,7 @@ def start_check(db_path=None, fetch=None, check_date=None,
 
 
 def ensure_daily_check(db_path=None):
-    """Start today's check if none has run today and none is
+    """Start today's check if none has finished today and none is
     running. Returns the state dict either way.
 
     The app calls this (in a background thread, and only when the
@@ -757,10 +757,19 @@ def ensure_daily_check(db_path=None):
     every day on its own - nobody has to press the admin button.
     start_check claims the run atomically, so two callers can
     never start two runs.
+
+    A run whose heartbeat has gone stale (the host restarted or
+    the thread died partway) is restarted even though its
+    check_date is today - otherwise one stall would silently
+    cancel the rest of today's check. Restarting is safe: a
+    failure already counted today is never counted again, and
+    the checker never removes a listing.
     """
     state = check_status(db_path)
     today = datetime.date.today().isoformat()
-    if state["is_running"] or state["check_date"] == today:
+    if state["is_running"]:
+        return state
+    if state["check_date"] == today and not state.get("is_stale"):
         return state
     return start_check(db_path)
 
