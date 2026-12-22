@@ -24,7 +24,7 @@ ADDRESS_RE = re.compile(
 class Data(unittest.TestCase):
     def test_counts(self):
         self.assertEqual(nw.counts(), {"entries": 23, "groups": 10,
-                                       "state_routes": 2})
+                                       "state_routes": 3})
 
     def test_groups_in_order_and_all_filled(self):
         ids = [g[0] for g in nw.groups()]
@@ -91,26 +91,36 @@ class Data(unittest.TestCase):
 
 
 class StateRoutes(unittest.TestCase):
-    """The two state tools run by other groups (Dec 21, 2026):
-    Treatment Atlas for Virginia addiction treatment, and
-    MyFriendBen-NC for North Carolina benefits screening.
+    """The state tools run by other groups (Dec 21, 2026;
+    Treatment Atlas for North Carolina added Dec 22, 2026):
+    Treatment Atlas for Virginia and North Carolina addiction
+    treatment, and MyFriendBen-NC for North Carolina benefits
+    screening. North Carolina has both tools, one per job.
     They are routing, not listings, and never Verified Aid's
     own work."""
 
-    def test_two_routes_one_state_each(self):
+    def test_routes_one_state_each(self):
         routes = nw.state_routes()
         self.assertEqual([r["name"] for r in routes],
-                         ["Treatment Atlas", "MyFriendBen-NC"])
+                         ["Treatment Atlas", "Treatment Atlas",
+                          "MyFriendBen-NC"])
         self.assertEqual([r["state"] for r in routes],
-                         ["Virginia", "North Carolina"])
+                         ["Virginia", "North Carolina",
+                          "North Carolina"])
         title, blurb = nw.STATE_ROUTES_HEADING
         self.assertTrue(title.strip())
         # The heading says plainly these are not ours.
         self.assertIn("does not check their listings", blurb)
+        # And it keeps the two North Carolina tools apart:
+        # Atlas is treatment, MyFriendBen is benefits.
+        self.assertIn("Treatment Atlas covers Virginia and "
+                      "North Carolina for treatment", blurb)
+        self.assertIn("MyFriendBen-NC covers North Carolina "
+                      "for benefits", blurb)
 
     def test_every_route_is_complete_and_honest(self):
         for r in nw.STATE_ROUTES:
-            with self.subTest(route=r["name"]):
+            with self.subTest(route=r["name"] + " " + r["state"]):
                 for field in ("name", "state", "what", "who",
                               "url", "acceptance", "source"):
                     self.assertTrue(r[field].strip(), field)
@@ -119,20 +129,32 @@ class StateRoutes(unittest.TestCase):
                 self.assertIn(r["state"] + " only",
                               r["acceptance"])
                 # Checked against an official source, today.
-                self.assertIn("checked Dec 21, 2026", r["source"])
+                self.assertRegex(r["source"],
+                                 r"checked Dec \d+, 2026")
                 # No street address anywhere, ever.
                 text = " ".join(str(v) for v in r.values())
                 self.assertIsNone(ADDRESS_RE.search(text), text)
 
     def test_urls_and_runners_are_exact(self):
-        by_name = {r["name"]: r for r in nw.STATE_ROUTES}
-        atlas = by_name["Treatment Atlas"]
-        self.assertEqual(atlas["url"], "https://treatmentatlas.org")
+        by_key = {(r["name"], r["state"]): r
+                  for r in nw.STATE_ROUTES}
+        atlas_va = by_key[("Treatment Atlas", "Virginia")]
+        self.assertEqual(atlas_va["url"],
+                         "https://treatmentatlas.org")
         # Named as Shatterproof's tool, with its Virginia
         # launch partners -- never as Verified Aid's.
-        self.assertIn("Shatterproof", atlas["extra"])
-        self.assertIn("211 Virginia", atlas["extra"])
-        ben = by_name["MyFriendBen-NC"]
+        self.assertIn("Shatterproof", atlas_va["extra"])
+        self.assertIn("211 Virginia", atlas_va["extra"])
+        atlas_nc = by_key[("Treatment Atlas",
+                           "North Carolina")]
+        self.assertEqual(atlas_nc["url"],
+                         "https://treatmentatlas.org")
+        self.assertIn("Shatterproof", atlas_nc["extra"])
+        # The North Carolina entry is about treatment only --
+        # no benefits words that would mix it up with
+        # MyFriendBen-NC.
+        self.assertNotIn("benefit", atlas_nc["what"].lower())
+        ben = by_key[("MyFriendBen-NC", "North Carolina")]
         self.assertEqual(ben["url"], "https://bennc.org")
         self.assertIn("Code the Dream", ben["extra"])
         self.assertIn("NC 211", ben["extra"])
@@ -222,6 +244,9 @@ class Routes(unittest.TestCase):
             r = client.get("/situations/" + slug)
             self.assertEqual(r.status_code, 200, slug)
             self.assertIn(b"Treatment Atlas", r.data, slug)
+            # The strip names both Atlas states now.
+            self.assertIn(b"In Virginia and North Carolina",
+                          r.data, slug)
             self.assertIn(b"/nationwide#state-tools", r.data, slug)
 
     def test_money_situations_show_myfriendben_strip(self):

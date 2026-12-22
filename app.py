@@ -2876,11 +2876,11 @@ def nationwide():
                            checked=nwmod.CHECKED)
 
 
-# Situation slugs where Virginia's Treatment Atlas is the
-# honest next step: the person is looking for addiction
-# treatment, and Atlas (run by Shatterproof, not Verified Aid)
-# compares Virginia's licensed programs in a way this
-# directory does not.
+# Situation slugs where Treatment Atlas is the honest next
+# step: the person is looking for addiction treatment, and
+# Atlas (run by Shatterproof, not Verified Aid) compares the
+# licensed programs in Virginia and North Carolina in a way
+# this directory does not.
 SITUATION_ATLAS = {
     "detox-wanted-now", "detox-no-bed-tonight",
     "overdose-survivor",
