@@ -24,7 +24,7 @@ ADDRESS_RE = re.compile(
 class Data(unittest.TestCase):
     def test_counts(self):
         self.assertEqual(nw.counts(), {"entries": 23, "groups": 10,
-                                       "state_routes": 3})
+                                       "state_routes": 5})
 
     def test_groups_in_order_and_all_filled(self):
         ids = [g[0] for g in nw.groups()]
@@ -92,8 +92,10 @@ class Data(unittest.TestCase):
 
 class StateRoutes(unittest.TestCase):
     """The state tools run by other groups (Dec 21, 2026;
-    Treatment Atlas for North Carolina added Dec 22, 2026):
-    Treatment Atlas for Virginia and North Carolina addiction
+    Treatment Atlas for North Carolina added Dec 22, 2026;
+    Treatment Atlas for Pennsylvania and West Virginia added
+    Dec 23, 2026): Treatment Atlas for Virginia, North
+    Carolina, Pennsylvania, and West Virginia addiction
     treatment, and MyFriendBen-NC for North Carolina benefits
     screening. North Carolina has both tools, one per job.
     They are routing, not listings, and never Verified Aid's
@@ -103,9 +105,11 @@ class StateRoutes(unittest.TestCase):
         routes = nw.state_routes()
         self.assertEqual([r["name"] for r in routes],
                          ["Treatment Atlas", "Treatment Atlas",
+                          "Treatment Atlas", "Treatment Atlas",
                           "MyFriendBen-NC"])
         self.assertEqual([r["state"] for r in routes],
                          ["Virginia", "North Carolina",
+                          "Pennsylvania", "West Virginia",
                           "North Carolina"])
         title, blurb = nw.STATE_ROUTES_HEADING
         self.assertTrue(title.strip())
@@ -113,8 +117,9 @@ class StateRoutes(unittest.TestCase):
         self.assertIn("does not check their listings", blurb)
         # And it keeps the two North Carolina tools apart:
         # Atlas is treatment, MyFriendBen is benefits.
-        self.assertIn("Treatment Atlas covers Virginia and "
-                      "North Carolina for treatment", blurb)
+        self.assertIn("Treatment Atlas covers Virginia, "
+                      "North Carolina, Pennsylvania, and West "
+                      "Virginia for treatment", blurb)
         self.assertIn("MyFriendBen-NC covers North Carolina "
                       "for benefits", blurb)
 
@@ -154,6 +159,13 @@ class StateRoutes(unittest.TestCase):
         # no benefits words that would mix it up with
         # MyFriendBen-NC.
         self.assertNotIn("benefit", atlas_nc["what"].lower())
+        for state in ("Pennsylvania", "West Virginia"):
+            atlas = by_key[("Treatment Atlas", state)]
+            self.assertEqual(atlas["url"],
+                             "https://treatmentatlas.org")
+            self.assertIn("Shatterproof", atlas["extra"])
+            # Treatment only, same as the other Atlas entries.
+            self.assertNotIn("benefit", atlas["what"].lower())
         ben = by_key[("MyFriendBen-NC", "North Carolina")]
         self.assertEqual(ben["url"], "https://bennc.org")
         self.assertIn("Code the Dream", ben["extra"])
@@ -235,6 +247,8 @@ class Routes(unittest.TestCase):
         self.assertIn(b"MyFriendBen-NC", r.data)
         self.assertIn(b"Virginia only", r.data)
         self.assertIn(b"North Carolina only", r.data)
+        self.assertIn(b"Pennsylvania only", r.data)
+        self.assertIn(b"West Virginia only", r.data)
         self.assertIn(b"https://treatmentatlas.org", r.data)
         self.assertIn(b"https://bennc.org", r.data)
 
@@ -244,8 +258,9 @@ class Routes(unittest.TestCase):
             r = client.get("/situations/" + slug)
             self.assertEqual(r.status_code, 200, slug)
             self.assertIn(b"Treatment Atlas", r.data, slug)
-            # The strip names both Atlas states now.
-            self.assertIn(b"In Virginia and North Carolina",
+            # The strip names all four Atlas states now.
+            self.assertIn(b"In Virginia, North Carolina, "
+                          b"Pennsylvania, and West Virginia",
                           r.data, slug)
             self.assertIn(b"/nationwide#state-tools", r.data, slug)
 

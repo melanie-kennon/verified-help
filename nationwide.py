@@ -500,8 +500,9 @@ STATE_ROUTES_HEADING = (
     "Two jobs this directory does not do itself: comparing "
     "addiction treatment programs, and screening a person for "
     "benefits. Other groups built good tools for those jobs. "
-    "Treatment Atlas covers Virginia and North Carolina for "
-    "treatment. MyFriendBen-NC covers North Carolina for "
+    "Treatment Atlas covers Virginia, North Carolina, "
+    "Pennsylvania, and West Virginia for treatment. "
+    "MyFriendBen-NC covers North Carolina for "
     "benefits. Verified Aid did not build them and does not "
     "check their listings — each group keeps its own tool. "
     "Each entry names its source and the date it was checked.")
@@ -563,6 +564,62 @@ STATE_ROUTES = [
                "and what to bring.",
         "source": "Treatment Atlas (treatmentatlas.org), "
                   "checked Dec 22, 2026",
+    },
+    {
+        "name": "Treatment Atlas",
+        "state": "Pennsylvania",
+        "what": "A free, confidential finder for addiction "
+                "treatment in Pennsylvania. Put in a place, "
+                "then compare programs side by side: the care "
+                "they offer, the insurance they take, whether "
+                "they offer medicines for opioid use disorder, "
+                "the people they are set up to serve, and help "
+                "with rides. It lists every site licensed to "
+                "give addiction treatment in Pennsylvania.",
+        "who": "Anyone looking for addiction treatment in "
+               "Pennsylvania — the person, their family, or "
+               "the professional helping them.",
+        "phone": "",
+        "extra": "Run by Shatterproof, a national nonprofit. "
+                 "It takes no money from treatment sites, and "
+                 "a person can search it free, with no login "
+                 "and no name given.",
+        "url": "https://treatmentatlas.org",
+        "acceptance": "Pennsylvania only — licensed "
+                      "addiction treatment sites across "
+                      "Pennsylvania.",
+        "ask": "Call the program to ask about openings, cost, "
+               "and what to bring.",
+        "source": "Treatment Atlas (treatmentatlas.org), "
+                  "checked Dec 23, 2026",
+    },
+    {
+        "name": "Treatment Atlas",
+        "state": "West Virginia",
+        "what": "A free, confidential finder for addiction "
+                "treatment in West Virginia. Put in a place, "
+                "then compare programs side by side: the care "
+                "they offer, the insurance they take, whether "
+                "they offer medicines for opioid use disorder, "
+                "the people they are set up to serve, and help "
+                "with rides. It lists every site licensed to "
+                "give addiction treatment in West Virginia.",
+        "who": "Anyone looking for addiction treatment in "
+               "West Virginia — the person, their family, or "
+               "the professional helping them.",
+        "phone": "",
+        "extra": "Run by Shatterproof, a national nonprofit. "
+                 "It takes no money from treatment sites, and "
+                 "a person can search it free, with no login "
+                 "and no name given.",
+        "url": "https://treatmentatlas.org",
+        "acceptance": "West Virginia only — licensed "
+                      "addiction treatment sites across "
+                      "West Virginia.",
+        "ask": "Call the program to ask about openings, cost, "
+               "and what to bring.",
+        "source": "Treatment Atlas (treatmentatlas.org), "
+                  "checked Dec 23, 2026",
     },
     {
         "name": "MyFriendBen-NC",

@@ -27,24 +27,27 @@ UI_ES.update({
 
 # State routes (Dec 21): the situation-page strips and the
 # claim-it line that point at Treatment Atlas (Virginia, and
-# North Carolina since Dec 22) and MyFriendBen-NC (North
-# Carolina), tools run by other groups.
+# North Carolina since Dec 22, Pennsylvania and West Virginia
+# since Dec 23) and MyFriendBen-NC (North Carolina), tools
+# run by other groups.
 UI_ES.update({
-    "In Virginia and North Carolina — treatment, compared:":
-        "En Virginia y Carolina del Norte — tratamiento, "
-        "comparado:",
+    "In Virginia, North Carolina, Pennsylvania, and West "
+    "Virginia — treatment, compared:":
+        "En Virginia, Carolina del Norte, Pensilvania y "
+        "Virginia Occidental — tratamiento, comparado:",
     "Treatment Atlas": "Treatment Atlas",
     "— Shatterproof's free finder. It compares addiction "
-    "treatment programs in Virginia and North Carolina by the "
-    "care they offer, the insurance they take, and more. It "
-    "is another group's tool — Verified Aid does not run it "
-    "or check its listings.":
+    "treatment programs in Virginia, North Carolina, "
+    "Pennsylvania, and West Virginia by the care they offer, "
+    "the insurance they take, and more. It is another group's "
+    "tool — Verified Aid does not run it or check its "
+    "listings.":
         "— el buscador gratuito de Shatterproof. Compara los "
-        "programas de tratamiento de adicciones de Virginia y "
-        "Carolina del Norte por la atención que ofrecen, el "
-        "seguro que aceptan y más. Es la herramienta de otro "
-        "grupo — Verified Aid no la maneja ni verifica sus "
-        "listados.",
+        "programas de tratamiento de adicciones de Virginia, "
+        "Carolina del Norte, Pensilvania y Virginia Occidental "
+        "por la atención que ofrecen, el seguro que aceptan y "
+        "más. Es la herramienta de otro grupo — Verified Aid "
+        "no la maneja ni verifica sus listados.",
     "In North Carolina — check what they can get:":
         "En Carolina del Norte — revise lo que pueden recibir:",
     "MyFriendBen-NC": "MyFriendBen-NC",
