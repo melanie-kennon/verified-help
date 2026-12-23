@@ -241,7 +241,9 @@ STATES = {
 # - Organization: $12.00 per person/month when 2 or more people
 #   will use Verified Aid. The total is based on the number of
 #   people using it (for example, 10 people = $120/month).
-# Major government agencies contact Melanie for custom pricing.
+# Big organizations, whole departments, whole businesses, and major
+# government agencies can ask Melanie about one monthly package deal.
+# There is no set package price — she works it out with them.
 #
 # Two separate Stripe Payment Links, verified live Dec 10, 2026:
 # - STRIPE_INDIVIDUAL_PAYMENT_LINK: $15.00/month, quantity fixed

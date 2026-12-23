@@ -1115,8 +1115,8 @@ check("subscribe page explains organization quantity and accounts",
 check("subscribe page says Melanie activates paid accounts by hand",
       b"marks paid accounts active by hand" in r.data
       and b"does not turn an account on by itself" in r.data)
-check("subscribe page offers custom pricing to major government agencies",
-      b"Major government agency? Contact Melanie for pricing." in r.data)
+check("subscribe page offers a package deal to big organizations",
+      b"Big organization, a whole department, or a whole business?" in r.data)
 check("subscribe page shows both real plan buttons and QR codes",
       has_both_plans_checkout(r.data))
 check("both QR image files exist in static",

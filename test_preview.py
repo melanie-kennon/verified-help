@@ -68,8 +68,8 @@ check("preview shows both new prices",
       b"$15.00/month for one person" in r.data
       and b"$12.00 per person/month" in r.data
       and b"2 or more people" in r.data)
-check("preview keeps major government agency custom pricing",
-      b"Major government agency? Contact Melanie for pricing." in r.data)
+check("preview keeps the big organization package deal note",
+      b"Big organization, a whole department, or a whole business?" in r.data)
 check("preview has no old price, checkout, or QR",
       b"$29" not in r.data
       and b"https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01" not in r.data

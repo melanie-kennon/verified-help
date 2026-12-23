@@ -2377,8 +2377,10 @@ def index():
 def subscribe():
     """Public pricing page: what a subscription gets a
     professional or organization and how to start one. Prices
-    come from config.py; major government agencies are
-    custom-priced. A Stripe button appears only when that plan's
+    come from config.py; big organizations, whole departments,
+    whole businesses, and major government agencies can ask
+    Melanie about one monthly package deal. A Stripe button
+    appears only when that plan's
     real link has been set — until then the page honestly says
     online subscription setup is being updated and to contact
     Melanie. No price or checkout is ever invented."""
