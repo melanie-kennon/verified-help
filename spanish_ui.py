@@ -68,3 +68,45 @@ UI_ES.update({
         "y NC 211, listada con las herramientas estatales en "
         "la página de ayuda nacional",
 })
+
+# Password reset (Dec 22, 2026): the forgot-password page, the
+# check-your-email page, the set-a-new-password page, and the
+# dead-link page.
+UI_ES.update({
+    "Forgot password — Verified Aid":
+        "Olvidé mi contraseña — Verified Aid",
+    "Forgot your password?": "¿Olvidó su contraseña?",
+    "Type the work email you signed up with. If that email has "
+    "an account, we will send a link to set a new password. The "
+    "link works for one hour, and it can only be used once.":
+        "Escriba el correo del trabajo con el que se registró. "
+        "Si ese correo tiene una cuenta, le enviaremos un enlace "
+        "para poner una contraseña nueva. El enlace funciona por "
+        "una hora y solo se puede usar una vez.",
+    "Send the reset link": "Enviar el enlace",
+    "Back to log in": "Volver a iniciar sesión",
+    "Check your email — Verified Aid":
+        "Revise su correo — Verified Aid",
+    "Check your email": "Revise su correo",
+    "If that email has a Verified Aid account, a reset link is "
+    "on its way. The link works for one hour. If it does not "
+    "show up, check your spam folder, then try again.":
+        "Si ese correo tiene una cuenta de Verified Aid, un "
+        "enlace va en camino. El enlace funciona por una hora. "
+        "Si no llega, revise su carpeta de correo no deseado y "
+        "luego inténtelo de nuevo.",
+    "Set a new password — Verified Aid":
+        "Poner una contraseña nueva — Verified Aid",
+    "Set a new password": "Poner una contraseña nueva",
+    "New password": "Contraseña nueva",
+    "At least 8 characters.": "Por lo menos 8 caracteres.",
+    "Save new password": "Guardar la contraseña nueva",
+    "Link expired — Verified Aid":
+        "El enlace ya no sirve — Verified Aid",
+    "That link does not work anymore": "Ese enlace ya no sirve",
+    "Reset links only work for one hour, and only once. You can "
+    "ask for a new one.":
+        "Los enlaces solo funcionan por una hora y una sola vez. "
+        "Puede pedir uno nuevo.",
+    "Ask for a new reset link": "Pedir un enlace nuevo",
+})

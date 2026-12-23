@@ -90,6 +90,7 @@ import upgrades as upmod
 import mode_tools as mtmod
 import official_forms as ofmod
 import followup_email
+import password_reset
 
 app = Flask(__name__)
 # A real site on the internet needs a long random secret key kept private.
@@ -470,6 +471,9 @@ def init_db():
     # already have access are marked existing here and are never
     # backfilled; see followup_email.py.
     followup_email.ensure_schema_and_baseline(db)
+    # Password reset links (Dec 22, 2026): one-time, one hour,
+    # stored hashed. See password_reset.py.
+    password_reset.ensure_schema(db)
     # Which professional reported a problem, when known, so the
     # owner can ask a follow-up. Never client information.
     report_columns = {row[1] for row in db.execute(
@@ -4518,6 +4522,37 @@ def pro_login():
 def pro_logout():
     session.clear()
     return redirect(url_for("index"))
+
+
+@app.route("/forgot-password", methods=["GET", "POST"])
+def pro_forgot_password():
+    if request.method == "POST":
+        work_email = (request.form.get("work_email") or "").strip().lower()
+        # The answer page is the same whether or not that email
+        # has an account, so this page never tells anyone which
+        # emails are signed up. Only a real account gets an email.
+        password_reset.request_reset(get_db(), work_email)
+        return render_template("forgot_password_sent.html")
+    return render_template("forgot_password.html")
+
+
+@app.route("/reset-password/<token>", methods=["GET", "POST"])
+def pro_reset_password(token):
+    db = get_db()
+    if password_reset.find_valid_reset(db, token) is None:
+        return render_template("reset_password_bad.html")
+    if request.method == "POST":
+        password = request.form.get("password") or ""
+        if len(password) < 8:
+            flash("Please choose a password of at least 8 characters.")
+            return render_template("reset_password.html")
+        if password_reset.complete_reset(
+                db, token, generate_password_hash(password)):
+            flash("Your password is changed. "
+                  "Log in with your new password.")
+            return redirect(url_for("pro_login"))
+        return render_template("reset_password_bad.html")
+    return render_template("reset_password.html")
 
 
 # ---------------------------------------------------------------------------
