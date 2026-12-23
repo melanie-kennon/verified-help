@@ -83,6 +83,12 @@ HELP_TYPES = {
     "hot_meals": "Meals / Hot Meals / Bag Lunches",
     "food_benefits": "SNAP / WIC / Food Benefits",
     "clothing": "Clothing",
+    # Added Dec 23, 2026 (Melanie picked it from the
+    # missing-services list): clothes and boots/tools for a job
+    # you are starting -- interview clothes, a career closet,
+    # work-boot help. Not a thrift store; the place's own words
+    # must say the clothes or tools are for work.
+    "work_clothes_tools": "Work Clothes / Tools Help",
     # Added Dec 10, 2026 (Melanie: blankets to keep warm, and
     # people who do not want shelter and stay outside). Gear a
     # place really gives out -- blankets, sleeping bags, tents,
@@ -105,6 +111,13 @@ HELP_TYPES = {
     # and a person who will not go to a shelter is not only
     # offered shelter.
     "street_outreach": "Street Outreach / Outreach Teams",
+    # Added Dec 23, 2026 (Melanie picked it from the
+    # missing-services list): a real mailing address or a
+    # voicemail number for a person with no home, so mail, ID
+    # papers and job callbacks have somewhere to land. Only a
+    # place whose own words offer mail or voicemail counts --
+    # an org's own address on its page is not this.
+    "mail_voicemail_help": "Mailing Address / Voicemail Help",
     "transitional_housing": "Transitional Housing",
     "permanent_affordable_housing": "Permanent / Affordable Housing",
     "rental_assistance": "Rental Assistance",
@@ -122,6 +135,12 @@ HELP_TYPES = {
     # own words -- never this umbrella label -- say which of
     # the three a place really has.
     "wifi_computers_charging": "WiFi / Computers / Charging",
+    # Added Dec 23, 2026 (Melanie picked it from the
+    # missing-services list): a refurbished computer a person
+    # can actually get and keep -- not a place to use one. The
+    # program's own page must say the computer goes home with
+    # the person, free or cheap for people who qualify.
+    "computers_to_keep": "Computers to Keep / Refurbished Computers",
     "emergency_financial_help": "Emergency Financial Help",
     "public_benefits": "Public Benefits",
     "veterans_services": "Veterans Services",
@@ -130,10 +149,23 @@ HELP_TYPES = {
     "medical_care": "Medical Care",
     "dental_care": "Dental Care",
     "vision_care": "Vision Care",
+    # Added Dec 23, 2026 (Melanie picked it from the
+    # missing-services list): help paying for hearing aids, and
+    # the state offices that serve deaf and hard-of-hearing
+    # people. The everyday "audio_translation_hearing" type is
+    # about asking someone to repeat things; this one is the
+    # aids and the offices themselves.
+    "hearing_help": "Hearing Help / Hearing Aids",
     "pharmacy_prescription_help": "Pharmacy / Prescription Help",
     "pregnancy_maternal": "Pregnancy / Maternal Care",
     "home_health": "Home Health",
     "hospice": "Hospice",
+    # Added Dec 23, 2026 (Melanie picked it from the
+    # missing-services list): free short loans of wheelchairs,
+    # walkers, shower chairs and hospital beds from a lending
+    # closet. A store that sells or rents equipment is not
+    # this; the place's own words must say it lends.
+    "medical_equipment_loans": "Medical Equipment Loans / Lending Closets",
     "mental_health": "Mental Health",
     "crisis_suicide_help": "Crisis / Suicide Help",
     "addiction_treatment": "Addiction Treatment",
@@ -143,6 +175,13 @@ HELP_TYPES = {
     "sexual_assault": "Sexual Assault",
     "human_trafficking": "Human Trafficking",
     "legal_aid": "Legal Aid",
+    # Added Dec 23, 2026 (Melanie picked it from the
+    # missing-services list): the state Safe at Home style
+    # programs -- a legal substitute address so a survivor's
+    # real address stays out of mail, voting, school and court
+    # records. One strong row per state that really runs one.
+    # Never a street address on these rows.
+    "address_confidentiality": "Address Confidentiality / Safe at Home",
     "childcare": "Childcare",
     "diapers_baby_supplies": "Diapers / Baby Supplies",
     "education_ged": "Education / GED",
@@ -151,6 +190,12 @@ HELP_TYPES = {
     "transportation": "Transportation",
     "furniture_household_goods": "Furniture / Household Goods",
     "hygiene_showers_laundry": "Hygiene / Showers / Laundry",
+    # Added Dec 23, 2026 (Melanie picked it from the
+    # missing-services list): free pads and tampons. Diaper
+    # banks and pantries give these out too -- the place's own
+    # words must say period supplies are handed out, not just
+    # that hygiene items exist.
+    "period_supplies": "Period Supplies / Pads and Tampons",
     "home_repair_weatherization": "Home Repair / Weatherization",
     "car_repair": "Car Repair",
     "id_documents": "ID / Documents",
@@ -158,11 +203,25 @@ HELP_TYPES = {
     "reentry": "Reentry After Jail or Prison",
     "immigrant_refugee_services": "Immigrant / Refugee Services",
     "youth_services": "Youth Services",
+    # Added Dec 23, 2026 (Melanie picked it from the
+    # missing-services list): help for the young person leaving
+    # foster care -- housing, money, tuition, a coach. Not
+    # foster-parent recruiting and not the agency's own rows;
+    # the help has to be for the youth aging out.
+    "leaving_foster_care": "Leaving Foster Care / Aging Out Help",
     "family_support_case_management":
         "Family Support / Case Management",
     "disaster_relief": "Disaster Relief",
     "holiday_school_supplies": "Holiday / School Supplies",
     "pet_help": "Pet Help",
+    # Added Dec 23, 2026 (Melanie picked it from the
+    # missing-services list): a safe short-term foster home or
+    # boarding spot for a pet while the owner is in the
+    # hospital, in treatment, in shelter, or fleeing violence.
+    # Thinnest supply on the site -- only a program whose own
+    # page publishes fostering or boarding counts. "Pets
+    # welcome" at a shelter is not this.
+    "pet_fostering_boarding": "Pet Fostering / Crisis Boarding",
     "burial_funeral_help": "Burial / Funeral Help",
     "support_groups": "Support Groups",
     "information_referral": "Information / Referral",

@@ -1092,6 +1092,79 @@ _RULES = {
     "physical_stability_escort": (r"\b(?:wheelchair (?:assistance|help|escort)|escort (?:gate )?pass|independent living|mobility assistance|airport accessibility)\b",),
     "audio_translation_hearing": (r"\b(?:deaf|hard of hearing|asl interpret|sign language interpret|relay (?:nc|virginia|service)|captioned telephone|hearing loss)\b",),
     "color_visual_checks": (r"\b(?:be my eyes|aira\b|services for the blind|blind and vision|low vision|talking books?|visual interpret)\b",),
+    # The Dec 23, 2026 types Melanie picked from the
+    # missing-services list. Same rule as the rest: the
+    # listing's own words must say the help is offered.
+    "period_supplies": (
+        r"\bperiod\s+(?:supplies|products)\b|"
+        r"\bmenstrual\s+(?:supplies|products)\b",
+        r"\bpads\s+and\s+tampons\b|"
+        r"\bfeminine\s+(?:hygiene\s+)?products\b|"
+        r"\bfree\s+(?:pads|tampons)\b",
+    ),
+    "hearing_help": (
+        r"\bhearing\s+aids?\b|\bhearing\s+aid\s+"
+        r"(?:help|assistance|program|bank)\b",
+        r"\bamplified\s+(?:phones?|telephone)\b|"
+        r"\bcaptioned\s+telephones?\b|\bdeaf\s+services\b",
+    ),
+    "medical_equipment_loans": (
+        r"\bloan\s+closet\b|\blending\s+closet\b",
+        r"\bmedical\s+equipment\s+(?:loans?|lending|closet|"
+        r"bank)\b|\bequipment\s+(?:lending|loan)\s+"
+        r"(?:closet|program)\b",
+        r"\bborrow\s+(?:a\s+|an\s+)?(?:wheelchair|walker|"
+        r"hospital\s+bed|shower\s+chair)\b",
+    ),
+    "mail_voicemail_help": (
+        r"\bgeneral\s+delivery\b|"
+        r"\bmailing\s+address\s+(?:service|program)\b",
+        r"\bmail\s+(?:pickup|pick-up|service)\b[^.;]{0,30}?"
+        r"\b(?:guests?|homeless|people|residents?)\b|"
+        r"\bcan\s+receive\s+(?:your\s+)?mail\b",
+        r"\bvoicemail\s+(?:service|program|number|box)\b|"
+        r"\bvoice\s+mail\s+services?\b",
+    ),
+    "leaving_foster_care": (
+        r"\baging\s+out\b|\baged\s+out\b|"
+        r"\bleaving\s+foster\s+care\b|"
+        r"\btransition\w*\s+out\s+of\s+foster\s+care\b",
+        r"\bformer\s+foster\s+(?:youth|young)\b|\bchafee\b|"
+        r"\bnc\s+links\b|\bfostering\s+futures\b",
+        r"\bindependent\s+living\b[^.;]{0,40}?\bfoster\b|"
+        r"\bfoster\s+youth\b[^.;]{0,40}?\b(?:independent|"
+        r"transition|aging|leaving|support)\b",
+    ),
+    "address_confidentiality": (
+        r"\baddress\s+confidentiality\b|\bsafe\s+at\s+home\b|"
+        r"\bsubstitute\s+address\b",
+    ),
+    "work_clothes_tools": (
+        r"\bdress\s+for\s+success\b|\bwork\s+clothes\b|"
+        r"\bcareer\s+closet\b",
+        r"\binterview\s+(?:clothes|clothing|outfits?)\b|"
+        r"\bwork\s+boot\s+(?:help|vouchers?|program)\b|"
+        r"\bboot\s+vouchers?\b",
+    ),
+    "computers_to_keep": (
+        r"\brefurbished\s+(?:computers?|laptops?|desktops?)\b|"
+        r"\bcomputer\s+distribution\b",
+        r"\bfree\s+(?:refurbished\s+)?(?:computers?|laptops?)"
+        r"\s+(?:for|to)\b|\bcomputers?\s+to\s+keep\b",
+    ),
+    # Kept tight on purpose: a rescue's "foster a dog" program
+    # is fostering shelter animals, not a person's own pet in a
+    # crisis. Only the crisis words count here; the rest of
+    # this type rides on tags the research waves supply.
+    "pet_fostering_boarding": (
+        r"\bsafe\s+haven\s+(?:pet\s+)?program\b|"
+        r"\bpet\s+safe\s+haven\b",
+        r"\bpet\s+boarding\s+(?:grants?|help|assistance)\b|"
+        r"\bcrisis\s+(?:pet\s+)?boarding\b|"
+        r"\bemergency\s+pet\s+boarding\b",
+        r"\btemporary\s+foster\s+(?:care\s+)?for\s+(?:your\s+)?"
+        r"(?:pet|dog|cat)\b",
+    ),
 }
 
 # One combined pattern per type: the same rules, one scan of the
@@ -1543,6 +1616,15 @@ _SEARCH_RULES = {
     "physical_stability_escort": r"\b(?:ice|gravel|stairs|escort|arm to hold|stability)\b",
     "audio_translation_hearing": r"\b(?:hard of hearing|deaf|asl|repeat what|relay|captioned)\b",
     "color_visual_checks": r"\b(?:colorblind|matching socks|meat cooked|bruise|low vision|be my eyes)\b",
+    "period_supplies": r"\b(?:period supplies|period products|menstrual products|pads and tampons|tampons|feminine hygiene)\b",
+    "hearing_help": r"\b(?:hearing aids?|hearing help|deaf services|amplified phones?)\b",
+    "medical_equipment_loans": r"\b(?:loan closet|lending closet|medical equipment|borrow a wheelchair|wheelchair loan)\b",
+    "mail_voicemail_help": r"\b(?:mailing address|general delivery|voicemail|voice mail|receive mail|mail service)\b",
+    "leaving_foster_care": r"\b(?:aging out|aged out|foster youth|leaving foster care|former foster)\b",
+    "address_confidentiality": r"\b(?:address confidentiality|safe at home|confidential address|substitute address)\b",
+    "work_clothes_tools": r"\b(?:work clothes|interview clothes|interview clothing|career closet|dress for success|work boots)\b",
+    "computers_to_keep": r"\b(?:refurbished computers?|refurbished laptops?|free computer|free laptop|cheap computer|computer to keep)\b",
+    "pet_fostering_boarding": r"\b(?:pet fostering|pet foster|pet boarding|foster my (?:dog|cat|pet)|board my (?:dog|cat|pet))\b",
 }
 
 _SEARCH_RE = {code: re.compile(p) for code, p in _SEARCH_RULES.items()}

@@ -107,14 +107,21 @@ def load_seed(db=None, seed_path=None):
             # Normalize missing values to "" so the duplicate check
             # works: a NULL phone or county would never match
             # (NULL = NULL is false in SQL) and the same entry
-            # would load twice. The key is name + phone + county:
-            # a regional org keeps one row per county it serves.
+            # would load twice. The key is name + phone + county
+            # + state: a regional org keeps one row per county it
+            # serves, and a program that serves a whole state
+            # keeps one row per state (Dec 23, 2026 -- the
+            # computers-to-keep programs ship to every state, and
+            # without the state in the key only the first state's
+            # row loaded).
             phone = entry.get("phone") or ""
             county = entry.get("county") or ""
+            state = entry.get("state") or ""
             existing = db.execute(
                 "SELECT id FROM resources"
-                " WHERE name = ? AND phone = ? AND COALESCE(county, '') = ?",
-                (entry.get("name", ""), phone, county),
+                " WHERE name = ? AND phone = ? AND COALESCE(county, '') = ?"
+                " AND COALESCE(state, '') = ?",
+                (entry.get("name", ""), phone, county, state),
             ).fetchone()
             if existing is not None:
                 # A listing already in the database still gains
