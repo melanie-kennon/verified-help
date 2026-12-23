@@ -58,7 +58,7 @@
 {% endif %}
 
 <h2>{{ t("Approved professionals") }}</h2>
-<p>{{ t("An approved account can only use the directory when it is also marked") }} <strong>{{ t("Paid") }}</strong> {{ t("— individual access is $15.00/month for one person; organizations with 2 or more people are $12.00 per person/month. Mark an account paid only after checking that person is covered, and unpaid if the subscription lapses.") }}</p>
+<p>{{ t("An approved account can only use the directory when it is also marked") }} <strong>{{ t("Paid") }}</strong> {{ t("— individual access is $15.00/month for one person; organizations with 2 or more people are $12.00 per person/month. Mark an account paid only after checking that person is covered, and unpaid if the subscription lapses.") }} {{ t("Set a paid-through date when a subscription should end on a set day — past that date the account turns off by itself, the same as unpaid, until you set a new date or clear it.") }}</p>
 {% if approved_pros %}
 <table class="table">
   <thead><tr><th>{{ t("Name") }}</th><th>{{ t("Organization") }}</th><th>{{ t("Work email") }}</th><th>{{ t("Role") }}</th><th>{{ t("Subscription") }}</th><th></th></tr></thead>
@@ -69,7 +69,7 @@
       <td>{{ p.organization }}</td>
       <td>{{ p.work_email }}</td>
       <td>{{ p.role }}</td>
-      <td>{% if p.paid %}<strong>{{ t("Paid") }}</strong>{% else %}{{ t("Not paid") }}{% endif %}</td>
+      <td>{% if p.paid %}<strong>{{ t("Paid") }}</strong>{% else %}{{ t("Not paid") }}{% endif %}{% if p.paid_through %}<br>{{ t("Paid through") }} {{ p.paid_through }}{% endif %}</td>
       <td>
         {% if p.paid %}
         <form action="{{ url_for('admin_pro_unpaid', pro_id=p.id) }}" method="post" class="d-inline">
@@ -78,6 +78,15 @@
         {% else %}
         <form action="{{ url_for('admin_pro_paid', pro_id=p.id) }}" method="post" class="d-inline">
           <button class="btn btn-sm btn-primary" type="submit">{{ t("Mark paid") }}</button>
+        </form>
+        {% endif %}
+        <form action="{{ url_for('admin_pro_paid_through', pro_id=p.id) }}" method="post" class="d-inline">
+          <input type="date" name="paid_through" value="{{ p.paid_through or '' }}" aria-label="{{ t('Paid through') }}">
+          <button class="btn btn-sm btn-outline-primary" type="submit">{{ t("Set end date") }}</button>
+        </form>
+        {% if p.paid_through %}
+        <form action="{{ url_for('admin_pro_paid_through', pro_id=p.id) }}" method="post" class="d-inline">
+          <button class="btn btn-sm btn-outline-secondary" type="submit">{{ t("Clear end date") }}</button>
         </form>
         {% endif %}
       </td>

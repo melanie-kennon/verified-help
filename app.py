@@ -26,8 +26,12 @@ can use the directory only when it is logged in AND approved by
 Melanie AND marked paid. An approved account that is not paid
 sees a page saying the subscription is not active — never a
 resource. The owner marks accounts paid or unpaid in the admin
-page. Melanie's prices and the separate individual and
-organization Stripe payment links live in config.py. A checkout
+page. An account can also carry a paid-through date: past that
+date the account turns off by itself, the same as unpaid, until
+the owner sets a new date or clears it. No date means the
+account stays on while it is marked paid. Melanie's prices and
+the separate individual and organization Stripe payment links
+live in config.py. A checkout
 button or QR code appears only for a real link that has been set.
 
 Safety rule, non-negotiable: domestic violence entries NEVER
@@ -365,6 +369,7 @@ def init_db():
             password_hash TEXT NOT NULL,
             approved INTEGER DEFAULT 0,
             paid INTEGER DEFAULT 0,
+            paid_through TEXT,
             created_at TEXT
         );
         CREATE TABLE IF NOT EXISTS favorites (
@@ -466,6 +471,13 @@ def init_db():
     if "paid" not in pro_columns:
         db.execute("ALTER TABLE professionals ADD COLUMN paid"
                    " INTEGER DEFAULT 0")
+    # Migration for databases created before subscription end
+    # dates existed: an account can carry the date it is paid
+    # through. Empty means no end date — the account stays on
+    # while it is marked paid, exactly like before.
+    if "paid_through" not in pro_columns:
+        db.execute("ALTER TABLE professionals ADD COLUMN"
+                   " paid_through TEXT")
     db.commit()
     # Once-only approved-and-paid follow-up markers. Accounts that
     # already have access are marked existing here and are never
@@ -2168,17 +2180,48 @@ def current_professional():
     return row
 
 
+def pro_paid_through(pro):
+    """The date this account is paid through, or None.
+
+    None means no end date was set — the account stays on
+    while it is marked paid, exactly like before end dates
+    existed. Tolerates a row read before the column existed.
+    """
+    if pro is None:
+        return None
+    try:
+        end = pro["paid_through"]
+    except (IndexError, KeyError):
+        return None
+    return end or None
+
+
+def pro_subscription_ended(pro):
+    """True when this account has a paid-through date and that
+    date has passed. The paid-through day itself still counts —
+    the account turns off the day after it."""
+    end = pro_paid_through(pro)
+    if not end:
+        return False
+    return str(end) < datetime.date.today().isoformat()
+
+
 def pro_is_paid(pro):
-    """True when the owner has marked this account paid.
+    """True when the owner has marked this account paid and its
+    paid-through date, if it has one, has not passed. An account
+    past its end date counts as not paid everywhere, so it turns
+    off on time with nobody having to flip a switch.
 
     Tolerates a row read before the paid column existed.
     """
     if pro is None:
         return False
     try:
-        return bool(pro["paid"])
+        if not pro["paid"]:
+            return False
     except (IndexError, KeyError):
         return False
+    return not pro_subscription_ended(pro)
 
 
 def pro_can_use_directory(pro):
@@ -4798,6 +4841,36 @@ def admin_pro_unpaid(pro_id):
     db.execute("UPDATE professionals SET paid = 0 WHERE id = ?",
                (pro_id,))
     audit(db, "account marked unpaid", pro_id)
+    db.commit()
+    return redirect(url_for("admin"))
+
+
+@app.route("/admin/professional/<int:pro_id>/paid-through",
+           methods=["POST"])
+@admin_required
+def admin_pro_paid_through(pro_id):
+    """Owner sets, changes, or clears the date an account is
+    paid through — for example the end of a package deal's paid
+    month. Past that date the account turns off by itself, the
+    same as unpaid, until the owner sets a new date or clears
+    it. An empty date clears it, so the account has no end
+    date again. The account itself is never deleted."""
+    db = get_db()
+    raw = (request.form.get("paid_through") or "").strip()
+    if raw:
+        try:
+            value = datetime.date.fromisoformat(raw).isoformat()
+        except ValueError:
+            flash("That date did not read right, so the end date "
+                  "was not changed.")
+            return redirect(url_for("admin"))
+    else:
+        value = None
+    db.execute(
+        "UPDATE professionals SET paid_through = ? WHERE id = ?",
+        (value, pro_id))
+    audit(db, "paid-through date set to %s" % value if value
+          else "paid-through date cleared", pro_id)
     db.commit()
     return redirect(url_for("admin"))
 

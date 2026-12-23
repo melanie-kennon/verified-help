@@ -110,3 +110,19 @@ UI_ES.update({
         "Puede pedir uno nuevo.",
     "Ask for a new reset link": "Pedir un enlace nuevo",
 })
+
+# Subscription end dates (Dec 22, 2026): the admin paid-through
+# date an account turns off by.
+UI_ES.update({
+    "Paid through": "Pagado hasta el",
+    "Set end date": "Poner fecha de fin",
+    "Clear end date": "Quitar fecha de fin",
+    "Set a paid-through date when a subscription should end "
+    "on a set day — past that date the account turns off by "
+    "itself, the same as unpaid, until you set a new date or "
+    "clear it.":
+        "Ponga la fecha hasta la que está pagado cuando una "
+        "suscripción debe terminar en un día fijo — pasada esa "
+        "fecha la cuenta se apaga sola, igual que sin pagar, "
+        "hasta que ponga una fecha nueva o la quite.",
+})

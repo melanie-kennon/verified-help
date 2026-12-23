@@ -1275,6 +1275,104 @@ check("lapsed account cannot search",
       and "/subscription" in r.headers["Location"])
 client.get("/logout")
 
+# --- subscription end dates: the owner can set the date an
+# account is paid through. Past that date the account turns off
+# by itself, the same as unpaid. No date means no end — the
+# account stays on while it is marked paid.
+import datetime as _dt  # noqa: E402
+
+_today = _dt.date.today()
+_yesterday = (_today - _dt.timedelta(days=1)).isoformat()
+_today_s = _today.isoformat()
+_next_month = (_today + _dt.timedelta(days=30)).isoformat()
+
+# The owner marks the lapsed account paid again, then gives it
+# an end date that has already passed.
+r = client.post("/admin/login",
+                data={"password": "owner-test-password"},
+                follow_redirects=True)
+r = client.post("/admin/professional/%d/paid" % unpaid_id,
+                follow_redirects=True)
+r = client.post("/admin/professional/%d/paid-through" % unpaid_id,
+                data={"paid_through": _yesterday},
+                follow_redirects=True)
+check("admin list shows the paid-through date on the account",
+      ("Paid through " + _yesterday).encode() in r.data)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT paid, paid_through FROM professionals"
+                     " WHERE id = ?", (unpaid_id,)).fetchone()
+    check("end date is saved and the account stays marked paid",
+          row["paid"] == 1 and row["paid_through"] == _yesterday)
+client.get("/admin/logout")
+
+# Even though it is still marked paid, the account is past its
+# end date, so it gets exactly what an unpaid account gets.
+r = client.post("/login", data={
+    "work_email": "staff@helpinghands.org",
+    "password": "unpaid-test-password"}, follow_redirects=True)
+check("account past its end date lands on the subscription page",
+      b"subscription is not active" in r.data)
+r = client.get("/search")
+check("account past its end date cannot search",
+      r.status_code == 302
+      and "/subscription" in r.headers["Location"])
+client.get("/logout")
+
+# An end date in the future keeps the account on, and the
+# paid-through day itself still counts.
+r = client.post("/admin/login",
+                data={"password": "owner-test-password"},
+                follow_redirects=True)
+r = client.post("/admin/professional/%d/paid-through" % unpaid_id,
+                data={"paid_through": _next_month},
+                follow_redirects=True)
+client.get("/admin/logout")
+r = client.post("/login", data={
+    "work_email": "staff@helpinghands.org",
+    "password": "unpaid-test-password"}, follow_redirects=True)
+check("account before its end date reaches the directory",
+      b"Find help near you" in r.data)
+client.get("/logout")
+r = client.post("/admin/login",
+                data={"password": "owner-test-password"},
+                follow_redirects=True)
+r = client.post("/admin/professional/%d/paid-through" % unpaid_id,
+                data={"paid_through": _today_s},
+                follow_redirects=True)
+client.get("/admin/logout")
+r = client.post("/login", data={
+    "work_email": "staff@helpinghands.org",
+    "password": "unpaid-test-password"}, follow_redirects=True)
+check("account on its paid-through day still gets in",
+      b"Find help near you" in r.data)
+client.get("/logout")
+
+# Clearing the date takes the end date off for good: even after
+# a past date was set once, a cleared account gets in.
+r = client.post("/admin/login",
+                data={"password": "owner-test-password"},
+                follow_redirects=True)
+r = client.post("/admin/professional/%d/paid-through" % unpaid_id,
+                data={"paid_through": _yesterday},
+                follow_redirects=True)
+r = client.post("/admin/professional/%d/paid-through" % unpaid_id,
+                data={"paid_through": ""},
+                follow_redirects=True)
+with appmod.app.app_context():
+    db = appmod.get_db()
+    row = db.execute("SELECT paid_through FROM professionals"
+                     " WHERE id = ?", (unpaid_id,)).fetchone()
+    check("clearing the date empties it in the database",
+          row["paid_through"] is None)
+client.get("/admin/logout")
+r = client.post("/login", data={
+    "work_email": "staff@helpinghands.org",
+    "password": "unpaid-test-password"}, follow_redirects=True)
+check("account with no end date gets in like always",
+      b"Find help near you" in r.data)
+client.get("/logout")
+
 # Logged-out visitors still see nothing but the landing page.
 r = client.get("/search")
 check("logged-out search still redirects to log in",
