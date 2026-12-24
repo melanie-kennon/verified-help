@@ -805173,5 +805173,39 @@
   "website": "https://www.reflectionsbh.com/",
   "what_to_bring": "",
   "zip": null
+ },
+ {
+  "accessibility": "",
+  "address": null,
+  "answers_24_7": "",
+  "audience": "everyone",
+  "category": "mental_health",
+  "check_method": "website",
+  "city": null,
+  "cost": "Medicaid, Medicare and most commercial insurance plans accepted - coverage has to be checked first, so call to ask",
+  "county": null,
+  "description": "Psychiatry by telehealth for anyone in Virginia - children, adolescents and adults. Psychiatric evaluations, diagnosis and medication management, including ADHD evaluation and treatment, bipolar and mood disorders, anxiety and depression, and behavioral and emotional concerns. Now accepting new patients. For Virginia patients every visit is by telehealth - no office visit needed.",
+  "eligibility": "Children, adolescents and adults anywhere in Virginia",
+  "help_types": [
+   "mental_health"
+  ],
+  "hide_address": 0,
+  "hours": "",
+  "intake_hours": "",
+  "intake_how": "Call 571-512-6373 to schedule, or book through their website",
+  "is_national": 0,
+  "languages": "",
+  "last_checked": "2026-12-24",
+  "name": "Baugh Behavioral Health & Psychiatry - Virginia Telehealth",
+  "phone": "571-512-6373",
+  "service_zips": "",
+  "source": "Baugh Behavioral Health's own flyer posted on their Facebook page Dec 24, 2026, and their website baugh-behavioral.com",
+  "state": "VA",
+  "status": "verified",
+  "verified_on": "2026-12-24",
+  "waitlist": "",
+  "website": "https://www.baugh-behavioral.com/",
+  "what_to_bring": "",
+  "zip": null
  }
 ]
