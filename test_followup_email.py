@@ -113,6 +113,34 @@ check("per-account idempotency key",
       seen["idempotency"] == "verified-aid-followup/42"
       and seen["auth_present"])
 
+# --- a sender address missing its closing bracket is fixed ---------------
+
+broken = dict(complete)
+broken["VERIFIED_AID_EMAIL_FROM"] = "Verified Aid <hello@mail.verifiedaid.org"
+fixed_settings = followup_email.settings_from_env(broken)
+check("sender missing its closing bracket still enables",
+      fixed_settings is not None)
+check("the missing closing bracket is put back",
+      fixed_settings["from"] == "Verified Aid <hello@mail.verifiedaid.org>")
+check("a good sender address is left alone",
+      followup_email.settings_from_env(complete)["from"]
+      == "Verified Aid <hello@mail.verifiedaid.org>")
+plain = dict(complete)
+plain["VERIFIED_AID_EMAIL_FROM"] = "hello@mail.verifiedaid.org"
+check("a plain address with no bracket is left alone",
+      followup_email.settings_from_env(plain)["from"]
+      == "hello@mail.verifiedaid.org")
+seen.clear()
+result = followup_email.send_via_resend(
+    fixed_settings,
+    {"id": 44, "name": "Jane Smith",
+     "work_email": "jane@fake-county-agency.org"},
+    opener=fake_opener)
+check("the fixed sender is what the send call carries",
+      result == ("sent", "fake-message-id", None)
+      and seen["payload"]["from"]
+      == "Verified Aid <hello@mail.verifiedaid.org>")
+
 
 def raising_opener(exc):
     def opener(request, timeout=None):

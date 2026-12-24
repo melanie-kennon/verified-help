@@ -89,6 +89,26 @@ def ensure_schema_and_baseline(db):
     db.commit()
 
 
+def fixed_from_address(value):
+    """Put back a closing bracket that went missing from the sender.
+
+    The sender setting is typed by hand in the hosting dashboard.
+    On Dec 23, 2026 the live value read "Verified Aid
+    <hello@mail.verifiedaid.org" — the closing ">" never made it
+    in, the dashboard field would not take typing to fix it, and
+    Resend refused every email over it (http 422): the follow-up
+    email and the password reset email both stopped. So the site
+    fixes the address itself, right here, the one place both
+    senders get their settings from. The repair is only that one
+    character: a value with a "<" that does not end with ">" gets
+    its ">" back. Nothing else about the value is changed.
+    """
+    value = (value or "").strip()
+    if "<" in value and not value.endswith(">"):
+        value += ">"
+    return value
+
+
 def settings_from_env(env=None):
     """Return complete sender settings, or None to stay disabled.
 
@@ -102,7 +122,7 @@ def settings_from_env(env=None):
         return None
     settings = {
         "api_key": (env.get(API_KEY_ENV) or "").strip(),
-        "from": (env.get(FROM_ENV) or "").strip(),
+        "from": fixed_from_address(env.get(FROM_ENV)),
         "reply_to": (env.get(REPLY_TO_ENV) or "").strip(),
     }
     if not all(settings.values()):

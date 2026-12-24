@@ -6,6 +6,7 @@ Uses a throwaway SQLite file and a fake sender only. It never
 touches Turso, Render, Resend, or a real professional.
 """
 
+import json
 import os
 import re
 import sys
@@ -27,6 +28,7 @@ if os.path.exists(TEST_DB):
     os.remove(TEST_DB)
 
 import app as appmod  # noqa: E402
+import followup_email  # noqa: E402
 import password_reset  # noqa: E402
 
 appmod.DB_PATH = TEST_DB
@@ -53,6 +55,7 @@ def fake_sender(settings, professional, reset_url, reset_id):
     return "sent", "fake-message-id", None
 
 
+real_reset_sender = password_reset.send_reset_email
 password_reset.send_reset_email = fake_sender
 
 EMAIL = "worker@realagency.org"
@@ -253,5 +256,55 @@ with appmod.app.app_context():
         db(), "ghost@realagency.org", now=2000002000)
     check("module reports no account privately",
           result["status"] == "no_account")
+
+    # --- a sender address missing its closing bracket is fixed --------
+    # The live dashboard value lost its ">" on Dec 23, 2026 and
+    # Resend refused every reset email (http 422). The site now
+    # repairs the address in the shared settings, before any send.
+    broken_env = {
+        "VERIFIED_AID_FOLLOWUP_EMAIL_ENABLED": "1",
+        "RESEND_API_KEY": "fake-key",
+        "VERIFIED_AID_EMAIL_FROM":
+            "Verified Aid <hello@mail.verifiedaid.org",
+        "VERIFIED_AID_EMAIL_REPLY_TO": "melanie@fake-inbox.org",
+    }
+    result = password_reset.request_reset(db(), EMAIL,
+                                          now=2000060000,
+                                          env=broken_env)
+    check("a broken sender address still sends the reset",
+          result["status"] == "sent")
+    check("the sender handed to the send call is fixed",
+          SENT[-1]["settings"]["from"]
+          == "Verified Aid <hello@mail.verifiedaid.org>")
+
+    reset_seen = {}
+
+    class FakeResetResponse:
+        status = 200
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *args):
+            return False
+
+        def read(self):
+            return b'{"id": "fake-reset-id"}'
+
+    def fake_reset_opener(request, timeout=None):
+        reset_seen["payload"] = json.loads(
+            request.data.decode("utf-8"))
+        return FakeResetResponse()
+
+    fixed_settings = followup_email.settings_from_env(broken_env)
+    result = real_reset_sender(
+        fixed_settings,
+        {"id": 5, "name": "Pat Worker", "work_email": EMAIL},
+        "https://verifiedaid.org/reset-password/fake-token", 99,
+        opener=fake_reset_opener)
+    check("the real reset send goes out with the fixed sender",
+          result == ("sent", "fake-reset-id", None)
+          and reset_seen["payload"]["from"]
+          == "Verified Aid <hello@mail.verifiedaid.org>")
 
 print("\n%d checks passed." % PASSED)
