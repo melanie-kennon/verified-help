@@ -805139,5 +805139,39 @@
   "website": "https://resilientrootscounselingservices.com",
   "what_to_bring": "",
   "zip": "27703"
+ },
+ {
+  "accessibility": "",
+  "address": null,
+  "answers_24_7": "",
+  "audience": "adults",
+  "category": "addiction",
+  "check_method": "website",
+  "city": null,
+  "cost": "Call to ask",
+  "county": null,
+  "description": "Court-approved DWI classes for Maryland, done from home, 100% online. For people a Maryland court ordered, or the MVA sent, after a DWI. It starts with a full clinical assessment and drug testing, and the program communicates with the courts. Two programs: a 6-week educational program and a 26-week intensive program, run by licensed professionals. Reflections Behavioral Health is an outpatient clinic in Nottingham, Maryland - the classes are online, so anyone in Maryland can take them from home.",
+  "eligibility": "People ordered by a Maryland court or sent by the MVA (Motor Vehicle Administration) after a DWI",
+  "help_types": [
+   "addiction_treatment"
+  ],
+  "hide_address": 0,
+  "hours": "",
+  "intake_hours": "",
+  "intake_how": "Call 667-262-9100 to get started",
+  "is_national": 0,
+  "languages": "",
+  "last_checked": "2026-12-24",
+  "name": "Reflections Behavioral Health - DWI Education Classes",
+  "phone": "667-262-9100",
+  "service_zips": "",
+  "source": "Reflections Behavioral Health's own Facebook post with the DWI classes flyer, Dec 22, 2026 (facebook.com/RBHPerryhall), and their website reflectionsbh.com",
+  "state": "MD",
+  "status": "verified",
+  "verified_on": "2026-12-24",
+  "waitlist": "",
+  "website": "https://www.reflectionsbh.com/",
+  "what_to_bring": "",
+  "zip": null
  }
 ]
