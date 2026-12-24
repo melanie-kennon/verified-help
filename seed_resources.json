@@ -805269,5 +805269,39 @@
   "website": "https://www.loveisrespect.org/",
   "what_to_bring": "Nothing",
   "zip": null
+ },
+ {
+  "accessibility": "",
+  "address": null,
+  "answers_24_7": "",
+  "audience": "everyone",
+  "category": "financial_help",
+  "check_method": "website",
+  "city": null,
+  "cost": "The first talk and your action plan are free - call to ask about any other costs",
+  "county": null,
+  "description": "Free, private nonprofit credit and debt counseling. An NFCC certified counselor does a one-on-one review of your money and budget and gives you a free personal action plan. They help with credit card debt, housing decisions, student loan debt and money management, and can set up a debt management plan that rolls payments into one monthly payment. The NFCC is a nonprofit network founded in 1951, with member agencies in all 50 states.",
+  "eligibility": "Anyone who wants help with debt, credit or budgeting",
+  "help_types": [
+   "budgeting_bills"
+  ],
+  "hide_address": 0,
+  "hours": "",
+  "intake_hours": "",
+  "intake_how": "Call 1-800-388-2227 to talk to a certified credit counselor, or start online at nfcc.org",
+  "is_national": 1,
+  "languages": "",
+  "last_checked": "2026-12-24",
+  "name": "National Foundation for Credit Counseling (NFCC)",
+  "phone": "1-800-388-2227",
+  "service_zips": "",
+  "source": "National Foundation for Credit Counseling - https://www.nfcc.org/",
+  "state": "US",
+  "status": "verified",
+  "verified_on": "2026-12-24",
+  "waitlist": "",
+  "website": "https://www.nfcc.org/",
+  "what_to_bring": "",
+  "zip": null
  }
 ]
