@@ -54,6 +54,201 @@
       a { color: #000; text-decoration: none; }
     }
   </style>
+  <style>
+    /* The new look (Dec 23, 2026): teal, coral and sunshine on
+       cream — the same colors as the flyer. Only the styling
+       changed; every word, price and link stayed the same.
+       Screen only, so printed handouts keep the plain print
+       look they always had. */
+    @media screen {
+      :root {
+        --va-teal: #0b6b6b;
+        --va-teal-dark: #153a4d;
+        --va-cream: #fdf6ea;
+        --va-coral: #f06449;
+        --va-coral-dark: #d94f35;
+        --va-sun: #f5b921;
+        --va-navy: #1c3557;
+        --va-tint: #e4f1ef;
+        --va-sun-tint: #fdf0d0;
+        /* The flyer's chip colors — the bright checks on the flyer
+           come in these too, so the buttons and badges do as well. */
+        --va-orange: #f39c12;
+        --va-orange-dark: #b95f06;
+        --va-blue: #2e86c1;
+        --va-blue-dark: #1f6da3;
+        --va-green: #27ae60;
+        --va-green-dark: #1e8449;
+        --va-purple: #8e44ad;
+        --va-purple-dark: #6d3485;
+      }
+      body { background: var(--va-cream); color: var(--va-navy); font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
+      a { color: var(--va-teal); }
+      h1, h2, h3, h4, h5 { color: var(--va-navy); font-weight: 800; }
+      main h1::after { content: ""; display: block; width: 72px; height: 6px; border-radius: 999px; margin-top: .5rem; background: linear-gradient(90deg, var(--va-coral), var(--va-sun)); }
+      .btn { border-radius: 999px; font-weight: 700; padding: .65rem 1.5rem; box-shadow: 0 3px 8px rgba(21,58,77,.18); }
+      .btn-primary { background: var(--va-coral); border: 2px solid var(--va-coral); color: #fff; }
+      .btn-primary:hover, .btn-primary:focus { background: var(--va-coral-dark); border-color: var(--va-coral-dark); color: #fff; }
+      .btn-outline-primary { background: transparent; border: 2px solid var(--va-teal); color: var(--va-teal); box-shadow: none; }
+      .btn-outline-primary:hover, .btn-outline-primary:focus { background: var(--va-teal); border-color: var(--va-teal); color: #fff; }
+      .btn-outline-secondary { background: transparent; border: 2px solid var(--va-purple); color: var(--va-purple-dark); box-shadow: none; }
+      .btn-outline-secondary:hover, .btn-outline-secondary:focus { background: var(--va-purple); border-color: var(--va-purple); color: #fff; }
+      .btn-outline-success { background: transparent; border: 2px solid var(--va-green); color: var(--va-green-dark); box-shadow: none; }
+      .btn-outline-success:hover, .btn-outline-success:focus { background: var(--va-green); border-color: var(--va-green); color: #fff; }
+      .btn-outline-warning { background: transparent; border: 2px solid var(--va-orange); color: var(--va-orange-dark); box-shadow: none; }
+      .btn-outline-warning:hover, .btn-outline-warning:focus { background: var(--va-sun); border-color: var(--va-sun); color: var(--va-navy); }
+      .btn-outline-danger { background: transparent; border: 2px solid var(--va-coral-dark); color: var(--va-coral-dark); box-shadow: none; }
+      .btn-outline-danger:hover, .btn-outline-danger:focus { background: var(--va-coral-dark); border-color: var(--va-coral-dark); color: #fff; }
+      .btn-outline-info { background: transparent; border: 2px solid var(--va-blue); color: var(--va-blue); box-shadow: none; }
+      .btn-outline-info:hover, .btn-outline-info:focus { background: var(--va-blue); border-color: var(--va-blue); color: #fff; }
+      .btn-outline-dark { background: transparent; border: 2px solid var(--va-teal-dark); color: var(--va-teal-dark); box-shadow: none; }
+      .btn-outline-dark:hover, .btn-outline-dark:focus { background: var(--va-teal-dark); border-color: var(--va-teal-dark); color: #fff; }
+      .btn-outline-light { background: transparent; border: 2px solid #fff; color: #fff; box-shadow: none; }
+      .btn-outline-light:hover, .btn-outline-light:focus { background: #fff; border-color: #fff; color: var(--va-navy); }
+      .btn-success { background: var(--va-green); border: 2px solid var(--va-green); color: #fff; }
+      .btn-success:hover, .btn-success:focus { background: var(--va-green-dark); border-color: var(--va-green-dark); color: #fff; }
+      .btn-warning { background: var(--va-sun); border: 2px solid var(--va-sun); color: var(--va-navy); }
+      .btn-warning:hover, .btn-warning:focus { background: #dda20f; border-color: #dda20f; color: var(--va-navy); }
+      .btn-danger { background: var(--va-coral-dark); border: 2px solid var(--va-coral-dark); color: #fff; }
+      .btn-danger:hover, .btn-danger:focus { background: #b93c24; border-color: #b93c24; color: #fff; }
+      .btn-secondary { background: var(--va-blue); border: 2px solid var(--va-blue); color: #fff; }
+      .btn-secondary:hover, .btn-secondary:focus { background: var(--va-blue-dark); border-color: var(--va-blue-dark); color: #fff; }
+      .btn-info { background: var(--va-blue); border: 2px solid var(--va-blue); color: #fff; }
+      .btn-info:hover, .btn-info:focus { background: var(--va-blue-dark); border-color: var(--va-blue-dark); color: #fff; }
+      .btn-light { background: #fff; border: 2px solid var(--va-sun); color: var(--va-navy); }
+      .btn-light:hover, .btn-light:focus { background: var(--va-sun-tint); border-color: var(--va-sun); color: var(--va-navy); }
+      .btn-dark { background: var(--va-teal-dark); border: 2px solid var(--va-teal-dark); color: #fff; }
+      .btn-dark:hover, .btn-dark:focus { background: #0e2839; border-color: #0e2839; color: #fff; }
+      .btn-link { box-shadow: none; color: var(--va-teal); }
+
+      /* Teal top band with confetti dots and a sunshine rule, like the flyer header */
+      .crisis-banner { background: #c0392b; color: #fff; }
+      .navbar {
+        background-color: var(--va-teal);
+        background-image:
+          radial-gradient(circle, rgba(245,185,33,.85) 3px, transparent 4px),
+          radial-gradient(circle, rgba(240,100,73,.85) 3px, transparent 4px),
+          radial-gradient(circle, rgba(255,255,255,.5) 2.5px, transparent 3.5px),
+          radial-gradient(circle, rgba(127,209,192,.8) 3px, transparent 4px);
+        background-size: 340px 90px, 420px 90px, 260px 90px, 520px 90px;
+        background-position: 12% 18px, 68% 52px, 88% 14px, 38% 60px;
+        background-repeat: repeat-x;
+        border-bottom: 5px solid var(--va-sun);
+      }
+      .navbar a, .navbar .navbar-brand { color: #fff !important; }
+      .navbar-brand { font-weight: 800; font-size: 1.35rem; letter-spacing: .02em; }
+
+      /* Friendly rounded white cards on the cream background */
+      .card { background: #fff; border: none; border-radius: 18px; box-shadow: 0 4px 14px rgba(21,58,77,.10); overflow: hidden; }
+      .card-header { background: var(--va-tint); border-bottom: 2px solid var(--va-teal); color: var(--va-navy); font-weight: 700; }
+      .card-footer { background: var(--va-cream); border-top: 1px solid var(--va-tint); }
+      .verified-badge { background: var(--va-teal); color: #fff; border-radius: 999px; padding: .35em .7em; }
+      .badge.bg-primary { background: var(--va-teal) !important; }
+      .badge.bg-success { background: var(--va-teal) !important; }
+      .badge.bg-warning { background: var(--va-sun) !important; color: var(--va-navy) !important; }
+      .badge.bg-danger { background: var(--va-coral-dark) !important; }
+      .badge.bg-info { background: var(--va-blue) !important; color: #fff !important; }
+      .badge.bg-secondary { background: var(--va-purple) !important; }
+      .bg-primary { background-color: var(--va-teal) !important; }
+      .bg-success { background-color: var(--va-teal) !important; }
+      .bg-warning { background-color: var(--va-sun) !important; }
+      .bg-danger { background-color: var(--va-coral-dark) !important; }
+      .bg-info { background-color: var(--va-tint) !important; }
+      .bg-secondary { background-color: var(--va-purple) !important; }
+      .bg-light { background-color: var(--va-cream) !important; }
+      .bg-dark { background-color: var(--va-teal-dark) !important; }
+      .text-primary { color: var(--va-teal) !important; }
+      .border-primary { border-color: var(--va-teal) !important; }
+
+      /* Smart search hero: teal gradient, sunshine top rule, coral go button */
+      .smart-hero { background-color: var(--va-teal); background-image: radial-gradient(circle, rgba(245,185,33,.5) 3px, transparent 4px), radial-gradient(circle, rgba(240,100,73,.55) 3px, transparent 4px), radial-gradient(circle, rgba(255,255,255,.35) 2.5px, transparent 3.5px), linear-gradient(135deg, var(--va-teal-dark) 0%, var(--va-teal) 62%, #128080 100%); background-size: 300px 220px, 380px 220px, 220px 220px, cover; background-position: 10% 16px, 70% 90px, 90% 8px, 0 0; background-repeat: repeat-x, repeat-x, repeat-x, no-repeat; border-top: 6px solid var(--va-sun); border-radius: 1rem; }
+      .smart-hero-title { color: #fff; }
+      .smart-hero-sub { color: #d7ecec; }
+      .smart-hero .form-control { border: 2px solid #fff; }
+      .smart-hero .smart-place { border-color: #9fd5cf; }
+      .smart-go { background: var(--va-coral); border: 2px solid var(--va-coral); color: #fff; }
+      .smart-go:hover, .smart-go:focus { background: var(--va-coral-dark); border-color: var(--va-coral-dark); color: #fff; }
+      .smart-hero-note { color: #bcdcdc; }
+      .smart-group-head { background: var(--va-teal); border-bottom: 2px solid var(--va-teal); }
+      .smart-group-head h2, .smart-group-head h3 { color: #fff; }
+      .smart-group-head .text-muted { color: #d7ecec !important; }
+      .packet-bar { background: var(--va-teal-dark); }
+
+      /* Quick help buttons on the search home, in the flyer's chip
+         colors — a different bright color for each kind of help,
+         like the colored checks on the flyer. */
+      button[name="help_type"][value="winter_shelter"] { background: var(--va-sun); border-color: var(--va-sun); color: var(--va-navy); }
+      button[name="help_type"][value="winter_shelter"]:hover, button[name="help_type"][value="winter_shelter"]:focus { background: #dda20f; border-color: #dda20f; color: var(--va-navy); }
+      button[name="help_type"][value="crisis_suicide_help"] { border-color: var(--va-purple); color: var(--va-purple-dark); }
+      button[name="help_type"][value="crisis_suicide_help"]:hover, button[name="help_type"][value="crisis_suicide_help"]:focus { background: var(--va-purple); border-color: var(--va-purple); color: #fff; }
+      button[name="help_type"][value="food_pantry_groceries"] { border-color: var(--va-green); color: var(--va-green-dark); }
+      button[name="help_type"][value="food_pantry_groceries"]:hover, button[name="help_type"][value="food_pantry_groceries"]:focus { background: var(--va-green); border-color: var(--va-green); color: #fff; }
+      button[name="help_type"][value="power_bill_help"] { border-color: var(--va-orange); color: var(--va-orange-dark); }
+      button[name="help_type"][value="power_bill_help"]:hover, button[name="help_type"][value="power_bill_help"]:focus { background: var(--va-sun); border-color: var(--va-sun); color: var(--va-navy); }
+
+      .form-control, .form-select { border: 2px solid #6b8f8a; }
+      .form-control:focus, .form-select:focus { border-color: var(--va-teal); box-shadow: 0 0 0 .25rem rgba(11,107,107,.18); }
+      .form-check-input:checked { background-color: var(--va-teal); border-color: var(--va-teal); }
+      .big-choice:hover { background: var(--va-tint); }
+      .list-group-item { border-color: var(--va-tint); }
+      .list-group-item.active { background: var(--va-teal); border-color: var(--va-teal); }
+      .nav-pills .nav-link.active { background: var(--va-teal); }
+      .page-link { color: var(--va-teal); }
+      .page-item.active .page-link { background: var(--va-teal); border-color: var(--va-teal); }
+      .table thead th { background: var(--va-tint); color: var(--va-navy); }
+      .alert-info { background: var(--va-tint); color: var(--va-teal-dark); border-color: var(--va-teal); }
+      .alert-warning { background: var(--va-sun-tint); color: var(--va-navy); border-color: var(--va-sun); }
+      .alert-success { background: var(--va-tint); color: var(--va-teal-dark); border-color: var(--va-teal); }
+      .alert-danger { background: #fbe9e4; color: #7c2d1e; border-color: var(--va-coral); }
+      hr { border-color: var(--va-teal); opacity: .25; }
+
+      /* Dark navy-teal footer band, like the flyer footer */
+      footer { background: var(--va-teal-dark); color: #f3ede0; margin-top: 2rem; border-top: 4px solid var(--va-coral); }
+      footer a { color: var(--va-sun); }
+      footer .text-muted, footer p { color: #f3ede0 !important; }
+      .text-muted { color: #5c6f80 !important; }
+
+      /* Landing page hero: big friendly headline, like the flyer */
+      .va-hero { text-align: center; padding: 1.6rem .5rem .4rem; position: relative; }
+      .va-hero::before, .va-hero::after {
+        content: ""; position: absolute; width: 170px; height: 90px; pointer-events: none; opacity: .55;
+        background-image:
+          radial-gradient(circle, var(--va-coral) 4px, transparent 5px),
+          radial-gradient(circle, var(--va-sun) 4px, transparent 5px),
+          radial-gradient(circle, var(--va-teal) 4px, transparent 5px),
+          radial-gradient(circle, #7fb3d5 4px, transparent 5px);
+        background-size: 62px 44px, 84px 58px, 110px 70px, 52px 80px;
+        background-position: 4px 6px, 44px 30px, 90px 4px, 130px 44px;
+        background-repeat: no-repeat;
+      }
+      .va-hero::before { left: 0; top: 6px; }
+      .va-hero::after { right: 0; top: 6px; transform: scaleX(-1); }
+      .va-hero h1 { font-size: 3.1rem; font-weight: 800; color: var(--va-navy); letter-spacing: .01em; margin-bottom: .4rem; }
+      .va-hero h1::after { display: none; }
+      .va-hero .va-bar { width: 96px; height: 7px; border-radius: 999px; margin: .55rem auto .9rem; background: linear-gradient(90deg, var(--va-coral), var(--va-sun)); }
+      .va-hero .lead { color: var(--va-teal); font-size: 1.45rem; font-weight: 700; margin-bottom: .5rem; }
+      .va-hero .one-place { font-size: 1.12rem; font-weight: 700; color: var(--va-navy); }
+
+      /* Landing page cards: friendly rounded white cards on the cream */
+      .va-card { background: #fff; border-radius: 18px; box-shadow: 0 4px 14px rgba(21,58,77,.10); padding: 1.6rem 1.7rem; margin-bottom: 1.5rem; }
+      .va-card h2 { color: var(--va-navy); font-weight: 800; font-size: 1.55rem; margin-bottom: 1rem; }
+      .va-card h2::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 999px; margin-top: .45rem; background: linear-gradient(90deg, var(--va-coral), var(--va-sun)); }
+      .va-card p:last-child { margin-bottom: 0; }
+
+      /* Pricing cards: teal strip for one person, coral strip for an organization */
+      .price-card { background: #fff; border-radius: 18px; box-shadow: 0 4px 14px rgba(21,58,77,.10); padding: 1.5rem 1.6rem; height: 100%; overflow: hidden; position: relative; }
+      .price-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 9px; }
+      .price-ind::before { background: var(--va-teal); }
+      .price-org::before { background: var(--va-coral); }
+      .price-card h3 { color: var(--va-navy); font-weight: 800; margin-top: .35rem; }
+      .price-card .price-line { font-size: 1.18rem; color: var(--va-navy); }
+      .price-card img { border: 2px solid var(--va-tint); border-radius: 12px; padding: 6px; background: #fff; }
+
+      /* Package-deal note: soft sunshine band, like the flyer's pale bands */
+      .va-band { background: var(--va-sun-tint); border-radius: 18px; padding: 1.15rem 1.5rem; margin-bottom: 1.5rem; font-size: 1.05rem; }
+      .va-band p { margin: 0; }
+    }
+  </style>
 </head>
 <body>
 <a class="skip-link" href="#content">{{ t("Skip to content") }}</a>

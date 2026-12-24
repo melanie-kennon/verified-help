@@ -111,6 +111,17 @@ HELP_TYPES_ES = {
     "audio_translation_hearing": "Traducción de audio / Ayuda auditiva",
     "color_visual_checks": "Revisiones de color y visión",
     "other_help": "Otra ayuda",
+    # The Dec 23, 2026 types — added here so the Spanish list
+    # stays complete, same as the rest.
+    "period_supplies": "Productos menstruales / Toallas y tampones",
+    "hearing_help": "Ayuda auditiva / Audífonos",
+    "medical_equipment_loans": "Préstamo de equipo médico / Equipo en préstamo",
+    "mail_voicemail_help": "Dirección postal / Ayuda con buzón de voz",
+    "leaving_foster_care": "Salir del cuidado temporal / Ayuda para jóvenes",
+    "address_confidentiality": "Confidencialidad de dirección / Safe at Home",
+    "work_clothes_tools": "Ropa de trabajo / Ayuda con herramientas",
+    "computers_to_keep": "Computadoras para quedarse / Computadoras reacondicionadas",
+    "pet_fostering_boarding": "Cuidado temporal de mascotas / Hospedaje en crisis",
 }
 
 PROFESSIONS_ES = (
