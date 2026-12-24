@@ -29,6 +29,14 @@ Safety rules built in here:
   same reply-to, enabled by the same deployment settings. If that
   sending is not configured, no network call is made; the request
   still answers the same on the page, and Melanie can help by hand.
+- What happened with the send is written on the reset row itself
+  (send_status / send_detail), and a send that did not go out also
+  lands in the admin action log. A failed send used to leave no
+  trace at all — Dec 23, 2026 a reset email never arrived and
+  nothing anywhere said why. Now the row and the log say it plain:
+  sent, or not sent and the reason (sender not configured, the
+  provider's http code, a network error). The API key and the
+  provider's response body are never written anywhere.
 """
 
 import hashlib
@@ -56,11 +64,57 @@ def ensure_schema(db):
         " token_hash TEXT NOT NULL,"
         " created_epoch INTEGER NOT NULL,"
         " expires_epoch INTEGER NOT NULL,"
-        " used_epoch INTEGER)")
+        " used_epoch INTEGER,"
+        " send_status TEXT,"
+        " send_detail TEXT)")
+    # The table already lives in the real database without the two
+    # send columns; add them when they are missing so old rows and
+    # new rows read the same way.
+    columns = [row[1] for row in db.execute(
+        "PRAGMA table_info(password_resets)").fetchall()]
+    if columns and "send_status" not in columns:
+        db.execute(
+            "ALTER TABLE password_resets ADD COLUMN send_status TEXT")
+    if columns and "send_detail" not in columns:
+        db.execute(
+            "ALTER TABLE password_resets ADD COLUMN send_detail TEXT")
     db.execute(
         "CREATE INDEX IF NOT EXISTS password_resets_token"
         " ON password_resets (token_hash)")
     db.commit()
+
+
+def _record_send(db, reset_id, professional_id, status, detail):
+    """Write what happened with one reset email, in two places.
+
+    On the reset row, so the answer sits with the request. And —
+    when the email did not go out — in the admin action log Melanie
+    already reads, saying which account and why, in plain words.
+    Only safe words are stored: a status, an http code, or the
+    provider's message id. Never the API key, never the provider's
+    response body. A logging hiccup must never break the reset
+    page, so both writes are guarded.
+    """
+    try:
+        db.execute(
+            "UPDATE password_resets SET send_status = ?,"
+            " send_detail = ? WHERE id = ?",
+            (status, detail, reset_id))
+        db.commit()
+    except Exception:  # noqa: BLE001 - the page answer comes first
+        pass
+    if status == "sent":
+        return
+    try:
+        db.execute(
+            "INSERT INTO admin_actions (action, detail, created_at)"
+            " VALUES (?, ?, datetime('now'))",
+            ("password reset email not sent",
+             "account %d: %s (%s)"
+             % (professional_id, status, detail or "no detail")))
+        db.commit()
+    except Exception:  # noqa: BLE001 - a log must not block the page
+        pass
 
 
 def _token_hash(token):
@@ -169,22 +223,32 @@ def request_reset(db, work_email, env=None, sender=None, now=None):
         (pro["id"], _token_hash(token), now,
          now + TOKEN_TTL_SECONDS))
     db.commit()
+    reset_id = cur.lastrowid
     settings = followup_email.settings_from_env(env)
     if settings is None:
+        # No network call is made. Say so on the row and in the
+        # admin log instead of letting it pass in silence — that
+        # silence is how the Dec 23, 2026 reset email went missing
+        # with nothing anywhere saying why.
+        _record_send(db, reset_id, pro["id"], "not_sent_disabled",
+                     "sender_not_configured")
         return {"status": "not_sent_disabled"}
     if sender is None:
         sender = send_reset_email
     reset_url = RESET_URL_BASE + token
     try:
-        status, _message_id, _detail = sender(
+        status, message_id, detail = sender(
             settings,
             {"id": pro["id"], "name": pro["name"],
              "work_email": pro["work_email"]},
-            reset_url, cur.lastrowid)
+            reset_url, reset_id)
     except Exception:  # a sender bug still answers the same page
-        status = "uncertain"
+        status, message_id, detail = "uncertain", None, "sender_error"
     if status not in ("sent", "failed", "uncertain"):
-        status = "uncertain"
+        status, message_id, detail = "uncertain", None, "sender_error"
+    if status == "sent":
+        detail = message_id
+    _record_send(db, reset_id, pro["id"], status, detail)
     return {"status": status}
 
 

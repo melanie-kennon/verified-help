@@ -203,6 +203,51 @@ with appmod.app.app_context():
     check("the held-back request sent nothing",
           len(SENT) == sent_before + 3)
 
+    # --- what happened with the send is written down ------------------
+    result = password_reset.request_reset(db(), EMAIL, now=2000030000)
+    check("a later request still sends", result["status"] == "sent")
+    row = db().execute(
+        "SELECT * FROM password_resets ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    check("a sent email is recorded on its row",
+          row["send_status"] == "sent"
+          and row["send_detail"] == "fake-message-id")
+
+    def failing_sender(settings, professional, reset_url, reset_id):
+        return "failed", None, "http_403"
+
+    result = password_reset.request_reset(
+        db(), EMAIL, now=2000040000, sender=failing_sender)
+    check("a refused send says failed", result["status"] == "failed")
+    row = db().execute(
+        "SELECT * FROM password_resets ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    check("the refusal is recorded on its row",
+          row["send_status"] == "failed"
+          and row["send_detail"] == "http_403")
+    log = db().execute(
+        "SELECT * FROM admin_actions WHERE action = ?",
+        ("password reset email not sent",)).fetchall()
+    check("the refusal lands in the admin log",
+          len(log) == 1 and "http_403" in log[0]["detail"])
+
+    result = password_reset.request_reset(db(), EMAIL, now=2000050000,
+                                          env={})
+    check("no sender settings says not sent",
+          result["status"] == "not_sent_disabled")
+    row = db().execute(
+        "SELECT * FROM password_resets ORDER BY id DESC LIMIT 1"
+    ).fetchone()
+    check("the not-configured reason is recorded on its row",
+          row["send_status"] == "not_sent_disabled"
+          and row["send_detail"] == "sender_not_configured")
+    log = db().execute(
+        "SELECT * FROM admin_actions WHERE action = ?",
+        ("password reset email not sent",)).fetchall()
+    check("the not-configured send lands in the admin log too",
+          len(log) == 2
+          and "sender_not_configured" in log[1]["detail"])
+
     # --- no account: module says so, page never does -------------------
     result = password_reset.request_reset(
         db(), "ghost@realagency.org", now=2000002000)
