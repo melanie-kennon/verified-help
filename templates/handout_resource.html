@@ -21,6 +21,8 @@
   <li>{{ t("Who can use it:") }} {{ r.eligibility or t("Call to ask") }}</li>
   <li>{{ t("What to bring:") }} {{ r.what_to_bring or t("Call to ask") }}</li>
   <li>{{ t("How intake works:") }} {{ r.intake_how or t("Call to ask") }}</li>
+  <li>{{ t("Languages spoken there:") }} {{ r.languages or t("Call to ask") }}</li>
+  <li>{{ t("Wheelchair / step-free access:") }} {{ r.accessibility or t("Call to ask") }}</li>
   <li>{{ t("Cost:") }} {{ r.cost or t("Call to ask") }}</li>
 </ul>
 {% if season_label(r) %}<p><strong>{{ season_label(r) }}</strong></p>{% endif %}

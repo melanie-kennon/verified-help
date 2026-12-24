@@ -40,6 +40,8 @@
     {% if r.last_intake %}<p class="mb-1">{{ t("Last intake:") }} {{ r.last_intake }}</p>{% endif %}
     {% if r.check_in_time %}<p class="mb-1"><strong>{{ t("Be in by:") }} {{ r.check_in_time }}</strong></p>{% endif %}
     {% if r.intake_hours %}<p class="mb-1">{{ t("Intake hours:") }} {{ r.intake_hours }}</p>{% endif %}
+    {% if r.languages %}<p class="mb-1">{{ t("Languages spoken there:") }} {{ r.languages }}</p>{% endif %}
+    {% if r.accessibility %}<p class="mb-1">{{ t("Wheelchair / step-free access:") }} {{ r.accessibility }}</p>{% endif %}
     {% if r.after_hours_access %}<p class="mb-1"><strong>{{ t("After hours:") }}</strong> {{ r.after_hours_access }}</p>{% endif %}
     {% if r.after_hours_phone %}<p class="mb-1">{{ t("After hours:") }} {{ r.after_hours_phone }}</p>{% endif %}
     {% if is_winter(r) or r.season_status %}<p class="mb-1"><strong>{{ season_label(r) or t("Season not confirmed on this listing — call to confirm before sending anyone.") }}</strong>{% if r.temp_threshold %} {{ t("Temperature rule:") }} {{ r.temp_threshold }}.{% endif %}</p>{% endif %}

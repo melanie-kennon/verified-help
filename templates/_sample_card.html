@@ -42,8 +42,8 @@
       <li>{{ t("Intake hours:") }} {{ r.intake_hours if r.intake_hours else t("Call to ask") }}</li>
       <li>{{ t("Cost:") }} {{ r.cost if r.cost else t("Call to ask") }}</li>
       <li>{{ t("Waitlist:") }} {{ r.waitlist if r.waitlist else t("Call to ask") }}</li>
-      <li>{{ t("Languages:") }} {{ r.languages if r.languages else t("Call to ask") }}</li>
-      <li>{{ t("Accessibility:") }} {{ r.accessibility if r.accessibility else t("Call to ask") }}</li>
+      <li>{{ t("Languages spoken there:") }} {{ r.languages if r.languages else t("Call to ask") }}</li>
+      <li>{{ t("Wheelchair / step-free access:") }} {{ r.accessibility if r.accessibility else t("Call to ask") }}</li>
     </ul><p class="text-muted mt-2 mb-0">{{ source_date_label(r) }}</p>
   </div>
 </div>
