@@ -59,7 +59,10 @@
        cream — the same colors as the flyer. Only the styling
        changed; every word, price and link stayed the same.
        Screen only, so printed handouts keep the plain print
-       look they always had. */
+       look they always had. Pink joined the same day: the
+       flyer has pink checks, so the site gets pink spots too —
+       the Domestic Violence button, pink dots in the confetti,
+       and pink in the middle of the colored bars. */
     @media screen {
       :root {
         --va-teal: #0b6b6b;
@@ -81,11 +84,16 @@
         --va-green-dark: #1e8449;
         --va-purple: #8e44ad;
         --va-purple-dark: #6d3485;
+        /* The flyer's pink — one of its bright check colors.
+           The dark pink is for filled spots with white words
+           on top, so the words stay easy to read. */
+        --va-pink: #d65a82;
+        --va-pink-dark: #b03e66;
       }
       body { background: var(--va-cream); color: var(--va-navy); font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif; }
       a { color: var(--va-teal); }
       h1, h2, h3, h4, h5 { color: var(--va-navy); font-weight: 800; }
-      main h1::after { content: ""; display: block; width: 72px; height: 6px; border-radius: 999px; margin-top: .5rem; background: linear-gradient(90deg, var(--va-coral), var(--va-sun)); }
+      main h1::after { content: ""; display: block; width: 72px; height: 6px; border-radius: 999px; margin-top: .5rem; background: linear-gradient(90deg, var(--va-coral), var(--va-pink), var(--va-sun)); }
       .btn { border-radius: 999px; font-weight: 700; padding: .65rem 1.5rem; box-shadow: 0 3px 8px rgba(21,58,77,.18); }
       .btn-primary { background: var(--va-coral); border: 2px solid var(--va-coral); color: #fff; }
       .btn-primary:hover, .btn-primary:focus { background: var(--va-coral-dark); border-color: var(--va-coral-dark); color: #fff; }
@@ -129,9 +137,10 @@
           radial-gradient(circle, rgba(245,185,33,.85) 3px, transparent 4px),
           radial-gradient(circle, rgba(240,100,73,.85) 3px, transparent 4px),
           radial-gradient(circle, rgba(255,255,255,.5) 2.5px, transparent 3.5px),
-          radial-gradient(circle, rgba(127,209,192,.8) 3px, transparent 4px);
-        background-size: 340px 90px, 420px 90px, 260px 90px, 520px 90px;
-        background-position: 12% 18px, 68% 52px, 88% 14px, 38% 60px;
+          radial-gradient(circle, rgba(127,209,192,.8) 3px, transparent 4px),
+          radial-gradient(circle, rgba(214,90,130,.85) 3px, transparent 4px);
+        background-size: 340px 90px, 420px 90px, 260px 90px, 520px 90px, 460px 90px;
+        background-position: 12% 18px, 68% 52px, 88% 14px, 38% 60px, 55% 30px;
         background-repeat: repeat-x;
         border-bottom: 5px solid var(--va-sun);
       }
@@ -161,7 +170,7 @@
       .border-primary { border-color: var(--va-teal) !important; }
 
       /* Smart search hero: teal gradient, sunshine top rule, coral go button */
-      .smart-hero { background-color: var(--va-teal); background-image: radial-gradient(circle, rgba(245,185,33,.5) 3px, transparent 4px), radial-gradient(circle, rgba(240,100,73,.55) 3px, transparent 4px), radial-gradient(circle, rgba(255,255,255,.35) 2.5px, transparent 3.5px), linear-gradient(135deg, var(--va-teal-dark) 0%, var(--va-teal) 62%, #128080 100%); background-size: 300px 220px, 380px 220px, 220px 220px, cover; background-position: 10% 16px, 70% 90px, 90% 8px, 0 0; background-repeat: repeat-x, repeat-x, repeat-x, no-repeat; border-top: 6px solid var(--va-sun); border-radius: 1rem; }
+      .smart-hero { background-color: var(--va-teal); background-image: radial-gradient(circle, rgba(245,185,33,.5) 3px, transparent 4px), radial-gradient(circle, rgba(240,100,73,.55) 3px, transparent 4px), radial-gradient(circle, rgba(255,255,255,.35) 2.5px, transparent 3.5px), radial-gradient(circle, rgba(214,90,130,.55) 3px, transparent 4px), linear-gradient(135deg, var(--va-teal-dark) 0%, var(--va-teal) 62%, #128080 100%); background-size: 300px 220px, 380px 220px, 220px 220px, 340px 220px, cover; background-position: 10% 16px, 70% 90px, 90% 8px, 45% 140px, 0 0; background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, no-repeat; border-top: 6px solid var(--va-sun); border-radius: 1rem; }
       .smart-hero-title { color: #fff; }
       .smart-hero-sub { color: #d7ecec; }
       .smart-hero .form-control { border: 2px solid #fff; }
@@ -185,6 +194,11 @@
       button[name="help_type"][value="food_pantry_groceries"]:hover, button[name="help_type"][value="food_pantry_groceries"]:focus { background: var(--va-green); border-color: var(--va-green); color: #fff; }
       button[name="help_type"][value="power_bill_help"] { border-color: var(--va-orange); color: var(--va-orange-dark); }
       button[name="help_type"][value="power_bill_help"]:hover, button[name="help_type"][value="power_bill_help"]:focus { background: var(--va-sun); border-color: var(--va-sun); color: var(--va-navy); }
+      /* Domestic Violence wears the flyer's pink — pink is the
+         color family for DV, and the flyer has pink checks.
+         The dark pink keeps the white words easy to read. */
+      button[name="help_type"][value="domestic_violence"] { background: var(--va-pink-dark); border-color: var(--va-pink-dark); color: #fff; }
+      button[name="help_type"][value="domestic_violence"]:hover, button[name="help_type"][value="domestic_violence"]:focus { background: #8e2f52; border-color: #8e2f52; color: #fff; }
 
       .form-control, .form-select { border: 2px solid #6b8f8a; }
       .form-control:focus, .form-select:focus { border-color: var(--va-teal); box-shadow: 0 0 0 .25rem rgba(11,107,107,.18); }
@@ -216,23 +230,24 @@
           radial-gradient(circle, var(--va-coral) 4px, transparent 5px),
           radial-gradient(circle, var(--va-sun) 4px, transparent 5px),
           radial-gradient(circle, var(--va-teal) 4px, transparent 5px),
-          radial-gradient(circle, #7fb3d5 4px, transparent 5px);
-        background-size: 62px 44px, 84px 58px, 110px 70px, 52px 80px;
-        background-position: 4px 6px, 44px 30px, 90px 4px, 130px 44px;
+          radial-gradient(circle, #7fb3d5 4px, transparent 5px),
+          radial-gradient(circle, var(--va-pink) 4px, transparent 5px);
+        background-size: 62px 44px, 84px 58px, 110px 70px, 52px 80px, 96px 64px;
+        background-position: 4px 6px, 44px 30px, 90px 4px, 130px 44px, 70px 52px;
         background-repeat: no-repeat;
       }
       .va-hero::before { left: 0; top: 6px; }
       .va-hero::after { right: 0; top: 6px; transform: scaleX(-1); }
       .va-hero h1 { font-size: 3.1rem; font-weight: 800; color: var(--va-navy); letter-spacing: .01em; margin-bottom: .4rem; }
       .va-hero h1::after { display: none; }
-      .va-hero .va-bar { width: 96px; height: 7px; border-radius: 999px; margin: .55rem auto .9rem; background: linear-gradient(90deg, var(--va-coral), var(--va-sun)); }
+      .va-hero .va-bar { width: 96px; height: 7px; border-radius: 999px; margin: .55rem auto .9rem; background: linear-gradient(90deg, var(--va-coral), var(--va-pink), var(--va-sun)); }
       .va-hero .lead { color: var(--va-teal); font-size: 1.45rem; font-weight: 700; margin-bottom: .5rem; }
       .va-hero .one-place { font-size: 1.12rem; font-weight: 700; color: var(--va-navy); }
 
       /* Landing page cards: friendly rounded white cards on the cream */
       .va-card { background: #fff; border-radius: 18px; box-shadow: 0 4px 14px rgba(21,58,77,.10); padding: 1.6rem 1.7rem; margin-bottom: 1.5rem; }
       .va-card h2 { color: var(--va-navy); font-weight: 800; font-size: 1.55rem; margin-bottom: 1rem; }
-      .va-card h2::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 999px; margin-top: .45rem; background: linear-gradient(90deg, var(--va-coral), var(--va-sun)); }
+      .va-card h2::after { content: ""; display: block; width: 56px; height: 5px; border-radius: 999px; margin-top: .45rem; background: linear-gradient(90deg, var(--va-coral), var(--va-pink), var(--va-sun)); }
       .va-card p:last-child { margin-bottom: 0; }
 
       /* Pricing cards: teal strip for one person, coral strip for an organization */
