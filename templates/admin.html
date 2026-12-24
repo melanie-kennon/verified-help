@@ -4,6 +4,7 @@
 <h1>{{ t("Admin") }}</h1>
 <p><a class="btn btn-outline-primary" href="{{ url_for('admin_data_quality') }}">{{ t("Data quality, corrections, and action log") }}</a></p>
 <p><a class="btn btn-primary" href="{{ url_for('admin_questions') }}">{{ t("Questions others asked") }}{% if questions_waiting %} {{ t("&mdash;") }} {{ questions_waiting }} {{ t("waiting for you") }}{% endif %}</a></p>
+<p><a class="btn btn-primary" href="{{ url_for('admin_reviews') }}">{{ t("Reviews") }}{% if reviews_waiting %} {{ t("&mdash;") }} {{ reviews_waiting }} {{ t("waiting for you") }}{% endif %}</a></p>
 <p>{{ t("Database:") }} <strong>{{ t("Turso (live database)") if using_turso else t("Local SQLite file") }}</strong></p>
 <p>
   {% for status, n in counts.items() %}

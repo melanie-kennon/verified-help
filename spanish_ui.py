@@ -129,3 +129,78 @@ UI_ES.update({
         "fecha la cuenta se apaga sola, igual que sin pagar, "
         "hasta que ponga una fecha nueva o la quite.",
 })
+
+# Reviews (Dec 23, 2026): professionals leave a review, Melanie
+# approves it by hand, and only then does it show — on the front
+# page and on the Reviews tab.
+UI_ES.update({
+    "Reviews": "Reseñas",
+    "Reviews — Verified Aid": "Reseñas — Verified Aid",
+    "Reviews — Admin — Verified Aid":
+        "Reseñas — Administración — Verified Aid",
+    "out of 5 stars": "de 5 estrellas",
+    "What professionals who use Verified Aid say about it. "
+    "Every review is read by Melanie and approved by hand "
+    "before it shows — nothing here is posted on its own. "
+    "Approved reviews also show on the front page, where "
+    "people who have not signed up yet can read them.":
+        "Lo que dicen los profesionales que usan Verified Aid. "
+        "Melanie lee cada reseña y la aprueba a mano antes de "
+        "que se muestre — nada se publica solo aquí. Las "
+        "reseñas aprobadas también se muestran en la página "
+        "principal, donde las pueden leer las personas que "
+        "todavía no se han registrado.",
+    "No reviews yet.": "Todavía no hay reseñas.",
+    "This fills in with real reviews from professionals who "
+    "use Verified Aid — nothing here is made up. Yours can be "
+    "the first.":
+        "Esto se llena con reseñas de verdad de profesionales "
+        "que usan Verified Aid — nada aquí es inventado. La "
+        "suya puede ser la primera.",
+    "Leave a review": "Deje una reseña",
+    "How many stars?": "¿Cuántas estrellas?",
+    "Your review": "Su reseña",
+    "Say what Verified Aid helps you do, in your own words.":
+        "Diga lo que Verified Aid le ayuda a hacer, con sus "
+        "propias palabras.",
+    "Your name, organization, and role show with your review. "
+    "It does not show right away — Melanie reads every review "
+    "and approves it by hand first.":
+        "Su nombre, organización y rol se muestran con su "
+        "reseña. No se muestra enseguida — Melanie lee cada "
+        "reseña y la aprueba a mano primero.",
+    "Send review": "Enviar reseña",
+    "What professionals say": "Lo que dicen los profesionales",
+    "Real reviews from professionals who use Verified Aid. "
+    "Every review is approved by hand before it shows here — "
+    "nothing is posted on its own.":
+        "Reseñas de verdad de profesionales que usan Verified "
+        "Aid. Cada reseña se aprueba a mano antes de mostrarse "
+        "aquí — nada se publica solo.",
+    "A review shows on the site only after you approve it — "
+    "on the front page and on the Reviews tab. Deleting takes "
+    "the words out of the database for good.":
+        "Una reseña se muestra en el sitio solo después de que "
+        "usted la apruebe — en la página principal y en la "
+        "pestaña de Reseñas. Eliminar quita las palabras de la "
+        "base de datos para siempre.",
+    "Approve — show it on the site":
+        "Aprobar — mostrarla en el sitio",
+    "No reviews waiting.": "No hay reseñas en espera.",
+    "Showing on the site (": "En el sitio ahora (",
+    "No reviews are showing yet.":
+        "Todavía no se muestra ninguna reseña.",
+    "Please put your name with your review.":
+        "Ponga su nombre junto a su reseña.",
+    "Pick how many stars — 1 to 5.":
+        "Escoja cuántas estrellas — de 1 a 5.",
+    "Please write your review first.":
+        "Escriba primero su reseña.",
+    "Please keep your review under 1,000 characters.":
+        "Mantenga su reseña por debajo de 1.000 caracteres.",
+    "Thank you. Your review is saved — it shows on the site "
+    "after Melanie reads it and approves it by hand.":
+        "Gracias. Su reseña está guardada — se muestra en el "
+        "sitio después de que Melanie la lea y la apruebe a "
+        "mano.",
+})

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Reviews — Admin — Verified Aid") }}{% endblock %}
+{% block content %}
+<h1>{{ t("Reviews") }}</h1>
+<p><a href="{{ url_for('admin') }}">{{ t("&larr; Back to Admin") }}</a></p>
+<p class="alert alert-info">{{ t("A review shows on the site only after you approve it — on the front page and on the Reviews tab. Deleting takes the words out of the database for good.") }}</p>
+
+<h2>{{ t("Waiting for you (") }}{{ waiting|length }})</h2>
+{% for row in waiting %}
+<div class="card p-3 mb-3 border-primary">
+  <p class="mb-1"><span role="img" aria-label="{{ row.rating }} {{ t('out of 5 stars') }}">{% for i in range(row.rating) %}&#9733;{% endfor %}{% for i in range(5 - row.rating) %}&#9734;{% endfor %}</span></p>
+  <p class="mb-1" style="white-space: pre-line;">{{ row.review }}</p>
+  <p class="text-muted">{{ t("Sent") }} {{ (row.created_at or '')[:10] }} · <strong>{{ row.name }}</strong>{% if row.organization %} · {{ row.organization }}{% endif %}{% if row.role %} · {{ row.role }}{% endif %}</p>
+  <form method="post" action="{{ url_for('admin_review_approve', review_id=row.id) }}">
+    <button class="btn btn-primary" type="submit">{{ t("Approve — show it on the site") }}</button>
+  </form>
+  <form method="post" action="{{ url_for('admin_review_delete', review_id=row.id) }}" class="mt-2">
+    <button class="btn btn-outline-danger" type="submit">{{ t("Delete") }}</button>
+  </form>
+</div>
+{% else %}<p>{{ t("No reviews waiting.") }}</p>{% endfor %}
+
+<h2 class="mt-4">{{ t("Showing on the site (") }}{{ approved|length }})</h2>
+{% for row in approved %}
+<div class="card p-3 mb-3">
+  <p class="mb-1"><span role="img" aria-label="{{ row.rating }} {{ t('out of 5 stars') }}">{% for i in range(row.rating) %}&#9733;{% endfor %}{% for i in range(5 - row.rating) %}&#9734;{% endfor %}</span></p>
+  <p class="mb-1" style="white-space: pre-line;">{{ row.review }}</p>
+  <p class="text-muted">{{ t("Sent") }} {{ (row.created_at or '')[:10] }} · <strong>{{ row.name }}</strong>{% if row.organization %} · {{ row.organization }}{% endif %}{% if row.role %} · {{ row.role }}{% endif %}</p>
+  <form method="post" action="{{ url_for('admin_review_delete', review_id=row.id) }}">
+    <button class="btn btn-outline-danger" type="submit">{{ t("Delete") }}</button>
+  </form>
+</div>
+{% else %}<p>{{ t("No reviews are showing yet.") }}</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Reviews — Verified Aid") }}{% endblock %}
+{% block content %}
+<h1>{{ t("Reviews") }}</h1>
+<p>{{ t("What professionals who use Verified Aid say about it. Every review is read by Melanie and approved by hand before it shows — nothing here is posted on its own. Approved reviews also show on the front page, where people who have not signed up yet can read them.") }}</p>
+{% for review in rows %}{% include "_review_card.html" %}
+{% else %}
+<p><strong>{{ t("No reviews yet.") }}</strong> {{ t("This fills in with real reviews from professionals who use Verified Aid — nothing here is made up. Yours can be the first.") }}</p>
+{% endfor %}
+
+<h2 class="mt-4">{{ t("Leave a review") }}</h2>
+<div class="card p-3 mb-4">
+  <form method="post" action="{{ url_for('reviews_leave') }}">
+    <div class="row g-2 mb-2">
+      <div class="col-md-4"><label class="form-label" for="review-name"><strong>{{ t("Your name") }}</strong></label>
+        <input class="form-control" id="review-name" name="name" maxlength="80" required value="{{ pro.name }}"></div>
+      <div class="col-md-4"><label class="form-label" for="review-organization"><strong>{{ t("Organization") }}</strong></label>
+        <input class="form-control" id="review-organization" name="organization" maxlength="120" value="{{ pro.organization }}"></div>
+      <div class="col-md-4"><label class="form-label" for="review-role"><strong>{{ t("Role") }}</strong></label>
+        <input class="form-control" id="review-role" name="role" maxlength="80" value="{{ pro.role }}"></div>
+    </div>
+    <label class="form-label" for="review-rating"><strong>{{ t("How many stars?") }}</strong></label>
+    <select class="form-select mb-2" id="review-rating" name="rating" required>
+      <option value="5">5 &#9733;&#9733;&#9733;&#9733;&#9733;</option>
+      <option value="4">4 &#9733;&#9733;&#9733;&#9733;</option>
+      <option value="3">3 &#9733;&#9733;&#9733;</option>
+      <option value="2">2 &#9733;&#9733;</option>
+      <option value="1">1 &#9733;</option>
+    </select>
+    <label class="form-label" for="review-text"><strong>{{ t("Your review") }}</strong></label>
+    <textarea class="form-control mb-2" id="review-text" name="review" rows="4" maxlength="1000" required placeholder="{{ t('Say what Verified Aid helps you do, in your own words.') }}"></textarea>
+    <p class="text-muted">{{ t("Your name, organization, and role show with your review. It does not show right away — Melanie reads every review and approves it by hand first.") }}</p>
+    <button class="btn btn-primary" type="submit">{{ t("Send review") }}</button>
+  </form>
+</div>
+{% endblock %}

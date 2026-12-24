@@ -435,6 +435,17 @@ def init_db():
             created_at TEXT,
             published_at TEXT
         );
+        CREATE TABLE IF NOT EXISTS reviews (
+            id INTEGER PRIMARY KEY,
+            professional_id INTEGER,
+            name TEXT NOT NULL,
+            organization TEXT,
+            role TEXT,
+            rating INTEGER NOT NULL,
+            review TEXT NOT NULL,
+            created_at TEXT,
+            approved INTEGER DEFAULT 0
+        );
     """)
     db.commit()
     # Migration for databases created before the intake fields
@@ -2414,10 +2425,13 @@ def index():
             **subscription_context())
     # Everyone else — including professionals still waiting for
     # approval — sees only the landing page. No resources, no
-    # counts, no search results.
+    # counts, no search results. Approved reviews do show here:
+    # they are words from professionals, not listings.
     waiting = pro is not None
     return render_template(
-        "landing.html", waiting=waiting, **subscription_context())
+        "landing.html", waiting=waiting,
+        reviews=_approved_reviews(get_db(), limit=6),
+        **subscription_context())
 
 
 @app.route("/subscribe")
@@ -3736,6 +3750,92 @@ def questions_ask():
                            situation_options=sitmod.SITUATIONS)
 
 
+# ---------------------------------------------------------------------------
+# Reviews — professionals say how Verified Aid works for them
+# ---------------------------------------------------------------------------
+# A professional with full access can leave a review. It never
+# shows on its own: Melanie reads every one in Admin and
+# approves it by hand, like sign ups. Approved reviews show on
+# the landing page, where people who have not signed up yet can
+# read them, and on the Reviews tab for professionals. Nothing
+# here is ever made up — with no approved reviews, no section
+# shows at all.
+
+REVIEW_MAX = 1000
+
+
+def _approved_reviews(db, limit=None):
+    """Approved reviews only, newest first. A review that is
+    still waiting — or was never approved — is on no page."""
+    sql = ("SELECT * FROM reviews WHERE approved = 1"
+           " ORDER BY created_at DESC, id DESC")
+    if limit:
+        sql += " LIMIT %d" % int(limit)
+    return db.execute(sql).fetchall()
+
+
+def _review_fields(form, pro):
+    """Clean up a review someone sent. The name, organization,
+    and role come prefilled from their account; they can fix
+    them before sending. Returns (fields, problem)."""
+    name = (form.get("name") or "").strip()[:80] \
+        or (pro["name"] or "").strip()[:80]
+    organization = (form.get("organization") or "").strip()[:120] \
+        or (pro["organization"] or "").strip()[:120]
+    role = (form.get("role") or "").strip()[:80] \
+        or (pro["role"] or "").strip()[:80]
+    review = (form.get("review") or "").strip()
+    try:
+        rating = int(form.get("rating") or "")
+    except (TypeError, ValueError):
+        rating = 0
+    if not name:
+        return None, t("Please put your name with your review.")
+    if rating < 1 or rating > 5:
+        return None, t("Pick how many stars — 1 to 5.")
+    if not review:
+        return None, t("Please write your review first.")
+    if len(review) > REVIEW_MAX:
+        return None, t("Please keep your review under 1,000"
+                       " characters.")
+    return {"name": name, "organization": organization,
+            "role": role, "rating": rating,
+            "review": review}, ""
+
+
+@app.route("/reviews")
+@approved_professional_required
+def reviews_index():
+    pro = current_professional()
+    return render_template(
+        "reviews.html", rows=_approved_reviews(get_db()), pro=pro)
+
+
+@app.route("/reviews/leave", methods=["POST"])
+@approved_professional_required
+def reviews_leave():
+    """Save a review as waiting. It shows nowhere until Melanie
+    approves it in Admin — the same rule as a new sign up."""
+    pro = current_professional()
+    fields, problem = _review_fields(request.form, pro)
+    if problem:
+        flash(problem)
+        return redirect(url_for("reviews_index"))
+    db = get_db()
+    db.execute(
+        "INSERT INTO reviews"
+        " (professional_id, name, organization, role, rating,"
+        "  review, created_at, approved)"
+        " VALUES (?, ?, ?, ?, ?, ?, datetime('now'), 0)",
+        (pro["id"], fields["name"], fields["organization"],
+         fields["role"], fields["rating"], fields["review"]))
+    db.commit()
+    flash(t("Thank you. Your review is saved — it shows on the"
+            " site after Melanie reads it and approves it"
+            " by hand."))
+    return redirect(url_for("reviews_index"))
+
+
 @app.route("/situations")
 @approved_professional_required
 def situations_index():
@@ -4677,6 +4777,9 @@ def admin():
     questions_waiting = db.execute(
         "SELECT COUNT(*) FROM community_questions"
         " WHERE status = 'pending'").fetchone()[0]
+    reviews_waiting = db.execute(
+        "SELECT COUNT(*) FROM reviews WHERE approved = 0"
+        ).fetchone()[0]
     return render_template(
         "admin.html", resources=resources, reports=reports,
         checks=checks, counts={row["status"]: row["n"] for row in counts},
@@ -4684,6 +4787,7 @@ def admin():
         removed=removed, removed_log=removed_log,
         candidates=candidates, check_state=check_state,
         questions_waiting=questions_waiting,
+        reviews_waiting=reviews_waiting,
         using_turso=dbmod.using_turso())
 
 
@@ -4981,6 +5085,49 @@ def admin_question_reject(question_id):
     db.commit()
     flash("Question deleted.")
     return redirect(url_for("admin_questions"))
+
+
+@app.route("/admin/reviews")
+@admin_required
+def admin_reviews():
+    """Melanie's review queue: read each review a professional
+    sent, approve it so it shows on the landing page and the
+    Reviews tab, or delete it. Nothing shows before she does."""
+    db = get_db()
+    waiting = db.execute(
+        "SELECT * FROM reviews WHERE approved = 0"
+        " ORDER BY created_at, id").fetchall()
+    approved = db.execute(
+        "SELECT * FROM reviews WHERE approved = 1"
+        " ORDER BY created_at DESC, id DESC").fetchall()
+    return render_template("reviews_admin.html", waiting=waiting,
+                           approved=approved)
+
+
+@app.route("/admin/reviews/<int:review_id>/approve", methods=["POST"])
+@admin_required
+def admin_review_approve(review_id):
+    """Approve a review: it shows on the site from now on."""
+    db = get_db()
+    db.execute("UPDATE reviews SET approved = 1 WHERE id = ?",
+               (review_id,))
+    audit(db, "review approved", review_id)
+    db.commit()
+    flash("Review approved. It shows on the site now.")
+    return redirect(url_for("admin_reviews"))
+
+
+@app.route("/admin/reviews/<int:review_id>/delete", methods=["POST"])
+@admin_required
+def admin_review_delete(review_id):
+    """Delete a review, waiting or showing: the words do not
+    stay in the database."""
+    db = get_db()
+    db.execute("DELETE FROM reviews WHERE id = ?", (review_id,))
+    audit(db, "review deleted", review_id)
+    db.commit()
+    flash("Review deleted.")
+    return redirect(url_for("admin_reviews"))
 
 
 @app.route("/admin/data-quality")

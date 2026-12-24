@@ -1,0 +1,5 @@
+<div class="card mb-3"><div class="card-body">
+  <p class="mb-1"><span role="img" aria-label="{{ review.rating }} {{ t('out of 5 stars') }}">{% for i in range(review.rating) %}&#9733;{% endfor %}{% for i in range(5 - review.rating) %}&#9734;{% endfor %}</span></p>
+  <p class="mb-1" style="white-space: pre-line;">{{ review.review }}</p>
+  <p class="text-muted mb-0"><strong>{{ review.name }}</strong>{% if review.organization %} · {{ review.organization }}{% endif %}{% if review.role %} · {{ review.role }}{% endif %}</p>
+</div></div>
