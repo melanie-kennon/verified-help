@@ -805033,5 +805033,41 @@
   "website": "https://www.facebook.com/permalink.php?story_fbid=pfbid0EJ9iRUHcGSFmLTp3EhYGkbwqTo4LP6Eba51ZXasfmjUZjR5CYxhU4y6CgvAD5CHKl&id=100064927470701",
   "what_to_bring": "",
   "zip": ""
+ },
+ {
+  "accessibility": "",
+  "address": "",
+  "answers_24_7": "",
+  "audience": "everyone",
+  "category": "addiction",
+  "check_method": "website",
+  "city": "Baltimore",
+  "cost": "Insurance accepted, including Medicaid and some Medicare plans - call to ask about your coverage",
+  "county": "Baltimore",
+  "description": "TruHealing runs addiction and mental health treatment in Maryland. Their Baltimore center does inpatient and outpatient detox, and their Hagerstown center does residential treatment, with an outpatient center in Funkstown. One Maryland number reaches their community resource manager for admissions at either place: 443-355-8588. Their own post on December 24, 2026 said they are taking admissions all through Christmas Eve, Christmas Day, New Year's Eve and New Year's Day, at both detox and residential. Treatment also covers mental health needs that come along with addiction, like depression, anxiety and PTSD. Call first - an addiction specialist does an assessment to find the right level of care.",
+  "eligibility": "",
+  "help_types": [
+   "addiction_treatment",
+   "detox",
+   "mental_health"
+  ],
+  "hide_address": 0,
+  "hours": "",
+  "intake_hours": "",
+  "intake_how": "Call 443-355-8588 for Maryland admissions. An addiction specialist does a confidential assessment first to find the right level of care.",
+  "is_national": 0,
+  "languages": "",
+  "last_checked": "2026-12-24",
+  "name": "TruHealing - Maryland Detox and Residential Admissions",
+  "phone": "443-355-8588",
+  "service_zips": "",
+  "source": "TruHealing's own website admissions page - https://www.truhealingcenters.com/admissions/ - for the Maryland centers and levels of care, and their holiday admissions flyer posted December 24, 2026 by their Maryland community resource manager; 443-355-8588 is the number on her TruHealing business cards and flyers",
+  "state": "MD",
+  "status": "verified",
+  "verified_on": "2026-12-24",
+  "waitlist": "",
+  "website": "https://www.truhealingcenters.com/admissions/",
+  "what_to_bring": "",
+  "zip": ""
  }
 ]
