@@ -5,6 +5,7 @@
 <p><a class="btn btn-outline-primary" href="{{ url_for('admin_data_quality') }}">{{ t("Data quality, corrections, and action log") }}</a></p>
 <p><a class="btn btn-primary" href="{{ url_for('admin_questions') }}">{{ t("Questions others asked") }}{% if questions_waiting %} {{ t("&mdash;") }} {{ questions_waiting }} {{ t("waiting for you") }}{% endif %}</a></p>
 <p><a class="btn btn-primary" href="{{ url_for('admin_reviews') }}">{{ t("Reviews") }}{% if reviews_waiting %} {{ t("&mdash;") }} {{ reviews_waiting }} {{ t("waiting for you") }}{% endif %}</a></p>
+<p><a class="btn btn-primary" href="{{ url_for('admin_members_csv') }}">{{ t("Members spreadsheet (CSV)") }}</a> <a class="btn btn-outline-primary" href="{{ url_for('admin_archived_members') }}">{{ t("Removed members") }}{% if archived_count %} {{ t("&mdash;") }} {{ archived_count }} {{ t("kept in the archive") }}{% endif %}</a></p>
 <p>{{ t("Database:") }} <strong>{{ t("Turso (live database)") if using_turso else t("Local SQLite file") }}</strong></p>
 <p>
   {% for status, n in counts.items() %}
@@ -59,7 +60,7 @@
 {% endif %}
 
 <h2>{{ t("Approved professionals") }}</h2>
-<p>{{ t("An approved account can only use the directory when it is also marked") }} <strong>{{ t("Paid") }}</strong> {{ t("— individual access is $15.00/month for one person; organizations with 2 or more people are $12.00 per person/month. Mark an account paid only after checking that person is covered, and unpaid if the subscription lapses.") }} {{ t("Set a paid-through date when a subscription should end on a set day — past that date the account turns off by itself, the same as unpaid, until you set a new date or clear it.") }}</p>
+<p>{{ t("An approved account can only use the directory when it is also marked") }} <strong>{{ t("Paid") }}</strong> {{ t("— individual access is $15.00/month for one person; organizations with 2 or more people are $12.00 per person/month. Mark an account paid only after checking that person is covered, and unpaid if the subscription lapses.") }} {{ t("Set a paid-through date when a subscription should end on a set day — past that date the account turns off by itself, the same as unpaid, until you set a new date or clear it.") }} {{ t("Deleting an account is for one that is no longer needed: the account goes, but the member's record is kept in the archive and in the members spreadsheet.") }}</p>
 {% if approved_pros %}
 <table class="table">
   <thead><tr><th>{{ t("Name") }}</th><th>{{ t("Organization") }}</th><th>{{ t("Work email") }}</th><th>{{ t("Role") }}</th><th>{{ t("Subscription") }}</th><th></th></tr></thead>
@@ -90,6 +91,7 @@
           <button class="btn btn-sm btn-outline-secondary" type="submit">{{ t("Clear end date") }}</button>
         </form>
         {% endif %}
+        <a class="btn btn-sm btn-outline-danger" href="{{ url_for('admin_pro_delete_confirm', pro_id=p.id) }}">{{ t("Delete account") }}</a>
       </td>
     </tr>
     {% endfor %}

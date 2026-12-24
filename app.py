@@ -446,6 +446,19 @@ def init_db():
             created_at TEXT,
             approved INTEGER DEFAULT 0
         );
+        CREATE TABLE IF NOT EXISTS archived_members (
+            id INTEGER PRIMARY KEY,
+            original_id INTEGER,
+            name TEXT NOT NULL,
+            organization TEXT NOT NULL,
+            work_email TEXT NOT NULL,
+            role TEXT NOT NULL,
+            approved INTEGER DEFAULT 0,
+            paid INTEGER DEFAULT 0,
+            paid_through TEXT,
+            created_at TEXT,
+            archived_at TEXT
+        );
     """)
     db.commit()
     # Migration for databases created before the intake fields
@@ -4780,6 +4793,8 @@ def admin():
     reviews_waiting = db.execute(
         "SELECT COUNT(*) FROM reviews WHERE approved = 0"
         ).fetchone()[0]
+    archived_count = db.execute(
+        "SELECT COUNT(*) FROM archived_members").fetchone()[0]
     return render_template(
         "admin.html", resources=resources, reports=reports,
         checks=checks, counts={row["status"]: row["n"] for row in counts},
@@ -4788,6 +4803,7 @@ def admin():
         candidates=candidates, check_state=check_state,
         questions_waiting=questions_waiting,
         reviews_waiting=reviews_waiting,
+        archived_count=archived_count,
         using_turso=dbmod.using_turso())
 
 
@@ -4868,6 +4884,25 @@ def admin_candidate_reviewed(candidate_id):
     return redirect(url_for("admin"))
 
 
+def _archive_professional(db, row):
+    """Copy a professional account into the members archive.
+
+    Every removal of an account goes through here first, in the
+    same commit as the delete, so the member record is never
+    lost: who they were, when they signed up, whether they were
+    approved and paid, and the date they were paid through. The
+    password hash is NOT copied — the account is gone, so the
+    hash is worth nothing, and records never hold passwords."""
+    db.execute(
+        "INSERT INTO archived_members (original_id, name,"
+        " organization, work_email, role, approved, paid,"
+        " paid_through, created_at, archived_at) VALUES"
+        " (?, ?, ?, ?, ?, ?, ?, ?, ?, datetime('now'))",
+        (row["id"], row["name"], row["organization"],
+         row["work_email"], row["role"], row["approved"],
+         row["paid"], row["paid_through"], row["created_at"]))
+
+
 def _grant_professional_access(pro_id, column, action):
     """Set approved or paid, then handle a genuinely new both state.
 
@@ -4918,7 +4953,16 @@ def admin_pro_approve(pro_id):
 @app.route("/admin/professional/<int:pro_id>/reject", methods=["POST"])
 @admin_required
 def admin_pro_reject(pro_id):
+    """Owner turns down a request that is still waiting. The
+    account goes, but the record of it is archived first, the
+    same as any other removal — no account is ever deleted
+    without its record landing in the archive."""
     db = get_db()
+    row = db.execute("SELECT * FROM professionals WHERE id = ?",
+                     (pro_id,)).fetchone()
+    if row is None:
+        return redirect(url_for("admin"))
+    _archive_professional(db, row)
     db.execute("DELETE FROM professionals WHERE id = ?", (pro_id,))
     audit(db, "account rejected", pro_id)
     db.commit()
@@ -4977,6 +5021,97 @@ def admin_pro_paid_through(pro_id):
           else "paid-through date cleared", pro_id)
     db.commit()
     return redirect(url_for("admin"))
+
+
+@app.route("/admin/professional/<int:pro_id>/delete")
+@admin_required
+def admin_pro_delete_confirm(pro_id):
+    """Ask once before an account is deleted. This page names
+    the account and says plainly what happens: the account
+    goes and the log-in stops working, but the member record
+    is kept in the archive and the members spreadsheet."""
+    db = get_db()
+    row = db.execute("SELECT * FROM professionals WHERE id = ?",
+                     (pro_id,)).fetchone()
+    if row is None:
+        return redirect(url_for("admin"))
+    return render_template("admin_delete_account.html", pro=row)
+
+
+@app.route("/admin/professional/<int:pro_id>/delete", methods=["POST"])
+@admin_required
+def admin_pro_delete(pro_id):
+    """Owner deletes an account that is no longer needed. The
+    full member record is copied into the archive in the same
+    step, then the account is removed — there is no way to
+    delete an account without archiving it first."""
+    db = get_db()
+    row = db.execute("SELECT * FROM professionals WHERE id = ?",
+                     (pro_id,)).fetchone()
+    if row is None:
+        return redirect(url_for("admin"))
+    _archive_professional(db, row)
+    db.execute("DELETE FROM professionals WHERE id = ?", (pro_id,))
+    audit(db, "account deleted and archived", pro_id)
+    db.commit()
+    flash("Account deleted. The member record is kept in the "
+          "archive and in the members spreadsheet.")
+    return redirect(url_for("admin"))
+
+
+@app.route("/admin/archived-members")
+@admin_required
+def admin_archived_members():
+    """The members whose accounts were removed, kept for good:
+    who they were, when they signed up, and when the account
+    was removed."""
+    db = get_db()
+    archived = db.execute(
+        "SELECT * FROM archived_members"
+        " ORDER BY archived_at DESC, id DESC").fetchall()
+    return render_template("archived_members.html", archived=archived)
+
+
+@app.route("/admin/members.csv")
+@admin_required
+def admin_members_csv():
+    """The members spreadsheet: every member there has ever
+    been — accounts still here and accounts that were removed
+    — with their dates of service. Melanie asked for this to
+    always be kept, for later use."""
+    db = get_db()
+    current = db.execute("SELECT * FROM professionals").fetchall()
+    archived = db.execute("SELECT * FROM archived_members").fetchall()
+    members = []
+    for row in current:
+        members.append((row["created_at"] or "", row["name"] or "",
+                        [row["name"], row["organization"],
+                         row["work_email"], row["role"],
+                         (row["created_at"] or "")[:10],
+                         "Yes" if row["approved"] else "No",
+                         "Yes" if row["paid"] else "No",
+                         row["paid_through"] or "", "Current", ""]))
+    for row in archived:
+        members.append((row["created_at"] or "", row["name"] or "",
+                        [row["name"], row["organization"],
+                         row["work_email"], row["role"],
+                         (row["created_at"] or "")[:10],
+                         "Yes" if row["approved"] else "No",
+                         "Yes" if row["paid"] else "No",
+                         row["paid_through"] or "", "Removed",
+                         (row["archived_at"] or "")[:10]]))
+    members.sort()
+    out = io.StringIO()
+    writer = csv.writer(out)
+    writer.writerow(["Name", "Organization", "Work email", "Role",
+                     "Signed up", "Approved", "Paid", "Paid through",
+                     "Status", "Removed on"])
+    for _signed_up, _name, line in members:
+        writer.writerow(line)
+    return Response(
+        out.getvalue(), mimetype="text/csv",
+        headers={"Content-Disposition":
+                 "attachment; filename=verified-aid-members.csv"})
 
 
 @app.route("/admin/resource/<int:resource_id>/unflag", methods=["POST"])

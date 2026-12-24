@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Removed members — Admin — Verified Aid") }}{% endblock %}
+{% block content %}
+<h1>{{ t("Removed members") }}</h1>
+<p><a href="{{ url_for('admin') }}">{{ t("&larr; Back to Admin") }}</a></p>
+<p class="alert alert-info">{{ t("Every account you delete is kept here, so the record of a member is never lost. The members spreadsheet holds these members and the current ones together, with their dates of service.") }}</p>
+<p><a class="btn btn-primary" href="{{ url_for('admin_members_csv') }}">{{ t("Download the members spreadsheet (CSV)") }}</a></p>
+{% if archived %}
+<table class="table">
+  <thead><tr><th>{{ t("Name") }}</th><th>{{ t("Organization") }}</th><th>{{ t("Work email") }}</th><th>{{ t("Role") }}</th><th>{{ t("Signed up") }}</th><th>{{ t("Approved") }}</th><th>{{ t("Paid") }}</th><th>{{ t("Paid through") }}</th><th>{{ t("Removed on") }}</th></tr></thead>
+  <tbody>
+    {% for m in archived %}
+    <tr>
+      <td>{{ m.name }}</td>
+      <td>{{ m.organization }}</td>
+      <td>{{ m.work_email }}</td>
+      <td>{{ m.role }}</td>
+      <td>{{ (m.created_at or '')[:10] }}</td>
+      <td>{{ t("Yes") if m.approved else t("No") }}</td>
+      <td>{{ t("Yes") if m.paid else t("No") }}</td>
+      <td>{{ m.paid_through or '' }}</td>
+      <td>{{ (m.archived_at or '')[:10] }}</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>{{ t("No accounts have been removed yet.") }}</p>
+{% endif %}
+{% endblock %}

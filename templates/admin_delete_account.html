@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Delete account — Admin — Verified Aid") }}{% endblock %}
+{% block content %}
+<h1>{{ t("Delete account") }}</h1>
+<p><a href="{{ url_for('admin') }}">{{ t("&larr; Back to Admin") }}</a></p>
+<p class="alert alert-warning">{{ t("You are about to delete this account:") }}</p>
+<div class="card p-3 mb-3">
+  <p class="mb-1"><strong>{{ pro.name }}</strong></p>
+  <p class="mb-1">{{ pro.organization }} · {{ pro.role }}</p>
+  <p class="mb-1">{{ pro.work_email }}</p>
+  <p class="mb-1">{{ t("Signed up") }} {{ (pro.created_at or '')[:10] }}{% if pro.paid_through %} · {{ t("Paid through") }} {{ pro.paid_through }}{% endif %}</p>
+</div>
+<p>{{ t("The account will be gone and the person will not be able to log in any more. Their member record — name, organization, work email, role, sign-up date, and paid-through date — is kept in the archive and in the members spreadsheet, so it is never lost.") }}</p>
+<form method="post" action="{{ url_for('admin_pro_delete', pro_id=pro.id) }}">
+  <button class="btn btn-danger" type="submit">{{ t("Yes, delete this account") }}</button>
+  <a class="btn btn-outline-secondary" href="{{ url_for('admin') }}">{{ t("Keep the account") }}</a>
+</form>
+{% endblock %}

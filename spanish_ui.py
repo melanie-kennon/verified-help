@@ -204,3 +204,67 @@ UI_ES.update({
         "sitio después de que Melanie la lea y la apruebe a "
         "mano.",
 })
+
+# Account deletion with the members archive (Dec 23, 2026):
+# deleting an account keeps the member record, and the members
+# spreadsheet always holds every member there has ever been.
+UI_ES.update({
+    "Signed up":
+        "Se registró",
+    "Approved":
+        "Aprobada",
+    "Yes":
+        "Sí",
+    "No":
+        "No",
+    "Removed on":
+        "Eliminada el",
+    "Delete account":
+        "Eliminar la cuenta",
+    "Delete account — Admin — Verified Aid":
+        "Eliminar la cuenta — Administración — Verified Aid",
+    "Removed members":
+        "Miembros eliminados",
+    "Removed members — Admin — Verified Aid":
+        "Miembros eliminados — Administración — Verified Aid",
+    "Members spreadsheet (CSV)":
+        "Hoja de cálculo de miembros (CSV)",
+    "Download the members spreadsheet (CSV)":
+        "Descargar la hoja de cálculo de miembros (CSV)",
+    "kept in the archive":
+        "guardados en el archivo",
+    "You are about to delete this account:":
+        "Está a punto de eliminar esta cuenta:",
+    "Yes, delete this account":
+        "Sí, eliminar esta cuenta",
+    "Keep the account":
+        "Conservar la cuenta",
+    "No accounts have been removed yet.":
+        "Todavía no se ha eliminado ninguna cuenta.",
+    "Deleting an account is for one that is no longer needed: "
+    "the account goes, but the member's record is kept in the "
+    "archive and in the members spreadsheet.":
+        "Eliminar una cuenta es para una que ya no se necesita: "
+        "la cuenta desaparece, pero el registro del miembro se "
+        "conserva en el archivo y en la hoja de cálculo de "
+        "miembros.",
+    "Every account you delete is kept here, so the record of a "
+    "member is never lost. The members spreadsheet holds these "
+    "members and the current ones together, with their dates "
+    "of service.":
+        "Cada cuenta que usted elimina se conserva aquí, para "
+        "que el registro de un miembro nunca se pierda. La hoja "
+        "de cálculo de miembros reúne a estos miembros y a los "
+        "actuales, con sus fechas de servicio.",
+    "The account will be gone and the person will not be able "
+    "to log in any more. Their member record — name, "
+    "organization, work email, role, sign-up date, and "
+    "paid-through date — is kept in the archive and in the "
+    "members spreadsheet, so it is never lost.":
+        "La cuenta desaparecerá y la persona ya no podrá "
+        "iniciar sesión. Su registro de miembro — nombre, "
+        "organización, correo laboral, rol, fecha de registro "
+        "y fecha hasta la que pagó — se conserva en el archivo "
+        "y en la hoja de cálculo de miembros, para que nunca "
+        "se pierda.",
+})
