@@ -804997,5 +804997,41 @@
   "website": "https://www.cilsonline.org/",
   "what_to_bring": "",
   "zip": ""
+ },
+ {
+  "accessibility": "",
+  "address": "",
+  "answers_24_7": "yes",
+  "audience": "everyone",
+  "category": "addiction",
+  "check_method": "website",
+  "city": "Chestertown",
+  "cost": "Free",
+  "county": "Kent",
+  "description": "Recovery In Motion is the Kent County Health Department's recovery program. Their No Harm in Helping on-call peer line answers day and night, every day of the year. Call or text and a peer - someone who has been through it - can help with referrals to substance use treatment, information about support groups, harm reduction services, naloxone education and distribution, and easing feelings of isolation and loneliness.",
+  "eligibility": "Kent County residents",
+  "help_types": [
+   "addiction_treatment",
+   "recovery_housing_support",
+   "support_groups"
+  ],
+  "hide_address": 0,
+  "hours": "24 hours a day, 7 days a week, 365 days a year",
+  "intake_hours": "",
+  "intake_how": "Call or text 410-490-4715 any time. A peer answers - no appointment needed.",
+  "is_national": 0,
+  "languages": "",
+  "last_checked": "2026-12-24",
+  "name": "Recovery In Motion - No Harm in Helping On-Call Peer Line",
+  "phone": "410-490-4715",
+  "service_zips": "",
+  "source": "Recovery In Motion flyer on their own Facebook page, posted Dec 22, 2026 - https://www.facebook.com/permalink.php?story_fbid=pfbid0EJ9iRUHcGSFmLTp3EhYGkbwqTo4LP6Eba51ZXasfmjUZjR5CYxhU4y6CgvAD5CHKl&id=100064927470701 - and Kent County Local Drug and Alcohol Abuse Council minutes, Jan 8, 2025",
+  "state": "MD",
+  "status": "verified",
+  "verified_on": "2026-12-24",
+  "waitlist": "",
+  "website": "https://www.facebook.com/permalink.php?story_fbid=pfbid0EJ9iRUHcGSFmLTp3EhYGkbwqTo4LP6Eba51ZXasfmjUZjR5CYxhU4y6CgvAD5CHKl&id=100064927470701",
+  "what_to_bring": "",
+  "zip": ""
  }
 ]
