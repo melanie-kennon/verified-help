@@ -805104,5 +805104,40 @@
   "website": "https://www.newdirectionyfs.org/services-3",
   "what_to_bring": "",
   "zip": ""
+ },
+ {
+  "accessibility": "",
+  "address": "2304 South Miami Boulevard, 123",
+  "answers_24_7": "",
+  "audience": "everyone",
+  "category": "mental_health",
+  "check_method": "website",
+  "city": "Durham",
+  "cost": "$20 per session with the counseling intern; licensed therapists take insurance - call to ask",
+  "county": "Durham",
+  "description": "Resilient Roots Counseling Services is a counseling practice in Durham. Their intern waitlist is open now for low-cost therapy sessions. Sessions are with Marlisa Wooten, a clinical mental health counseling graduate student at NC State who works under supervision, and cost $20 a session - the practice's own post says no insurance is no problem. She helps with anxiety, stress and burnout, trauma and healing, boundaries and relationships, family concerns, and major life transitions. The practice also has licensed therapists who take insurance, and sessions can be in person in Durham or online. To get on the intern waitlist, call 919-355-6907 or email a referral to senecaw@resilientrootscounselingservices.com.",
+  "eligibility": "",
+  "help_types": [
+   "mental_health",
+   "no_insurance_help"
+  ],
+  "hide_address": 0,
+  "hours": "",
+  "intake_hours": "",
+  "intake_how": "Call 919-355-6907, or send referrals to senecaw@resilientrootscounselingservices.com.",
+  "is_national": 0,
+  "languages": "",
+  "last_checked": "2026-12-24",
+  "name": "Resilient Roots Counseling Services - Low-Cost Intern Therapy",
+  "phone": "919-355-6907",
+  "service_zips": "",
+  "source": "The practice's own client portal page (resilientrootsdurhamnc.clientsecure.me) for the Durham address and phone, and the practice's own posts in December 2026 for the open intern waitlist and the $20 intern session price",
+  "state": "NC",
+  "status": "verified",
+  "verified_on": "2026-12-24",
+  "waitlist": "Yes - the intern waitlist is open now",
+  "website": "https://resilientrootscounselingservices.com",
+  "what_to_bring": "",
+  "zip": "27703"
  }
 ]
