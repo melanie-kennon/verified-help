@@ -805069,5 +805069,40 @@
   "website": "https://www.truhealingcenters.com/admissions/",
   "what_to_bring": "",
   "zip": ""
+ },
+ {
+  "accessibility": "",
+  "address": "",
+  "answers_24_7": "",
+  "audience": "everyone",
+  "category": "mental_health",
+  "check_method": "website",
+  "city": "Erwin",
+  "cost": "Insurance or self-pay - call to ask",
+  "county": "Harnett",
+  "description": "New Direction Youth & Family Services in Erwin is running an 8-week ADHD clinic from January 5, 2027 to March 5, 2027. It is for children, teens and adults ages 5 and up who already have an ADHD diagnosis. Sessions are one person at a time, once a week, held virtually on a secure telehealth platform, and each one is built around that person's own needs. The work is practical: focus and attention, organization, time management, healthy routines, finishing tasks and following through, handling emotions and impulses, and strategies for school and for work. Sessions are led by a counseling intern working under a licensed supervisor. Call 910-514-9977 to register and see if you qualify.",
+  "eligibility": "Children, teens and adults ages 5 and up who already have an ADHD diagnosis",
+  "help_types": [
+   "mental_health"
+  ],
+  "hide_address": 0,
+  "hours": "",
+  "intake_hours": "",
+  "intake_how": "Call 910-514-9977 to register and see if you qualify, or email contact@newdirectionyfs.org.",
+  "is_national": 0,
+  "languages": "",
+  "last_checked": "2026-12-24",
+  "name": "New Direction YFS - 8-Week ADHD Clinic",
+  "phone": "910-514-9977",
+  "season_dates": "January 5, 2027 - March 5, 2027",
+  "service_zips": "",
+  "source": "New Direction YFS services page on their own website - https://www.newdirectionyfs.org/services-3 - and their 8-week ADHD clinic flyer shared in December 2026",
+  "state": "NC",
+  "status": "verified",
+  "verified_on": "2026-12-24",
+  "waitlist": "",
+  "website": "https://www.newdirectionyfs.org/services-3",
+  "what_to_bring": "",
+  "zip": ""
  }
 ]
