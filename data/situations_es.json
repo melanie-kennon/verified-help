@@ -109,6 +109,23 @@
       ],
       "notes": "Las reglas sobre antecedentes difieren según el programa y cambian. Los campos de obstáculos muestran solo lo que está publicado; «llame para preguntar» significa que debe llamar."
     },
+    "court-date-after-release": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Fecha de corte después de salir de la cárcel",
+      "who": "Trabajadores de reinserción, personal de cárceles y cortes, trabajadores de casos, clero, familia",
+      "summary": "La persona salió, pero una fecha de corte pesa sobre ella — los papeles se perdieron, no hay transporte, y una fecha perdida puede devolverla adentro.",
+      "tonight": [
+        "Encuentre primero la fecha real. Está en los papeles de salida o de fianza. Si se perdieron, la oficina del secretario de la corte puede confirmarla, y ambos estados publican información de casos en línea — el Portal eCourts de Carolina del Norte y el sistema de información de casos de las cortes de Virginia. Nunca adivine una fecha.",
+        "Escriba la fecha, la hora, el juzgado y la sala en un papel que la persona guarde, y diga claro lo que suele significar una fecha perdida: una orden de arresto y posiblemente un cargo nuevo. Una fecha cumplida es como termina el caso.",
+        "Planee el transporte ahora, no esa mañana. Use los listados de transporte bajo esta guía, pregunte por ayuda de transporte de reinserción y de la corte, y fije una hora de salida que aguante un autobús tarde.",
+        "Si la persona tiene un abogado o un defensor público, esa oficina necesita saber que la persona salió y cómo encontrarla. Una dirección postal o un buzón de voz de los listados da a la corte y al abogado un lugar donde enviar papeles."
+      ],
+      "tomorrow": [
+        "¿Ya perdió la fecha? Llame al secretario y a ayuda legal el mismo día. Las cortes a veces fijan una fecha nueva cuando una persona se presenta rápido; esconderse lo empeora.",
+        "Prepare lo que la corte puede pedir después: identificación, prueba de dirección, inscripción en tratamiento o clases, servicio comunitario. Los listados de reinserción bajo esta guía cubren la mayoría."
+      ],
+      "notes": "Las fechas, salas y horas de la corte cambian, a veces el día antes. Lo que un sitio web o un listado dijo la semana pasada no es prueba — confirme con el secretario cerca de la fecha. Nada de esto es asesoría legal; los listados de ayuda legal son los abogados."
+    },
     "child-left-at-scene": {
       "group": "Niños, familia y personas mayores",
       "title": "Niño dejado solo en el lugar de los hechos",
@@ -422,6 +439,23 @@
       ],
       "notes": "Solo ayuda gratuita o de bajo costo de organizaciones sin fines de lucro, del gobierno, bibliotecas, iglesias y voluntarios. Ningún manitas, empresa de mudanzas o servicio de limpieza comercial recibe pago por estar aquí."
     },
+    "lift-assist": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Ayuda para levantarse — persona en el suelo en casa, sin daño",
+      "who": "EMS, bomberos, despacho, trabajadores de personas mayores y de salud en el hogar",
+      "summary": "La persona se cayó o se deslizó al suelo y no puede levantarse, pero dice que no está lastimada. Levantarla es la parte fácil; la razón de la caída es la verdadera llamada.",
+      "tonight": [
+        "Revise si hay daño antes de que nadie levante: dolor, un golpe en la cabeza, anticoagulantes, mareo o mucho tiempo en el suelo cambian la llamada. Ante la duda, trátela como una llamada médica y siga su protocolo. Esta página no es asesoría médica.",
+        "Pregunte cuánto tiempo estuvo en el suelo, y si ha comido, tomado algo o tomado su medicina. Mucho tiempo en el suelo puede dañar a una persona aunque la caída no lo haya hecho.",
+        "Levante como su agencia entrena y con el personal que su agencia manda. Si la persona no puede apoyar peso, o no puede mantenerse de pie una vez levantada, eso es una conversación de transporte, no un segundo levantamiento.",
+        "Antes de irse, deje la habitación lista: el andador o el bastón al alcance, un camino despejado al baño, el teléfono cargado y cerca, y a quién llamar la próxima vez, escrito donde la persona pueda verlo."
+      ],
+      "tomorrow": [
+        "Las ayudas repetidas para levantarse son una señal de aviso, no una rutina. Con el permiso de la persona, conéctela con servicios para personas mayores, salud en el hogar o una revisión de riesgo de caídas por los listados — barandas, alfombras, iluminación y efectos secundarios de medicinas son las soluciones de siempre.",
+        "Un botón personal de alerta o una llamada diaria de control le sirve a algunas personas. Los listados de compañía y de personas mayores son donde viven esos servicios."
+      ],
+      "notes": "Si la ayuda para levantarse es gratis, se cobra o está limitada lo fija cada agencia local y no se publica aquí — no prometa ninguna de las dos cosas. Si la persona rechaza ayuda y parece insegura sola, siga la política de su agencia y su deber de denuncia obligatoria."
+    },
     "sensory-accessibility": {
       "group": "Transporte, mascotas y necesidades diarias",
       "title": "Necesidades sensoriales y de accesibilidad: multitudes, audición, visión, equilibrio",
@@ -599,6 +633,24 @@
       ],
       "notes": "Vacíos honestos: los plazos, las reglas de visita y las reglas sobre abogados difieren según el estado y el caso, y una retirada por la noche puede dejar a un padre o una madre con casi ninguna información hasta que abran las oficinas. Los documentos judiciales y el propio abogado del padre o la madre son la verdadera fuente. Esta página no es asesoramiento legal."
     },
+    "safe-haven-newborn": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Padre o madre que entrega a un recién nacido — entrega segura",
+      "who": "Personal de EMS, bomberos, policía, hospitales y departamentos de salud, trabajadores de servicios sociales",
+      "summary": "Un padre o una madre en crisis tiene un recién nacido que no puede quedarse. La ley le da una manera segura y legal de entregar al bebé a la persona correcta — y esa persona puede ser usted.",
+      "tonight": [
+        "Revise primero al bebé y al padre o la madre. Una persona que acaba de dar a luz también puede necesitar atención médica. Si hay peligro o un problema médico, llame al 911 y siga su protocolo normal.",
+        "Mantenga la calma y no juzgue. Agradezca a la persona por venir a un lugar seguro. No trate de convencerla de lo contrario ni prometa lo que pasará después en la corte.",
+        "Conozca la ley de su estado antes de necesitarla. Carolina del Norte: un padre o una madre puede entregar a un bebé de 7 días o menos, sin daño, a un proveedor de salud en un hospital, un departamento de salud o un centro de salud comunitario sin fines de lucro, a un socorrista (policía, trabajador certificado de EMS o bombero), o a un trabajador de servicios sociales en la oficina de servicios sociales del condado. Virginia: un padre o una madre puede entregar a un bebé de 30 días o menos, sin daño, al personal de un hospital con servicios de emergencia las 24 horas o de una agencia de EMS atendida, estación de bomberos o escuadrón de rescate, o usar un dispositivo de seguridad para recién nacidos en uno de esos lugares.",
+        "Reciba al bebé — ese es el trabajo. En Carolina del Norte, las personas nombradas en la ley toman al bebé en custodia temporal sin una orden de la corte, y la oficina de servicios sociales del condado es avisada de inmediato. En Virginia, la ley protege al padre o la madre de un proceso penal cuando la entrega se hace como dice la ley.",
+        "Puede preguntar — nunca exigir — la fecha de nacimiento del bebé y cualquier historial médico que ayude a cuidarlo, y ofrecer a la persona la información escrita sobre sus derechos. La persona puede permanecer anónima y puede irse."
+      ],
+      "tomorrow": [
+        "Servicios sociales sigue desde ahí: atención médica y un lugar seguro para el bebé, y el proceso de la corte que marca la ley. Su parte es una entrega limpia y notas honestas.",
+        "Ofrezca ayuda también a la persona: atención médica después del parto, ayuda en crisis en el 988 y una persona con quien hablar. Una entrega suele ser solo parte de la crisis."
+      ],
+      "notes": "Cada estado tiene una ley de entrega segura, pero el límite de edad y quién puede recibir al bebé son diferentes en cada estado — 7 días en Carolina del Norte, 30 días en Virginia. Fuera de esos dos estados, revise la ley de su propio estado; la National Safe Haven Alliance guarda información estado por estado y tiene una línea de ayuda que contesta día y noche. La protección de la ley cubre una entrega hecha como dice la ley; un bebé que ha sufrido daño queda fuera de ella, y dejar a un bebé en cualquier otro lugar puede ser un delito. Siga la política de su agencia y su deber de denuncia obligatoria. Nada de esto es asesoría legal."
+    },
     "dementia-wandering": {
       "group": "Niños, familia y personas mayores",
       "title": "Persona con demencia desaparecida, deambulando o encontrada confundida",
@@ -746,6 +798,23 @@
         "Ayuda legal cuando se haya denegado la comunicación, y un plan escrito o grabado en la forma que usa la persona."
       ],
       "notes": "Vacíos honestos: los intérpretes cualificados, especialmente de noche, en condados rurales y para idiomas menos comunes o la comunicación sordociega, pueden tardar un tiempo real en encontrarse, y la interpretación por video falla sin pantalla, señal o vista. Nunca prometa que uno está en camino hasta que alguien lo haya reservado de verdad. Esta página no es asesoramiento legal sobre los derechos de acceso."
+    },
+    "interpreter-needed": {
+      "group": "Salud y crisis",
+      "title": "Se necesita un intérprete — un idioma más allá del español",
+      "who": "Policía, EMS, escuelas, bibliotecas, iglesias y trabajadores de casos — cada trabajo de primera línea",
+      "summary": "La persona frente a usted habla un idioma que nadie en la escena habla. Adivinar, o usar a su hijo como intérprete, puede arruinar una llamada médica, legal o de seguridad.",
+      "tonight": [
+        "Nombre primero el idioma. Una tarjeta de idiomas para señalar o una aplicación de traducción en el teléfono puede encontrar el idioma; no adivine por cómo se ve una persona. Acertar el idioma es la mitad de la llamada.",
+        "Use una línea real de intérpretes. La mayoría de los centros del 911 pueden añadir un intérprete por teléfono, y el 988 y el 211 pueden traer un intérprete a la línea. Los hospitales y las oficinas de gobierno tienen que dar ayuda con el idioma sin costo para la persona — pídala por su nombre.",
+        "Nunca use a un niño como intérprete, y evite a los familiares para asuntos médicos, legales o de seguridad. Los significados se suavizan, y algunas cosas no se dirán delante de la familia.",
+        "Hable a la persona, no al intérprete, en frases cortas y claras. Revise que entendió pidiendo a la persona que lo repita, y escriba los datos clave — nombres, fechas, lugares — donde ambos lados puedan verlos."
+      ],
+      "tomorrow": [
+        "Reserve el intérprete cuando reserve la visita de seguimiento, no cuando llegue. Los listados bajo esta guía incluyen servicios para refugiados e inmigrantes que a menudo conocen los grupos locales de intérpretes.",
+        "Anote el idioma en el archivo, con el permiso de la persona, para que el próximo trabajador empiece con un intérprete en la línea en vez de empezar de cero."
+      ],
+      "notes": "El español tiene sus propias páginas traducidas en este sitio; esta guía es para cada otro idioma. La traducción automática de un teléfono es un puente para cosas simples — direcciones, un vaso de agua — y no sustituye a un intérprete en asuntos médicos, legales o de seguridad."
     },
     "detox-no-bed-tonight": {
       "group": "Salud y crisis",
@@ -954,6 +1023,23 @@
       ],
       "notes": "Los tipos de fórmula no son todos iguales y el inventario cambia. Pregunte qué hay realmente en el estante."
     },
+    "school-supplies": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Estudiante que necesita útiles escolares o un uniforme",
+      "who": "Personal escolar, consejeros, trabajadores sociales, clero, trabajadores familiares",
+      "summary": "Empieza el curso, o la mochila está vacía, y la familia no puede pagar los útiles, una mochila o un uniforme obligatorio.",
+      "tonight": [
+        "Pregunte primero en la escuela. Los consejeros y trabajadores sociales escolares guardan útiles y armarios de uniformes, y muchas escuelas apartan un juego en silencio para estudiantes cuyas familias no pueden pagar. Nadie tiene que hacer un caso público de ello.",
+        "Trabaje los listados: repartos de regreso a clases, entregas de iglesias y grupos cívicos y armarios de ropa. Muchos funcionan a finales del verano, y algunos otra vez en enero. Llame antes de enviar a una familia — pregunte qué queda, qué tallas y qué hay que llevar.",
+        "Un estudiante sin hogar o en cuidado temporal no debe quedarse fuera de clase por útiles o cuotas. Pida al enlace para estudiantes sin hogar de la escuela o al trabajador social del niño que intervenga.",
+        "Si la necesidad es una sola cosa exacta — zapatos que le queden, una calculadora, una camisa de uniforme — dígalo claro al llamar. Las peticiones pequeñas y exactas reciben respuestas de sí."
+      ],
+      "tomorrow": [
+        "Apunte a la familia temprano en la lista para el próximo curso. Los repartos se llenan en el orden en que la gente se apunta, y las escuelas suelen saber las fechas antes de que se publiquen en cualquier lugar.",
+        "Ya que está en ello, revise el resto de la lista escolar: gafas, una computadora para la tarea, comida para el fin de semana. Los listados bajo esta guía cubren la mayoría."
+      ],
+      "notes": "Las fechas y el inventario de los repartos cambian cada año y se acaban rápido. Un listado es una pista, no una promesa — llame y pregunte qué queda antes de que una familia haga el viaje."
+    },
     "teen-runaway": {
       "group": "Niños, familia y personas mayores",
       "title": "Adolescente que se escapó o fue echado de casa",
@@ -983,6 +1069,24 @@
         "Contacto con la escuela, consejería en la que la persona joven confíe, ayuda legal y grupos de apoyo."
       ],
       "notes": "Que un lugar sea acogedor es una pregunta que hay que hacer, no una suposición que se pueda hacer a partir de un nombre o una tradición de fe."
+    },
+    "bullying-school-refusal": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Estudiante que sufre acoso, o que no quiere ir a la escuela",
+      "who": "Consejeros escolares, trabajadores sociales, maestros, enfermeras escolares, trabajadores familiares",
+      "summary": "Un estudiante sufre acoso, tiene miedo de ir a la escuela o ha dejado de ir. Las dos cosas suelen venir juntas, y ambas necesitan un plan, no un sermón.",
+      "tonight": [
+        "La seguridad primero. Si un estudiante está en peligro ahora mismo, llame al 911. Si un estudiante habla de suicidio o de hacerse daño, llame o envíe un mensaje de texto al 988 y siga la política de crisis de su escuela el mismo día.",
+        "Escuche y escríbalo. Fechas, horas, lugares, quién estaba presente y qué se dijo o se hizo. Guarde los mensajes y las capturas de pantalla del acoso en línea, y diga al estudiante y a la familia que no respondan ni los reenvíen.",
+        "Repórtelo como dice la política de su escuela, por escrito, y diga a la familia qué sigue y cuándo volverá a comunicarse. Cada estado tiene una ley contra el acoso, y las escuelas deben tener una política y una manera de reportar.",
+        "Para un estudiante que no quiere ir: pregunte por qué antes de tratarlo como desobediencia. El acoso, la preocupación y el miedo, un problema de salud o problemas en casa son razones comunes. El consejero escolar es la primera llamada, y la familia pertenece al plan desde el principio.",
+        "Acuerden un plan de seguridad y de regreso: un adulto nombrado al que el estudiante pueda acudir, rutas y horas más seguras (el autobús, el almuerzo, el pasillo) y una fecha para revisar. Escríbalo y cumpla la fecha."
+      ],
+      "tomorrow": [
+        "Si los pasos de la escuela no lo detienen, la familia puede subir de nivel: el director, luego la oficina del distrito y luego el departamento de educación del estado. StopBullying.gov, el sitio federal sobre el acoso, explica los pasos y la ley de cada estado.",
+        "Siga revisando la asistencia y el ánimo. Un estudiante que sigue sin querer ir puede necesitar ayuda de salud mental, una revisión de salud o un cambio de escuela — y el enlace escolar para estudiantes sin hogar puede quitar barreras como el transporte y los útiles."
+      ],
+      "notes": "No prometa un resultado a una familia, y no siente a los estudiantes juntos para resolverlo — la guía federal dice que la mediación puede empeorar el acoso. Si el acoso está ligado a la raza, una discapacidad, el sexo u otra clase protegida, pueden aplicar deberes de derechos civiles además de la política escolar; los listados de ayuda legal pueden ayudar a una familia a preguntar. Nada de esto es asesoría legal."
     },
     "school-kid-homeless": {
       "group": "Niños, familia y personas mayores",
@@ -1134,6 +1238,23 @@
       ],
       "notes": "Las tarifas, los formularios y las reglas de prueba difieren según el estado. Esta página no promete que se emitirá ningún documento."
     },
+    "notary-fax-printing": {
+      "group": "Documentos, registros y regreso a casa",
+      "title": "Notario, fax o impresiones para trámites de beneficios",
+      "who": "Personal de bibliotecas, trabajadores de casos, clero, trabajadores de reinserción y de personas mayores",
+      "summary": "El formulario está lleno, pero hay que notariarlo, enviarlo por fax o imprimirlo — y la persona no tiene impresora, ni carro, ni dinero de sobra.",
+      "tonight": [
+        "Llame primero a su propia biblioteca. Muchas bibliotecas públicas imprimen y copian barato, algunas envían faxes, y algunas tienen un notario ciertos días. Pregunte cuáles de las tres cosas hacen, cuánto cuesta y el horario — antes de enviar a nadie.",
+        "Para un notario, pregunte en las oficinas con las que la persona ya trata. Los bancos a menudo notarizan gratis para sus propios clientes, las oficinas de ayuda legal y de servicios sociales a menudo tienen un notario para los papeles de sus propios clientes, y una oficina que necesita el formulario a veces lo notariza ahí mismo. Pregunte.",
+        "Diga a la persona: no firme en casa primero. Un formulario notariado se firma delante del notario, con una identificación con foto en la mano. Un formulario firmado antes a menudo hay que hacerlo de nuevo.",
+        "Los faxes hoy son casi siempre de trámites de beneficios y médicos. Guarde la página de confirmación — es la prueba de que el fax llegó, con la fecha."
+      ],
+      "tomorrow": [
+        "Guarde una copia de todo, siempre: el formulario firmado, la confirmación del fax y el nombre de la persona que lo recibió. Las copias convierten una pelea por papeles perdidos en una llamada corta.",
+        "Si los papeles se siguen perdiendo, consiga a la persona una dirección postal o un buzón de voz de los listados, para que la próxima ronda de correo tenga dónde llegar."
+      ],
+      "notes": "Los costos son pequeños pero reales, y cada lugar pone los suyos — nada aquí es gratis a menos que el propio lugar lo diga. Llame y pregunte el precio primero, para que nadie se sorprenda en el mostrador."
+    },
     "immigrant-refugee-family": {
       "group": "Documentos, registros y regreso a casa",
       "title": "Familia inmigrante o refugiada que necesita ayuda",
@@ -1178,6 +1299,23 @@
         "Una fuente habitual de comida para mascotas y una vivienda que mantenga juntas a la persona y la mascota."
       ],
       "notes": "El dinero para veterinarios y el espacio en residencias se agotan. Pregunte el costo real antes de prometer atención."
+    },
+    "animal-control-call": {
+      "group": "Transporte, mascotas y necesidades diarias",
+      "title": "Llamada de control de animales — perro suelto, callejero o peligroso",
+      "who": "Policía, despacho, control de animales, equipos de EMS y bomberos, trabajadores de calle",
+      "summary": "La llamada es por el animal, no por el dueño: un perro callejero o suelto, una mordida, o un animal en peligro o causándolo.",
+      "tonight": [
+        "Peligro ahora mismo — un perro atacando, o suelto en el tráfico — es una llamada al 911. Un animal callejero contenido o una llamada por ruido o molestia va a control de animales por despacho o la línea no urgente, según la política de su agencia.",
+        "No persiga ni acorrale a un perro asustado. Anote el lugar, la dirección hacia donde fue, su tamaño y color, y si lleva collar, y déselo a control de animales. Una buena descripción encuentra más perros que una persecución.",
+        "Una mordida cambia la llamada. La persona mordida necesita atención médica, y la ley en Carolina del Norte y Virginia dice que las mordidas de animales se reportan al departamento de salud local, que fija la vigilancia de rabia con control de animales. Pregunte si las vacunas contra la rabia del perro están al día, y escriba lo que diga el dueño.",
+        "Si la persona del perro está siendo arrestada, llevada al hospital o sacada de una casa, el perro también necesita un plan esta noche. Vea los listados de cuidado temporal de mascotas antes de que el camión se vaya."
+      ],
+      "tomorrow": [
+        "Los reportes de perros sueltos, crueldad y negligencia van a la oficina de control de animales del condado o la ciudad — guarde el número de reporte. Donde no hay oficina de control de animales, despacho o la oficina del sheriff dirán quién lo cubre.",
+        "Para el lado del dueño — comida para mascotas, cuentas del veterinario, un lugar para la mascota durante una estancia en un refugio — los listados de ayuda para mascotas bajo esta guía son el seguimiento."
+      ],
+      "notes": "El control de animales lo lleva el condado o la ciudad, así que quién contesta y qué tan rápido es diferente en cada lugar, y algunas áreas rurales no tienen su propio oficial de control de animales. Nada aquí sustituye la política de su agencia para animales en una escena."
     },
     "no-ride": {
       "group": "Transporte, mascotas y necesidades diarias",

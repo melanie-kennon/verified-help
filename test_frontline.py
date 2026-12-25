@@ -150,6 +150,30 @@ class FrontlinePages(unittest.TestCase):
         self.assertIn(b"Pick a ZIP code or a county above.", r.data)
 
 
+class FrontlineGapGuides(unittest.TestCase):
+    def test_gap_guides_are_wired_into_their_jobs(self):
+        # Dec 25, 2026: the eight honest gaps from the first
+        # frontline report got real guides on Melanie's say-so,
+        # and each one sits in its job's situation list.
+        want = {
+            "patrol": ("safe-haven-newborn", "animal-control-call",
+                       "interpreter-needed"),
+            "ems": ("safe-haven-newborn", "lift-assist",
+                    "interpreter-needed"),
+            "jail-release": ("court-date-after-release",
+                             "interpreter-needed"),
+            "school": ("bullying-school-refusal", "school-supplies",
+                       "interpreter-needed"),
+            "library": ("notary-fax-printing", "interpreter-needed"),
+            "clergy": ("interpreter-needed",),
+        }
+        for slug, sits in want.items():
+            for sit in sits:
+                self.assertIn(sit, flmod.MODES[slug]["situations"],
+                              "%s missing %s" % (slug, sit))
+                self.assertIn(sit, sitmod.SITUATIONS)
+
+
 class FrontlineSpanish(unittest.TestCase):
     def test_spanish_names_and_heading(self):
         client.get("/language/es")

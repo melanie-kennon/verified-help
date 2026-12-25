@@ -232,6 +232,59 @@ SITUATIONS = {
                  "barrier fields show only what is published; "
                  "'call to ask' means call.",
     },
+    "court-date-after-release": {
+        "group": "Papers, records, and coming home",
+        "title": "Court date coming up after release",
+        "who": "Reentry workers, jail and court staff, case "
+               "workers, clergy, family",
+        "summary": "The person is out, but a court date is "
+                   "hanging over them — the papers are lost, "
+                   "there is no ride, and one missed date can "
+                   "put them back inside.",
+        "first_types": ["legal_aid", "transportation"],
+        "backup_types": ["id_documents", "information_referral",
+                         "mail_voicemail_help"],
+        "tomorrow_types": ["reentry", "legal_aid",
+                           "family_support_case_management"],
+        "tonight": [
+            "Find the real date first. It is on the release or "
+            "bond papers. If those are gone, the clerk of "
+            "court's office can confirm it, and both states "
+            "post case information online — North Carolina's "
+            "eCourts Portal and Virginia's court case "
+            "information system. Never guess a date.",
+            "Write the date, time, courthouse, and courtroom "
+            "on paper the person keeps, and say plainly what "
+            "a missed date usually means: a warrant and "
+            "possibly a new charge. A kept date is how the "
+            "case ends.",
+            "Plan the ride now, not that morning. Use the "
+            "ride listings under this guide, ask about "
+            "reentry and court transport help, and set a "
+            "leave time that survives a late bus.",
+            "If the person has a lawyer or a public defender, "
+            "that office needs to know the person is out and "
+            "how to reach them. A mailing address or "
+            "voicemail from the listings gives the court and "
+            "the lawyer somewhere to send papers.",
+        ],
+        "tomorrow": [
+            "Missed the date already? Call the clerk and "
+            "legal aid the same day. Courts sometimes reset a "
+            "date when a person comes forward fast; hiding "
+            "makes it worse.",
+            "Line up what the court may ask about next: ID, "
+            "proof of address, treatment or class enrollment, "
+            "community service. The reentry listings under "
+            "this guide cover most of them.",
+        ],
+        "notes": "Court dates, rooms, and times change, "
+                 "sometimes the day before. What a website or "
+                 "a listing said last week is not proof — "
+                 "confirm with the clerk close to the date. "
+                 "Nothing here is legal advice; the legal aid "
+                 "listings are the lawyers.",
+    },
     "child-left-at-scene": {
         "group": "Children, family, and older people",
         "title": "Child left at a scene",
@@ -789,6 +842,58 @@ SITUATIONS.update({
         "tomorrow": ["Library tech help, taxes and insurance counseling, resume and interview practice, budgeting, cooking, friendly calls and mediation are in the categories."],
         "notes": "Free or low-cost nonprofit, government, library, church and volunteer help only. No commercial handyman, mover or cleaner is paid to be here.",
     },
+    "lift-assist": {
+        "group": "Rides, pets, and everyday needs",
+        "title": "Lift assist — person down at home, not hurt",
+        "who": "EMS, fire, dispatch, aging and home-health "
+               "workers",
+        "summary": "The person fell or slid to the floor and "
+                   "cannot get up, but says they are not hurt. "
+                   "The lift is the easy part; the reason they "
+                   "fell is the real call.",
+        "first_types": ["home_health", "caregiving_support",
+                        "seniors_aging_services"],
+        "backup_types": ["medical_care", "disability_services",
+                         "transportation"],
+        "tomorrow_types": ["seniors_aging_services",
+                           "household_maintenance_chores",
+                           "companionship"],
+        "tonight": [
+            "Check for hurt before anyone lifts: pain, a bump "
+            "on the head, blood thinners, dizziness, or a "
+            "long time on the floor all change the call. When "
+            "in doubt, treat it as a medical call and follow "
+            "your protocol. This page is not medical advice.",
+            "Ask how long they were down, and whether they "
+            "have eaten, had anything to drink, or taken "
+            "their medicine. A long time on the floor can "
+            "hurt a person even when the fall did not.",
+            "Lift the way your agency trains and staffs it. "
+            "If the person cannot bear weight, or cannot stay "
+            "up once lifted, that is a transport "
+            "conversation, not a second lift.",
+            "Before you clear, set the room back up: walker "
+            "or cane in reach, a clear path to the bathroom, "
+            "phone charged and close by, and who to call next "
+            "time, written down where the person can see it.",
+        ],
+        "tomorrow": [
+            "Repeat lift assists are a warning sign, not a "
+            "routine. With the person's okay, connect them to "
+            "aging services, home health, or a fall check "
+            "through the listings — rails, rugs, lighting, "
+            "and medicine side effects are the usual fixes.",
+            "A personal alert button or a daily check-in call "
+            "fits some people. The companionship and aging "
+            "listings are where those live.",
+        ],
+        "notes": "Whether a lift assist is free, billed, or "
+                 "limited is set by each local agency and is "
+                 "not published here — do not promise either "
+                 "way. If the person refuses help and seems "
+                 "unsafe alone, follow your agency's policy and "
+                 "your mandated reporting duty.",
+    },
     "sensory-accessibility": {
         "group": "Rides, pets, and everyday needs",
         "title": "Sensory and accessibility needs — crowds, hearing, vision, balance",
@@ -1299,6 +1404,80 @@ SITUATIONS.update({
                  "and the parent's own lawyer are the real source. "
                  "This page is not legal advice.",
     },
+    "safe-haven-newborn": {
+        "group": "Children, family, and older people",
+        "title": "Parent surrendering a newborn — Safe Haven",
+        "who": "EMS, fire, police, hospital and health department "
+               "staff, social services workers",
+        "summary": "A parent in crisis has a newborn they cannot "
+                   "keep. The law gives them a safe, legal way to "
+                   "hand the baby to the right person — and you "
+                   "may be that person.",
+        "first_types": ["pregnancy_maternal", "medical_care",
+                        "crisis_suicide_help"],
+        "backup_types": ["family_support_case_management",
+                         "information_referral"],
+        "tomorrow_types": ["mental_health", "pregnancy_maternal",
+                           "family_support_case_management"],
+        "tonight": [
+            "Check the baby and the parent first. A parent who "
+            "just gave birth may need medical care too. Danger or "
+            "a medical problem means 911 and your normal "
+            "protocol.",
+            "Stay calm and do not judge. Thank the parent for "
+            "coming somewhere safe. Do not try to talk them out "
+            "of it, and do not promise what happens later in "
+            "court.",
+            "Know your state's law before you need it. North "
+            "Carolina: a parent may surrender a baby 7 days old "
+            "or younger, unharmed, to a health care provider at "
+            "a hospital, a health department, or a nonprofit "
+            "community health center, to a first responder (law "
+            "enforcement, a certified EMS worker, or a "
+            "firefighter), or to a social services worker at "
+            "the county social services office. Virginia: a "
+            "parent may surrender a baby 30 days old or "
+            "younger, unharmed, to staff at a hospital with "
+            "24-hour emergency services or at a staffed EMS "
+            "agency, fire station, or rescue squad, or use a "
+            "newborn safety device at one of those places.",
+            "Take the baby — that is the job. In North Carolina "
+            "the people named in the law take the baby into "
+            "temporary custody without a court order, and the "
+            "county social services office is notified right "
+            "away. In Virginia the law protects the parent from "
+            "prosecution when the surrender is done the way the "
+            "law says.",
+            "You may ask — never demand — the baby's birth date "
+            "and any medical history that would help care for "
+            "the baby, and offer the parent the written "
+            "information about their rights. The parent may "
+            "stay anonymous and may leave.",
+        ],
+        "tomorrow": [
+            "Social services takes it from there: medical care "
+            "and a safe placement for the baby, and the court "
+            "process the law sets out. Your part is a clean "
+            "handoff and honest notes.",
+            "Offer the parent help for themselves, too — "
+            "medical care after birth, crisis help at 988, and "
+            "a person to talk to. A surrender is usually only "
+            "part of the crisis.",
+        ],
+        "notes": "Every state has a safe haven law, but the age "
+                 "limit and who may take the baby are different "
+                 "in each state — 7 days in North Carolina, 30 "
+                 "days in Virginia. Outside those two states, "
+                 "check your own state's law; the National Safe "
+                 "Haven Alliance keeps state-by-state information "
+                 "and runs a safe haven hotline that answers day "
+                 "and night. The law's protection covers a "
+                 "surrender done the way the law says; a baby who "
+                 "has been harmed is outside it, and leaving a "
+                 "baby anywhere else can be a crime. Follow your "
+                 "agency's policy and your mandated reporting "
+                 "duty. Nothing here is legal advice.",
+    },
     "dementia-wandering": {
         "group": "Children, family, and older people",
         "title": "Person with dementia missing, wandering, or "
@@ -1716,6 +1895,63 @@ SITUATIONS.update({
                  "one is on the way until someone has really booked "
                  "it. This page is not legal advice about access "
                  "rights.",
+    },
+    "interpreter-needed": {
+        "group": "Health and crisis",
+        "title": "Interpreter needed — a language beyond "
+                 "Spanish",
+        "who": "Police, EMS, school, library, church and case "
+               "workers — every frontline role",
+        "summary": "The person in front of you speaks a "
+                   "language nobody on scene speaks. Guessing, "
+                   "or using their child to interpret, can wreck "
+                   "a medical, legal, or safety call.",
+        "first_types": ["audio_translation_hearing",
+                        "immigrant_refugee_services",
+                        "information_referral"],
+        "backup_types": ["legal_aid",
+                         "family_support_case_management"],
+        "tomorrow_types": ["immigrant_refugee_services",
+                           "information_referral",
+                           "family_support_case_management"],
+        "tonight": [
+            "Name the language first. A point-to-it language "
+            "card or a phone translation app can find the "
+            "language; do not guess from how a person looks. "
+            "Getting the language right is half the call.",
+            "Use a real interpreter line. Most 911 centers "
+            "can add a phone interpreter, and 988 and 211 can "
+            "bring an interpreter onto the line. Hospitals "
+            "and government offices have to provide language "
+            "help at no charge to the person — ask for it by "
+            "name.",
+            "Never use a child to interpret, and avoid family "
+            "members for medical, legal, or safety matters. "
+            "Meanings get softened, and some things will not "
+            "be said in front of family at all.",
+            "Speak to the person, not the interpreter, in "
+            "short plain sentences. Check understanding by "
+            "asking the person to say it back, and write key "
+            "facts — names, dates, places — where both sides "
+            "can see them.",
+        ],
+        "tomorrow": [
+            "Book the interpreter when you book the follow-up "
+            "visit, not when you arrive. The listings under "
+            "this guide include refugee and immigrant "
+            "services that often know the local interpreter "
+            "pools.",
+            "Note the language in the file, with the person's "
+            "permission, so the next worker starts with an "
+            "interpreter on the line instead of starting "
+            "over.",
+        ],
+        "notes": "Spanish has its own translated pages on this "
+                 "site; this guide is for every other language. "
+                 "A phone's machine translation is a bridge for "
+                 "simple things — directions, a glass of water "
+                 "— and is not a stand-in for an interpreter on "
+                 "medical, legal, or safety matters.",
     },
     "detox-no-bed-tonight": {
         "group": "Health and crisis",
@@ -2231,6 +2467,55 @@ SITUATIONS.update({
         "notes": "Formula kinds are not all the same and stock "
                  "changes. Ask what is really on the shelf.",
     },
+    "school-supplies": {
+        "group": "Children, family, and older people",
+        "title": "Student needs school supplies or a uniform",
+        "who": "School staff, counselors, social workers, "
+               "clergy, family workers",
+        "summary": "Term is starting, or the backpack is empty, "
+                   "and the family cannot pay for supplies, a "
+                   "backpack, or a required uniform.",
+        "first_types": ["holiday_school_supplies", "clothing"],
+        "backup_types": ["family_support_case_management",
+                         "emergency_financial_help",
+                         "information_referral"],
+        "tomorrow_types": ["food_pantry_groceries",
+                           "computers_to_keep", "clothing",
+                           "family_support_case_management"],
+        "tonight": [
+            "Ask the school first. Counselors and school social "
+            "workers keep supplies and uniform closets, and "
+            "many schools quietly hold back a set for students "
+            "whose families cannot pay. Nobody has to make a "
+            "public case of it.",
+            "Work the listings: back-to-school drives, church "
+            "and civic giveaways, and clothing closets. Many "
+            "run in late summer, and some run again in "
+            "January. Call before sending a family — ask what "
+            "is left, what sizes, and what to bring.",
+            "A student who is homeless or in foster care "
+            "should not be kept out of class over supplies or "
+            "fees. Ask the school's homeless liaison or the "
+            "child's social worker to step in.",
+            "If the need is one exact thing — shoes that fit, "
+            "a calculator, one uniform shirt — say so plainly "
+            "when you call. Small exact asks get yes answers.",
+        ],
+        "tomorrow": [
+            "Put the family on the list early for next term. "
+            "Drives fill in the order people sign up, and "
+            "schools often know the dates before they are "
+            "posted anywhere.",
+            "While you are at it, check the rest of the school "
+            "list: glasses, a computer for homework, food for "
+            "the weekend. The listings under this guide cover "
+            "most of them.",
+        ],
+        "notes": "Giveaway dates and stock change every year "
+                 "and run out fast. A listing is a lead, not a "
+                 "promise — call and ask what is left before a "
+                 "family makes the trip.",
+    },
     "teen-runaway": {
         "group": "Children, family, and older people",
         "title": "Teen who ran away or was put out",
@@ -2285,6 +2570,69 @@ SITUATIONS.update({
         ],
         "notes": "Welcoming is a question to ask, not a guess to "
                  "make from a name or a faith tradition.",
+    },
+    "bullying-school-refusal": {
+        "group": "Children, family, and older people",
+        "title": "Student is bullied, or will not go to school",
+        "who": "School counselors, social workers, teachers, "
+               "school nurses, family workers",
+        "summary": "A student is being bullied, is scared to go "
+                   "to school, or has stopped going. The two "
+                   "often travel together, and both need a plan, "
+                   "not a lecture.",
+        "first_types": ["youth_services", "mental_health",
+                        "crisis_suicide_help"],
+        "backup_types": ["family_support_case_management",
+                         "information_referral"],
+        "tomorrow_types": ["legal_aid",
+                           "family_support_case_management",
+                           "youth_services"],
+        "tonight": [
+            "Safety first. If a student is in danger right now, "
+            "call 911. If a student talks about suicide or "
+            "hurting themselves, call or text 988 and follow "
+            "your school's crisis policy the same day.",
+            "Listen, and write it down. Dates, times, places, "
+            "who was there, and what was said or done. Save "
+            "messages and screenshots of online bullying, and "
+            "tell the student and the family not to answer or "
+            "forward them.",
+            "Report it the way your school's policy says, in "
+            "writing, and tell the family what happens next and "
+            "when you will check back. Every state has an "
+            "anti-bullying law, and schools must have a policy "
+            "and a way to report.",
+            "For a student who will not go: ask why before "
+            "treating it as defiance. Bullying, worry and fear, "
+            "a health problem, or trouble at home are common "
+            "reasons. The school counselor is the first call, "
+            "and the family belongs in the plan from the start.",
+            "Agree on a safety and return plan: a named adult "
+            "the student can go to, safer routes and times (the "
+            "bus, lunch, the hallway), and a check-in date. "
+            "Write it down and keep the date.",
+        ],
+        "tomorrow": [
+            "If the school's steps do not stop it, the family "
+            "can go up the line: principal, then the district "
+            "office, then the state department of education. "
+            "StopBullying.gov, the federal bullying site, lays "
+            "out the steps and each state's law.",
+            "Keep checking attendance and mood. A student who "
+            "still will not go may need mental health help, a "
+            "health check, or a different placement — and a "
+            "homeless student's school liaison can take down "
+            "barriers like rides and supplies.",
+        ],
+        "notes": "Do not promise a family an outcome, and do not "
+                 "sit the students down together to work it out "
+                 "— federal guidance says mediation can make "
+                 "bullying worse. If the bullying is tied to "
+                 "race, disability, sex, or another protected "
+                 "class, civil rights duties may apply on top of "
+                 "the school policy; the legal aid listings can "
+                 "help a family ask. Nothing here is legal "
+                 "advice.",
     },
     "school-kid-homeless": {
         "group": "Children, family, and older people",
@@ -2568,6 +2916,57 @@ SITUATIONS.update({
         "notes": "Fees, forms, and proof rules differ by state. "
                  "This page does not promise any document will be issued.",
     },
+    "notary-fax-printing": {
+        "group": "Papers, records, and coming home",
+        "title": "Notary, fax, or printing for benefit paperwork",
+        "who": "Library staff, case workers, clergy, aging and "
+               "reentry workers",
+        "summary": "The form is filled in, but it has to be "
+                   "notarized, faxed, or printed — and the "
+                   "person has no printer, no car, and no money "
+                   "to spare.",
+        "first_types": ["administrative_paperwork",
+                        "wifi_computers_charging"],
+        "backup_types": ["legal_aid", "mail_voicemail_help",
+                         "information_referral"],
+        "tomorrow_types": ["id_documents",
+                           "administrative_paperwork"],
+        "tonight": [
+            "Call your own library first. Many public "
+            "libraries print and copy cheap, some will fax, "
+            "and some have a notary on certain days. Ask which "
+            "of the three they do, what it costs, and the "
+            "hours — before sending anyone.",
+            "For a notary, ask around the offices the person "
+            "already deals with. Banks often notarize free "
+            "for their own customers, legal aid and social "
+            "services offices often have a notary for their "
+            "own clients' papers, and an office that needs "
+            "the form sometimes notarizes it there. Ask.",
+            "Tell the person: do not sign at home first. A "
+            "notarized form is signed in front of the notary, "
+            "with photo ID in hand. A form signed early often "
+            "has to be done over.",
+            "Faxes mostly belong to benefits and medical "
+            "paperwork now. Keep the confirmation page — it "
+            "is the proof the fax went through, with the date "
+            "on it.",
+        ],
+        "tomorrow": [
+            "Keep a copy of everything, every time: the "
+            "signed form, the fax confirmation, and the name "
+            "of the person who took it. Copies turn a "
+            "lost-paper fight into one short phone call.",
+            "If papers keep getting lost, set the person up "
+            "with a mailing address or voicemail from the "
+            "listings, so the next round of mail has "
+            "somewhere to land.",
+        ],
+        "notes": "Costs are small but real, and each place sets "
+                 "its own — nothing here is free unless the "
+                 "place itself says so. Call and ask the price "
+                 "first, so nobody is surprised at the counter.",
+    },
     "immigrant-refugee-family": {
         "group": "Papers, records, and coming home",
         "title": "Immigrant or refugee family needing help",
@@ -2646,6 +3045,59 @@ SITUATIONS.update({
         ],
         "notes": "Vet money and boarding space run out. Ask the real "
                  "cost before promising care.",
+    },
+    "animal-control-call": {
+        "group": "Rides, pets, and everyday needs",
+        "title": "Animal control call — stray, loose, or "
+                 "dangerous dog",
+        "who": "Police, dispatch, animal control, EMS and fire "
+               "crews, outreach workers",
+        "summary": "The call is about the animal, not the "
+                   "owner: a stray or loose dog, a bite, or an "
+                   "animal that is in danger or causing it.",
+        "first_types": ["pet_help", "information_referral"],
+        "backup_types": ["medical_care", "emergency_shelter"],
+        "tomorrow_types": ["pet_help", "legal_aid"],
+        "tonight": [
+            "Danger right now — a dog attacking, or loose in "
+            "traffic — is a 911 call. A contained stray or a "
+            "noise or nuisance call goes to animal control "
+            "through dispatch or the non-emergency line, per "
+            "your agency's policy.",
+            "Do not chase or corner a scared dog. Note the "
+            "place, the direction it went, its size and color, "
+            "and whether it wears a collar, and give that to "
+            "animal control. A good description finds more "
+            "dogs than a chase does.",
+            "A bite changes the call. The person bitten needs "
+            "medical care, and the law in North Carolina and "
+            "Virginia says animal bites are reported to the "
+            "local health department, which sets the rabies "
+            "watch with animal control. Ask if the dog's "
+            "rabies shots are current, and write down what "
+            "the owner says.",
+            "If the dog's person is being arrested, taken to "
+            "the hospital, or put out of a home, the dog "
+            "still needs a plan tonight. See the pet "
+            "safekeeping listings before the truck leaves.",
+        ],
+        "tomorrow": [
+            "Loose-dog, cruelty, and neglect reports go to "
+            "the county or city animal control office — keep "
+            "the report number. Where there is no animal "
+            "control office, dispatch or the sheriff's "
+            "office will say who covers it.",
+            "For the owner's side — pet food, vet bills, a "
+            "place for the pet during a shelter stay — the "
+            "pet help listings under this guide are the "
+            "follow-up.",
+        ],
+        "notes": "Animal control is run by the county or the "
+                 "city, so who answers and how fast is "
+                 "different in every place, and some rural "
+                 "areas have no animal control officer of their "
+                 "own. Nothing here replaces your agency's "
+                 "policy for animals at a scene.",
     },
     "no-ride": {
         "group": "Rides, pets, and everyday needs",
@@ -3552,6 +4004,56 @@ KEYWORD_RULES = [
           ["deaf-blind-crisis"],
           ["deaf", "blind", "sign language", "asl", "cant hear",
            "cannot hear", "low vision"]),
+    _rule("safe-haven", "surrendering a newborn",
+          "Safe Haven surrender help",
+          ["pregnancy_maternal", "medical_care"],
+          ["safe-haven-newborn"],
+          ["safe haven", "surrender a baby", "surrender baby",
+           "surrender newborn", "safe surrender", "give up the baby",
+           "give up my baby", "newborn surrender"]),
+    _rule("bullying", "bullying or school refusal",
+          "Bullying and school help",
+          ["youth_services", "mental_health"],
+          ["bullying-school-refusal"],
+          ["bullying", "bullied", "bullies", "wont go to school",
+           "refuses to go to school", "school refusal",
+           "afraid to go to school", "skips school"]),
+    _rule("school-supplies", "school supplies or uniform",
+          "School supplies help",
+          ["holiday_school_supplies", "clothing"],
+          ["school-supplies"],
+          ["school supplies", "school uniform", "uniform for school",
+           "backpack", "bookbag", "school clothes"]),
+    _rule("notary", "notary, fax, or printing",
+          "Notary, fax and printing help",
+          ["administrative_paperwork", "wifi_computers_charging"],
+          ["notary-fax-printing"],
+          ["notary", "notarize", "fax", "need to fax", "printing",
+           "need to print", "make copies", "photocopies"]),
+    _rule("animal-control", "animal control call",
+          "Animal control help",
+          ["pet_help", "information_referral"],
+          ["animal-control-call"],
+          ["animal control", "stray dog", "loose dog", "dog bite",
+           "dog bit", "dog running loose", "dangerous dog"]),
+    _rule("court-date", "court date after release",
+          "Court date help",
+          ["legal_aid", "transportation"],
+          ["court-date-after-release"],
+          ["court date", "missed court", "clerk of court",
+           "bond papers", "court papers lost"]),
+    _rule("lift-assist", "lift assist",
+          "Lift assist help",
+          ["home_health", "seniors_aging_services"],
+          ["lift-assist"],
+          ["lift assist", "fell and cant get up", "cant get up",
+           "fell at home", "found on the floor", "help getting up"]),
+    _rule("interpreter", "interpreter needed",
+          "Interpreter help",
+          ["audio_translation_hearing", "immigrant_refugee_services"],
+          ["interpreter-needed"],
+          ["interpreter", "translator", "doesnt speak english",
+           "language help", "language barrier"]),
     _rule("detox-full", "detox full tonight", "Detox help",
           ["detox", "addiction_treatment", "crisis_suicide_help"],
           ["detox-no-bed-tonight"],
