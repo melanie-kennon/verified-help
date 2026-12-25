@@ -817358,7 +817358,7 @@
   "description": "BenefitsCheckUp is the National Council on Aging's free, confidential online tool. Enter a ZIP code and answer a few questions and it matches older adults and people with disabilities with benefit programs that can help pay for food, medicine, health care, housing, utilities and other daily expenses -- nearly 2,000 federal, state and local programs. It links you to the agency and the application for each program. A Benefits HelpLine and local Benefits Enrollment Centers give in-person and phone help too.",
   "eligibility": "Made for older adults and people with disabilities; anyone can use the free screening.",
   "help_types": [
-   "benefits_screening",
+   "public_benefits",
    "information_referral"
   ],
   "hide_address": 0,
