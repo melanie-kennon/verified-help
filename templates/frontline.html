@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}{{ mode.name }} {{ t("— Verified Aid") }}{% endblock %}
+{% block content %}
+<h1>{{ mode.name }}{% if label %} — {{ label }}{% endif %}</h1>
+<p class="lead">{{ mode.line }}</p>
+<div class="row g-2 mb-3">{% for m in modes %}<div class="col-4 col-md-2"><a class="btn {% if m.slug == mode.slug %}btn-primary{% else %}btn-outline-primary{% endif %} w-100" href="{{ url_for('frontline_mode', slug=m.slug, zip=zip_code, state=state, county=county, location=location) }}">{{ m.name }}</a></div>{% endfor %}</div>
+<form method="get" class="card p-3 mb-4 border-primary">
+  {% set location_button="Show help here" %}{% include "_location_fields.html" %}
+</form>
+{% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
+{% if not places and not problem %}
+<p>{{ t("Pick a ZIP code or a county above.") }}</p>
+{% endif %}
+{% if places %}
+<p>{{ t("Judged at") }} <strong>{{ when.strftime('%A %Y-%m-%d %I:%M %p') }} {{ t("Eastern time") }}</strong>{{ t(". Open now comes only from published hours plain enough to read. Building open is not always intake open — check last intake and call first. This is not a live bed or funds board.") }}</p>
+{% if nearby %}<p class="text-muted">{{ t("Nearby counties are linked in the directory's own data by shared ZIP codes and published service areas:") }} {% for c, s in nearby %}{{ county_label(c, s) }}{% if not loop.last %}, {% endif %}{% endfor %}{{ t(". A 35-mile approximate ZIP radius may also add cross-border listings when you start with a ZIP.") }}</p>{% endif %}
+<p><strong>{{ total }}</strong> {{ t("listings match this job here — tonight first.") }}</p>
+{% if total %}
+{% if 'winter_shelter' in mode.help_types or 'warming_station' in mode.help_types %}
+<h2 class="mt-4">{{ t("Winter shelters and warming stations (") }}{{ groups.winter|length }})</h2>
+{% if groups.winter %}{% for r in groups.winter %}{% include "_compact_card.html" %}{% endfor %}
+{% else %}<p><strong>{{ t("No verified winter shelter or warming station listing for this place in Verified Aid.") }}</strong> {{ t("Call") }} <a href="tel:211">211</a> {{ t("— cold-weather plans change by the night.") }}</p>{% endif %}
+{% endif %}
+
+<h2 class="mt-4">{{ t("Open or answering 24/7 (") }}{{ groups.always|length }})</h2>
+{% for r in groups.always %}{% include "_compact_card.html" %}{% else %}<p>{{ t("None published as 24/7 here.") }}</p>{% endfor %}
+
+<h2 class="mt-4">{{ t("Open now, from published hours (") }}{{ groups.open|length }})</h2>
+{% for r in groups.open %}{% include "_compact_card.html" %}{% else %}<p>{{ t("Nothing reads as open at this time. The call list below may still answer.") }}</p>{% endfor %}
+
+<h2 class="mt-4">{{ t("Hours not published or not plain enough to read — call (") }}{{ groups.unknown|length }})</h2>
+<p>{{ t("These are shown on purpose. Unknown is not closed, and nobody guessed.") }}</p>
+{% for r in groups.unknown %}{% include "_compact_card.html" %}{% endfor %}
+
+<details class="mt-4"><summary><strong>{{ t("Closed now, from published hours (") }}{{ groups.closed|length }})</strong></summary>
+{% for r in groups.closed %}{% include "_compact_card.html" %}{% endfor %}
+</details>
+{% else %}
+<p><strong>{{ t("No listings of this job's kinds of help for this place yet. Nothing is hidden — try the full search, or call 211.") }}</strong></p>
+{% endif %}
+<p class="mt-4"><a class="btn btn-outline-primary" href="{{ url_for('mode_detail', slug=mode.slug) }}">{{ t("Steps, call questions and blank paper forms for this job") }}</a></p>
+{% endif %}
+<h2 class="mt-4">{{ t("Every situation this job runs into") }}</h2>
+<p class="text-muted">{{ t("Tap one for the plain step-by-step guide — what to do first, who to call, and what to watch out for.") }}</p>
+<ul>{% for s in mode.situations %}{% if situations.get(s) %}<li><a href="{{ url_for('situation_detail', slug=s, zip=zip_code, state=state, county=county) }}">{{ situations[s].title }}</a></li>{% endif %}{% endfor %}</ul>
+{% endblock %}

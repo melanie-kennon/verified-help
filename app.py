@@ -91,6 +91,7 @@ import funding_watch as fwmod
 import deadlines as dlmod
 import rides as ridesmod
 import upgrades as upmod
+import frontline as flmod
 import mode_tools as mtmod
 import official_forms as ofmod
 import followup_email
@@ -2446,7 +2447,8 @@ def index():
         return render_template(
             "index.html", national=national, states_with=states_with,
             total=total, situations=sitmod.SITUATIONS,
-            county_options=county_options)
+            county_options=county_options,
+            frontline_modes=flmod.display_modes(spanish=es_active()))
     if pro is not None and pro["approved"]:
         # Approved, but not paid: the account sees the
         # subscription page, never a resource.
@@ -4325,6 +4327,70 @@ def mode_form(slug, form_slug):
                            form=localize(form),
                            disclaimer=localize(mtmod.DISCLAIMER),
                            large_print=request.args.get("large") == "1")
+
+
+@app.route("/frontline")
+@approved_professional_required
+def frontline_home():
+    """No job picked: go back to the last one this session
+    picked, or to the full list of jobs."""
+    slug = session.get("frontline_mode") or ""
+    if flmod.mode_by_slug(slug):
+        return redirect(url_for("frontline_mode", slug=slug))
+    return redirect(url_for("modes_index"))
+
+
+@app.route("/frontline/<slug>")
+@approved_professional_required
+def frontline_mode(slug):
+    """Tonight-first help for one job (Melanie, Dec 25, 2026).
+
+    The same listings as everywhere else, cut down to the kinds
+    of help this job needs most and grouped the way the
+    Right Now page groups them: winter and warming first, then
+    open or answering 24/7, then open now from published hours,
+    then hours not published (shown, never hidden -- call), then
+    closed.  Local before nearby before nationwide, and inside
+    a group, open and answering before unknown before closed.
+    Nothing new is listed and nothing is guessed; this is only
+    a faster way into the directory a professional already has.
+    """
+    mode = flmod.mode_by_slug(slug)
+    if mode is None:
+        return render_template("404.html"), 404
+    session["frontline_mode"] = mode["slug"]
+    db = get_db()
+    loc = _location_args()
+    when = requested_time()
+    places, label, problem = resolve_location(
+        db, loc["zip_code"], loc["state"], loc["county"])
+    groups = {"winter": [], "always": [], "open": [],
+              "unknown": [], "closed": []}
+    scope, nearby, total = {}, [], 0
+    if places:
+        rows, scope, nearby = listings_for_places(
+            db, places, origin_zip=loc["zip_code"])
+        matched = [r for r in rows
+                   if type_matches(r, mode["help_types"]) is not None]
+        matched.sort(key=lambda r: (
+            scope.get(r["id"], 2), status_rank(r, when),
+            (r["name"] or "").lower()))
+        total = len(matched)
+        for r in matched:
+            if is_winter(r):
+                groups["winter"].append(r)
+            elif is_24_7(r):
+                groups["always"].append(r)
+            else:
+                groups[idmod.resource_open_status(r, when)].append(r)
+    spanish = es_active()
+    return render_template(
+        "frontline.html", mode=flmod.display_mode(mode, spanish=spanish),
+        modes=flmod.display_modes(spanish=spanish),
+        situations=es_situations(),
+        places=places, label=label, problem=problem, groups=groups,
+        scope=scope, nearby=nearby, total=total, when=when,
+        county_options=_county_options(db), **loc)
 
 
 @app.route("/patrol-sheet/<state>/<county>")

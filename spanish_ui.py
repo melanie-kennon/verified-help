@@ -268,3 +268,40 @@ UI_ES.update({
         "y en la hoja de cálculo de miembros, para que nunca "
         "se pierda.",
 })
+
+# Frontline modes (Dec 25, 2026): the job picker on the signed-in
+# home and the tonight-first page for each job.  The six job names
+# and their one-line descriptions live in frontline.py itself,
+# with their Spanish beside the English.
+UI_ES.update({
+    "What kind of help are you finding tonight?":
+        "¿Qué tipo de ayuda está buscando esta noche?",
+    "Pick your job. You get the same listings, sorted for tonight "
+    "first — open now, check-in times and 24/7 help at the top.":
+        "Elija su trabajo. Ve los mismos listados, ordenados para "
+        "esta noche primero: lo abierto ahora, los horarios de "
+        "entrada y la ayuda de 24 horas van arriba.",
+    "listings match this job here — tonight first.":
+        "listados coinciden con este trabajo aquí — esta noche "
+        "primero.",
+    "No listings of this job's kinds of help for this place yet. "
+    "Nothing is hidden — try the full search, or call 211.":
+        "Todavía no hay listados de los tipos de ayuda de este "
+        "trabajo para este lugar. Nada está oculto — pruebe la "
+        "búsqueda completa, o llame al 211.",
+    "Steps, call questions and blank paper forms for this job":
+        "Pasos, preguntas para llamar y hojas en blanco para "
+        "este trabajo",
+})
+UI_ES.update({
+    "Every situation this job runs into":
+        "Todas las situaciones que este trabajo encuentra",
+    "Tap one for the plain step-by-step guide — what to do "
+    "first, who to call, and what to watch out for.":
+        "Toque una para ver la guía sencilla paso a paso: qué "
+        "hacer primero, a quién llamar y qué tener en cuenta.",
+})
+UI_ES.update({
+    "Pick a ZIP code or a county above.":
+        "Elija un código ZIP o un condado arriba.",
+})

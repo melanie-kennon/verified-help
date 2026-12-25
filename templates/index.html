@@ -23,6 +23,15 @@
   </div>{% include "_filters.html" %}</details>
 </form>
 
+<h2>{{ t("What kind of help are you finding tonight?") }}</h2>
+<form method="get" class="card p-3 mb-4">
+  <input type="hidden" name="location" class="shared-place" value="">
+  <p class="text-muted mb-2">{{ t("Pick your job. You get the same listings, sorted for tonight first — open now, check-in times and 24/7 help at the top.") }} {{ t("Uses the place in the box at the top of this page.") }}</p>
+  <div class="row g-2">
+    {% for m in frontline_modes %}<div class="col-6 col-md-4"><button class="btn btn-primary big-choice w-100" type="submit" formaction="{{ url_for('frontline_mode', slug=m.slug) }}">{{ m.name }}</button></div>{% endfor %}
+  </div>
+</form>
+
 <h2>{{ t("Quick help — one tap") }}</h2>
 <form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
   <input type="hidden" name="location" class="shared-place" value="">
