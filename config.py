@@ -142,10 +142,37 @@ HELP_TYPES = {
     # the person, free or cheap for people who qualify.
     "computers_to_keep": "Computers to Keep / Refurbished Computers",
     "emergency_financial_help": "Emergency Financial Help",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). The small
+    # paper that solves the 2 AM problem: a motel voucher
+    # for tonight, a gas voucher, a bus pass. Only a place
+    # whose own words say it gives vouchers or passes --
+    # cash help is the type above, not this.
+    "emergency_vouchers":
+        "Emergency Vouchers / Motel, Gas, Bus",
     "public_benefits": "Public Benefits",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). An
+    # organization that receives a person's Social Security
+    # or VA check and pays their rent and bills from it --
+    # for people Social Security requires to have a payee,
+    # seniors with dementia, adults with disabilities.
+    # Budgeting classes are a different type; this is the
+    # payee service itself, in the org's own words.
+    "representative_payee":
+        "Representative Payee / Money Management",
     "veterans_services": "Veterans Services",
     "seniors_aging_services": "Seniors / Aging Services",
     "disability_services": "Disability Services",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). Trying out and
+    # borrowing disability tech -- communication devices,
+    # amplified phones, adaptive computer gear -- before a
+    # family has to buy it. Not medical equipment lending
+    # closets (wheelchairs and shower chairs); this is the
+    # state AT Act programs and device-loan libraries.
+    "assistive_technology":
+        "Assistive Technology Loans / Try-It Help",
     "medical_care": "Medical Care",
     "dental_care": "Dental Care",
     "vision_care": "Vision Care",
@@ -160,16 +187,72 @@ HELP_TYPES = {
     "pregnancy_maternal": "Pregnancy / Maternal Care",
     "home_health": "Home Health",
     "hospice": "Hospice",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). A cheap or free
+    # room near the hospital for the family of a child,
+    # spouse, or veteran admitted far from home -- Ronald
+    # McDonald Houses, Fisher Houses, hospitality houses.
+    "hospital_lodging": "Hospital Lodging for Families",
     # Added Dec 23, 2026 (Melanie picked it from the
     # missing-services list): free short loans of wheelchairs,
     # walkers, shower chairs and hospital beds from a lending
     # closet. A store that sells or rents equipment is not
     # this; the place's own words must say it lends.
     "medical_equipment_loans": "Medical Equipment Loans / Lending Closets",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). A bed with
+    # basic medical support for a person too sick for a
+    # shelter mat and too well for a hospital bed. The
+    # program's own words must say respite or recuperative
+    # care -- a shelter with a nurse visiting is not this.
+    "medical_respite": "Medical Respite / Recuperative Care",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). HIV testing,
+    # Ryan White care, medicine help, and support for people
+    # living with HIV. The place's own words must offer HIV
+    # testing or care -- a clinic that only mentions HIV in
+    # a long list of topics is not tagged from that alone
+    # unless testing or care is really offered.
+    "hiv_aids_services": "HIV / AIDS Testing and Care",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). Birth
+    # control, reproductive-health exams, and family
+    # planning clinics -- health departments and Title X
+    # clinics mostly. Pregnancy care is its own type above;
+    # this is the not-pregnant-yet side.
+    "family_planning": "Family Planning / Birth Control Help",
     "mental_health": "Mental Health",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). Treatment
+    # and support for anorexia, bulimia, and binge-eating
+    # disorder. Its own type because the help is specialized
+    # and hard to find inside general mental health.
+    "eating_disorder_help": "Eating Disorder Help",
     "crisis_suicide_help": "Crisis / Suicide Help",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). A
+    # non-crisis line staffed by trained peers -- someone to
+    # talk to before it becomes a crisis. Not the 988 crisis
+    # line; the listing's own words must say warm line or
+    # peer line, and the listing says plainly it is not a
+    # crisis line.
+    "peer_warmline": "Peer Warm Lines / Talk Lines, Not Crisis",
     "addiction_treatment": "Addiction Treatment",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). Free quit
+    # coaching and often free patches or gum -- the state
+    # quitlines and the national 1-800-QUIT-NOW routing
+    # number. A treatment program that only lists tobacco
+    # among substances is not this; the quit help itself
+    # has to be offered.
+    "quit_smoking_help": "Quit Smoking / Vaping Help",
     "detox": "Detox",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). Problem
+    # gambling helplines, counseling, and Gamblers
+    # Anonymous. The state helplines and the national
+    # 1-800-GAMBLER line.
+    "gambling_help": "Gambling Help",
     "recovery_housing_support": "Recovery Housing / Support",
     "domestic_violence": "Domestic Violence",
     "sexual_assault": "Sexual Assault",
@@ -184,11 +267,25 @@ HELP_TYPES = {
     "address_confidentiality": "Address Confidentiality / Safe at Home",
     "childcare": "Childcare",
     "diapers_baby_supplies": "Diapers / Baby Supplies",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). A free or
+    # cheap car seat for a family that cannot buy one, and
+    # fitting stations that check a seat is in right. A
+    # baby cannot legally ride without one, so this is its
+    # own type, not a line inside baby supplies.
+    "car_seat_help": "Free Car Seats / Seat Checks",
     "education_ged": "Education / GED",
     "job_training": "Job Training",
     "employment": "Employment / Jobs",
     "transportation": "Transportation",
     "furniture_household_goods": "Furniture / Household Goods",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). A charity
+    # or church pays a storage-unit fee so a person between
+    # places does not lose their papers, medicine, and
+    # furniture. Rare and honestly thin -- many counties
+    # publish nothing, and those stay gaps, not guesses.
+    "storage_help": "Storage Help / Paying for a Storage Unit",
     "hygiene_showers_laundry": "Hygiene / Showers / Laundry",
     # Added Dec 23, 2026 (Melanie picked it from the
     # missing-services list): free pads and tampons. Diaper
@@ -201,6 +298,14 @@ HELP_TYPES = {
     "id_documents": "ID / Documents",
     "tax_help": "Tax Help",
     "reentry": "Reentry After Jail or Prison",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). Help for
+    # kids with a parent in jail or prison, and for
+    # families keeping contact -- visiting help, support
+    # groups, mentoring for those kids. Thin supply and
+    # honest gaps; only published programs count.
+    "incarcerated_families":
+        "Kids and Families of People in Jail or Prison",
     "immigrant_refugee_services": "Immigrant / Refugee Services",
     "youth_services": "Youth Services",
     # Added Dec 23, 2026 (Melanie picked it from the
@@ -209,6 +314,14 @@ HELP_TYPES = {
     # foster-parent recruiting and not the agency's own rows;
     # the help has to be for the youth aging out.
     "leaving_foster_care": "Leaving Foster Care / Aging Out Help",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). Help for
+    # grandparents and other relatives suddenly raising a
+    # family member's kids outside foster care -- the
+    # money they are owed, legal help, support groups,
+    # kinship navigators. The kinship-caregiver situation
+    # sends people here.
+    "kinship_care": "Kinship Care / Relatives Raising Kids",
     "family_support_case_management":
         "Family Support / Case Management",
     "disaster_relief": "Disaster Relief",
@@ -222,6 +335,14 @@ HELP_TYPES = {
     # page publishes fostering or boarding counts. "Pets
     # welcome" at a shelter is not this.
     "pet_fostering_boarding": "Pet Fostering / Crisis Boarding",
+    # Added Dec 25, 2026 (Melanie: anything missing gets
+    # added -- the full missing-category audit). Getting,
+    # keeping, and getting vet care for a service dog --
+    # placement organizations and help when a working dog
+    # is sick. Waits are long and every listing says so
+    # plainly. A pet-friendly shelter is not this.
+    "service_animal_help":
+        "Service Dog / Service Animal Help",
     "burial_funeral_help": "Burial / Funeral Help",
     "support_groups": "Support Groups",
     "information_referral": "Information / Referral",

@@ -70,7 +70,7 @@ import unicodedata
 __all__ = ["expand_query", "did_you_mean", "edit_distance",
            "KNOWN_CODES", "INTENTS"]
 
-# Verified against config.HELP_TYPES on 2026-12-23 (99 codes).
+# Verified against config.HELP_TYPES on 2026-12-25 (115 codes).
 # Embedded rather than imported so this module stays pure and
 # testable alone; test_search_quality.py re-checks the subset
 # against config.py's text when that file is beside it.
@@ -107,6 +107,12 @@ KNOWN_CODES = frozenset({
     "mail_voicemail_help", "leaving_foster_care",
     "address_confidentiality", "work_clothes_tools",
     "computers_to_keep", "pet_fostering_boarding",
+    "medical_respite", "representative_payee", "storage_help",
+    "kinship_care", "quit_smoking_help", "assistive_technology",
+    "hiv_aids_services", "family_planning", "car_seat_help",
+    "hospital_lodging", "peer_warmline", "gambling_help",
+    "eating_disorder_help", "incarcerated_families",
+    "service_animal_help", "emergency_vouchers",
     "household_maintenance_chores", "errands_logistics", "moving_heavy_lifting", "caregiving_support", "device_troubleshooting", "online_navigation_scams", "administrative_paperwork", "job_career_prep", "budgeting_bills", "meal_prep_nutrition", "health_advocacy", "major_life_changes", "companionship", "accountability_motivation", "decision_making_support", "after_a_death", "no_insurance_help", "noise_crowd_buffers", "physical_stability_escort", "audio_translation_hearing", "color_visual_checks",
     "other_help",
 })

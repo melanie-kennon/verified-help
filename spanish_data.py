@@ -122,6 +122,23 @@ HELP_TYPES_ES = {
     "work_clothes_tools": "Ropa de trabajo / Ayuda con herramientas",
     "computers_to_keep": "Computadoras para quedarse / Computadoras reacondicionadas",
     "pet_fostering_boarding": "Cuidado temporal de mascotas / Hospedaje en crisis",
+    # The Dec 25, 2026 types -- the add-everything audit.
+    "medical_respite": "Respiro médico / Cuidado de recuperación",
+    "representative_payee": "Representante de pago / Manejo del dinero",
+    "storage_help": "Ayuda con almacenamiento / Pago de una bodega",
+    "kinship_care": "Cuidado por familiares / Familiares criando niños",
+    "quit_smoking_help": "Dejar de fumar / Ayuda para dejar el vapeo",
+    "assistive_technology": "Tecnología de asistencia / Préstamo de aparatos",
+    "hiv_aids_services": "VIH / SIDA / Pruebas y cuidado",
+    "family_planning": "Planificación familiar / Anticonceptivos",
+    "car_seat_help": "Asientos de auto gratis / Revisión de asientos",
+    "hospital_lodging": "Hospedaje cerca del hospital para familias",
+    "peer_warmline": "Líneas cálidas de pares / Para hablar, no de crisis",
+    "gambling_help": "Ayuda con el juego / Apuestas",
+    "eating_disorder_help": "Ayuda con trastornos de la alimentación",
+    "incarcerated_families": "Niños y familias de personas en la cárcel o prisión",
+    "service_animal_help": "Perros de servicio / Animales de servicio",
+    "emergency_vouchers": "Vales de emergencia / Hotel, gasolina, autobús",
 }
 
 PROFESSIONS_ES = (

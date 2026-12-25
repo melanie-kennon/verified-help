@@ -2448,7 +2448,8 @@ SITUATIONS.update({
                    "and the parent has nothing left.",
         "first_types": ["diapers_baby_supplies", "food_benefits"],
         "backup_types": ["food_pantry_groceries",
-                         "emergency_financial_help", "medical_care"],
+                         "emergency_financial_help", "medical_care",
+                         "car_seat_help"],
         "tomorrow_types": ["public_benefits", "childcare",
                            "pregnancy_maternal",
                            "family_support_case_management"],
@@ -3323,7 +3324,8 @@ SITUATIONS.update({
         "summary": "The children arrived with a bag, not a plan. "
                    "A grandparent, an aunt, or a family friend is "
                    "now the parent, often overnight.",
-        "first_types": ["family_support_case_management",
+        "first_types": ["kinship_care",
+                        "family_support_case_management",
                         "childcare_subsidy"],
         "backup_types": ["food_pantry_groceries", "clothing",
                          "legal_aid"],
@@ -3528,7 +3530,8 @@ SITUATIONS.update({
         "summary": "Wounds to dress, a leg that must stay up, "
                    "medicine that needs a fridge — and discharge "
                    "is today.",
-        "first_types": ["medical_care", "home_health"],
+        "first_types": ["medical_respite", "medical_care",
+                        "home_health"],
         "backup_types": ["emergency_shelter", "hospice",
                          "emergency_financial_help"],
         "tomorrow_types": ["pharmacy_prescription_help",
@@ -3850,7 +3853,8 @@ SITUATIONS.update({
                    "hospital, treatment, or a cell — and "
                    "everything they own is in a car, a room, or "
                    "a yard.",
-        "first_types": ["emergency_financial_help",
+        "first_types": ["storage_help",
+                        "emergency_financial_help",
                         "family_support_case_management"],
         "backup_types": ["information_referral",
                          "emergency_shelter", "moving_heavy_lifting"],

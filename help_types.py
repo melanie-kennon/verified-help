@@ -1165,6 +1165,106 @@ _RULES = {
         r"\btemporary\s+foster\s+(?:care\s+)?for\s+(?:your\s+)?"
         r"(?:pet|dog|cat)\b",
     ),
+    # The Dec 25, 2026 types from the add-everything audit.
+    # Same rule as the rest: the listing's own words must say
+    # the help is offered. Kept tight on purpose -- these ride
+    # mostly on tags the research waves supply.
+    "medical_respite": (
+        r"\bmedical\s+respite\b|\brecuperative\s+care\b",
+        r"\brespite\s+(?:beds?|care)\s+for\s+(?:people|persons|"
+        r"patients|guests)\s+experiencing\s+homelessness\b",
+    ),
+    "representative_payee": (
+        r"\brepresentative\s+payee\b",
+        r"\bpayee\s+(?:services?|program)\b|"
+        r"\bmoney\s+management\s+(?:services?|program)\b",
+    ),
+    "storage_help": (
+        r"\bstorage\s+(?:help|assistance|fees?|vouchers?)\b|"
+        r"\bstorage\s+unit\s+(?:fees?|help|assistance)\b",
+        r"\bpay(?:s|ing)?\s+for\s+(?:a\s+|your\s+)?storage\s+"
+        r"(?:unit)?\b",
+    ),
+    "kinship_care": (
+        r"\bkinship\s+(?:care|navigator|support|program|"
+        r"caregiver)\b",
+        r"\bgrandparents?\s+raising\s+(?:grand)?(?:children|"
+        r"kids)\b|\brelatives?\s+raising\s+(?:children|kids|"
+        r"grandchildren)\b",
+    ),
+    "quit_smoking_help": (
+        r"\bquitline\b|\bquit\s+smoking\b|"
+        r"\bsmoking\s+cessation\b|\btobacco\s+cessation\b",
+        r"\bquit\s+(?:tobacco|vaping|now)\b|"
+        r"\b1-800-quit-now\b|\bstop\s+smoking\s+(?:help|"
+        r"program|classes)\b",
+    ),
+    "assistive_technology": (
+        r"\bassistive\s+technology\b",
+        r"\bdevice\s+(?:loan|loans|lending)\s+(?:program|"
+        r"library|services?)\b|\btechnology\s+lending\s+"
+        r"library\b",
+    ),
+    "hiv_aids_services": (
+        r"\bhiv\s+(?:testing|tests?|care|services?|treatment|"
+        r"screening)\b|\baids\s+(?:services?|care|support)\b",
+        r"\bryan\s+white\b|\bhiv/aids\s+(?:services?|care|"
+        r"testing)\b|\bfree\s+hiv\s+test",
+    ),
+    "family_planning": (
+        r"\bfamily\s+planning\b",
+        r"\bbirth\s+control\s+(?:services?|clinic|help|"
+        r"pills?)?\b|\bcontraceptive\s+services?\b",
+    ),
+    "car_seat_help": (
+        r"\bcar\s+seat\s+(?:program|checks?|fitting|"
+        r"installation|distribution|safety)\b|"
+        r"\bchild\s+passenger\s+safety\b",
+        r"\bfree\s+car\s+seats?\b|\bcar\s+seat\s+"
+        r"(?:giveaway|giveaways)\b|\bseat\s+checks?\b",
+    ),
+    "hospital_lodging": (
+        r"\bronald\s+mcdonald\s+house\b|\bfisher\s+house\b",
+        r"\bhospitality\s+house\b|\bhospital\s+lodging\b|"
+        r"\blodging\s+for\s+(?:hospital\s+)?(?:families|"
+        r"patients)\b",
+    ),
+    "peer_warmline": (
+        r"\bwarm\s?line\b",
+        r"\bpeer\s+(?:support\s+)?(?:warm\s?line|talk\s?"
+        r"line)\b",
+    ),
+    "gambling_help": (
+        r"\bproblem\s+gambling\b|\bgambling\s+(?:help|"
+        r"helpline|hotline|addiction|counseling)\b",
+        r"\bgamblers\s+anonymous\b|\b1-800-gambler\b|"
+        r"\b800gambler\b",
+    ),
+    "eating_disorder_help": (
+        r"\beating\s+disorders?\b",
+        r"\banorexia\b|\bbulimia\b|\bbinge\s+eating\s+"
+        r"disorder\b",
+    ),
+    "incarcerated_families": (
+        r"\bincarcerated\s+(?:parent|parents|family\s+"
+        r"members?)\b|\bchildren\s+of\s+incarcerated\b",
+        r"\bfamilies?\s+of\s+(?:the\s+)?incarcerated\b|"
+        r"\bprison\s+(?:family|visitation)\s+(?:support|"
+        r"program)\b",
+    ),
+    "service_animal_help": (
+        r"\bservice\s+(?:dog|dogs|animal)\s+(?:program|"
+        r"training|placement|help)\b|\bguide\s+dog\s+"
+        r"(?:school|program|training)\b",
+        r"\bassistance\s+dogs?\s+(?:international|program|"
+        r"training|placement)\b|\bservice\s+animal\s+help\b",
+    ),
+    "emergency_vouchers": (
+        r"\b(?:hotel|motel)\s+vouchers?\b",
+        r"\b(?:gas|fuel|bus)\s+vouchers?\b|"
+        r"\bvoucher\s+(?:help|program)\b[^.;]{0,30}?"
+        r"\b(?:hotel|motel|gas|bus)\b",
+    ),
 }
 
 # One combined pattern per type: the same rules, one scan of the
@@ -1625,6 +1725,22 @@ _SEARCH_RULES = {
     "work_clothes_tools": r"\b(?:work clothes|interview clothes|interview clothing|career closet|dress for success|work boots)\b",
     "computers_to_keep": r"\b(?:refurbished computers?|refurbished laptops?|free computer|free laptop|cheap computer|computer to keep)\b",
     "pet_fostering_boarding": r"\b(?:pet fostering|pet foster|pet boarding|foster my (?:dog|cat|pet)|board my (?:dog|cat|pet))\b",
+    "medical_respite": r"\b(?:medical respite|recuperative care|respite bed|too sick for (?:a )?shelter)\b",
+    "representative_payee": r"\b(?:representative payee|payee|someone to (?:pay|manage) (?:my|their|the) bills|money management)\b",
+    "storage_help": r"\b(?:storage help|storage unit|store my (?:stuff|things|belongings|furniture)|pay for storage)\b",
+    "kinship_care": r"\b(?:kinship|grandparents? raising|raising (?:my|her|his|their) grandchildren|relative caregiver)\b",
+    "quit_smoking_help": r"\b(?:quit smoking|stop smoking|quitline|quit now|nicotine|vaping|tobacco)\b",
+    "assistive_technology": r"\b(?:assistive technology|device loan|borrow a device|communication device|adaptive (?:computer|equipment))\b",
+    "hiv_aids_services": r"\b(?:hiv|aids|ryan white)\b",
+    "family_planning": r"\b(?:family planning|birth control|contraception|planned parenthood)\b",
+    "car_seat_help": r"\b(?:car seat|seat check|booster seat|child passenger)\b",
+    "hospital_lodging": r"\b(?:ronald mcdonald|fisher house|hospital lodging|stay near (?:the )?hospital|hospitality house)\b",
+    "peer_warmline": r"\b(?:warm ?line|talk line|peer line|someone to talk to)\b",
+    "gambling_help": r"\b(?:gambling|gambler|gambling problem|betting problem)\b",
+    "eating_disorder_help": r"\b(?:eating disorder|anorexia|bulimia|binge eating)\b",
+    "incarcerated_families": r"\b(?:parent in (?:jail|prison)|incarcerated parent|prison visiting|children of (?:prisoners|incarcerated))\b",
+    "service_animal_help": r"\b(?:service (?:dog|animal)|guide dog|assistance dog)\b",
+    "emergency_vouchers": r"\b(?:hotel voucher|motel voucher|gas voucher|bus pass|bus voucher|voucher for (?:a )?(?:hotel|motel|room))\b",
 }
 
 _SEARCH_RE = {code: re.compile(p) for code, p in _SEARCH_RULES.items()}
