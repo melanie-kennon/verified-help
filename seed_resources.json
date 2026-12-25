@@ -244070,7 +244070,8 @@
    "hot_meals",
    "hygiene_showers_laundry",
    "emergency_shelter",
-   "information_referral"
+   "information_referral",
+   "medical_respite"
   ],
   "hide_address": 0,
   "hours": "6:30 PM-7:00 AM open nights",
@@ -259546,7 +259547,8 @@
    "emergency_shelter",
    "winter_shelter",
    "hot_meals",
-   "hygiene_showers_laundry"
+   "hygiene_showers_laundry",
+   "medical_respite"
   ],
   "hide_address": 0,
   "hours": "6:30 PM-7:00 AM open nights",
@@ -379926,7 +379928,8 @@
    "emergency_shelter",
    "winter_shelter",
    "hot_meals",
-   "hygiene_showers_laundry"
+   "hygiene_showers_laundry",
+   "medical_respite"
   ],
   "hide_address": 0,
   "hours": "Hypothermia beds in winter; 50 year-round +5 medical respite +25 hypothermia, 15 RPC overflow in extremely severe weather",
@@ -498320,7 +498323,8 @@
   "help_types": [
    "mental_health",
    "crisis_suicide_help",
-   "support_groups"
+   "support_groups",
+   "peer_warmline"
   ],
   "hide_address": 0,
   "hours": "",
@@ -500373,7 +500377,8 @@
   "eligibility": "",
   "help_types": [
    "mental_health",
-   "support_groups"
+   "support_groups",
+   "peer_warmline"
   ],
   "hide_address": 0,
   "hours": "",
@@ -522863,7 +522868,8 @@
   "description": "Official Gamblers Anonymous site and national hotline 855-222-5542, with in-person, virtual and telephone meetings. Companion referral line (not GA): National Problem Gambling Helpline 1-800-MY-RESET (1-800-697-3738), free, confidential, 24/7 - not a suicide/crisis line, use 988 for crisis.",
   "eligibility": "People who think they might have a gambling problem",
   "help_types": [
-   "support_groups"
+   "support_groups",
+   "gambling_help"
   ],
   "hide_address": 0,
   "hours": "",
@@ -523200,7 +523206,8 @@
   "eligibility": "North Carolinians with gambling problems and affected family",
   "help_types": [
    "support_groups",
-   "information_referral"
+   "information_referral",
+   "gambling_help"
   ],
   "hide_address": 0,
   "hours": "24/7",
@@ -523403,7 +523410,8 @@
   "eligibility": "Virginians with gambling problems and affected family",
   "help_types": [
    "support_groups",
-   "information_referral"
+   "information_referral",
+   "gambling_help"
   ],
   "hide_address": 0,
   "hours": "24/7",
@@ -524717,7 +524725,8 @@
   "description": "Official Gamblers Anonymous listing: Greensboro G.A., Monday 7:15 PM, 3304 Groometown Road, Greensboro, North Carolina, 27407. Closed Gamblers Anonymous meeting: only those with a gambling problem, or who think they may have one, with a desire to stop gambling, are eligible to attend. Greensboro/Winston-Salem public hotline 336-681-8516; national 855-222-5542. Check the official GA finder or call today before going - meetings change.",
   "eligibility": "People with a gambling problem, or who think they may have one, with a desire to stop gambling",
   "help_types": [
-   "support_groups"
+   "support_groups",
+   "gambling_help"
   ],
   "hide_address": 0,
   "hours": "Mondays 7:15 PM - check today",
@@ -524750,7 +524759,8 @@
   "description": "Official Gamblers Anonymous listing: Winston-Salem G.A., Thursday 7:15 PM, 4403 Country Club Road, Winston-Salem, North Carolina, 27104. Closed Gamblers Anonymous meeting: only those with a gambling problem, or who think they may have one, with a desire to stop gambling, are eligible to attend. Greensboro/Winston-Salem public hotline 336-681-8516; national 855-222-5542. Check the official GA finder or call today before going - meetings change.",
   "eligibility": "People with a gambling problem, or who think they may have one, with a desire to stop gambling",
   "help_types": [
-   "support_groups"
+   "support_groups",
+   "gambling_help"
   ],
   "hide_address": 0,
   "hours": "Thursdays 7:15 PM - check today",
@@ -528603,7 +528613,8 @@
   "eligibility": "North Carolina residents age 13+ who use tobacco/nicotine",
   "help_types": [
    "accountability_motivation",
-   "addiction_treatment"
+   "addiction_treatment",
+   "quit_smoking_help"
   ],
   "hide_address": 0,
   "hours": "24 hours a day, 7 days a week",
@@ -528637,7 +528648,8 @@
   "eligibility": "Virginia residents age 13+ who want to quit tobacco/nicotine",
   "help_types": [
    "accountability_motivation",
-   "addiction_treatment"
+   "addiction_treatment",
+   "quit_smoking_help"
   ],
   "hide_address": 0,
   "hours": "24 hours a day, 7 days a week",
@@ -528671,7 +528683,8 @@
   "eligibility": "Anyone in North Carolina",
   "help_types": [
    "companionship",
-   "mental_health"
+   "mental_health",
+   "peer_warmline"
   ],
   "hide_address": 0,
   "hours": "24 hours a day, 7 days a week (English only per NCDHHS)",
@@ -528705,7 +528718,8 @@
   "eligibility": "Virginia residents",
   "help_types": [
    "companionship",
-   "mental_health"
+   "mental_health",
+   "peer_warmline"
   ],
   "hide_address": 0,
   "hours": "Mon-Fri 9:00 AM-9:00 PM; Sat, Sun and holidays 5:00-9:00 PM",
@@ -545473,7 +545487,8 @@
   "help_types": [
    "mental_health",
    "addiction_treatment",
-   "support_groups"
+   "support_groups",
+   "peer_warmline"
   ],
   "hide_address": 0,
   "hours": "24-hour hotline",
@@ -546560,7 +546575,8 @@
   "eligibility": "",
   "help_types": [
    "crisis_suicide_help",
-   "mental_health"
+   "mental_health",
+   "peer_warmline"
   ],
   "hide_address": 0,
   "hours": "24-hour hotline",
@@ -806503,5 +806519,206 @@
   "state": "GA",
   "website": "https://www.goodshepherdclinic.org",
   "zip": "30260"
+ },
+ {
+  "name": "The Servant Center - Medical Respite",
+  "category": "medical",
+  "description": "The Servant Center in Greensboro runs a Medical Respite program: short-term residential care for people experiencing homelessness who are too ill or frail to recover from an illness or injury on the street, but not ill enough to stay in a hospital. Its own page says it offers 18 beds for medical respite patients, with in-house care from a registered nurse, case management, food, and the center's other services. How someone is referred or admitted is not published \u2014 call to ask. Source: The Servant Center, theservantcenter.org, checked 2026-12-21.",
+  "phone": "336-275-8585 ext. 401",
+  "website": "https://www.theservantcenter.org/copy-of-permanent-housing",
+  "address": "1915 Boulevard Street",
+  "city": "Greensboro",
+  "county": "Guilford",
+  "state": "NC",
+  "zip": "27407",
+  "hours": "Call to ask",
+  "verified_on": "2026-12-21",
+  "last_checked": "2026-12-24",
+  "status": "verified",
+  "source": "https://www.theservantcenter.org/copy-of-permanent-housing",
+  "is_national": "0",
+  "hide_address": "0",
+  "eligibility": "People experiencing homelessness who need a safe place to rest and recover from a physical illness or injury",
+  "what_to_bring": "",
+  "intake_how": "Call to ask \u2014 referral and admission steps are not published on the Servant Center site",
+  "intake_hours": "Call to ask",
+  "cost": "Call to ask",
+  "waitlist": "",
+  "languages": "",
+  "accessibility": "",
+  "audience": "",
+  "service_zips": "",
+  "help_types": [
+   "medical_care",
+   "emergency_shelter",
+   "medical_respite"
+  ],
+  "answers_24_7": "",
+  "last_intake": "",
+  "after_hours_phone": "",
+  "same_day": "",
+  "barriers": "",
+  "referral_accepts": "",
+  "drop_off": "",
+  "referral_phone": "",
+  "check_method": "website",
+  "funding_status": "",
+  "season_dates": "",
+  "temp_threshold": "",
+  "check_in_time": "",
+  "pickup_points": "",
+  "season_status": "",
+  "after_hours_access": ""
+ },
+ {
+  "name": "Samaritan House",
+  "category": "medical",
+  "description": "Medical respite in Charlotte. Samaritan House takes in men and women who are homeless and need a place to rest and recover after a hospital or emergency room stay. Guests get meals, a safe place to stay, help after surgery, rides to medical appointments and case work help with things like ID, food stamps and housing. It calls itself Charlotte's only source of medical respite for people experiencing homelessness. Source: Samaritan House, thesamaritanhouse.org. checked 2026-12-21",
+  "phone": "704-333-0110",
+  "website": "https://thesamaritanhouse.org",
+  "address": "611 Fortune St",
+  "city": "Charlotte",
+  "county": "Mecklenburg",
+  "state": "NC",
+  "zip": "28205",
+  "hours": "Call to ask",
+  "verified_on": "2026-12-21",
+  "last_checked": "2026-12-24",
+  "status": "verified",
+  "source": "https://thesamaritanhouse.org/meet-our-rebrand",
+  "is_national": "0",
+  "hide_address": "0",
+  "eligibility": "People experiencing homelessness who need short or long-term recuperative care after a hospital or emergency room stay, per Samaritan House's own site. Other rules: Call to ask",
+  "what_to_bring": "",
+  "intake_how": "Call to ask",
+  "intake_hours": "Call to ask",
+  "cost": "Call to ask",
+  "waitlist": "",
+  "languages": "",
+  "accessibility": "",
+  "audience": "adults",
+  "service_zips": "",
+  "help_types": [
+   "medical_care",
+   "emergency_shelter",
+   "medical_respite"
+  ],
+  "answers_24_7": "",
+  "last_intake": "",
+  "after_hours_phone": "",
+  "same_day": "",
+  "barriers": "",
+  "referral_accepts": "",
+  "drop_off": "",
+  "referral_phone": "",
+  "check_method": "website",
+  "funding_status": "",
+  "season_dates": "",
+  "temp_threshold": "",
+  "check_in_time": "",
+  "pickup_points": "",
+  "season_status": "",
+  "after_hours_access": ""
+ },
+ {
+  "name": "Project Access of Durham County - Durham Homeless Care Transitions Medical Respite",
+  "category": "medical",
+  "description": "Medical respite in Durham. Project Access of Durham County runs Durham Homeless Care Transitions, which gives short-term housing where a person who is homeless can rest and recover in a clean bedroom and bathroom, with home health services when needed and available, plus in-person case management focused on health care, benefits and housing referrals. A person must be able to live on their own, including all daily living tasks. They only take referrals from local clinics, hospitals or health systems, crisis centers, and emergency and jail medical staff \u2014 a worker has to send the referral. Source: Project Access of Durham County, projectaccessdurham.org. checked 2026-12-21",
+  "phone": "919-213-4077",
+  "website": "https://projectaccessdurham.org/projects/dhct/",
+  "address": "4206 N. Roxboro St Suite 100",
+  "city": "Durham",
+  "county": "Durham",
+  "state": "NC",
+  "zip": "",
+  "hours": "Call to ask",
+  "verified_on": "2026-12-21",
+  "last_checked": "2026-12-24",
+  "status": "verified",
+  "source": "https://projectaccessdurham.org/projects/dhct/",
+  "is_national": "0",
+  "hide_address": "0",
+  "eligibility": "People experiencing homelessness who need a place to recover and can live independently, including all ADLs and IADLs, per the program page",
+  "what_to_bring": "",
+  "intake_how": "Referral only, from a local clinic, hospital or health system, crisis center, or emergency or jail medical staff, through the secure form on the program page",
+  "intake_hours": "Referral replies within 24-48 hours Monday-Friday, per the program page",
+  "cost": "Call to ask",
+  "waitlist": "",
+  "languages": "",
+  "accessibility": "",
+  "audience": "adults",
+  "service_zips": "",
+  "help_types": [
+   "medical_care",
+   "home_health",
+   "emergency_shelter",
+   "medical_respite"
+  ],
+  "answers_24_7": "",
+  "last_intake": "",
+  "after_hours_phone": "",
+  "same_day": "",
+  "barriers": "",
+  "referral_accepts": "",
+  "drop_off": "",
+  "referral_phone": "",
+  "check_method": "website",
+  "funding_status": "",
+  "season_dates": "",
+  "temp_threshold": "",
+  "check_in_time": "",
+  "pickup_points": "",
+  "season_status": "",
+  "after_hours_access": ""
+ },
+ {
+  "name": "Daily Planet Health Services - Medical Respite",
+  "category": "medical",
+  "description": "Daily Planet Health Services in Richmond runs Medical Respite, a short-term place to heal for adults without housing who are too sick for a shelter mat but do not need a hospital bed. Care runs up to 30 days, with meals, at its Southside Health Center on Belt Boulevard. A hospital or provider sends the referral form. Source: Daily Planet Health Services Medical Respite referral form (May 2025) on dailyplanetva.org. Checked 2026-12-21.",
+  "phone": "804-494-3110",
+  "website": "https://dailyplanetva.org/wp-content/uploads/2025/05/Referral-Form-DPHS-Medical-Respite-5.1.25.pdf",
+  "address": "180 Belt Boulevard",
+  "city": "Richmond",
+  "county": "Richmond",
+  "state": "VA",
+  "zip": "23224",
+  "hours": "",
+  "verified_on": "2026-12-21",
+  "last_checked": "2026-12-24",
+  "status": "verified",
+  "source": "https://dailyplanetva.org/wp-content/uploads/2025/05/Referral-Form-DPHS-Medical-Respite-5.1.25.pdf",
+  "is_national": "0",
+  "hide_address": "0",
+  "eligibility": "Adults experiencing homelessness with a medical or behavioral health condition that needs recuperative care; every admission test on the referral form must be met",
+  "what_to_bring": "",
+  "intake_how": "By referral - a hospital or provider sends the Daily Planet Medical Respite referral form",
+  "intake_hours": "Admissions accepted Monday-Friday, 8:00 a.m.-2:30 p.m. (referral form)",
+  "cost": "Call to ask",
+  "waitlist": "",
+  "languages": "",
+  "accessibility": "",
+  "audience": "adults",
+  "service_zips": "",
+  "help_types": [
+   "medical_care",
+   "emergency_shelter",
+   "medical_respite"
+  ],
+  "answers_24_7": "",
+  "last_intake": "",
+  "after_hours_phone": "",
+  "same_day": "",
+  "barriers": "",
+  "referral_accepts": "",
+  "drop_off": "",
+  "referral_phone": "",
+  "check_method": "website",
+  "funding_status": "",
+  "season_dates": "",
+  "temp_threshold": "",
+  "check_in_time": "",
+  "pickup_points": "",
+  "season_status": "",
+  "after_hours_access": ""
  }
 ]

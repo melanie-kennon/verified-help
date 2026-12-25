@@ -199,6 +199,38 @@ def help_type_list(resource):
                               "wifi_computers_charging")]
             if extra:
                 stored = _ordered(set(stored) | set(extra))
+        # The Dec 25, 2026 add-everything types are newer than
+        # the stored tags too. Same deal: a stored row whose own
+        # words plainly carry one of them gains it on read. The
+        # trigger words only open the door -- the tight
+        # derivation rules above still decide.
+        if any(w in text for w in (
+                "medical respite", "recuperative care",
+                "warm line", "warmline", "quitline",
+                "quit smoking", "smoking cessation",
+                "gambling", "family planning", "birth control",
+                "eating disorder", "car seat",
+                "ronald mcdonald", "fisher house",
+                "hospitality house", "representative payee",
+                "kinship", "assistive technology",
+                "hiv testing", "hiv test", "ryan white",
+                "service dog", "service animal",
+                "storage unit", "hotel voucher", "motel voucher",
+                "gas voucher", "incarcerated parent")):
+            extra = [c for c in derive_help_types(resource)
+                     if c in ("medical_respite", "peer_warmline",
+                              "quit_smoking_help", "gambling_help",
+                              "family_planning",
+                              "eating_disorder_help", "car_seat_help",
+                              "hospital_lodging",
+                              "representative_payee", "kinship_care",
+                              "assistive_technology",
+                              "hiv_aids_services",
+                              "service_animal_help", "storage_help",
+                              "emergency_vouchers",
+                              "incarcerated_families")]
+            if extra:
+                stored = _ordered(set(stored) | set(extra))
         extra = set()
         if "hot_meals" not in stored and _direct_meal(resource):
             extra.add("hot_meals")
