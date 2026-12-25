@@ -1,7 +1,21 @@
 """Daily resource check for Verified Aid.
 
-Every day this script looks at every verified, flagged, or
-removed resource and keeps the directory honest:
+Every day this script checks the listings that need it most
+and works through the whole directory a slice at a time:
+
+- flagged and removed listings are checked every single day -
+  they are the ones already in question, so they never wait.
+- a listing added since the last check is checked on the
+  next run, while it is still new.
+- every other listing is checked in a daily slice of the
+  directory, smallest id first, one slice a day, so the whole
+  directory is checked at least once a week. (Until Dec 24,
+  2026 one run read the whole directory - about 24,000
+  listings - and Turso warned the reads were running out.
+  A slice a day reads about a seventh as much and still
+  catches everything, just not all on the same day.)
+
+That is what keeps the directory honest:
 
 - a resource with a website gets its website checked (a plain
   HEAD request, with a GET try if the site refuses HEAD).
@@ -82,7 +96,14 @@ DB_PATH = os.path.join(BASE_DIR, "verifiedhelp.db")
 LOG_PATH = os.path.join(BASE_DIR, "resource_check.log")
 
 BATCH_SIZE = 50
+# The flagged list is short, so it is read in one big batch
+# instead of fifty at a time - same listings, far fewer reads.
+FLAGGED_BATCH_SIZE = 500
 MAX_WORKERS = 8
+# The whole directory is swept a slice a day, one slice per
+# day, so every listing is checked at least once in this many
+# days. Seven days, with flagged listings still checked daily.
+SWEEP_DAYS = 7
 # A batch of website checks is bounded by the fetch timeouts and
 # normally heartbeats in well under a minute. Fifteen minutes is
 # generous room for a slow network or database, while still
@@ -271,8 +292,21 @@ def _ensure_tables(db):
             flagged INTEGER DEFAULT 0,
             removed INTEGER DEFAULT 0,
             restored INTEGER DEFAULT 0,
-            last_error TEXT
+            last_error TEXT,
+            sweep_next_id INTEGER DEFAULT 0,
+            sweep_from INTEGER DEFAULT 0,
+            sweep_to INTEGER DEFAULT 0,
+            new_from INTEGER DEFAULT 0
         )""")
+    # The sweep columns came with the Dec 24, 2026 slice-a-day
+    # check. A state table made before then gains them here.
+    state_columns = {row[1] for row in db.execute(
+        "PRAGMA table_info(resource_check_state)").fetchall()}
+    for column in ("sweep_next_id", "sweep_from", "sweep_to",
+                   "new_from"):
+        if column not in state_columns:
+            db.execute("ALTER TABLE resource_check_state ADD COLUMN"
+                       " %s INTEGER DEFAULT 0" % column)
     db.execute("""
         CREATE TABLE IF NOT EXISTS removed_log (
             id INTEGER PRIMARY KEY,
@@ -338,13 +372,19 @@ def _state_dict(row):
         "started_at": None, "heartbeat_at": None,
         "finished_at": None, "max_resource_id": 0, "total": 0,
         "checked": 0, "flagged": 0, "removed": 0, "restored": 0,
-        "last_error": None,
+        "last_error": None, "sweep_next_id": 0, "sweep_from": 0,
+        "sweep_to": 0, "new_from": 0,
     }
     if row is not None:
+        # A state row written before a new column existed just
+        # leaves that key at its default - never a crash.
+        available = set(row.keys())
         for key in state:
-            state[key] = row[key]
+            if key in available:
+                state[key] = row[key]
     for key in ("max_resource_id", "total", "checked", "flagged",
-                "removed", "restored"):
+                "removed", "restored", "sweep_next_id",
+                "sweep_from", "sweep_to", "new_from"):
         state[key] = int(state[key] or 0)
     heartbeat = _parse_stamp(state["heartbeat_at"])
     state["is_stale"] = bool(
@@ -384,19 +424,24 @@ def check_status(db_path=None, db=None):
         connection.close()
 
 def _claim_run(db_path, check_date):
-    """Atomically claim the one shared run, or return (None, state)."""
+    """Atomically claim the one shared run, or return (None, state).
+
+    Claiming also works out today's list, from a few small
+    counts - never a read of the whole directory:
+
+    - every flagged or removed listing (checked daily),
+    - every listing added since the last claimed run (its id
+      is bigger than the biggest id that run wrote down),
+    - today's slice of the sweep: a run of ids one seventh of
+      the directory wide, starting where the last finished run
+      left off, so the whole directory is swept once a week.
+
+    The day's total starts as that list's size - the slice is
+    counted by its id span, so it can be a few over - and the
+    finish writes the true checked count over it.
+    """
     _ensure_db(db_path)
     _write_with_retry(db_path, _ensure_tables)
-
-    connection = dbmod.connect(db_path)
-    try:
-        snapshot = connection.execute(
-            "SELECT COUNT(*) AS total, COALESCE(MAX(id), 0) AS max_id"
-            " FROM resources"
-            " WHERE status IN ('verified', 'flagged', 'removed')"
-        ).fetchone()
-    finally:
-        connection.close()
 
     token = uuid.uuid4().hex
     now = _now()
@@ -407,19 +452,46 @@ def _claim_run(db_path, check_date):
         db.execute(
             "INSERT OR IGNORE INTO resource_check_state (id, status)"
             " VALUES (1, 'idle')")
+        prior = _state_dict(db.execute(
+            "SELECT * FROM resource_check_state WHERE id = 1"
+        ).fetchone())
+        max_id = int(db.execute(
+            "SELECT COALESCE(MAX(id), 0) FROM resources"
+        ).fetchone()[0])
+        new_from = prior["max_resource_id"]
+        flagged_count = int(db.execute(
+            "SELECT COUNT(*) FROM resources"
+            " WHERE status IN ('flagged', 'removed')"
+        ).fetchone()[0])
+        new_count = int(db.execute(
+            "SELECT COUNT(*) FROM resources"
+            " WHERE id > ? AND id <= ?",
+            (new_from, max_id)).fetchone()[0])
+        span = max(1, -(-max_id // SWEEP_DAYS))
+        sweep_from = prior["sweep_next_id"]
+        if sweep_from > new_from:
+            # The list shrank under the saved spot (a listing
+            # was taken out by hand). Start the sweep over.
+            sweep_from = 0
+        if new_from > sweep_from:
+            sweep_to = min(sweep_from + span, new_from)
+        else:
+            sweep_to = sweep_from
+        total = flagged_count + new_count \
+            + max(0, sweep_to - sweep_from)
         cursor = db.execute(
             "UPDATE resource_check_state SET status = 'running',"
             " run_token = ?, check_date = ?, started_at = ?,"
             " heartbeat_at = ?, finished_at = NULL,"
             " max_resource_id = ?, total = ?, checked = 0,"
             " flagged = 0, removed = 0, restored = 0,"
-            " last_error = NULL"
+            " last_error = NULL, sweep_from = ?, sweep_to = ?,"
+            " new_from = ?"
             " WHERE id = 1 AND (status != 'running'"
             " OR heartbeat_at IS NULL OR heartbeat_at < ?"
             " OR run_token = ?)",
-            (token, check_date, started, started,
-             int(snapshot["max_id"] or 0), int(snapshot["total"] or 0),
-             stale_before, token))
+            (token, check_date, started, started, max_id, total,
+             sweep_from, sweep_to, new_from, stale_before, token))
         row = db.execute(
             "SELECT * FROM resource_check_state WHERE id = 1").fetchone()
         return cursor.rowcount == 1, _state_dict(row)
@@ -428,16 +500,32 @@ def _claim_run(db_path, check_date):
     return (state if claimed else None), state
 
 
-def _read_batch(db_path, max_resource_id, last_id, batch_size):
+def _read_batch(db_path, max_resource_id, last_id, batch_size,
+                where=None, params=()):
+    """Read the next batch of listings by id, smallest first.
+
+    Plain id ranges only, on purpose: asking the database for
+    an id range reads just those rows, while filtering by
+    status made it scan the whole directory for every batch
+    (about 49,000 rows read to fetch 50 listings, measured on
+    the live database Dec 24, 2026). The one place a status
+    filter is used is the short flagged list, and that is read
+    in one big batch. Callers skip any status the check does
+    not cover, the same rows the old status filter left out.
+    """
+    sql = (
+        "SELECT id, name, website, status,"
+        " COALESCE(consecutive_failures, 0) AS failures,"
+        " last_failure_date FROM resources"
+        " WHERE id > ? AND id <= ?")
+    if where:
+        sql += " AND " + where
+    sql += " ORDER BY id LIMIT ?"
     connection = dbmod.connect(db_path)
     try:
         rows = connection.execute(
-            "SELECT id, name, website, status,"
-            " COALESCE(consecutive_failures, 0) AS failures,"
-            " last_failure_date FROM resources"
-            " WHERE status IN ('verified', 'flagged', 'removed')"
-            " AND id > ? AND id <= ? ORDER BY id LIMIT ?",
-            (last_id, max_resource_id, batch_size)).fetchall()
+            sql, (last_id, max_resource_id) + tuple(params)
+            + (batch_size,)).fetchall()
         return [{key: row[key] for key in row.keys()} for row in rows]
     finally:
         connection.close()
@@ -576,7 +664,7 @@ def _apply_batch(db_path, token, rows, cache, today, counts):
     return _write_with_retry(db_path, apply)
 
 
-def _finish_run(db_path, token, counts, note):
+def _finish_run(db_path, token, counts, note, sweep_next_id):
     finished = _now()
 
     def finish(db):
@@ -594,14 +682,21 @@ def _finish_run(db_path, token, counts, note):
             " (checked_at, total, flagged, notes) VALUES (?, ?, ?, ?)",
             (finished.strftime("%Y-%m-%d %H:%M:%S"),
              counts["checked"], counts["flagged"], note))
+        # The day's total becomes the true checked count (the
+        # claim's total was the plan, counted by id span), and
+        # the sweep spot moves to where this run stopped, so
+        # tomorrow's run takes the next slice. A run that is
+        # interrupted never gets here, so its slice is simply
+        # taken again by the run that replaces it.
         db.execute(
             "UPDATE resource_check_state SET status = 'finished',"
             " heartbeat_at = ?, finished_at = ?, checked = ?,"
-            " flagged = ?, removed = ?, restored = ?,"
+            " flagged = ?, removed = ?, restored = ?, total = ?,"
+            " sweep_next_id = ?,"
             " last_error = NULL WHERE id = 1 AND run_token = ?",
             (_stamp(finished), _stamp(finished), counts["checked"],
              counts["flagged"], counts["removed"], counts["restored"],
-             token))
+             counts["checked"], sweep_next_id, token))
         row = db.execute(
             "SELECT * FROM resource_check_state WHERE id = 1").fetchone()
         return _state_dict(row)
@@ -636,6 +731,9 @@ def _result(state, started, note=""):
     }
 
 
+_CHECKABLE_STATUSES = ("verified", "flagged", "removed")
+
+
 def _execute_claimed(db_path, state, fetch, batch_size, max_workers):
     token = state["run_token"]
     today = state["check_date"]
@@ -643,14 +741,29 @@ def _execute_claimed(db_path, state, fetch, batch_size, max_workers):
     notes = []
     extra_notes = 0
     cache = {}
-    last_id = 0
-    try:
+    seen = set()
+
+    def run_segment(max_id, last_id, size, where=None, params=()):
+        """Check one part of today's list, batch by batch.
+
+        Returns nothing; raises _RunLost if a newer run has
+        taken over. A listing already checked in an earlier
+        segment today (a flagged listing inside the sweep
+        slice, say) is skipped here, never counted twice.
+        """
         while True:
-            rows = _read_batch(db_path, state["max_resource_id"],
-                               last_id, batch_size)
+            rows = _read_batch(db_path, max_id, last_id, size,
+                               where, params)
             if not rows:
-                break
+                return
             last_id = rows[-1]["id"]
+            rows = [row for row in rows
+                    if row["status"] in _CHECKABLE_STATUSES
+                    and row["id"] not in seen]
+            if not rows:
+                continue
+            for row in rows:
+                seen.add(row["id"])
             # _read_batch has closed its connection, so no database
             # transaction or lock is held during this network work.
             _fetch_batch(rows, fetch, cache, max_workers)
@@ -665,11 +778,34 @@ def _execute_claimed(db_path, state, fetch, batch_size, max_workers):
                     notes.append(note)
                 else:
                     extra_notes += 1
+
+    try:
+        # Flagged and removed listings first - they are checked
+        # every day, and the list is short enough to read in
+        # one big batch at a time.
+        run_segment(state["max_resource_id"], 0, FLAGGED_BATCH_SIZE,
+                    where="status IN ('flagged', 'removed')")
+        # Then the listings added since the last run, while
+        # they are still new: the ids above the biggest id the
+        # last claimed run wrote down.
+        run_segment(state["max_resource_id"], state["new_from"],
+                    batch_size)
+        # Then today's slice of the sweep through the rest of
+        # the directory.
+        run_segment(state["sweep_to"], state["sweep_from"],
+                    batch_size)
         note = "; ".join(notes)
         if extra_notes:
             note += "; and %d more check problems (see the log)" \
                 % extra_notes
-        finished = _finish_run(db_path, token, counts, note)
+        # Where tomorrow's sweep starts: the end of today's
+        # slice, unless the slice reached the end of the
+        # listings the sweep covers - then it starts over.
+        span = max(1, -(-state["max_resource_id"] // SWEEP_DAYS))
+        raw_next = state["sweep_from"] + span
+        sweep_next = raw_next if raw_next < state["new_from"] else 0
+        finished = _finish_run(db_path, token, counts, note,
+                               sweep_next)
         _log("CHECK done: %d checked, %d flagged, %d removed,"
              " %d restored%s"
              % (counts["checked"], counts["flagged"],
@@ -702,7 +838,9 @@ def _prepare(db_path, fetch, check_date, batch_size, max_workers):
 
 def run_check(db_path=None, fetch=None, check_date=None,
               batch_size=BATCH_SIZE, max_workers=MAX_WORKERS):
-    """Check every verified, flagged, or removed resource once.
+    """Run today's check: flagged and removed listings, the
+    listings added since the last run, and today's slice of
+    the sweep through the rest of the directory.
 
     This synchronous form is for the command line and tests. It
     still claims the shared run and commits batch by batch; if a

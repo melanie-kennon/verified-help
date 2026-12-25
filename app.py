@@ -338,7 +338,11 @@ def init_db():
             flagged INTEGER DEFAULT 0,
             removed INTEGER DEFAULT 0,
             restored INTEGER DEFAULT 0,
-            last_error TEXT
+            last_error TEXT,
+            sweep_next_id INTEGER DEFAULT 0,
+            sweep_from INTEGER DEFAULT 0,
+            sweep_to INTEGER DEFAULT 0,
+            new_from INTEGER DEFAULT 0
         );
         CREATE TABLE IF NOT EXISTS removed_log (
             id INTEGER PRIMARY KEY,
@@ -487,6 +491,19 @@ def init_db():
         db.execute(
             "UPDATE resources SET last_failure_date = last_checked"
             " WHERE COALESCE(consecutive_failures, 0) > 0")
+    db.commit()
+    # The daily checker's sweep columns (Dec 24, 2026): where
+    # the slice-a-day sweep left off, this run's slice, and the
+    # id new listings start above. A state table made before
+    # then gains them here; the checker adds them too, so the
+    # admin page can read the state either way.
+    check_columns = {row[1] for row in db.execute(
+        "PRAGMA table_info(resource_check_state)").fetchall()}
+    for column in ("sweep_next_id", "sweep_from", "sweep_to",
+                   "new_from"):
+        if column not in check_columns:
+            db.execute("ALTER TABLE resource_check_state ADD COLUMN"
+                       " %s INTEGER DEFAULT 0" % column)
     db.commit()
     # Migration for databases created before paid access existed:
     # professional accounts gain a paid flag, defaulting to unpaid.

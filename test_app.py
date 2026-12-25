@@ -644,9 +644,19 @@ with appmod.app.app_context():
     pre_flagged_no_site = db.execute(
         "SELECT COUNT(*) FROM resources WHERE status = 'flagged'"
         " AND (website IS NULL OR website = '')").fetchone()[0]
-result = check_resources.run_check(
-    db_path=TEST_DB, fetch=lambda url: False)
-check("checker flags dead websites", result["flagged"] == expected_flagged)
+# Since Dec 24, 2026 a run checks the flagged listings, the
+# new ones, and one slice of the directory - the whole
+# directory takes a week of daily runs. A week of dead-site
+# runs must still flag every resource that has a website:
+# nothing escapes the sweep, it just is not all on one day.
+flagged_over_week = 0
+for _day in range(1, 8):
+    result = check_resources.run_check(
+        db_path=TEST_DB, fetch=lambda url: False,
+        check_date="2026-12-%02d" % _day)
+    flagged_over_week += result["flagged"]
+check("checker flags dead websites within the week",
+      flagged_over_week == expected_flagged)
 with appmod.app.app_context():
     db = appmod.get_db()
     flagged = db.execute(
@@ -832,18 +842,26 @@ r = client.get("/resource/%d" % stale_id)
 check("listing is visible again after its site recovers",
       r.status_code == 200)
 
-# A one-day network blip never hides a good listing.
-result = check_resources.run_check(db_path=TEST_DB, fetch=blip_only,
-                                   check_date="2026-12-14")
-with appmod.app.app_context():
-    db = appmod.get_db()
-    row = db.execute("SELECT status FROM resources WHERE id = ?",
-                     (blip_id,)).fetchone()
-    check("one failed day only flags the blip listing",
-          row["status"] == "flagged")
-result = check_resources.run_check(db_path=TEST_DB,
-                                   fetch=lambda url: True,
-                                   check_date="2026-12-15")
+# A one-day network blip never hides a good listing. Since
+# Dec 24, 2026 a plain listing is fetched on its sweep day,
+# not every day - so the blip's bad day lands on whichever
+# day of the week its slice comes up, inside the week.
+blip_flag_day = None
+for _day in range(14, 22):
+    check_resources.run_check(db_path=TEST_DB, fetch=blip_only,
+                              check_date="2026-12-%02d" % _day)
+    with appmod.app.app_context():
+        db = appmod.get_db()
+        row = db.execute("SELECT status FROM resources WHERE id = ?",
+                         (blip_id,)).fetchone()
+    if row["status"] == "flagged":
+        blip_flag_day = _day
+        break
+check("one failed day only flags the blip listing, within the week",
+      blip_flag_day is not None)
+result = check_resources.run_check(
+    db_path=TEST_DB, fetch=lambda url: True,
+    check_date="2026-12-%02d" % (blip_flag_day + 1))
 with appmod.app.app_context():
     db = appmod.get_db()
     row = db.execute("SELECT status FROM resources WHERE id = ?",
@@ -864,8 +882,9 @@ with appmod.app.app_context():
     before = db.execute("SELECT status, consecutive_failures"
                         " FROM resources WHERE id = ?",
                         (blip_id,)).fetchone()
-check_resources.run_check(db_path=TEST_DB, fetch=_raise,
-                          check_date="2026-12-16")
+check_resources.run_check(
+    db_path=TEST_DB, fetch=_raise,
+    check_date="2026-12-%02d" % (blip_flag_day + 2))
 with appmod.app.app_context():
     db = appmod.get_db()
     after = db.execute("SELECT status, consecutive_failures"
@@ -1725,6 +1744,80 @@ check("stale daily-check run can be recovered",
 for _suffix in ("", "-wal", "-shm"):
     if os.path.exists(_daily_db + _suffix):
         os.remove(_daily_db + _suffix)
+
+# --- the slice-a-day sweep -------------------------------------------
+# Dec 24, 2026: one run no longer reads the whole directory.
+# Flagged listings are still checked every day, new listings
+# on the next run, and the rest in a daily slice, so every
+# listing is checked at least once a week. A tiny database
+# with fourteen plain listings and one flagged one proves
+# the turns: day one checks everything (all of it is new),
+# later days check only the flagged one plus the slice.
+_sweep_db = "/tmp/test_verifiedhelp_sweep.db"
+for _suffix in ("", "-wal", "-shm"):
+    if os.path.exists(_sweep_db + _suffix):
+        os.remove(_sweep_db + _suffix)
+_sweep = sqlite3.connect(_sweep_db)
+_sweep.executescript("""
+    CREATE TABLE resources (
+        id INTEGER PRIMARY KEY, name TEXT, website TEXT, status TEXT,
+        last_checked TEXT, consecutive_failures INTEGER DEFAULT 0
+    );
+""")
+for _i in range(1, 15):
+    _sweep.execute(
+        "INSERT INTO resources VALUES (?, ?, ?, 'verified',"
+        " '2026-12-01', 0)",
+        (_i, "Sweep %d" % _i, "https://sweep-%d.example" % _i))
+_sweep.execute(
+    "INSERT INTO resources VALUES (15, 'Sweep Flagged',"
+    " 'https://sweep-flagged.example', 'flagged', '2026-12-01', 1)")
+_sweep.commit()
+_sweep.close()
+
+_sweep_calls = []
+
+
+def _sweep_fetch(url):
+    _sweep_calls.append(url)
+    # The flagged listing's site stays down, so it stays
+    # flagged - and must be checked again every day.
+    return "sweep-flagged" not in url
+
+
+result = check_resources.run_check(
+    db_path=_sweep_db, fetch=_sweep_fetch, check_date="2026-12-10")
+check("first sweep run checks everything once",
+      result["checked"] == 15)
+_sweep_calls.clear()
+result = check_resources.run_check(
+    db_path=_sweep_db, fetch=_sweep_fetch, check_date="2026-12-11")
+check("a daily run checks the flagged listing plus one slice",
+      result["checked"] == 4
+      and "https://sweep-flagged.example" in _sweep_calls)
+_sweep = sqlite3.connect(_sweep_db)
+_sweep_dates = [row[0] for row in _sweep.execute(
+    "SELECT last_checked FROM resources WHERE id <= 14 ORDER BY id")]
+_sweep.close()
+check("the slice starts at the top of the directory",
+      _sweep_dates[:3] == ["2026-12-11"] * 3
+      and _sweep_dates[3] == "2026-12-10")
+for _day in range(12, 16):
+    _sweep_calls.clear()
+    check_resources.run_check(
+        db_path=_sweep_db, fetch=_sweep_fetch,
+        check_date="2026-12-%02d" % _day)
+    check("flagged listing is checked again on Dec %d" % _day,
+          "https://sweep-flagged.example" in _sweep_calls)
+_sweep = sqlite3.connect(_sweep_db)
+_sweep_dates = [row[0] for row in _sweep.execute(
+    "SELECT last_checked FROM resources WHERE id <= 14 ORDER BY id")]
+_sweep.close()
+check("the whole directory is swept within the week",
+      all(date >= "2026-12-11" for date in _sweep_dates))
+for _suffix in ("", "-wal", "-shm"):
+    if os.path.exists(_sweep_db + _suffix):
+        os.remove(_sweep_db + _suffix)
 
 # --- printable meetings handout -------------------------------------------
 # Dec 11, 2026: official finders only, no copied schedule, no
