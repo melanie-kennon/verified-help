@@ -805303,5 +805303,40 @@
   "website": "https://www.nfcc.org/",
   "what_to_bring": "",
   "zip": null
+ },
+ {
+  "accessibility": "",
+  "address": "5135 Highway 141 North",
+  "answers_24_7": "",
+  "audience": "adults,women",
+  "category": "addiction",
+  "check_method": "website",
+  "city": "Jonesboro",
+  "cost": "Free - no charge to enter. Their site says, 'There is no charge for our help.'",
+  "county": "Craighead",
+  "description": "Faith-based, Christ-centered residential recovery program for women in Jonesboro. The program runs nine months and there is no charge to enter. The first phase at the Main House is five months. Church services and Bible study are part of the schedule, along with Celebrate Recovery and other 12-step programs, and life-skills, parenting and coping classes. Women can also choose outpatient substance use therapy at Revival Counseling Center, and the ministry gives free rides to that center. After the first phase, a transition phase teaches job skills and financial independence. Their About page says women leave the program with a driver's license, a car and sustainable housing. This program is fully faith-based - church is part of the program, not an extra.",
+  "eligibility": "Women only. The ministry says on its own site: if you have court issues, they will need to be handled before coming to us, and all dental and medical issues will need to be handled before entering the program. Call to ask about the minimum age, whether children can live in the program, and the medication policy - the ministry does not publish those.",
+  "help_types": [
+   "addiction_treatment",
+   "recovery_housing_support"
+  ],
+  "hide_address": 0,
+  "hours": "",
+  "intake_hours": "Office hours Monday to Friday, 9 AM to 4 PM - leave a message after hours",
+  "intake_how": "Call 870-919-9180 or use the contact form on their website. A second number for the ministry is 870-476-4294.",
+  "is_national": 0,
+  "languages": "",
+  "last_checked": "2026-12-25",
+  "name": "In His Wings Ministry",
+  "phone": "870-919-9180",
+  "service_zips": "",
+  "source": "In His Wings Ministry - https://www.inhiswingsministry.com/",
+  "state": "AR",
+  "status": "verified",
+  "verified_on": "2026-12-25",
+  "waitlist": "",
+  "website": "https://www.inhiswingsministry.com/",
+  "what_to_bring": "",
+  "zip": "72401"
  }
 ]
