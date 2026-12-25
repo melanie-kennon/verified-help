@@ -1,0 +1,162 @@
+[
+ {
+  "kind": "voucher",
+  "match_name": "The Children's Center of Transylvania County",
+  "match_phone": "828-885-7286",
+  "add_tag": "emergency_vouchers",
+  "add_sentence": "Emergency help for families in crisis can include gas vouchers."
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Roof Above Day Services Center - Meals and Basic Needs",
+  "match_phone": "704-347-0278",
+  "add_tag": "emergency_vouchers",
+  "add_sentence": "The Day Services Center gives bus passes for verified work and medical trips."
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Community of Faith Mission - Winter Emergency Shelter",
+  "match_phone": "757-634-6787",
+  "add_tag": "emergency_vouchers"
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Gloucester United Emergency Shelter Team (GUEST)",
+  "match_phone": "804-792-5046",
+  "add_tag": "emergency_vouchers"
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Congregational Community Action Project (C-CAP) - Emergency Financial Assistance",
+  "match_phone": "(540) 662-4318",
+  "add_tag": "emergency_vouchers"
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Staunton Augusta Church Relief Association (SACRA)",
+  "match_phone": "(540) 245-3628",
+  "add_tag": "emergency_vouchers"
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Rockbridge Area Relief Association (RARA) - Housing Support",
+  "match_phone": "(540) 463-6642",
+  "add_tag": "emergency_vouchers"
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Williamsburg Department of Human Services",
+  "match_phone": "(757) 220-6161",
+  "add_tag": "emergency_vouchers",
+  "add_sentence": "As part of a service plan, the office can give local bus tickets and gas vouchers for a necessary appointment."
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Durham Early Head Start (Durham's Partnership for Children)",
+  "match_phone": "919-403-6960",
+  "add_tag": "emergency_vouchers",
+  "add_sentence": "Bus passes are available for families in the center-based program."
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Interfaith Friends - Emergency Services (Wyoming County)",
+  "match_phone": "570-836-2428",
+  "add_tag": "emergency_vouchers"
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Susquehanna County Interfaith - Emergency Services",
+  "match_phone": "570-273-8695",
+  "add_tag": "emergency_vouchers"
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Armstrong County Community Action Partnership - Coordinated Entry and Housing Help",
+  "match_phone": "724-548-3408",
+  "add_tag": "emergency_vouchers"
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Central Intake - One Door (City of Roanoke)",
+  "match_phone": "540-853-1163",
+  "add_tag": "emergency_vouchers",
+  "add_sentence": "Street outreach help can include bus tokens."
+ },
+ {
+  "kind": "voucher",
+  "match_name": "ACCORD Corporation",
+  "match_phone": "585-268-7605",
+  "add_tag": "emergency_vouchers",
+  "add_sentence": "Transportation help can include bus tokens and gas cards."
+ },
+ {
+  "kind": "voucher",
+  "match_name": "Project LINK (RACSB)",
+  "match_phone": "(540) 993-1195",
+  "add_tag": "emergency_vouchers",
+  "add_sentence": "Project LINK can help with FRED bus tokens."
+ },
+ {
+  "kind": "notary",
+  "match_name": "Orange County Public Library - Main Library",
+  "match_phone": "919-245-2525",
+  "add_sentence": "Both Orange County library branches offer free notary services by appointment only - call 919-245-2525 to request an appointment (notary hours are 9:00 AM-4:30 PM Monday-Friday, as staff schedules permit).",
+  "source": "Orange County Public Library - https://www.orangecountync.gov/2007"
+ },
+ {
+  "kind": "notary",
+  "match_name": "Catawba County Library - Main Library (Newton)",
+  "match_phone": "828-465-8664",
+  "add_sentence": "The library provides free notary service at the Newton, Southwest and Claremont locations - appointments are suggested, and everyone signing must be present with a driver's license or passport.",
+  "source": "Catawba County Library - https://www.catawbacountync.gov/county-services/library/learning/adults/"
+ },
+ {
+  "kind": "notary",
+  "match_name": "Onslow County Public Library - Jacksonville Main Library",
+  "match_phone": "910-455-7350",
+  "add_sentence": "Onslow County Public Library provides notary public services free of charge, by appointment only, Monday-Friday 9:00 AM-5:00 PM (limit of three documents per visit).",
+  "source": "Onslow County Public Library - https://www.onslowcountync.gov/1861/Request-Notary-Service"
+ },
+ {
+  "kind": "notary",
+  "match_name": "Ashe County Public Library",
+  "match_phone": "336-846-2041",
+  "add_sentence": "The library offers notary services by appointment only - fees are $10 per principal signature and $10 per person for oaths or affirmations without a signature.",
+  "source": "Ashe County Public Library (Appalachian Regional Library) - https://www.arlibrary.org/traphill-branch/8-ashe"
+ },
+ {
+  "kind": "notary",
+  "match_name": "Wilson County Public Library - Main Library",
+  "match_phone": "252-237-5355",
+  "add_sentence": "Notary public service is available free of charge on a limited schedule at the Main, Black Creek and Lucama branches.",
+  "source": "Wilson County Public Library - https://www.wilsoncountypubliclibrary.org/services"
+ },
+ {
+  "kind": "notary",
+  "match_name": "Meyera E. Oberndorf Central Library",
+  "match_phone": "(757) 385-0150",
+  "add_sentence": "Virginia Beach Public Library offers free notary service by appointment at select library locations - call 757-385-0150 to set up an appointment and bring current, valid photo ID.",
+  "source": "Virginia Beach Public Library - https://libraries.virginiabeach.gov/visit/notary"
+ },
+ {
+  "kind": "notary",
+  "match_name": "Williamsburg Regional Library - Williamsburg Library",
+  "match_phone": "757-741-3300",
+  "add_sentence": "Notary service is a free service at Williamsburg Regional Library - call 757-741-3300, option 2, to set up an appointment (limit of two documents per visit).",
+  "source": "Williamsburg Regional Library - https://www.wrl.org/259/Notary-Service"
+ },
+ {
+  "kind": "notary",
+  "match_name": "York County Public Library - Tabb Library",
+  "match_phone": "757-890-5100",
+  "add_sentence": "Notary service is available at both York County libraries free of charge, by appointment only - call Tabb Reference at 757-890-5120 or Yorktown Reference at 757-890-5207 before you come.",
+  "source": "York County Public Library - https://www.yorkcounty.gov/m/faq?cat=46"
+ },
+ {
+  "kind": "notary",
+  "match_name": "Handley Regional Library - Handley Library",
+  "match_phone": "540-662-9041",
+  "add_sentence": "Handley and Bowman Libraries provide free limited notary services - ask at the Information Desk or call ahead (Handley 540-662-9041, Bowman 540-869-9000).",
+  "source": "Handley Regional Library System - https://www.handleyregional.org/estateplanning"
+ }
+]
