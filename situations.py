@@ -3478,6 +3478,65 @@ SITUATIONS.update({
                  "the right list early is itself the help — ask "
                  "which list, and get proof of the date.",
     },
+    "child-disability-first-steps": {
+        "group": "Children, family, and older people",
+        "title": "A child who may have a disability — the "
+                 "first steps to a free evaluation and help",
+        "who": "School staff, clinic and hospital staff, "
+               "social workers, case workers, clergy, child "
+               "care staff",
+        "summary": "A baby is not meeting milestones, or a "
+                   "child is struggling and nobody has tested "
+                   "anything yet. The family does not need a "
+                   "diagnosis to start — the evaluation is "
+                   "free, and it is the door to everything "
+                   "else.",
+        "first_types": ["kids_with_disabilities",
+                        "disability_services"],
+        "backup_types": ["family_support_case_management",
+                         "medical_care"],
+        "tomorrow_types": ["public_benefits", "legal_aid",
+                           "support_groups"],
+        "tonight": [
+            "Under 3: call the early intervention program "
+            "for your state — the Help for Kids with "
+            "Disabilities listings carry the local office "
+            "for your county. The evaluation is free, and a "
+            "parent, family member, doctor, or anyone who "
+            "works with the child can make the referral. "
+            "You do not need a doctor's referral first.",
+            "Age 3 and up: ask the child's public school "
+            "for a Child Find evaluation, in writing. "
+            "Schools have to find and evaluate children who "
+            "may have a disability, the evaluation is free, "
+            "and it covers preschoolers who are not in "
+            "school yet too.",
+            "While the evaluation is being set up, write "
+            "down what you are seeing — what the child can "
+            "and cannot do yet, and when you noticed. Dates "
+            "and examples are what the evaluation team "
+            "works from.",
+        ],
+        "tomorrow": [
+            "If the child qualifies, early intervention or "
+            "the school writes a plan with the family — an "
+            "IFSP under 3, an IEP at school age. Ask what "
+            "happens if the family disagrees with the "
+            "result; there is an appeal path, and legal aid "
+            "can help with it.",
+            "Ask about the longer lists while you are "
+            "there: Medicaid waiver programs for kids, "
+            "benefits the child may qualify for, and a "
+            "parent group of families on the same road. "
+            "Waiver waits can be long — getting on the list "
+            "early is itself the help.",
+        ],
+        "notes": "Program names and age cutoffs differ by "
+                 "state — early intervention is birth to 3 "
+                 "everywhere, but each state runs its own. "
+                 "Nothing here needs a diagnosis first, and "
+                 "no family has to pay for the evaluation.",
+    },
     "supervised-visitation": {
         "group": "Children, family, and older people",
         "title": "Custody exchanges or visits that must be "
@@ -4398,6 +4457,15 @@ KEYWORD_RULES = [
           ["child-with-disability"],
           ["disabled child", "special needs child",
            "child with a disability", "autistic child"]),
+    _rule("child-first-steps", "child may have a disability",
+          "First steps for a child who may have a disability",
+          ["kids_with_disabilities", "disability_services"],
+          ["child-disability-first-steps"],
+          ["early intervention", "child find",
+           "baby not meeting milestones", "toddler not talking",
+           "child may have a disability",
+           "developmental delay",
+           "special education evaluation"]),
     _rule("visitation", "supervised visits or exchange",
           "Supervised visit help",
           ["family_support_case_management", "domestic_violence"],

@@ -231,6 +231,21 @@ def help_type_list(resource):
                               "incarcerated_families")]
             if extra:
                 stored = _ordered(set(stored) | set(extra))
+        # The kids-with-disabilities type (added Dec 25,
+        # 2026) is newer than the stored tags too. Same
+        # deal: trigger words open the door, and the tight
+        # derivation rules decide -- the row's own words
+        # must say the help is for disabled children.
+        if any(w in text for w in (
+                "early intervention", "children with disabilities",
+                "child find", "special needs",
+                "special education", "disabled child",
+                "infant & toddler", "infant and toddler",
+                "babynet", "birth to three")):
+            extra = [c for c in derive_help_types(resource)
+                     if c in ("kids_with_disabilities",)]
+            if extra:
+                stored = _ordered(set(stored) | set(extra))
         extra = set()
         if "hot_meals" not in stored and _direct_meal(resource):
             extra.add("hot_meals")
@@ -294,6 +309,15 @@ _MASKED = [
     (r"\bmeal\s+(?:preparation|planning|prep)\b", "cooking"),
     (r"\bfood\s+(?:for\s+thought|insecurity|desert)\b", "need"),
     (r"\bclothing\s+optional\b", " "),
+    # A child-care subsidy rulebook line ("children with
+    # special needs under 18" get the subsidy longer) is
+    # an age limit, not a disability service. Masking it
+    # keeps subsidy desks out of the kids-with-disabilities
+    # type while leaving their subsidy tags alone.
+    (r"\bchildren\s+with\s+special\s+needs\s+under\s+"
+     r"(?:age\s+)?18\b", "children under 18"),
+    (r"\bchildren\s+with\s+special\s+needs\s+at\s+or\s+"
+     r"below\b", "children at or below"),
     (r"\blegal\s+(?:name|residents?|guardian)\b", " "),
     (r"\bjob\s+(?:title|description|openings?\s+at)\b", " "),
     (r"\bcrisis\s+(?:pregnancy)\b", "pregnancy"),
@@ -695,6 +719,48 @@ _RULES = {
         r"\bdelays\s+or\s+disabilities\b|\bvision[- ]impaired\b|"
         r"\bmobility\s+(?:rehabilitation\s+)?equipment\b|"
         r"\bdisabled\s+(?:citizens|residents|adults)\b",
+    ),
+    # Added Dec 25, 2026 (Melanie: kids with disabilities
+    # get their own category). Tight on purpose, like the
+    # rest: the listing's own words must say the help is
+    # for children with disabilities -- early intervention
+    # for babies and toddlers, Child Find and special
+    # education through the schools, programs that name
+    # disabled kids or special-needs children. A program
+    # for adults with disabilities, or one that only says
+    # developmental disabilities with no child in sight,
+    # stays in Disability Services and is not tagged here.
+    "kids_with_disabilities": (
+        r"\bchildren\s+with\s+disabilit\w+\b|"
+        r"\bkids?\s+with\s+disabilit\w+\b|"
+        r"\bchild\s+with\s+(?:a\s+)?disabilit\w+\b|"
+        r"\byouth\s+with\s+disabilit\w+\b",
+        r"\bdisabled\s+(?:children|child|kids?|students?|"
+        r"youth)\b|"
+        r"\bchildren\s+with\s+special\s+(?:health\s+care\s+)?"
+        r"needs\b|"
+        r"\bspecial\s+needs\s+(?:children|child|kids?|"
+        r"students?|youth|families)\b",
+        r"\bchild\s+find\b|"
+        r"\binfant\s*(?:&|and)\s*toddler\s+connection\b|"
+        r"\bbabynet\b|\bbirth\s+to\s+three\b|"
+        r"\bchildren'?s\s+developmental\s+services\b",
+        # "Early intervention" alone is not enough: drug
+        # and mental-health programs use the same words
+        # for grown-ups. It only counts here with a child
+        # word close by -- infant, toddler, child, birth,
+        # developmental, a delay, a disability.
+        r"\bearly\s+intervention\b[^.;]{0,100}?\b(?:infants?|"
+        r"toddlers?|child|children|birth|babies|baby|"
+        r"developmental|disabilit\w+|delays?|preschool)\b|"
+        r"\b(?:infants?|toddlers?|child|children|birth|"
+        r"babies|baby|developmental|disabilit\w+|delays?|"
+        r"preschool)\b[^.;]{0,100}?\bearly\s+intervention\b",
+        r"\bspecial\s+education\b|"
+        r"\bindividualized\s+education\s+program\b|"
+        r"\bmedically\s+fragile\s+(?:children|child|kids?|"
+        r"infants?)\b|"
+        r"\bearly\s+childhood\s+special\s+education\b",
     ),
     "medical_care": (
         r"\bmedical\s+(?:care|services|clinic|center|treatment|"
@@ -1680,6 +1746,7 @@ _SEARCH_RULES = {
     "veterans_services": r"\bveterans?\b|\bvets\b|\bvet\s+(?:benefits|services|help|center|clinic|hospital)\b|\bmilitary\b|\bssvf\b|\bhud[- ]vash\b|\bva\s+(?:benefits?|hospital|clinic|medical|health|claims?|disability|care|home|center|services?)\b",
     "seniors_aging_services": r"\bseniors?\b|\bolder\s+adults\b|\belderly\b|\baging\b|\bsenior\s+center\b",
     "disability_services": r"\bdisabilit\w+\b|\bdisabled\b|\bindependent\s+living\b|\bblind\b|\bdeaf\b|\bautism\b|\bspecial\s+needs\b|\bwheelchair\b",
+    "kids_with_disabilities": r"\bdisabled\s+(?:children|child|kids?)\b|\bchildren\s+with\s+disabilit\w+\b|\bkids?\s+with\s+disabilit\w+\b|\bspecial\s+needs\s+(?:kids?|child|children)\b|\bearly\s+intervention\b|\bchild\s+find\b|\bspecial\s+education\b|\bautism\s+(?:help|services?|support)\s+for\s+(?:my\s+|a\s+)?(?:child|kid)\b",
     "medical_care": r"\bmedical\b|\bclinic\b|\bdoctor\b|\bhealth\s+(?:care|center|clinic|department)\b|\bhospital\b|\bprimary\s+care\b|\bsick\b",
     "dental_care": r"\bdental\b|\bdentist\b|\bteeth\b|\btooth\b|\bdentures\b",
     "vision_care": r"\bvision\b|\beye\s+(?:care|exam|clinic)\b|\beyeglasses\b|\bglasses\b|\boptometrist\b",

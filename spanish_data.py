@@ -44,6 +44,7 @@ HELP_TYPES_ES = {
     "veterans_services": "Servicios para veteranos",
     "seniors_aging_services": "Servicios para adultos mayores / Envejecimiento",
     "disability_services": "Servicios para personas con discapacidad",
+    "kids_with_disabilities": "Ayuda para niños con discapacidades",
     "medical_care": "Atención médica",
     "dental_care": "Atención dental",
     "vision_care": "Atención de la vista",

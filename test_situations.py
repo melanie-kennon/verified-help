@@ -96,7 +96,7 @@ class Feed:
 appmod._onscene_client = Feed()
 
 # --- the situation set ---------------------------------------------------
-check("99 situations", len(sitmod.SITUATIONS) == 99)
+check("100 situations", len(sitmod.SITUATIONS) == 100)
 check("every asked-for situation exists", all(slug in sitmod.SITUATIONS
       for slug in (
           "evicted-today", "house-fire", "dv-fleeing-tonight",
@@ -148,7 +148,7 @@ check("no invented phone numbers",
 check("grouped page order covers all",
       [g for g, _ in sitmod.grouped_situations()]
       == sitmod.SITUATION_GROUPS
-      and sum(len(x) for _, x in sitmod.grouped_situations()) == 99)
+      and sum(len(x) for _, x in sitmod.grouped_situations()) == 100)
 check("DV plans never show an address",
       all("address" in (sitmod.SITUATIONS[s]["notes"]
                         + " ".join(sitmod.SITUATIONS[s]["tonight"])).lower()
@@ -216,7 +216,7 @@ client.post("/login", data={"work_email": "pro@test.gov",
 body = client.get("/situations?zip=27288").get_data(as_text=True)
 check("situations grouped, filter, describe link",
       all(g in body for g in sitmod.SITUATION_GROUPS)
-      and "99 situations" in body and "data-situation-filter" in body
+      and "100 situations" in body and "data-situation-filter" in body
       and "Describe the situation in plain words" in body
       and "not AI" in body
       and all(s["title"] in body for s in sitmod.SITUATIONS.values()))

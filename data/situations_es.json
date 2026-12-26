@@ -1475,6 +1475,22 @@
       ],
       "notes": "Los nombres de las exenciones y los programas difieren según el estado y las listas de espera pueden ser largas. Presente la solicitud de todos modos: la fecha de solicitud es la que conserva el lugar del niño."
     },
+    "child-disability-first-steps": {
+      "group": "Niños, familia y personas mayores",
+      "title": "Un niño que podría tener una discapacidad: los primeros pasos hacia una evaluación gratuita y ayuda",
+      "who": "Personal escolar, personal de clínicas y hospitales, trabajadores sociales, gestores de casos, clero, personal de cuidado infantil",
+      "summary": "Un bebé no está alcanzando sus etapas de desarrollo, o un niño está teniendo dificultades y nadie ha evaluado nada todavía. La familia no necesita un diagnóstico para empezar: la evaluación es gratuita y es la puerta a todo lo demás.",
+      "tonight": [
+        "Menores de 3 años: llame al programa de intervención temprana de su estado; los listados de Ayuda para niños con discapacidades tienen la oficina local de su condado. La evaluación es gratuita, y un padre, un familiar, un médico o cualquier persona que trabaje con el niño puede hacer la derivación. No necesita primero una derivación de un médico.",
+        "De 3 años en adelante: pida a la escuela pública del niño una evaluación de Child Find, por escrito. Las escuelas deben buscar y evaluar a los niños que podrían tener una discapacidad, la evaluación es gratuita y también cubre a los niños en edad preescolar que aún no van a la escuela.",
+        "Mientras se programa la evaluación, anote lo que está viendo: lo que el niño ya puede y no puede hacer, y cuándo lo notó. Las fechas y los ejemplos son lo que el equipo de evaluación usa para trabajar."
+      ],
+      "tomorrow": [
+        "Si el niño califica, la intervención temprana o la escuela prepara un plan con la familia: un IFSP para menores de 3 años, un IEP en edad escolar. Pregunte qué pasa si la familia no está de acuerdo con el resultado; hay una vía de apelación y la ayuda legal gratuita puede ayudar con eso.",
+        "Pregunte por las listas más largas mientras está allí: programas de exención de Medicaid para niños, beneficios para los que el niño podría calificar y un grupo de padres de familias en el mismo camino. Las esperas de las exenciones pueden ser largas: entrar en la lista temprano ya es ayuda."
+      ],
+      "notes": "Los nombres de los programas y las edades límite difieren según el estado: la intervención temprana es de nacimiento a los 3 años en todas partes, pero cada estado tiene el suyo. Nada de esto necesita un diagnóstico primero, y ninguna familia tiene que pagar por la evaluación."
+    },
     "supervised-visitation": {
       "group": "Niños, familia y personas mayores",
       "title": "Intercambios o visitas de custodia que deben ser supervisados",

@@ -107,7 +107,7 @@ class PlaybookData(unittest.TestCase):
 class SituationData(unittest.TestCase):
     def test_all_99_situations_parallel(self):
         es_sits = SITUATIONS_ES["situations"]
-        self.assertEqual(len(es_sits), 99)
+        self.assertEqual(len(es_sits), 100)
         self.assertEqual(set(es_sits), set(sitmod.SITUATIONS))
         for slug, en in sitmod.SITUATIONS.items():
             with self.subTest(situation=slug):

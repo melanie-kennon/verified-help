@@ -164,6 +164,15 @@ HELP_TYPES = {
     "veterans_services": "Veterans Services",
     "seniors_aging_services": "Seniors / Aging Services",
     "disability_services": "Disability Services",
+    # Added Dec 25, 2026 (Melanie: services for children
+    # with disabilities get their own category). Early
+    # intervention for babies and toddlers, Child Find
+    # school evaluations, waiver programs for kids, and
+    # the places that help disabled children and their
+    # families. Disability Services above is the all-ages
+    # door; this one is just for kids, so a professional
+    # helping a family can tap straight to it.
+    "kids_with_disabilities": "Help for Kids with Disabilities",
     # Added Dec 25, 2026 (Melanie: anything missing gets
     # added -- the full missing-category audit). Trying out and
     # borrowing disability tech -- communication devices,
