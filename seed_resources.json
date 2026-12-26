@@ -811874,7 +811874,7 @@
   "check_method": "website",
   "city": "Charlotte",
   "cost": "Free HIV test, free hepatitis C test, and free STI test, as listed by the CDC. Medicaid accepted. PrEP for uninsured.",
-  "county": "Mecklenburg County",
+  "county": "Mecklenburg",
   "description": "HIV help in Charlotte. Free HIV, hepatitis C, and STI testing, case management, PrEP navigation, and Ryan White services. No appointment needed for testing listed by the CDC.",
   "eligibility": "People living with HIV and people who need testing or PrEP help",
   "help_types": [
@@ -811908,7 +811908,7 @@
   "check_method": "website",
   "city": "Raleigh",
   "cost": "Free HIV test, free HIV home test, free hepatitis C test, and free STI test, as listed by the CDC.",
-  "county": "Wake County",
+  "county": "Wake",
   "description": "HIV help in Raleigh. Free HIV testing (rapid and blood draw), free HIV home test by mail, hepatitis C and STI testing, case management, PrEP navigation, and support groups.",
   "eligibility": "Anyone who needs HIV or STI testing or support",
   "help_types": [
@@ -811976,7 +811976,7 @@
   "check_method": "website",
   "city": "Raleigh",
   "cost": "Pay on the day of your visit. Cash, major credit and debit cards, HSA/FSA cards, and money orders accepted. Call to ask about cost and help paying.",
-  "county": "Wake County",
+  "county": "Wake",
   "description": "Birth control, emergency contraception, pregnancy testing and planning, STD testing and treatment, HIV services, and wellness care in Raleigh. In-person and telehealth visits. Walk-ins welcome.",
   "eligibility": "Anyone. Insurance not required.",
   "help_types": [
@@ -812112,7 +812112,7 @@
   "check_method": "website",
   "city": "Durham",
   "cost": "They verify your insurance benefits at no cost before you start. Call to ask about cost.",
-  "county": "Durham County",
+  "county": "Durham",
   "description": "Eating disorder treatment in Durham. Inpatient and residential care with 24/7 nursing and medical care, for children, teens, and adults. This is the program formerly run as Veritas Collaborative.",
   "eligibility": "See description for who the center treats",
   "help_types": [
@@ -812146,7 +812146,7 @@
   "check_method": "website",
   "city": "Charlotte",
   "cost": "They verify your insurance benefits at no cost before you start. Call to ask about cost.",
-  "county": "Mecklenburg County",
+  "county": "Mecklenburg",
   "description": "Eating disorder treatment in Charlotte. Day treatment (PHP), intensive outpatient (IOP), and outpatient care for children, teens, and adults, with an evening youth IOP.",
   "eligibility": "See description for who the center treats",
   "help_types": [
@@ -812316,7 +812316,7 @@
   "check_method": "website",
   "city": "Chapel Hill",
   "cost": "Call to ask",
-  "county": "Orange County",
+  "county": "Orange",
   "description": "Eating disorder care at UNC in Chapel Hill for children, teens, and adults. Therapy, support, and resources.",
   "eligibility": "Children, teens, and adults",
   "help_types": [
