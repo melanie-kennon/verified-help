@@ -2304,6 +2304,12 @@ def subscription_context():
         "individual_price_label": config.INDIVIDUAL_PRICE_LABEL,
         "package_price_label": config.PACKAGE_PRICE_LABEL,
         "package_price_lines": config.PACKAGE_PRICE_LINES,
+        "package_tiers": [
+            {"line": line, "link": link, "button": button}
+            for line, link, button in zip(
+                config.PACKAGE_PRICE_LINES,
+                config.STRIPE_PACKAGE_PAYMENT_LINKS,
+                config.PACKAGE_PAY_BUTTON_LABELS)],
         "individual_stripe_link": config.STRIPE_INDIVIDUAL_PAYMENT_LINK,
         "organization_stripe_link":
             config.STRIPE_ORGANIZATION_PAYMENT_LINK,
@@ -2472,13 +2478,16 @@ def subscribe():
     """Public pricing page: what a subscription gets a
     professional or organization and how to start one. Prices
     come from config.py: $15.00/month for one person, or one
-    flat package price a month for a whole company. The only
-    Stripe button is the individual one, and it appears only
-    when its real link has been set — until then the page
-    honestly says online subscription setup is being updated
-    and to contact Melanie. Package groups never check out
-    here: they ask Melanie, and she sets their accounts up
-    and marks them paid by hand. No price or checkout is
+    flat package price a month for a whole company. Every
+    Stripe button appears only when its real link has been
+    set — until then the page honestly says online
+    subscription setup is being updated and to contact
+    Melanie. A whole company pays its tier right here with
+    the package buttons; over 50 people Melanie prices the
+    group herself, so there is no button for that tier.
+    Paying never turns an account on by itself: each person
+    still signs up, and Melanie approves every account by
+    hand and marks the group paid. No price or checkout is
     ever invented."""
     return render_template("subscribe.html", **subscription_context())
 

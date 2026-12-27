@@ -1075,15 +1075,21 @@ check("how it works states the DV rule",
 # package price a month for a whole company, tiered by how many
 # people are in the group. The old $12.00 per person/month
 # organization price came off the site that day by Melanie's
-# call, and so did the organization Stripe link and QR code:
-# only the individual plan checks out online now, and company
-# packages go through Melanie, who sets the group up and marks
-# its accounts paid by hand. The individual Stripe link was
-# verified live Dec 10, 2026.
+# call, and so did the organization Stripe link and QR code.
+# On Dec 27, 2026 the three package tiers got their own Stripe
+# payment links, so a whole company pays its tier online with
+# the button by that tier; over 50 people there is no button,
+# because Melanie prices the group herself. Paying never turns
+# an account on by itself: each person still signs up, Melanie
+# approves every account by hand and marks the group paid.
+# The individual Stripe link was verified live Dec 10, 2026.
 OLD_STRIPE_LINK = b"https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01"
 OLD_QR = b"/static/qr-subscribe.png"
 INDIVIDUAL_LINK = b"https://buy.stripe.com/00w14m0GL7qaa5ofEt4Ni02"
 ORGANIZATION_LINK = b"https://buy.stripe.com/fZucN42OT5i24L44ZP4Ni03"
+PACKAGE_LINK_99 = b"https://buy.stripe.com/4gMbJ06154dYfpIeAp4Ni05"
+PACKAGE_LINK_199 = b"https://buy.stripe.com/5kQ5kC7596m6gtMdwl4Ni06"
+PACKAGE_LINK_349 = b"https://buy.stripe.com/bJe8wO0GL11M7Xg63T4Ni07"
 
 
 def has_individual_checkout(data):
@@ -1113,6 +1119,18 @@ def has_package_pricing(data):
             and b"ask Melanie for a group price" in data)
 
 
+def has_package_checkout(data):
+    # One pay button for each priced tier, and no button at all
+    # on the over-50 line — Melanie prices those groups herself.
+    return (b'href="' + PACKAGE_LINK_99 + b'"' in data
+            and b"Pay $99/month" in data
+            and b'href="' + PACKAGE_LINK_199 + b'"' in data
+            and b"Pay $199/month" in data
+            and b'href="' + PACKAGE_LINK_349 + b'"' in data
+            and b"Pay $349/month" in data
+            and data.count(b'href="https://buy.stripe.com/') == 4)
+
+
 def has_no_old_checkout(data):
     return (b"$29" not in data and OLD_STRIPE_LINK not in data
             and OLD_QR not in data)
@@ -1127,6 +1145,8 @@ check("landing page has no old price, checkout, or QR",
       has_no_old_checkout(r.data))
 check("landing page shows the individual button and QR code only",
       has_individual_checkout(r.data))
+check("landing page shows the three package pay buttons",
+      has_package_checkout(r.data))
 check("landing page says access is a paid professional product",
       b"paid professional product" in r.data)
 r = client.get("/signup")
@@ -1151,6 +1171,8 @@ check("subscribe page offers the whole-company package",
       b"Whole company" in r.data and has_package_pricing(r.data))
 check("subscribe page shows the individual button and QR code only",
       has_individual_checkout(r.data))
+check("subscribe page shows the three package pay buttons",
+      has_package_checkout(r.data))
 check("both QR image files exist in static",
       all(os.path.isfile(os.path.join(
               os.path.dirname(os.path.abspath(__file__)),
@@ -1174,24 +1196,35 @@ check("new prices and the individual Stripe link are set in config",
       and appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK == ""
       and appmod.config.STRIPE_INDIVIDUAL_QR_IMAGE
       == "qr-subscribe-individual.png"
-      and appmod.config.STRIPE_ORGANIZATION_QR_IMAGE == "")
+      and appmod.config.STRIPE_ORGANIZATION_QR_IMAGE == ""
+      and appmod.config.PACKAGE_PAY_BUTTON_LABELS
+      == ("Pay $99/month", "Pay $199/month", "Pay $349/month", "")
+      and appmod.config.STRIPE_PACKAGE_PAYMENT_LINKS
+      == (PACKAGE_LINK_99.decode(), PACKAGE_LINK_199.decode(),
+          PACKAGE_LINK_349.decode(), ""))
 
 # If the links are ever emptied, the pages must fall back to the
 # honest setup message with no checkout buttons or QR codes.
 # Restore the real settings after.
 _real_links = (appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK,
-               appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK)
+               appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK,
+               appmod.config.STRIPE_PACKAGE_PAYMENT_LINKS)
 appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK = ""
 appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK = ""
+appmod.config.STRIPE_PACKAGE_PAYMENT_LINKS = ("", "", "", "")
 r = client.get("/subscribe")
 check("empty Stripe links show no checkout buttons or QR codes",
       b"buy.stripe.com" not in r.data
       and b"Subscribe as an individual" not in r.data
       and b"Subscribe as an organization" not in r.data
+      and b"Pay $99/month" not in r.data
+      and b"Pay $199/month" not in r.data
+      and b"Pay $349/month" not in r.data
       and b"QR code" not in r.data
       and b"Online subscription setup is being updated" in r.data)
 (appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK,
- appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK) = _real_links
+ appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK,
+ appmod.config.STRIPE_PACKAGE_PAYMENT_LINKS) = _real_links
 
 # A second professional signs up and is approved — but not paid.
 r = client.post("/signup", data={
@@ -1224,6 +1257,8 @@ check("unpaid account sees both new prices and no old checkout",
       and has_no_old_checkout(r.data))
 check("unpaid account sees the individual button and QR code only",
       has_individual_checkout(r.data))
+check("unpaid account sees the three package pay buttons",
+      has_package_checkout(r.data))
 check("unpaid account sees no resource names",
       b"988 Suicide" not in r.data
       and b"Eden Food Pantry" not in r.data)

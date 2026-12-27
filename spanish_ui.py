@@ -382,3 +382,33 @@ UI_ES.update({
         "persona está cubierta, y como no pagada si la suscripción "
         "vence.",
 })
+
+# Dec 27, 2026: pay buttons for the three package tiers.
+UI_ES.update({
+    "Pay $99/month":
+        "Pagar $99/mes",
+    "Pay $199/month":
+        "Pagar $199/mes",
+    "Pay $349/month":
+        "Pagar $349/mes",
+    "To bring your company in, pay your group's tier with the "
+    "button next to it. Then each person signs up — Melanie "
+    "approves every account by hand and marks your group paid.":
+        "Para traer a su empresa, pague el nivel de su grupo con "
+        "el botón que está junto a él. Luego cada persona se "
+        "registra — Melanie aprueba cada cuenta a mano y marca "
+        "su grupo como pagado.",
+    "After subscribing, each person should sign up below. "
+    "Melanie will review every account and mark paid accounts "
+    "active by hand. For a company package, pay your group's "
+    "tier with the buttons above, and each person signs up the "
+    "same way — Melanie approves every account by hand and "
+    "marks the group's accounts paid.":
+        "Después de suscribirse, cada persona debe registrarse "
+        "abajo. Melanie revisará cada cuenta y marcará a mano "
+        "las cuentas pagadas como activas. Para un paquete de "
+        "empresa, pague el nivel de su grupo con los botones de "
+        "arriba, y cada persona se registra de la misma manera "
+        "— Melanie aprueba cada cuenta a mano y marca las "
+        "cuentas del grupo como pagadas.",
+})

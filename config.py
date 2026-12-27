@@ -439,19 +439,25 @@ STATES = {
 #   still gets their own login, Melanie approves every account
 #   by hand, and there is no contract.
 #
-# Only one Stripe Payment Link is on the site now:
+# The Stripe Payment Links on the site:
 # - STRIPE_INDIVIDUAL_PAYMENT_LINK: $15.00/month, quantity fixed
 #   at 1, verified live Dec 10, 2026.
+# - STRIPE_PACKAGE_PAYMENT_LINKS: one link for each package
+#   tier, made in Stripe Dec 27, 2026 — $99, $199, and $349 a
+#   month. A whole company pays its tier online with the button
+#   by that tier, then each person signs up, and Melanie
+#   approves every account by hand and marks the group paid.
+#   Over 50 people there is no link and no button: Melanie
+#   prices the group herself.
 # The old per-person organization Stripe link was taken off the
 # website Dec 26, 2026, along with its price — nothing inside
-# Stripe itself was changed. Package groups do not check out
-# per person: they ask Melanie, she sets the group's accounts
-# up and marks them paid by hand, the same way package deals
-# already work in Admin. That is why the two organization
-# settings below are empty on purpose.
-# If the individual link is ever emptied, the pages show the
-# price and honestly say online subscription setup is being
-# updated; they never show a fake or old checkout button.
+# Stripe itself was changed. That is why the two organization
+# settings below stay empty on purpose: the per-person
+# organization checkout is not coming back.
+# If a link is ever emptied, its button simply does not show;
+# if the individual link is emptied, the pages show the price
+# and honestly say online subscription setup is being updated.
+# They never show a fake or old checkout button.
 #
 # QR codes: each image in static/ was made from its matching link
 # above and decode-verified to that exact URL. A QR is shown only
@@ -464,6 +470,22 @@ PACKAGE_PRICE_LINES = (
     "11 to 25 people — $199/month",
     "26 to 50 people — $349/month",
     "Over 50 people — ask Melanie for a group price",
+)
+# These two lists line up with PACKAGE_PRICE_LINES, line by
+# line: the pay button words and the Stripe link for each tier.
+# The last line of each is empty on purpose — over 50 people
+# Melanie prices the group herself, so there is no button.
+PACKAGE_PAY_BUTTON_LABELS = (
+    "Pay $99/month",
+    "Pay $199/month",
+    "Pay $349/month",
+    "",
+)
+STRIPE_PACKAGE_PAYMENT_LINKS = (
+    "https://buy.stripe.com/4gMbJ06154dYfpIeAp4Ni05",
+    "https://buy.stripe.com/5kQ5kC7596m6gtMdwl4Ni06",
+    "https://buy.stripe.com/bJe8wO0GL11M7Xg63T4Ni07",
+    "",
 )
 STRIPE_INDIVIDUAL_PAYMENT_LINK = (
     "https://buy.stripe.com/00w14m0GL7qaa5ofEt4Ni02")

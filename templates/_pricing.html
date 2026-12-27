@@ -17,12 +17,12 @@
     <h3>{{ t("Whole company") }}</h3>
     <p class="price-line"><strong>{{ package_price_label }}</strong></p>
     <ul>
-      {% for line in package_price_lines %}
-      <li>{{ t(line) }}</li>
+      {% for tier in package_tiers %}
+      <li>{{ t(tier.line) }}{% if tier.link %}<br><a class="btn btn-primary" href="{{ tier.link }}">{{ t(tier.button) }}</a>{% endif %}</li>
       {% endfor %}
     </ul>
     <p>{{ t("One bill for the whole group. Every person gets their own login, and Melanie approves every account by hand. There is no contract.") }}</p>
-    <p>{{ t("To bring your company in, sign up and tell Melanie your group wants a package — she will set your group up and mark your accounts paid.") }}{% if contact_email %} <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% endif %}</p>
+    <p>{{ t("To bring your company in, pay your group's tier with the button next to it. Then each person signs up — Melanie approves every account by hand and marks your group paid.") }}{% if contact_email %} <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% endif %}</p>
     </div>
   </div>
 </div>

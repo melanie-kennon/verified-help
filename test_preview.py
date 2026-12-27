@@ -88,6 +88,13 @@ check("preview shows the individual button and QR code only",
       and b"Subscribe as an organization" not in r.data
       and b"Organization QR code" not in r.data
       and b"qr-subscribe-organization.png" not in r.data)
+check("preview shows the three package pay buttons",
+      b'href="https://buy.stripe.com/4gMbJ06154dYfpIeAp4Ni05"' in r.data
+      and b"Pay $99/month" in r.data
+      and b'href="https://buy.stripe.com/5kQ5kC7596m6gtMdwl4Ni06"' in r.data
+      and b"Pay $199/month" in r.data
+      and b'href="https://buy.stripe.com/bJe8wO0GL11M7Xg63T4Ni07"' in r.data
+      and b"Pay $349/month" in r.data)
 check("preview shows veterans, rental, and power bill counts",
       b"Veterans Services:" in r.data
       and b"Rental Assistance:" in r.data
