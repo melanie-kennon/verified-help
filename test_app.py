@@ -1070,33 +1070,47 @@ check("how it works states the DV rule",
 # Verified Aid is a paid product. An account sees the directory
 # only when it is logged in AND approved AND marked paid.
 #
-# Melanie's Dec 10, 2026 prices are $15.00/month for one approved
-# professional and $12.00 per person/month for organizations with
-# 2 or more people. The two real Stripe links were verified live
-# Dec 10, 2026, so every page that offers a subscription must
-# show both buttons and both QR codes, never the old checkout.
+# Melanie's prices: $15.00/month for one approved professional
+# (set Dec 10, 2026), and — since Dec 26, 2026 — one flat
+# package price a month for a whole company, tiered by how many
+# people are in the group. The old $12.00 per person/month
+# organization price came off the site that day by Melanie's
+# call, and so did the organization Stripe link and QR code:
+# only the individual plan checks out online now, and company
+# packages go through Melanie, who sets the group up and marks
+# its accounts paid by hand. The individual Stripe link was
+# verified live Dec 10, 2026.
 OLD_STRIPE_LINK = b"https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01"
 OLD_QR = b"/static/qr-subscribe.png"
 INDIVIDUAL_LINK = b"https://buy.stripe.com/00w14m0GL7qaa5ofEt4Ni02"
 ORGANIZATION_LINK = b"https://buy.stripe.com/fZucN42OT5i24L44ZP4Ni03"
 
 
-def has_both_plans_checkout(data):
+def has_individual_checkout(data):
     return (b'href="' + INDIVIDUAL_LINK + b'"' in data
             and b"Subscribe as an individual" in data
             and b"Individual QR code" in data
             and b"qr-subscribe-individual.png" in data
-            and b'href="' + ORGANIZATION_LINK + b'"' in data
-            and b"Subscribe as an organization" in data
-            and b"Organization QR code" in data
-            and b"qr-subscribe-organization.png" in data
+            and ORGANIZATION_LINK not in data
+            and b"Subscribe as an organization" not in data
+            and b"Organization QR code" not in data
+            and b"qr-subscribe-organization.png" not in data
             and b"Online subscription setup is being updated" not in data)
 
 
 def has_new_pricing(data):
     return (b"$15.00/month for one person" in data
-            and b"$12.00 per person/month" in data
-            and b"2 or more people" in data)
+            and b"$12.00" not in data
+            and b"per person/month" not in data)
+
+
+def has_package_pricing(data):
+    return (b"One flat price a month for your whole company" in data
+            and b"Up to 10 people" in data and b"$99/month" in data
+            and b"11 to 25 people" in data and b"$199/month" in data
+            and b"26 to 50 people" in data and b"$349/month" in data
+            and b"Over 50 people" in data
+            and b"ask Melanie for a group price" in data)
 
 
 def has_no_old_checkout(data):
@@ -1107,15 +1121,17 @@ def has_no_old_checkout(data):
 r = client.get("/")
 check("landing page has a professionals and organizations section",
       b"For professionals and organizations" in r.data)
-check("landing page shows both new prices", has_new_pricing(r.data))
+check("landing page shows both new prices",
+      has_new_pricing(r.data) and has_package_pricing(r.data))
 check("landing page has no old price, checkout, or QR",
       has_no_old_checkout(r.data))
-check("landing page shows both plan buttons and QR codes",
-      has_both_plans_checkout(r.data))
+check("landing page shows the individual button and QR code only",
+      has_individual_checkout(r.data))
 check("landing page says access is a paid professional product",
       b"paid professional product" in r.data)
 r = client.get("/signup")
-check("signup shows both new prices", has_new_pricing(r.data))
+check("signup shows both new prices",
+      has_new_pricing(r.data) and b"one flat package price" in r.data)
 check("signup has no old price, checkout, or QR",
       has_no_old_checkout(r.data))
 r = client.get("/subscribe")
@@ -1123,21 +1139,18 @@ check("subscribe page loads for the public", r.status_code == 200)
 check("subscribe page says what a subscription gets",
       b"Intake details where published" in r.data)
 check("subscribe page shows both prices Melanie set",
-      has_new_pricing(r.data))
-check("subscribe page shows organization examples",
-      all(example in r.data for example in (
-          b"5 people = $60/month", b"10 people = $120/month",
-          b"25 people = $300/month", b"50 people = $600/month")))
-check("subscribe page explains organization quantity and accounts",
-      b"quantity is the number of people" in r.data
+      has_new_pricing(r.data) and has_package_pricing(r.data))
+check("subscribe page explains package pricing and accounts",
+      b"one flat package price" in r.data
+      and b"the price is based on how many people are in your group" in r.data
       and b"Every person needs their own approved account" in r.data)
 check("subscribe page says Melanie activates paid accounts by hand",
       b"marks paid accounts active by hand" in r.data
       and b"does not turn an account on by itself" in r.data)
-check("subscribe page offers a package deal to big organizations",
-      b"Big organization, a whole department, or a whole business?" in r.data)
-check("subscribe page shows both real plan buttons and QR codes",
-      has_both_plans_checkout(r.data))
+check("subscribe page offers the whole-company package",
+      b"Whole company" in r.data and has_package_pricing(r.data))
+check("subscribe page shows the individual button and QR code only",
+      has_individual_checkout(r.data))
 check("both QR image files exist in static",
       all(os.path.isfile(os.path.join(
               os.path.dirname(os.path.abspath(__file__)),
@@ -1146,19 +1159,22 @@ check("both QR image files exist in static",
                        "qr-subscribe-organization.png")))
 check("subscribe page has no old price, checkout, or QR",
       has_no_old_checkout(r.data))
-check("new prices and both real Stripe links are set in config",
+check("new prices and the individual Stripe link are set in config",
       appmod.config.INDIVIDUAL_PRICE_LABEL
       == "$15.00/month for one person"
-      and appmod.config.ORGANIZATION_PRICE_LABEL
-      == "$12.00 per person/month for organizations with 2 or more people"
+      and appmod.config.PACKAGE_PRICE_LABEL
+      == "One flat price a month for your whole company"
+      and appmod.config.PACKAGE_PRICE_LINES
+      == ("Up to 10 people — $99/month",
+          "11 to 25 people — $199/month",
+          "26 to 50 people — $349/month",
+          "Over 50 people — ask Melanie for a group price")
       and appmod.config.STRIPE_INDIVIDUAL_PAYMENT_LINK
       == INDIVIDUAL_LINK.decode()
-      and appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK
-      == ORGANIZATION_LINK.decode()
+      and appmod.config.STRIPE_ORGANIZATION_PAYMENT_LINK == ""
       and appmod.config.STRIPE_INDIVIDUAL_QR_IMAGE
       == "qr-subscribe-individual.png"
-      and appmod.config.STRIPE_ORGANIZATION_QR_IMAGE
-      == "qr-subscribe-organization.png")
+      and appmod.config.STRIPE_ORGANIZATION_QR_IMAGE == "")
 
 # If the links are ever emptied, the pages must fall back to the
 # honest setup message with no checkout buttons or QR codes.
@@ -1204,9 +1220,10 @@ r = client.post("/login", data={
 check("approved unpaid account lands on the subscription page",
       b"subscription is not active" in r.data)
 check("unpaid account sees both new prices and no old checkout",
-      has_new_pricing(r.data) and has_no_old_checkout(r.data))
-check("unpaid account sees both plan buttons and QR codes",
-      has_both_plans_checkout(r.data))
+      has_new_pricing(r.data) and has_package_pricing(r.data)
+      and has_no_old_checkout(r.data))
+check("unpaid account sees the individual button and QR code only",
+      has_individual_checkout(r.data))
 check("unpaid account sees no resource names",
       b"988 Suicide" not in r.data
       and b"Eden Food Pantry" not in r.data)

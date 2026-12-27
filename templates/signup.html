@@ -2,7 +2,7 @@
 {% block title %}{{ t("Sign up — Verified Aid") }}{% endblock %}
 {% block content %}
 <h1>{{ t("Sign up") }}</h1>
-<p>{{ t("Verified Aid is only for social work professionals and every other profession that helps people —") }} {{ professions }} {{ t("— professionals who find help for a person in front of them. Tell us who you are, and the owner will review your sign up by hand. No account can see the directory until it is approved — and access is paid, so Melanie must also mark your account paid. Individual access is $15.00/month for one person; organizations with 2 or more people pay $12.00 per person/month.") }} <a href="{{ url_for('subscribe') }}">{{ t("See pricing") }}</a>.</p>
+<p>{{ t("Verified Aid is only for social work professionals and every other profession that helps people —") }} {{ professions }} {{ t("— professionals who find help for a person in front of them. Tell us who you are, and the owner will review your sign up by hand. No account can see the directory until it is approved — and access is paid, so Melanie must also mark your account paid. Individual access is $15.00/month for one person; a whole company can come in on one flat package price instead.") }} <a href="{{ url_for('subscribe') }}">{{ t("See pricing") }}</a>.</p>
 <form method="post">
   <div class="mb-3">
     <label class="form-label" for="name">{{ t("Your name") }}</label>

@@ -425,35 +425,48 @@ STATES = {
 # Only a professional account Melanie has approved AND marked paid
 # can see the directory. There is no free access.
 #
-# Melanie's pricing, set Dec 10, 2026:
-# - Individual: $15.00/month for one approved professional.
-# - Organization: $12.00 per person/month when 2 or more people
-#   will use Verified Aid. The total is based on the number of
-#   people using it (for example, 10 people = $120/month).
-# Big organizations, whole departments, whole businesses, and major
-# government agencies can ask Melanie about one monthly package deal.
-# There is no set package price — she works it out with them.
+# Melanie's pricing:
+# - Individual: $15.00/month for one approved professional
+#   (set Dec 10, 2026, unchanged).
+# - Whole company: one flat package price a month, based on how
+#   many people are in the group — up to 10 people $99/month,
+#   11 to 25 people $199/month, 26 to 50 people $349/month, and
+#   over 50 people Melanie prices the group herself. Published
+#   Dec 26, 2026, when Melanie dropped the old per-person
+#   organization price and put the package prices on the site
+#   instead: not many individuals will purchase, but whole
+#   companies will. One bill for the whole group, every person
+#   still gets their own login, Melanie approves every account
+#   by hand, and there is no contract.
 #
-# Two separate Stripe Payment Links, verified live Dec 10, 2026:
+# Only one Stripe Payment Link is on the site now:
 # - STRIPE_INDIVIDUAL_PAYMENT_LINK: $15.00/month, quantity fixed
-#   at 1.
-# - STRIPE_ORGANIZATION_PAYMENT_LINK: $12.00 per person/month,
-#   starts at 2 people, adjustable quantity (minimum 2, maximum
-#   500), and asks for the organization name.
-# If a link is ever emptied, the pages show the price and honestly
-# say online subscription setup is being updated; they never show
-# a fake or old checkout button.
+#   at 1, verified live Dec 10, 2026.
+# The old per-person organization Stripe link was taken off the
+# website Dec 26, 2026, along with its price — nothing inside
+# Stripe itself was changed. Package groups do not check out
+# per person: they ask Melanie, she sets the group's accounts
+# up and marks them paid by hand, the same way package deals
+# already work in Admin. That is why the two organization
+# settings below are empty on purpose.
+# If the individual link is ever emptied, the pages show the
+# price and honestly say online subscription setup is being
+# updated; they never show a fake or old checkout button.
 #
 # QR codes: each image in static/ was made from its matching link
 # above and decode-verified to that exact URL. A QR is shown only
 # when both its payment link and QR filename are set. Never reuse
 # a QR made for a different price or payment link.
 INDIVIDUAL_PRICE_LABEL = "$15.00/month for one person"
-ORGANIZATION_PRICE_LABEL = (
-    "$12.00 per person/month for organizations with 2 or more people")
+PACKAGE_PRICE_LABEL = "One flat price a month for your whole company"
+PACKAGE_PRICE_LINES = (
+    "Up to 10 people — $99/month",
+    "11 to 25 people — $199/month",
+    "26 to 50 people — $349/month",
+    "Over 50 people — ask Melanie for a group price",
+)
 STRIPE_INDIVIDUAL_PAYMENT_LINK = (
     "https://buy.stripe.com/00w14m0GL7qaa5ofEt4Ni02")
-STRIPE_ORGANIZATION_PAYMENT_LINK = (
-    "https://buy.stripe.com/fZucN42OT5i24L44ZP4Ni03")
+STRIPE_ORGANIZATION_PAYMENT_LINK = ""
 STRIPE_INDIVIDUAL_QR_IMAGE = "qr-subscribe-individual.png"
-STRIPE_ORGANIZATION_QR_IMAGE = "qr-subscribe-organization.png"
+STRIPE_ORGANIZATION_QR_IMAGE = ""

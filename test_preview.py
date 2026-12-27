@@ -66,23 +66,28 @@ check("preview says what a paid account unlocks",
       b"What a paid account unlocks" in r.data)
 check("preview shows both new prices",
       b"$15.00/month for one person" in r.data
-      and b"$12.00 per person/month" in r.data
-      and b"2 or more people" in r.data)
-check("preview keeps the big organization package deal note",
-      b"Big organization, a whole department, or a whole business?" in r.data)
+      and b"One flat price a month for your whole company" in r.data
+      and b"Up to 10 people" in r.data and b"$99/month" in r.data
+      and b"11 to 25 people" in r.data and b"$199/month" in r.data
+      and b"26 to 50 people" in r.data and b"$349/month" in r.data
+      and b"Over 50 people" in r.data
+      and b"$12.00" not in r.data)
+check("preview shows the whole-company package card",
+      b"Whole company" in r.data
+      and b"One bill for the whole group" in r.data)
 check("preview has no old price, checkout, or QR",
       b"$29" not in r.data
       and b"https://buy.stripe.com/8x200idtx25Q3H0dwl4Ni01" not in r.data
       and b"/static/qr-subscribe.png" not in r.data)
-check("preview shows both real plan buttons and QR codes",
+check("preview shows the individual button and QR code only",
       b'href="https://buy.stripe.com/00w14m0GL7qaa5ofEt4Ni02"' in r.data
       and b"Subscribe as an individual" in r.data
       and b"Individual QR code" in r.data
       and b"qr-subscribe-individual.png" in r.data
-      and b'href="https://buy.stripe.com/fZucN42OT5i24L44ZP4Ni03"' in r.data
-      and b"Subscribe as an organization" in r.data
-      and b"Organization QR code" in r.data
-      and b"qr-subscribe-organization.png" in r.data)
+      and b"https://buy.stripe.com/fZucN42OT5i24L44ZP4Ni03" not in r.data
+      and b"Subscribe as an organization" not in r.data
+      and b"Organization QR code" not in r.data
+      and b"qr-subscribe-organization.png" not in r.data)
 check("preview shows veterans, rental, and power bill counts",
       b"Veterans Services:" in r.data
       and b"Rental Assistance:" in r.data
@@ -165,9 +170,9 @@ check("subscribe page labels the preview button",
       b"Preview the directory" in r.data)
 
 r = client.get("/preview")
-check("preview page has no setup-updated copy now links exist",
+check("preview page has no setup-updated copy now the link exists",
       b"Online subscription setup is being updated" not in r.data
       and b"Subscribe as an individual" in r.data
-      and b"Subscribe as an organization" in r.data)
+      and b"Subscribe as an organization" not in r.data)
 
 print("\n%d checks passed" % PASSED)

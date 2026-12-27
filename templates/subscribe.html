@@ -16,15 +16,14 @@
 
 <h2>{{ t("How subscribing works") }}</h2>
 <ol>
-  <li>{{ t("Choose the individual plan for one approved professional, or the organization plan for 2 or more people. For an organization, the quantity is the number of people who will use Verified Aid.") }}</li>
+  <li>{{ t("Choose the individual plan for one approved professional, or bring your whole company in on one flat package price — the price is based on how many people are in your group, and the tiers are right below.") }}</li>
   <li>{{ t("Each person signs up with their own name, organization or practice, work email, and role. Every person needs their own approved account.") }}</li>
   <li>{{ t("Melanie reviews and approves every account by hand, then marks paid accounts active by hand. Paying through Stripe does not turn an account on by itself.") }}</li>
 </ol>
 
 <h2>{{ t("Subscribe") }}</h2>
 {% include "_pricing.html" %}
-<p>{{ t("Organization examples: 5 people = $60/month, 10 people = $120/month, 25 people = $300/month, and 50 people = $600/month.") }}</p>
-<p>{{ t("After subscribing, each person should sign up below. Melanie will review every account and mark paid accounts active by hand.") }}</p>
+<p>{{ t("After subscribing, each person should sign up below. Melanie will review every account and mark paid accounts active by hand. For a company package, each person signs up the same way — Melanie sets the group up and marks the group's accounts paid when the group bill is paid.") }}</p>
 <p>
   <a class="btn btn-outline-primary" href="{{ url_for('preview') }}">{{ t("Preview the directory") }}</a>
   <a class="btn btn-outline-primary" href="{{ url_for('pro_signup') }}">{{ t("Sign up") }}</a>

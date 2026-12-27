@@ -305,3 +305,80 @@ UI_ES.update({
     "Pick a ZIP code or a county above.":
         "Elija un código ZIP o un condado arriba.",
 })
+
+# Dec 26, 2026: the $12.00 per-person organization price came off
+# the site and the whole-company package prices went up instead.
+# Translations for the new pricing words.
+UI_ES.update({
+    "Whole company":
+        "Toda la empresa",
+    "One flat price a month for your whole company":
+        "Un solo precio fijo al mes para toda su empresa",
+    "Up to 10 people — $99/month":
+        "Hasta 10 personas — $99/mes",
+    "11 to 25 people — $199/month":
+        "11 a 25 personas — $199/mes",
+    "26 to 50 people — $349/month":
+        "26 a 50 personas — $349/mes",
+    "Over 50 people — ask Melanie for a group price":
+        "Más de 50 personas — pregunte a Melanie por un precio de grupo",
+    "One bill for the whole group. Every person gets their own "
+    "login, and Melanie approves every account by hand. There is "
+    "no contract.":
+        "Una sola factura para todo el grupo. Cada persona tiene "
+        "su propio acceso, y Melanie aprueba cada cuenta a mano. "
+        "No hay contrato.",
+    "To bring your company in, sign up and tell Melanie your group "
+    "wants a package — she will set your group up and mark your "
+    "accounts paid.":
+        "Para traer a su empresa, regístrese y dígale a Melanie que "
+        "su grupo quiere un paquete — ella organizará su grupo y "
+        "marcará sus cuentas como pagadas.",
+    "Choose the individual plan for one approved professional, or "
+    "bring your whole company in on one flat package price — the "
+    "price is based on how many people are in your group, and the "
+    "tiers are right below.":
+        "Elija el plan individual para un profesional aprobado, o "
+        "traiga a toda su empresa con un solo precio fijo de "
+        "paquete — el precio se basa en cuántas personas hay en su "
+        "grupo, y los niveles están justo abajo.",
+    "After subscribing, each person should sign up below. Melanie "
+    "will review every account and mark paid accounts active by "
+    "hand. For a company package, each person signs up the same "
+    "way — Melanie sets the group up and marks the group's "
+    "accounts paid when the group bill is paid.":
+        "Después de suscribirse, cada persona debe registrarse "
+        "abajo. Melanie revisará cada cuenta y marcará a mano las "
+        "cuentas pagadas como activas. Para un paquete de empresa, "
+        "cada persona se registra de la misma manera — Melanie "
+        "organiza el grupo y marca las cuentas del grupo como "
+        "pagadas cuando se paga la factura del grupo.",
+    "— professionals who find help for a person in front of them. "
+    "Tell us who you are, and the owner will review your sign up "
+    "by hand. No account can see the directory until it is "
+    "approved — and access is paid, so Melanie must also mark "
+    "your account paid. Individual access is $15.00/month for one "
+    "person; a whole company can come in on one flat package "
+    "price instead.":
+        "— profesionales que buscan ayuda para una persona que "
+        "tienen enfrente. Díganos quién es usted, y la propietaria "
+        "revisará su registro a mano. Ninguna cuenta puede ver el "
+        "directorio hasta que sea aprobada — y el acceso es pagado, "
+        "así que Melanie también debe marcar su cuenta como pagada. "
+        "El acceso individual es $15.00/mes para una persona; en su "
+        "lugar, toda una empresa puede entrar con un solo precio "
+        "fijo de paquete.",
+    "— individual access is $15.00/month for one person; whole "
+    "companies pay one flat package price ($99/month for up to 10 "
+    "people, $199 for 11 to 25, $349 for 26 to 50, and over 50 "
+    "Melanie prices the group). Mark an account paid only after "
+    "checking that person is covered, and unpaid if the "
+    "subscription lapses.":
+        "— el acceso individual es $15.00/mes para una persona; las "
+        "empresas enteras pagan un solo precio fijo de paquete "
+        "($99/mes hasta 10 personas, $199 de 11 a 25, $349 de 26 a "
+        "50, y más de 50 Melanie pone el precio del grupo). Marque "
+        "una cuenta como pagada solo después de comprobar que esa "
+        "persona está cubierta, y como no pagada si la suscripción "
+        "vence.",
+})

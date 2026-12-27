@@ -2302,7 +2302,8 @@ def subscription_context():
     checkout button or reuse an old QR code."""
     return {
         "individual_price_label": config.INDIVIDUAL_PRICE_LABEL,
-        "organization_price_label": config.ORGANIZATION_PRICE_LABEL,
+        "package_price_label": config.PACKAGE_PRICE_LABEL,
+        "package_price_lines": config.PACKAGE_PRICE_LINES,
         "individual_stripe_link": config.STRIPE_INDIVIDUAL_PAYMENT_LINK,
         "organization_stripe_link":
             config.STRIPE_ORGANIZATION_PAYMENT_LINK,
@@ -2470,13 +2471,15 @@ def index():
 def subscribe():
     """Public pricing page: what a subscription gets a
     professional or organization and how to start one. Prices
-    come from config.py; big organizations, whole departments,
-    whole businesses, and major government agencies can ask
-    Melanie about one monthly package deal. A Stripe button
-    appears only when that plan's
-    real link has been set — until then the page honestly says
-    online subscription setup is being updated and to contact
-    Melanie. No price or checkout is ever invented."""
+    come from config.py: $15.00/month for one person, or one
+    flat package price a month for a whole company. The only
+    Stripe button is the individual one, and it appears only
+    when its real link has been set — until then the page
+    honestly says online subscription setup is being updated
+    and to contact Melanie. Package groups never check out
+    here: they ask Melanie, and she sets their accounts up
+    and marks them paid by hand. No price or checkout is
+    ever invented."""
     return render_template("subscribe.html", **subscription_context())
 
 
