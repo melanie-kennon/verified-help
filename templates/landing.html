@@ -1,5 +1,25 @@
 {% extends "base.html" %}
+{% block title %}{{ t("Verified Aid — One site. One search. Help tonight.") }}{% endblock %}
+{% block description %}{{ t("Verified Aid is one place for every kind of help — food, shelter, hot meals, support groups, and the small things too — for the professionals who find help for other people. One site. One search. Help tonight.") }}{% endblock %}
 {% block content %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Verified Aid",
+      "url": "https://verifiedaid.org",
+      "description": "One place for every kind of help, for the professionals who find help for other people. One site. One search. Help tonight."
+    },
+    {
+      "@type": "WebSite",
+      "name": "Verified Aid",
+      "url": "https://verifiedaid.org"
+    }
+  ]
+}
+</script>
 <div class="va-hero">
 <h1>{{ t("Verified Aid") }}</h1>
 <div class="va-bar"></div>

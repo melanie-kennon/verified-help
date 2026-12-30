@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ t("Log in — Verified Aid") }}{% endblock %}
+{% block description %}{{ t("Log in to Verified Aid — for approved professionals.") }}{% endblock %}
 {% block content %}
 <h1>{{ t("Log in") }}</h1>
 <p>{{ t("For approved professionals only. If you have not signed up yet,") }} <a href="{{ url_for('pro_signup') }}">{{ t("sign up first") }}</a>.</p>

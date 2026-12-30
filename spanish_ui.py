@@ -593,6 +593,49 @@ UI_ES.update({
         "servicio se revisa y se mantiene al día.",
     "One site. One search. Help tonight.":
         "Un solo sitio. Una sola búsqueda. Ayuda esta noche.",
+    "Verified Aid — One site. One search. Help tonight.":
+        "Verified Aid — Un solo sitio. Una sola búsqueda. "
+        "Ayuda esta noche.",
+    "Verified Aid is one place for every kind of help — "
+    "food, shelter, hot meals, support groups, and the small "
+    "things too — for the professionals who find help for "
+    "other people. One site. One search. Help tonight.":
+        "Verified Aid es un solo lugar para encontrar todo "
+        "tipo de ayuda — comida, refugio, comidas calientes, "
+        "grupos de apoyo, y también las cosas pequeñas — para "
+        "los profesionales que buscan ayuda para otras "
+        "personas. Un solo sitio. Una sola búsqueda. Ayuda "
+        "esta noche.",
+    "What a Verified Aid account costs: one price for one "
+    "professional, or one flat package price for a whole "
+    "company. New approved accounts start with 7 days free.":
+        "Lo que cuesta una cuenta de Verified Aid: un precio "
+        "para un profesional, o un precio fijo en paquete "
+        "para toda una compañía. Las cuentas nuevas aprobadas "
+        "empiezan con 7 días gratis.",
+    "Preview the Verified Aid directory before you sign up: "
+    "the kinds of help it holds, the places it covers, and "
+    "the real counts.":
+        "Mira el directorio de Verified Aid antes de "
+        "registrarte: los tipos de ayuda que tiene, los "
+        "lugares que cubre y los conteos reales.",
+    "How Verified Aid checks every listing: where each one "
+    "comes from, how it is re-checked, and what happens when "
+    "something changes.":
+        "Cómo Verified Aid revisa cada servicio: de dónde "
+        "sale cada uno, cómo se vuelve a revisar y qué pasa "
+        "cuando algo cambia.",
+    "Sign up for Verified Aid. Accounts are for "
+    "professionals who find help for other people; every "
+    "account is approved by hand, and new approved accounts "
+    "start with 7 days free.":
+        "Regístrate en Verified Aid. Las cuentas son para "
+        "profesionales que buscan ayuda para otras personas; "
+        "cada cuenta se aprueba a mano, y las cuentas nuevas "
+        "aprobadas empiezan con 7 días gratis.",
+    "Log in to Verified Aid — for approved professionals.":
+        "Inicia sesión en Verified Aid — para profesionales "
+        "aprobados.",
     "Accounts are for professionals only, and Melanie "
     "approves every account by hand. New approved accounts "
     "start with 7 days free.":

@@ -5679,13 +5679,27 @@ def google_site_verification():
 
 @app.route("/robots.txt")
 def robots_txt():
-    # Public pages only. The directory, situations, handouts,
-    # saved lists, and admin are never for search engines.
+    # Public pages only: the home page, pricing, the preview,
+    # sign up, log in, how verification works, the correction
+    # form, and the county proof pages. Everything else on the
+    # site sits behind a log in — the directory, search, browse,
+    # situations, handouts, saved lists, frontline modes, forms,
+    # reviews, the invite page, account pages, and admin — and
+    # none of it is for search engines. This list names every
+    # signed-in door in the app; anything new and signed-in
+    # belongs here too. Robots is not the lock, though: the
+    # log in is. This only tells search engines where not to
+    # knock.
     private = ("search", "browse", "zip", "resource", "right-now",
                "situations", "cheat-sheet", "meetings", "saved", "saved-searches",
                "admin", "subscription", "tonight", "more", "border",
                "modes", "patrol-sheet", "season-calendar", "benefits",
-               "changes", "on-scene", "wellness")
+               "changes", "on-scene", "wellness",
+               "smart", "nationwide", "safe-spaces", "packet", "claim-it",
+               "funding-watch", "deadlines", "questions", "reviews",
+               "forms", "frontline", "invite",
+               "forgot-password", "reset-password", "logout",
+               "language", "healthz")
     body = "User-agent: *\nAllow: /\n" + "".join(
         "Disallow: /%s\n" % p for p in private)
     return Response(body + "Sitemap: %s/sitemap.xml\n" % _site_url(),
