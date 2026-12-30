@@ -4207,6 +4207,19 @@ def more():
     return render_template("more.html", modes=localize(upmod.MODES))
 
 
+@app.route("/invite")
+@approved_professional_required
+def invite_coworker():
+    """The invite page: a ready-made note a professional can
+    copy and send to a coworker with their own email or text.
+    The site sends nothing and keeps no list of who was
+    invited. Melanie still approves every account by hand —
+    the invite only shows a coworker where the door is."""
+    return render_template(
+        "invite.html",
+        signup_url=url_for("pro_signup", _external=True))
+
+
 def _described_sections(rows, scope, when, needs):
     """Tonight sections for typed words: danger first, then a
     shelter and a meal of their own, then each other matched need,

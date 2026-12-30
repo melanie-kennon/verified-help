@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Invite a coworker — Verified Aid") }}{% endblock %}
+{% block content %}
+<h1>{{ t("Invite a coworker") }}</h1>
+<p class="lead">{{ t("Know another professional who finds help for people? Copy the invite below and send it with your own email or text. Verified Aid sends nothing — the words are yours to send.") }}</p>
+<label class="form-label" for="invite-text">{{ t("Your invite, ready to copy") }}</label>
+<textarea class="form-control" id="invite-text" rows="11" readonly>{{ t("Hi — I use Verified Aid to find help for the people I work with, and I think you would like it too.") }}
+
+{{ t("Verified Aid is one place to find every kind of help — food, shelter, a hot meal, support groups, and the small things too. Every listing is checked and kept current.") }}
+
+{{ t("One site. One search. Help tonight.") }}
+
+{{ t("Accounts are for professionals only, and Melanie approves every account by hand. New approved accounts start with 7 days free.") }}
+
+{{ t("You can ask for your account here:") }}
+{{ signup_url }}</textarea>
+<p class="mt-2"><button class="btn btn-outline-primary" type="button" data-copy-target="invite-text">{{ t("Copy invite") }}</button></p>
+<p class="text-muted">{{ t("Melanie still approves every account by hand, so an invite never opens the door by itself — it just shows a coworker where the door is.") }}</p>
+{% endblock %}

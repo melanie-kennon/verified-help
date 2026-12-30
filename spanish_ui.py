@@ -559,3 +559,55 @@ UI_ES.update({
         "cuentas nuevas aprobadas empiezan con 7 días gratis, y "
         "después el acceso es pagado.",
 })
+
+# The invite page (Dec 30, 2026): the nav link, the page
+# around the invite, and every line of the invite itself, so
+# a Spanish-speaking professional copies a Spanish invite.
+UI_ES.update({
+    "Invite a coworker":
+        "Invite a un compañero de trabajo",
+    "Invite a coworker — Verified Aid":
+        "Invite a un compañero de trabajo — Verified Aid",
+    "Know another professional who finds help for people? "
+    "Copy the invite below and send it with your own email "
+    "or text. Verified Aid sends nothing — the words are "
+    "yours to send.":
+        "¿Conoce a otro profesional que busca ayuda para las "
+        "personas? Copie la invitación de abajo y envíela con "
+        "su propio correo o mensaje de texto. Verified Aid no "
+        "envía nada — las palabras son suyas para enviar.",
+    "Your invite, ready to copy":
+        "Su invitación, lista para copiar",
+    "Hi — I use Verified Aid to find help for the people I "
+    "work with, and I think you would like it too.":
+        "Hola — Uso Verified Aid para encontrar ayuda para "
+        "las personas con las que trabajo, y creo que a usted "
+        "también le gustaría.",
+    "Verified Aid is one place to find every kind of help — "
+    "food, shelter, a hot meal, support groups, and the "
+    "small things too. Every listing is checked and kept "
+    "current.":
+        "Verified Aid es un solo lugar para encontrar todo "
+        "tipo de ayuda — comida, refugio, una comida caliente, "
+        "grupos de apoyo, y también las cosas pequeñas. Cada "
+        "servicio se revisa y se mantiene al día.",
+    "One site. One search. Help tonight.":
+        "Un solo sitio. Una sola búsqueda. Ayuda esta noche.",
+    "Accounts are for professionals only, and Melanie "
+    "approves every account by hand. New approved accounts "
+    "start with 7 days free.":
+        "Las cuentas son solo para profesionales, y Melanie "
+        "aprueba cada cuenta a mano. Las cuentas nuevas "
+        "aprobadas empiezan con 7 días gratis.",
+    "You can ask for your account here:":
+        "Puede pedir su cuenta aquí:",
+    "Copy invite":
+        "Copiar la invitación",
+    "Melanie still approves every account by hand, so an "
+    "invite never opens the door by itself — it just shows "
+    "a coworker where the door is.":
+        "Melanie sigue aprobando cada cuenta a mano, así que "
+        "una invitación nunca abre la puerta por sí sola — "
+        "solo le muestra a un compañero de trabajo dónde está "
+        "la puerta.",
+})
