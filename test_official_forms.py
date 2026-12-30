@@ -50,6 +50,7 @@ class DataTests(unittest.TestCase):
         self.assertIsNotNone(p)
         text = " ".join(i for s in p["steps"] for i in s["items"])
         for fact in ("80 hours", "$580", "January 1, 2027",
+                     "March 1, 2027", "December 21, 2026",
                      "June 30, 2027", "North Carolina", "Virginia",
                      "Public Law 119-21", "30 days"):
             self.assertIn(fact, text)

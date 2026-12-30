@@ -6,7 +6,14 @@ only. The Medicaid work-rules guide (group 21) was added Dec 19,
 IFC, June 1, 2026), the NC DHHS work and community engagement
 page and Nov 25, 2026 grace-period release, and the Virginia
 DMAS H.R. 1 provider bulletin and the Governor's November 2026
-hold-harmless announcement. It states only what those official
+hold-harmless announcement. The Virginia dates in the work-rules
+guide and the deadline calendar were re-checked Dec 30, 2026 on
+the Virginia Department of Social Services announcement of
+December 21, 2026: with CMS approval, Virginia delayed the work
+rule from January 1 to March 1, 2027, and the hold-harmless
+protection still runs through June 30, 2027. North Carolina did
+not delay; its January 1, 2027 start and grace period stand as
+NC DHHS states them. It states only what those official
 pages state; where a state has not announced a detail, the guide
 says to ask DSS. The Medicaid renewals guide (group 22) was
 added Dec 19, 2026, checked on CMS State Medicaid Director

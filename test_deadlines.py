@@ -17,7 +17,7 @@ import deadlines as dl
 
 class Data(unittest.TestCase):
     def test_counts_and_order(self):
-        self.assertEqual(dl.counts(), {"dated": 9, "rhythms": 4})
+        self.assertEqual(dl.counts(), {"dated": 10, "rhythms": 4})
         sorts = [d["sort"] for d in dl.DATED]
         self.assertEqual(sorts, sorted(sorts))
 
@@ -42,6 +42,16 @@ class Data(unittest.TestCase):
         self.assertIn("June 30, 2027", str(by_title[
             "Medicaid work-rule grace period ends (NC and VA)"
             ]["when"]))
+        # Virginia delayed its work rule to March 1, 2027
+        # (VDSS, Dec 21, 2026); NC still starts January 1.
+        va = by_title["Medicaid work rule starts (Virginia)"]
+        self.assertIn("March 1, 2027", str(va["when"]))
+        self.assertIn("delayed", va["detail"])
+        self.assertIn("January 1", va["detail"])
+        self.assertIn("CommonHelp", va["detail"])
+        jan = by_title["Medicaid changes start (NC and VA)"]
+        self.assertNotIn("work rule and 6-month renewals "
+                         "begin", jan["detail"])
 
     def test_rhythms_never_fake_a_universal_date(self):
         blob = " ".join(r["title"] + " " + r["detail"]

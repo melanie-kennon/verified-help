@@ -31,14 +31,19 @@ DATED = [
     {
         "sort": "2027-01-01", "when": "January 1, 2027",
         "title": "Medicaid changes start (NC and VA)",
-        "detail": ("The work rule and 6-month renewals "
-                   "begin for Medicaid expansion adults: "
+        "detail": ("6-month renewals and shorter "
+                   "back-coverage begin for Medicaid "
+                   "expansion adults in NC and VA: "
                    "renewals scheduled on or after this "
                    "date move to every 6 months, and "
                    "applications from this date get shorter "
                    "back-coverage (1 month for expansion "
-                   "adults, 2 months for others). See the "
-                   "two Medicaid guides under Forms & step "
+                   "adults, 2 months for others). The "
+                   "Medicaid work rule also starts this "
+                   "date in North Carolina; Virginia "
+                   "delayed its work rule to March 1, "
+                   "2027 — see that date. See the two "
+                   "Medicaid guides under Forms & step "
                    "by step."),
         "source": "CMS SMD 26-001; NC DHHS; Virginia DMAS",
     },
@@ -76,6 +81,23 @@ DATED = [
                    "2026 return is filed. Tell clients not "
                    "to count on that money sooner."),
         "source": "IRS Publication 4298 (Rev. 9-2026)",
+    },
+    {
+        "sort": "2027-03-01", "when": "March 1, 2027",
+        "title": "Medicaid work rule starts (Virginia)",
+        "detail": ("Virginia delayed its new Medicaid "
+                   "work rule from January 1 to this date, "
+                   "with approval from CMS. From this date, "
+                   "Virginia starts checking whether "
+                   "Medicaid expansion adults meet the work "
+                   "rule or fit an exemption. Through "
+                   "June 30, 2027, nobody who meets the "
+                   "other rules loses coverage for the work "
+                   "rule alone; that protection ends "
+                   "July 1. Confirm with the local DSS or "
+                   "CommonHelp."),
+        "source": ("Virginia Department of Social "
+                   "Services, December 21, 2026"),
     },
     {
         "sort": "2027-03-19", "when": "March 19, 2027",
