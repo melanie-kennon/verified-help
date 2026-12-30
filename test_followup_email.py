@@ -189,11 +189,11 @@ people = [
     # id, name, email, approved, paid
     (1, "Existing Person", "existing@fake-agency.org", 1, 1),
     (2, "Disabled Person", "disabled@fake-agency.org", 1, 0),
-    (3, "Dr. Jane Smith", "jane@fake-county-agency.org", 1, 0),
+    (3, "Dr. Jane Smith", "jane@fake-county-agency.org", 0, 0),
     (4, "Approve Person", "approve@fake-agency.org", 0, 1),
-    (5, "Test Client", "test@test.com", 1, 0),
-    (6, "Uncertain Person", "uncertain@fake-agency.org", 1, 0),
-    (7, "Failed Person", "failed@fake-agency.org", 1, 0),
+    (5, "Test Client", "test@test.com", 0, 0),
+    (6, "Uncertain Person", "uncertain@fake-agency.org", 0, 0),
+    (7, "Failed Person", "failed@fake-agency.org", 0, 0),
     (8, "Waiting Person", "waiting@fake-agency.org", 0, 0),
 ]
 conn.executemany(
@@ -206,7 +206,8 @@ followup_email.ensure_schema_and_baseline(conn)
 followup_email.ensure_schema_and_baseline(conn)  # restart-safe
 markers = {r["professional_id"]: r["status"] for r in conn.execute(
     "SELECT * FROM professional_followup_emails")}
-check("baseline marks only existing access", markers == {1: "existing"})
+check("baseline marks only existing access",
+      markers == {1: "existing", 2: "existing"})
 conn.close()
 
 appmod.DB_PATH = db_path
@@ -246,18 +247,25 @@ def set_sender_enabled(enabled):
             os.environ.pop(key, None)
 
 
-# Disabled transition: no call, and no stale queue when enabled later.
+# Disabled at approval: no call, and no stale queue when enabled later.
 set_sender_enabled(False)
-r = client.post("/admin/professional/2/paid")
-check("disabled paid action still activates", r.status_code == 302)
+r = client.post("/admin/professional/8/approve")
+check("disabled approve action still activates", r.status_code == 302)
 check("disabled transition makes no network call", calls == [])
 check("disabled transition is durably recorded",
-      marker(2)["status"] == "not_sent_disabled")
+      marker(8)["status"] == "not_sent_disabled")
+r = client.post("/admin/professional/2/paid")
+check("disabled paid action changes nothing for an old account",
+      calls == [] and marker(2)["status"] == "existing")
 
 set_sender_enabled(True)
+client.post("/admin/professional/8/paid")
+check("account approved while disabled is not emailed later",
+      calls == [])
 client.post("/admin/professional/2/unpaid")
 client.post("/admin/professional/2/paid")
-check("disabled account is not emailed later", calls == [])
+check("account approved before this feature is never backfilled",
+      calls == [] and marker(2)["status"] == "existing")
 
 # Existing account: toggle cannot turn it into a backfill.
 client.post("/admin/professional/1/unpaid")
@@ -265,32 +273,31 @@ client.post("/admin/professional/1/paid")
 check("existing account is never backfilled",
       calls == [] and marker(1)["status"] == "existing")
 
-# New paid transition sends exactly once.
-client.post("/admin/professional/3/paid")
-check("new approved+paid account sends once",
+# A new approval sends exactly once — on free days, before any payment.
+client.post("/admin/professional/3/approve")
+check("new approval sends once",
       len(calls) == 1 and calls[0]["id"] == 3
       and "password_hash" not in calls[0])
 check("sent marker is durable", marker(3)["status"] == "sent")
-client.post("/admin/professional/3/paid")       # repeated save
+client.post("/admin/professional/3/paid")
+check("marking paid later sends no second email", len(calls) == 1)
 client.post("/admin/professional/3/unpaid")
 client.post("/admin/professional/3/paid")       # toggle
 check("repeats and toggles do not resend", len(calls) == 1)
 
-# Approval can be the action that completes access.
+# Approval can be the action that completes access (paid first).
 client.post("/admin/professional/4/approve")
 check("approve-after-paid sends once",
       len(calls) == 2 and marker(4)["status"] == "sent")
 
-# Test account and incomplete access.
-client.post("/admin/professional/5/paid")
+# Test account is suppressed at approval, like it was at paid.
+client.post("/admin/professional/5/approve")
 check("test account is suppressed",
       len(calls) == 2 and marker(5)["status"] == "suppressed_test")
-client.post("/admin/professional/8/approve")
-check("approved but unpaid gets no email or marker",
-      len(calls) == 2 and marker(8) is None)
 
 # Uncertain and failed outcomes block automatic duplicates.
 behaviour["result"] = ("uncertain", None, "network_error")
+client.post("/admin/professional/6/approve")
 client.post("/admin/professional/6/paid")
 client.post("/admin/professional/6/unpaid")
 client.post("/admin/professional/6/paid")
@@ -298,6 +305,7 @@ check("uncertain outcome is recorded and never auto-retried",
       len(calls) == 3 and marker(6)["status"] == "uncertain")
 
 behaviour["result"] = ("failed", None, "http_403")
+client.post("/admin/professional/7/approve")
 client.post("/admin/professional/7/paid")
 client.post("/admin/professional/7/unpaid")
 client.post("/admin/professional/7/paid")

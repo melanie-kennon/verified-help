@@ -531,8 +531,8 @@ def init_db():
         db.execute("ALTER TABLE professionals ADD COLUMN"
                    " free_until TEXT")
     db.commit()
-    # Once-only approved-and-paid follow-up markers. Accounts that
-    # already have access are marked existing here and are never
+    # Once-only log-in email markers. Accounts that are already
+    # approved are marked existing here and are never
     # backfilled; see followup_email.py.
     followup_email.ensure_schema_and_baseline(db)
     # Password reset links (Dec 22, 2026): one-time, one hour,
@@ -5090,11 +5090,16 @@ def _archive_professional(db, row):
 
 
 def _grant_professional_access(pro_id, column, action):
-    """Set approved or paid, then handle a genuinely new both state.
+    """Set approved or paid, and claim the log-in email on a
+    first approval.
 
-    The once-only email marker is claimed in the same commit as the
-    Admin change, before any network call. Sending stays disabled
-    unless the deployment settings in EMAIL_SETUP.md are complete.
+    The once-only email marker is claimed in the same commit as
+    the Admin change, before any network call. Approval is the
+    action that claims it: a new approval starts the account's
+    7 free days, so the email goes out then, paid or not.
+    Marking paid claims nothing — one account, one email.
+    Sending stays disabled unless the deployment settings in
+    EMAIL_SETUP.md are complete.
     """
     if column not in ("approved", "paid"):
         raise ValueError("access column must be approved or paid")

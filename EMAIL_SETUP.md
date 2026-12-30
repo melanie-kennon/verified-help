@@ -50,9 +50,11 @@ Dec 16, 2026, Resend listed a free plan at 3,000 emails/month and
 
 ## What the code will and will not do
 
-- Sends Melanie's approved wording only when an Admin approve or
-  mark-paid action newly makes an account both approved and paid.
-- Never backfills accounts that already had access, never emails the
+- Sends Melanie's approved wording only when an Admin action
+  newly approves an account. Approval starts the account's 7
+  free days, so the email goes out at approval, paid or not;
+  marking the account paid later never sends a second one.
+- Never backfills accounts that were already approved, never emails the
   known test account or reserved test/example addresses, and never
   includes a password.
 - Claims a permanent database marker before the network call. Sent,

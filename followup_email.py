@@ -1,15 +1,18 @@
-"""Approved-and-paid follow-up email for Verified Aid.
+"""Approved-account follow-up email for Verified Aid.
 
-One email, once per professional account, only when an Admin action
-newly makes that account BOTH approved and marked paid.
+One email, once per professional account, only when an Admin
+action newly approves that account. Since Dec 30, 2026 an
+approval starts the account's 7 free days, so the email goes
+out at approval — the account is active right away, paid or
+not. Marking the account paid later never sends a second one.
 
 Safety rules built in here:
 
-- Accounts already approved and paid when this table is first set up
+- Accounts already approved when this table is first set up
   get a durable ``existing`` marker and are never backfilled. The
-  same sweep on later starts also suppresses any approved-and-paid
-  account with no marker, so a restart can never turn old accounts
-  into a mailing list.
+  same sweep on later starts also suppresses any approved
+  account with no marker, so a restart can never turn old
+  accounts into a mailing list.
 - The known local test account and reserved test/example addresses
   are never emailed.
 - A durable marker row is claimed in the database *before* any
@@ -64,12 +67,12 @@ def ensure_schema_and_baseline(db):
     """Create the once-only marker table and suppress existing access.
 
     Called from init_db. Inserting an ``existing`` marker for every
-    currently approved-and-paid account with no marker is deliberate
-    on every start: a proper new transition claims its marker in the
-    same commit as the Admin change, before sending, so the only
-    unmarked approved-and-paid rows a start can see are pre-feature
-    accounts or rows changed outside the Admin transition path.
-    Neither should ever be backfilled automatically.
+    currently approved account with no marker is deliberate on every
+    start: a proper new approval claims its marker in the same
+    commit as the Admin change, before sending, so the only
+    unmarked approved rows a start can see are pre-feature accounts
+    or rows changed outside the Admin approval path. Neither should
+    ever be backfilled automatically.
     """
     db.execute(
         "CREATE TABLE IF NOT EXISTS professional_followup_emails ("
@@ -83,9 +86,9 @@ def ensure_schema_and_baseline(db):
     db.execute(
         "INSERT OR IGNORE INTO professional_followup_emails"
         " (professional_id, status, detail, created_at, updated_at)"
-        " SELECT id, 'existing', 'already approved and paid',"
+        " SELECT id, 'existing', 'already approved',"
         " datetime('now'), datetime('now') FROM professionals"
-        " WHERE approved = 1 AND COALESCE(paid, 0) = 1")
+        " WHERE approved = 1")
     db.commit()
 
 
@@ -192,26 +195,23 @@ def message_text(name):
         "tonight.\n" % (first_name(name), LOGIN_URL))
 
 
-def _both(row):
+def _approved(row):
     if row is None:
         return False
-    try:
-        paid = row["paid"]
-    except (IndexError, KeyError):
-        paid = 0
-    return bool(row["approved"]) and bool(paid)
+    return bool(row["approved"])
 
 
 def claim_transition(db, before, after, env=None):
-    """Claim the once-only marker for a genuinely new transition.
+    """Claim the once-only marker for a genuinely new approval.
 
     Must be called in the same database transaction as the Admin
-    update, before commit. Returns None when the account did not
-    newly reach approved+paid. Otherwise returns a small dict; only
-    a returned ``sending`` claim whose token is in the database may
-    make a network call, and only after the caller commits.
+    update, before commit. Returns None when the account was not
+    newly approved by this action — it was already approved, or it
+    still is not. Otherwise returns a small dict; only a returned
+    ``sending`` claim whose token is in the database may make a
+    network call, and only after the caller commits.
     """
-    if _both(before) or not _both(after):
+    if _approved(before) or not _approved(after):
         return None
     professional_id = int(after["id"])
     settings = settings_from_env(env)

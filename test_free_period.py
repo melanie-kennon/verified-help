@@ -237,12 +237,13 @@ check("paid with no free days still opens the directory",
       b"Find help near you" in r.data)
 client.get("/logout")
 
-# --- the follow-up email rule did not move ---------------------------------
-# The once-only log-in email still claims only when an account
-# newly becomes approved AND paid. An approval that starts free
-# days (paid still 0) claims nothing — so a free-days account
-# gets no email until Melanie marks it paid. This test pins the
-# rule down so the gap is a known, chosen thing, not a surprise.
+# --- the follow-up email goes out at approval ------------------------------
+# The once-only log-in email claims when an account is newly
+# approved — the same action that starts its 7 free days — so a
+# free-days account hears from the site right away instead of
+# waiting to be marked paid. Marking paid afterwards claims
+# nothing: one account, one email. (Dec 30, 2026: Melanie closed
+# the gap this section used to pin down the other way.)
 
 with appmod.app.app_context():
     db = appmod.get_db()
@@ -250,7 +251,13 @@ with appmod.app.app_context():
               "name": "No Email Yet", "work_email": "none@example.org"}
     after = dict(before, approved=1)
     claim = followup_email.claim_transition(db, before, after)
-check("approval alone (free days, not paid) claims no email",
+check("approval alone (free days, not paid) claims the email",
+      claim is not None and claim["status"] == "suppressed_test")
+with appmod.app.app_context():
+    db = appmod.get_db()
+    paid_after = dict(after, paid=1)
+    claim = followup_email.claim_transition(db, after, paid_after)
+check("marking that account paid later claims no second email",
       claim is None)
 
 print("All %d free-period checks passed." % PASSED)
