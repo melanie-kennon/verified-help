@@ -60,7 +60,7 @@
 {% endif %}
 
 <h2>{{ t("Approved professionals") }}</h2>
-<p>{{ t("An approved account can only use the directory when it is also marked") }} <strong>{{ t("Paid") }}</strong> {{ t("— individual access is $15.00/month for one person; whole companies pay one flat package price ($99/month for up to 10 people, $199 for 11 to 25, $349 for 26 to 50, and over 50 Melanie prices the group). Mark an account paid only after checking that person is covered, and unpaid if the subscription lapses.") }} {{ t("Set a paid-through date when a subscription should end on a set day — past that date the account turns off by itself, the same as unpaid, until you set a new date or clear it.") }} {{ t("Deleting an account is for one that is no longer needed: the account goes, but the member's record is kept in the archive and in the members spreadsheet.") }}</p>
+<p>{{ t("An approved account can only use the directory when it is also marked") }} <strong>{{ t("Paid") }}</strong> {{ t("— individual access is $15.00/month for one person; whole companies pay one flat package price ($99/month for up to 10 people, $199 for 11 to 25, $349 for 26 to 50, and over 50 Melanie prices the group). Mark an account paid only after checking that person is covered, and unpaid if the subscription lapses.") }} {{ t("Every new account you approve starts with 7 free days — the list below shows who is on free days and the last free day. When the free days end, the account needs to be marked paid to stay open, same as always.") }} {{ t("Set a paid-through date when a subscription should end on a set day — past that date the account turns off by itself, the same as unpaid, until you set a new date or clear it.") }} {{ t("Deleting an account is for one that is no longer needed: the account goes, but the member's record is kept in the archive and in the members spreadsheet.") }}</p>
 {% if approved_pros %}
 <table class="table">
   <thead><tr><th>{{ t("Name") }}</th><th>{{ t("Organization") }}</th><th>{{ t("Work email") }}</th><th>{{ t("Role") }}</th><th>{{ t("Subscription") }}</th><th></th></tr></thead>
@@ -71,7 +71,7 @@
       <td>{{ p.organization }}</td>
       <td>{{ p.work_email }}</td>
       <td>{{ p.role }}</td>
-      <td>{% if p.paid %}<strong>{{ t("Paid") }}</strong>{% else %}{{ t("Not paid") }}{% endif %}{% if p.paid_through %}<br>{{ t("Paid through") }} {{ p.paid_through }}{% endif %}</td>
+      <td>{% if p.paid %}<strong>{{ t("Paid") }}</strong>{% else %}{{ t("Not paid") }}{% endif %}{% if p.paid_through %}<br>{{ t("Paid through") }} {{ p.paid_through }}{% endif %}{% if p.free_until %}<br>{% if pro_on_free_days(p) %}<strong>{{ t("On free days") }}</strong> — {{ t("last free day") }} {{ p.free_until }}{% else %}{{ t("Free days ended") }} {{ p.free_until }}{% endif %}{% endif %}</td>
       <td>
         {% if p.paid %}
         <form action="{{ url_for('admin_pro_unpaid', pro_id=p.id) }}" method="post" class="d-inline">

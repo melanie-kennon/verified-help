@@ -2,6 +2,9 @@
 {% block title %}{{ t("Subscription not active — Verified Aid") }}{% endblock %}
 {% block content %}
 <h1>{{ t("Your subscription is not active") }}</h1>
+{% if free_days_ended %}
+<p><strong>{{ t("Your 7 free days have ended.") }}</strong> {{ t("That is why the directory is closed right now: your account is approved, and it opens again as soon as your account is marked paid. The ways to pay are right below.") }}</p>
+{% endif %}
 <p>{{ t("Good news first: your account") }} <strong>{{ t("is approved") }}</strong>{{ t(". But Verified Aid is a paid product, and your account has not been marked paid yet, so the directory stays closed for now.") }}</p>
 <p>{{ t("Once you or your organization subscribes and Melanie marks your account paid, this same login opens the full directory: the verified listings, intake details where published, and source and check date on every listing.") }}</p>
 {% include "_pricing.html" %}

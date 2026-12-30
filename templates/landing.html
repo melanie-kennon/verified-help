@@ -13,8 +13,8 @@
 </div>
 <div class="va-card">
 <h2>{{ t("For professionals and organizations") }}</h2>
-<p>{{ t("Verified Aid is a") }} <strong>{{ t("paid professional product") }}</strong>{{ t(". There is no free access. A subscription gives approved professional accounts access to the full directory: verified listings for every kind of help, intake details where published, source and check date on every listing, and honest gaps. Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.") }}</p>
-<p>{{ t("Every person still needs their own account, approved by hand. An account can only use the directory while it is marked paid.") }}</p>
+<p>{{ t("Verified Aid is a") }} <strong>{{ t("paid professional product") }}</strong>{{ t(". New approved accounts start with 7 days free. After those free days, a subscription gives approved professional accounts access to the full directory: verified listings for every kind of help, intake details where published, source and check date on every listing, and honest gaps. Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.") }}</p>
+<p>{{ t("Every person still needs their own account, approved by hand. An account can only use the directory while it is marked paid — or during the 7 free days every new approved account starts with.") }}</p>
 <p>
   <a class="btn btn-primary" href="{{ url_for('preview') }}">{{ t("Preview the directory") }}</a>
   <a class="btn btn-outline-primary" href="{{ url_for('subscribe') }}">{{ t("See pricing and subscribe") }}</a>
@@ -33,7 +33,7 @@
 {% endif %}
 <div class="va-card">
 <h2>{{ t("Sign up") }}</h2>
-<p>{{ t("If you help people for a living — in any of the professions above — sign up with your name, organization, work email, and role. The owner reviews every sign up and approves it by hand — no account can see the directory until Melanie has approved it and marked it paid.") }}</p>
+<p>{{ t("If you help people for a living — in any of the professions above — sign up with your name, organization, work email, and role. The owner reviews every sign up and approves it by hand — no account can see the directory until Melanie has approved it and marked it paid. New approved accounts start with 7 days free.") }}</p>
 <p>
   <a class="btn btn-primary" href="{{ url_for('pro_signup') }}">{{ t("Sign up") }}</a>
   <a class="btn btn-outline-secondary" href="{{ url_for('pro_login') }}">{{ t("Log in") }}</a>

@@ -178,6 +178,7 @@ CREATE TABLE professionals (
     organization TEXT NOT NULL, work_email TEXT NOT NULL UNIQUE,
     role TEXT NOT NULL, password_hash TEXT NOT NULL,
     approved INTEGER DEFAULT 0, paid INTEGER DEFAULT 0,
+    free_until TEXT,
     created_at TEXT);
 CREATE TABLE admin_actions (
     id INTEGER PRIMARY KEY, action TEXT NOT NULL, detail TEXT,

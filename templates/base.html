@@ -314,6 +314,13 @@
       {% endfor %}
     {% endif %}
   {% endwith %}
+  {% if pro_free_days_left %}
+  <div class="alert alert-warning" role="status">
+    {{ t("You are on your free days:") }} <strong>{{ pro_free_days_left }} {% if pro_free_days_left == 1 %}{{ t("free day") }}{% else %}{{ t("free days") }}{% endif %} {{ t("left, counting today.") }}</strong>
+    {{ t("When they end, the directory closes until your account is paid — $15.00/month for one person.") }}
+    <a href="{{ url_for('subscribe') }}">{{ t("See how to keep your access going") }}</a>
+  </div>
+  {% endif %}
   {% block content %}{% endblock %}
 </main>
 <footer class="text-center py-4">

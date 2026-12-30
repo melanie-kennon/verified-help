@@ -4,6 +4,7 @@
     <h3>{{ t("Individual") }}</h3>
     <p class="price-line"><strong>{{ individual_price_label }}</strong></p>
     <p>{{ t("For one approved professional.") }}</p>
+    <p>{{ t("New approved accounts start with 7 days free. After that, it is $15.00/month.") }}</p>
     {% if individual_stripe_link %}
     <p><a class="btn btn-primary" href="{{ individual_stripe_link }}">{{ t("Subscribe as an individual") }}</a></p>
     {% if individual_qr_image %}

@@ -412,3 +412,150 @@ UI_ES.update({
         "— Melanie aprueba cada cuenta a mano y marca las "
         "cuentas del grupo como pagadas.",
 })
+
+# The 7 free days every new approved account starts with
+# (Dec 30, 2026): the note a signed-in account sees, the
+# locked page after the free days end, the Admin list, and
+# the public pages that offer the free days.
+UI_ES.update({
+    "You are on your free days:":
+        "Usted está en sus días gratis:",
+    "free day":
+        "día gratis",
+    "free days":
+        "días gratis",
+    "left, counting today.":
+        "restantes, contando hoy.",
+    "When they end, the directory closes until your account is "
+    "paid — $15.00/month for one person.":
+        "Cuando terminan, el directorio se cierra hasta que su "
+        "cuenta esté pagada — $15.00/mes para una persona.",
+    "See how to keep your access going":
+        "Vea cómo mantener su acceso",
+    "Your 7 free days have ended.":
+        "Sus 7 días gratis han terminado.",
+    "That is why the directory is closed right now: your "
+    "account is approved, and it opens again as soon as your "
+    "account is marked paid. The ways to pay are right below.":
+        "Por eso el directorio está cerrado ahora mismo: su "
+        "cuenta está aprobada, y se abre de nuevo en cuanto su "
+        "cuenta se marque como pagada. Las formas de pagar están "
+        "justo abajo.",
+    "On free days":
+        "En días gratis",
+    "last free day":
+        "último día gratis",
+    "Free days ended":
+        "Días gratis terminados",
+    "Every new account you approve starts with 7 free days — "
+    "the list below shows who is on free days and the last "
+    "free day. When the free days end, the account needs to "
+    "be marked paid to stay open, same as always.":
+        "Cada cuenta nueva que usted aprueba empieza con 7 días "
+        "gratis — la lista de abajo muestra quién está en días "
+        "gratis y el último día gratis. Cuando los días gratis "
+        "terminan, la cuenta debe marcarse como pagada para "
+        "seguir abierta, como siempre.",
+    "New approved accounts start with 7 days free. After "
+    "that, it is $15.00/month.":
+        "Las cuentas nuevas aprobadas empiezan con 7 días "
+        "gratis. Después de eso, son $15.00/mes.",
+    ". New approved accounts start with 7 days free. After "
+    "those free days, a subscription gives approved "
+    "professional accounts access to the full directory: "
+    "verified listings for every kind of help, intake details "
+    "where published, source and check date on every listing, "
+    "and honest gaps. Websites are re-checked daily; a site "
+    "that fails two days running comes off. Phone-only "
+    "listings show when they were last verified and say call "
+    "first.":
+        ". Las cuentas nuevas aprobadas empiezan con 7 días "
+        "gratis. Después de esos días gratis, una suscripción "
+        "da a las cuentas profesionales aprobadas acceso al "
+        "directorio completo: servicios verificados para cada "
+        "tipo de ayuda, detalles de admisión donde se publican, "
+        "fuente y fecha de revisión en cada ficha, y vacíos "
+        "honestos. Los sitios web se revisan a diario; un sitio "
+        "que falla dos días seguidos sale. Los servicios solo "
+        "por teléfono muestran cuándo se verificaron por última "
+        "vez y dicen llame primero.",
+    "Every person still needs their own account, approved by "
+    "hand. An account can only use the directory while it is "
+    "marked paid — or during the 7 free days every new "
+    "approved account starts with.":
+        "Cada persona todavía necesita su propia cuenta, "
+        "aprobada a mano. Una cuenta solo puede usar el "
+        "directorio mientras está marcada como pagada — o "
+        "durante los 7 días gratis con los que empieza cada "
+        "cuenta nueva aprobada.",
+    "If you help people for a living — in any of the "
+    "professions above — sign up with your name, organization, "
+    "work email, and role. The owner reviews every sign up "
+    "and approves it by hand — no account can see the "
+    "directory until Melanie has approved it and marked it "
+    "paid. New approved accounts start with 7 days free.":
+        "Si usted ayuda a las personas para ganarse la vida — "
+        "en cualquiera de las profesiones de arriba — "
+        "regístrese con su nombre, organización, correo laboral "
+        "y rol. La propietaria revisa cada registro y lo aprueba "
+        "a mano — ninguna cuenta puede ver el directorio hasta "
+        "que Melanie la haya aprobado y la haya marcado como "
+        "pagada. Las cuentas nuevas aprobadas empiezan con 7 "
+        "días gratis.",
+    "— professionals who find help for a person in front of "
+    "them. Tell us who you are, and the owner will review "
+    "your sign up by hand. No account can see the directory "
+    "until it is approved. A new approved account gets its "
+    "first 7 days free; after that, access is paid, so "
+    "Melanie must also mark your account paid. Individual "
+    "access is $15.00/month for one person; a whole company "
+    "can come in on one flat package price instead.":
+        "— profesionales que buscan ayuda para una persona que "
+        "tienen enfrente. Díganos quién es usted, y la "
+        "propietaria revisará su registro a mano. Ninguna "
+        "cuenta puede ver el directorio hasta que sea aprobada. "
+        "Una cuenta nueva aprobada recibe sus primeros 7 días "
+        "gratis; después de eso, el acceso es pagado, así que "
+        "Melanie también debe marcar su cuenta como pagada. El "
+        "acceso individual es $15.00/mes para una persona; en "
+        "su lugar, toda una empresa puede entrar con un solo "
+        "precio fijo de paquete.",
+    "— and the hospitals, agencies, departments, schools, "
+    "churches, treatment centers, nonprofits, and practices "
+    "they work for. Every account is approved by hand, new "
+    "approved accounts start with 7 days free, and the "
+    "directory is never open to the public.":
+        "— y los hospitales, agencias, departamentos, escuelas, "
+        "iglesias, centros de tratamiento, organizaciones sin "
+        "fines de lucro y consultorios para los que trabajan. "
+        "Cada cuenta se aprueba a mano, las cuentas nuevas "
+        "aprobadas empiezan con 7 días gratis, y el directorio "
+        "nunca está abierto al público.",
+    "Melanie reviews and approves every account by hand, then "
+    "marks paid accounts active by hand. Paying through "
+    "Stripe does not turn an account on by itself. A new "
+    "approved account starts with 7 days free; when those "
+    "days end, the account has to be marked paid to stay "
+    "open.":
+        "Melanie revisa y aprueba cada cuenta a mano, y luego "
+        "marca las cuentas pagadas como activas a mano. Pagar a "
+        "través de Stripe no activa una cuenta por sí solo. Una "
+        "cuenta nueva aprobada empieza con 7 días gratis; cuando "
+        "esos días terminan, la cuenta debe marcarse como pagada "
+        "para seguir abierta.",
+    "This page shows what is inside the directory: the real "
+    "coverage, counted from the live database, and a small "
+    "sample of real listings shown exactly as a paid account "
+    "sees them. The full directory — searching and browsing "
+    "every listing — is for approved professionals only: new "
+    "approved accounts start with 7 days free, then access is "
+    "paid.":
+        "Esta página muestra lo que hay dentro del directorio: "
+        "la cobertura real, contada desde la base de datos en "
+        "vivo, y una pequeña muestra de servicios reales "
+        "mostrados exactamente como los ve una cuenta pagada. "
+        "El directorio completo — buscar y explorar cada "
+        "servicio — es solo para profesionales aprobados: las "
+        "cuentas nuevas aprobadas empiezan con 7 días gratis, y "
+        "después el acceso es pagado.",
+})

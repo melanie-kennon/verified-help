@@ -375,6 +375,7 @@ def init_db():
             approved INTEGER DEFAULT 0,
             paid INTEGER DEFAULT 0,
             paid_through TEXT,
+            free_until TEXT,
             created_at TEXT
         );
         CREATE TABLE IF NOT EXISTS favorites (
@@ -520,6 +521,15 @@ def init_db():
     if "paid_through" not in pro_columns:
         db.execute("ALTER TABLE professionals ADD COLUMN"
                    " paid_through TEXT")
+    # Migration for databases created before the free first days
+    # existed (Dec 30, 2026): when an account is approved it gets
+    # 7 free days, and this column holds the last free day. Empty
+    # means the account never had free days — every account that
+    # was already here stays exactly as it was, with no free days
+    # added to it.
+    if "free_until" not in pro_columns:
+        db.execute("ALTER TABLE professionals ADD COLUMN"
+                   " free_until TEXT")
     db.commit()
     # Once-only approved-and-paid follow-up markers. Accounts that
     # already have access are marked existing here and are never
@@ -624,6 +634,12 @@ def inject_helpers():
         "tel_link": tel_link,
         "is_pro": pro is not None,
         "pro_can_use": pro_can_use_directory(pro),
+        # The free-days note is only for accounts living on
+        # their free days. A paid account never sees it, even
+        # if some free days are still on its row.
+        "pro_free_days_left": (pro_free_days_left(pro)
+                               if pro is not None
+                               and not pro_is_paid(pro) else 0),
         "pro_name": (pro["name"] if pro is not None
                      else session.get("professional_name") or ""),
         "category_name": lambda code: (
@@ -2266,18 +2282,77 @@ def pro_is_paid(pro):
     return not pro_subscription_ended(pro)
 
 
+def pro_free_until(pro):
+    """The last free day this account has, or None.
+
+    Since Dec 30, 2026, a new account gets 7 free days when
+    Melanie approves it. The approval day counts as day one, so
+    the last free day is 6 days after the approval day. None
+    means the account never had free days — every account from
+    before free days existed keeps None and stays exactly as
+    it was. Tolerates a row read before the column existed.
+    """
+    if pro is None:
+        return None
+    try:
+        end = pro["free_until"]
+    except (IndexError, KeyError):
+        return None
+    return end or None
+
+
+def pro_on_free_days(pro):
+    """True while this account is inside its free days. The
+    last free day itself still counts — the account locks the
+    day after it, the same way a paid-through date works."""
+    end = pro_free_until(pro)
+    if not end:
+        return False
+    return str(end) >= datetime.date.today().isoformat()
+
+
+def pro_free_days_left(pro):
+    """How many free days this account has left, counting
+    today. Zero when the account is not on free days."""
+    if not pro_on_free_days(pro):
+        return 0
+    last = datetime.date.fromisoformat(str(pro_free_until(pro)))
+    return (last - datetime.date.today()).days + 1
+
+
+def pro_free_days_ended(pro):
+    """True when this account had free days and they are over.
+    The locked page uses this to tell the account plainly that
+    its free days ended, instead of only the usual not-paid
+    words."""
+    return bool(pro_free_until(pro)) and not pro_on_free_days(pro)
+
+
+def pro_has_access(pro):
+    """True when payment is not what is stopping this account:
+    it is marked paid (and not past its end date), or it is
+    still inside its free days. Paid always wins — an account
+    Melanie marks paid during its free days is just a paid
+    account from then on."""
+    return pro_is_paid(pro) or pro_on_free_days(pro)
+
+
 def pro_can_use_directory(pro):
     """The full access rule: logged in AND approved by Melanie
-    AND marked paid. Anything less sees no resource, ever."""
-    return pro is not None and bool(pro["approved"]) and pro_is_paid(pro)
+    AND (marked paid OR still in its free days). Anything less
+    sees no resource, ever."""
+    return (pro is not None and bool(pro["approved"])
+            and pro_has_access(pro))
 
 
 def approved_professional_required(view):
-    """Only a logged-in, owner-approved, paid professional may
-    see resources. Everyone else is sent away: logged-out
+    """Only a logged-in, owner-approved professional with
+    access may see resources: marked paid, or still in its
+    free days. Everyone else is sent away: logged-out
     visitors to log in, unapproved accounts back to log in with a
-    waiting note, and approved-but-unpaid accounts to the page
-    that says their subscription is not active."""
+    waiting note, and approved accounts with no paid mark and no
+    free days left to the page that says their subscription is
+    not active."""
     @wraps(view)
     def wrapped(*args, **kwargs):
         pro = current_professional()
@@ -2289,7 +2364,7 @@ def approved_professional_required(view):
             session.pop("professional_name", None)
             flash("Your sign up is still waiting for approval.")
             return redirect(url_for("pro_login"))
-        if not pro_is_paid(pro):
+        if not pro_has_access(pro):
             return redirect(url_for("subscription"))
         return view(*args, **kwargs)
     return wrapped
@@ -2457,10 +2532,11 @@ def index():
             county_options=county_options,
             frontline_modes=flmod.display_modes(spanish=es_active()))
     if pro is not None and pro["approved"]:
-        # Approved, but not paid: the account sees the
-        # subscription page, never a resource.
+        # Approved, but not paid and out of free days: the
+        # account sees the subscription page, never a resource.
         return render_template(
             "subscription_inactive.html", pro=pro,
+            free_days_ended=pro_free_days_ended(pro),
             **subscription_context())
     # Everyone else — including professionals still waiting for
     # approval — sees only the landing page. No resources, no
@@ -2594,6 +2670,7 @@ def subscription():
         return redirect(url_for("index"))
     return render_template(
         "subscription_inactive.html", pro=pro,
+        free_days_ended=pro_free_days_ended(pro),
         **subscription_context())
 
 
@@ -4899,6 +4976,7 @@ def admin():
         questions_waiting=questions_waiting,
         reviews_waiting=reviews_waiting,
         archived_count=archived_count,
+        pro_on_free_days=pro_on_free_days,
         using_turso=dbmod.using_turso())
 
 
@@ -5015,6 +5093,18 @@ def _grant_professional_access(pro_id, column, action):
     db.execute("UPDATE professionals SET %s = 1 WHERE id = ?" % column,
                (pro_id,))
     audit(db, action, pro_id)
+    if column == "approved" and not before["approved"] \
+            and not pro_free_until(before):
+        # A brand-new approval starts the account's 7 free days
+        # (Dec 30, 2026): today is day one, so the last free day
+        # is 6 days from today. An account that already had free
+        # days never gets a second round — approving again later
+        # does not restart them. Marking paid is untouched: it
+        # works exactly as before, free days or not.
+        last_free_day = (datetime.date.today()
+                         + datetime.timedelta(days=6)).isoformat()
+        db.execute("UPDATE professionals SET free_until = ?"
+                   " WHERE id = ?", (last_free_day, pro_id))
     after = db.execute("SELECT * FROM professionals WHERE id = ?",
                        (pro_id,)).fetchone()
     claim = followup_email.claim_transition(db, before, after)
