@@ -70,7 +70,7 @@ import unicodedata
 __all__ = ["expand_query", "did_you_mean", "edit_distance",
            "KNOWN_CODES", "INTENTS"]
 
-# Verified against config.HELP_TYPES on 2026-12-25 (115 codes).
+# Verified against config.HELP_TYPES on 2026-12-30 (125 codes).
 # Embedded rather than imported so this module stays pure and
 # testable alone; test_search_quality.py re-checks the subset
 # against config.py's text when that file is beside it.
@@ -115,6 +115,10 @@ KNOWN_CODES = frozenset({
     "eating_disorder_help", "incarcerated_families",
     "service_animal_help", "emergency_vouchers",
     "household_maintenance_chores", "errands_logistics", "moving_heavy_lifting", "caregiving_support", "device_troubleshooting", "online_navigation_scams", "administrative_paperwork", "job_career_prep", "budgeting_bills", "meal_prep_nutrition", "health_advocacy", "major_life_changes", "companionship", "accountability_motivation", "decision_making_support", "after_a_death", "no_insurance_help", "noise_crowd_buffers", "physical_stability_escort", "audio_translation_hearing", "color_visual_checks",
+    "home_delivered_meals", "medicare_counseling",
+    "health_insurance_enrollment", "credit_counseling",
+    "mediation", "community_service_placement",
+    "youth_mentoring", "notary_help", "haircuts",
     "other_help",
 })
 
@@ -195,6 +199,23 @@ _PHRASES = {
     "childcare subsidy": ("childcare_subsidy",),
     "fair chance employment": ("fair_chance_employment",),
     "second chance jobs": ("fair_chance_employment",),
+    # The Dec 30, 2026 kinds (what's-missing audit).
+    "medicare counseling": ("medicare_counseling",),
+    "medicare help": ("medicare_counseling",),
+    "health insurance enrollment":
+        ("health_insurance_enrollment",),
+    "insurance navigator": ("health_insurance_enrollment",),
+    "marketplace enrollment": ("health_insurance_enrollment",),
+    "credit counseling": ("credit_counseling",),
+    "debt counseling": ("credit_counseling",),
+    "debt management": ("credit_counseling",),
+    "mediation": ("mediation",),
+    "community service hours":
+        ("community_service_placement",),
+    "court ordered community service":
+        ("community_service_placement",),
+    "youth mentoring": ("youth_mentoring",),
+    "notary public": ("notary_help",),
     # Blankets / outside / outreach / WiFi (Dec 10, 2026).
     # "wi fi" is how the normaliser reads Wi-Fi.
     "sleeping bag": ("blankets_warm_gear",),
@@ -308,7 +329,9 @@ _PHRASES = {
     "hot meal": ("hot_meals",),
     "hot meals": ("hot_meals",),
     "soup kitchen": ("hot_meals",),
-    "meals on wheels": ("hot_meals",),
+    "meals on wheels": ("home_delivered_meals", "hot_meals"),
+    "home delivered meals": ("home_delivered_meals",
+                             "hot_meals"),
     "bag lunch": ("hot_meals",),
     "sack lunch": ("hot_meals",),
     "boxed lunch": ("hot_meals",),
@@ -555,6 +578,11 @@ _WORDS = {
     "legal": "legal_aid", "lawyer": "legal_aid",
     "attorney": "legal_aid", "expungement": "expungement",
     "custody": "legal_aid",
+    "mediation": "mediation", "mediator": "mediation",
+    "mediators": "mediation",
+    "notary": "notary_help",
+    "haircut": "haircuts", "haircuts": "haircuts",
+    "barber": "haircuts",
     "childcare": "childcare", "daycare": "childcare",
     "preschool": "childcare", "babysitter": "childcare",
     "ged": "education_ged", "diploma": "education_ged",

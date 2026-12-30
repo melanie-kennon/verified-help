@@ -81,6 +81,16 @@ AUDIENCES = {
 HELP_TYPES = {
     "food_pantry_groceries": "Food Pantry / Groceries",
     "hot_meals": "Meals / Hot Meals / Bag Lunches",
+    # Added Dec 30, 2026 (Melanie: home-delivered meals is
+    # its own kind now, split out of hot_meals above). A meal
+    # brought to the home of a person who cannot get out --
+    # Meals on Wheels and the county home-delivered meal
+    # programs. A soup kitchen or congregate meal site is
+    # hot_meals, not this; the listing's own words must say
+    # the meal is delivered to the home. Rows keep hot_meals
+    # too -- this is one more door to the same places, not a
+    # move.
+    "home_delivered_meals": "Home-Delivered Meals",
     "food_benefits": "SNAP / WIC / Food Benefits",
     "clothing": "Clothing",
     # Added Dec 23, 2026 (Melanie picked it from the
@@ -151,6 +161,27 @@ HELP_TYPES = {
     "emergency_vouchers":
         "Emergency Vouchers / Motel, Gas, Bus",
     "public_benefits": "Public Benefits",
+    # Added Dec 30, 2026 (Melanie, from the what's-missing
+    # audit): the free Medicare counseling programs -- NC
+    # SHIIP, Virginia VICAP, Tennessee SHIP -- and the Area
+    # Agencies on Aging and senior centers that run the
+    # counseling locally. Medicare questions land in public
+    # benefits today and get lost; this is the trained person
+    # who sits with someone and walks through their Medicare
+    # choices, free. The listing's own words must offer the
+    # counseling, not just mention Medicare.
+    "medicare_counseling": "Medicare Counseling",
+    # Added Dec 30, 2026 (Melanie, from the what's-missing
+    # audit): a trained navigator or certified application
+    # counselor who sits with a person and enrolls them in a
+    # Marketplace or Medicaid plan, free -- the NC Navigator
+    # Consortium, Enroll Virginia, and health-center
+    # counselors. Not care while uninsured (that is
+    # no_insurance_help) and not benefits in general; the
+    # listing's own words must offer the enrollment help
+    # itself.
+    "health_insurance_enrollment":
+        "Health Insurance Enrollment Help",
     # Added Dec 25, 2026 (Melanie: anything missing gets
     # added -- the full missing-category audit). An
     # organization that receives a person's Social Security
@@ -161,6 +192,15 @@ HELP_TYPES = {
     # payee service itself, in the org's own words.
     "representative_payee":
         "Representative Payee / Money Management",
+    # Added Dec 30, 2026 (Melanie picked it from the
+    # what's-missing audit): the nonprofit credit-counseling
+    # agencies -- consumer credit counseling, debt
+    # management plans, a counselor who goes through a
+    # person's debts and makes a plan with them. Not
+    # budgeting classes (that is budgeting_bills) and not
+    # for-profit credit repair; the listing's own words must
+    # offer the counseling or the debt plan itself.
+    "credit_counseling": "Credit Counseling",
     "veterans_services": "Veterans Services",
     "seniors_aging_services": "Seniors / Aging Services",
     "disability_services": "Disability Services",
@@ -267,6 +307,16 @@ HELP_TYPES = {
     "sexual_assault": "Sexual Assault",
     "human_trafficking": "Human Trafficking",
     "legal_aid": "Legal Aid",
+    # Added Dec 30, 2026 (Melanie, from the what's-missing
+    # audit): community mediation -- a free or sliding-scale
+    # mediator for landlord-tenant, neighbor, roommate,
+    # small-money and family disputes, before they turn into
+    # an eviction or a court case. North Carolina's mediation
+    # centers cover every county and never refuse anyone for
+    # inability to pay. The listing's own words must offer
+    # mediation itself; a lawyer who mentions mediation
+    # among court options is legal aid, not this.
+    "mediation": "Mediation",
     # Added Dec 23, 2026 (Melanie picked it from the
     # missing-services list): the state Safe at Home style
     # programs -- a legal substitute address so a survivor's
@@ -302,9 +352,28 @@ HELP_TYPES = {
     # words must say period supplies are handed out, not just
     # that hygiene items exist.
     "period_supplies": "Period Supplies / Pads and Tampons",
+    # Added Dec 30, 2026 (Melanie picked it from the
+    # what's-missing audit): a free or cheap haircut -- the
+    # barber and beauty-school clinics, the salon days at
+    # shelters and missions, the stylists who come to a
+    # program. A job interview, a court date, the first day
+    # of school: a haircut is the small thing that changes
+    # how a person walks in. The listing's own words must
+    # offer the cut itself; a place that only hands out
+    # shampoo is hygiene, not this.
+    "haircuts": "Haircuts",
     "home_repair_weatherization": "Home Repair / Weatherization",
     "car_repair": "Car Repair",
     "id_documents": "ID / Documents",
+    # Added Dec 30, 2026 (Melanie, from the what's-missing
+    # audit): a notary who will stamp the paper free or
+    # cheap -- most often the public library. Benefits
+    # appeals, housing paperwork, school forms and powers
+    # of attorney all stall on one notarized signature, and
+    # the library does it free. The listing's own words must
+    # offer notary service; a listing that only tells people
+    # to BRING a notarized paper is not this.
+    "notary_help": "Notary Help",
     "tax_help": "Tax Help",
     "reentry": "Reentry After Jail or Prison",
     # Added Dec 25, 2026 (Melanie: anything missing gets
@@ -317,6 +386,14 @@ HELP_TYPES = {
         "Kids and Families of People in Jail or Prison",
     "immigrant_refugee_services": "Immigrant / Refugee Services",
     "youth_services": "Youth Services",
+    # Added Dec 30, 2026 (Melanie picked it from the
+    # what's-missing audit): a matched adult mentor for a
+    # young person -- Big Brothers Big Sisters and the
+    # school and community mentoring programs. Youth
+    # services in general is the type above; this is the
+    # one-on-one mentor match itself, in the listing's own
+    # words.
+    "youth_mentoring": "Youth Mentoring",
     # Added Dec 23, 2026 (Melanie picked it from the
     # missing-services list): help for the young person leaving
     # foster care -- housing, money, tuition, a coach. Not
@@ -360,6 +437,15 @@ HELP_TYPES = {
     "grants_nonprofits_churches": "Grants for Nonprofits / Churches",
     "caregiver_respite": "Caregiver Respite",
     "expungement": "Expungement / Record Clearing",
+    # Added Dec 30, 2026 (Melanie picked it from the
+    # what's-missing audit): a place where a person can
+    # actually do court-ordered community service hours --
+    # nonprofits and agencies that take court-ordered
+    # volunteers and sign off on the hours. Not volunteering
+    # in general; the listing's own words must say it takes
+    # people doing community service for court or probation.
+    "community_service_placement":
+        "Court-Ordered Community Service",
     "childcare_subsidy": "Childcare Subsidy",
     "fair_chance_employment": "Fair-Chance Employment",
     # Everyday help, after a death, no insurance, sensory needs

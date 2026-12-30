@@ -22,6 +22,7 @@ missing translation fails loudly instead of silently falling back.
 HELP_TYPES_ES = {
     "food_pantry_groceries": "Despensa de alimentos / Comestibles",
     "hot_meals": "Comidas / Comidas calientes / Bolsas de comida",
+    "home_delivered_meals": "Comidas entregadas a domicilio",
     "food_benefits": "SNAP / WIC / Beneficios de alimentos",
     "clothing": "Ropa",
     "blankets_warm_gear": "Mantas / Abrigos / Ropa de invierno",
@@ -41,6 +42,8 @@ HELP_TYPES_ES = {
     "wifi_computers_charging": "WiFi / Computadoras / Carga de dispositivos",
     "emergency_financial_help": "Ayuda financiera de emergencia",
     "public_benefits": "Beneficios públicos",
+    "medicare_counseling": "Asesoría sobre Medicare",
+    "health_insurance_enrollment": "Ayuda para inscribirse en un seguro de salud",
     "veterans_services": "Servicios para veteranos",
     "seniors_aging_services": "Servicios para adultos mayores / Envejecimiento",
     "disability_services": "Servicios para personas con discapacidad",
@@ -61,6 +64,7 @@ HELP_TYPES_ES = {
     "sexual_assault": "Agresión sexual",
     "human_trafficking": "Trata de personas",
     "legal_aid": "Ayuda legal",
+    "mediation": "Mediación",
     "childcare": "Cuidado de niños",
     "diapers_baby_supplies": "Pañales / Artículos para bebés",
     "education_ged": "Educación / GED",
@@ -72,10 +76,12 @@ HELP_TYPES_ES = {
     "home_repair_weatherization": "Reparación del hogar / Aislamiento térmico",
     "car_repair": "Reparación de autos",
     "id_documents": "Identificación / Documentos",
+    "notary_help": "Ayuda de notario",
     "tax_help": "Ayuda con impuestos",
     "reentry": "Reinserción después de la cárcel o prisión",
     "immigrant_refugee_services": "Servicios para inmigrantes / Refugiados",
     "youth_services": "Servicios para jóvenes",
+    "youth_mentoring": "Mentoría para jóvenes",
     "family_support_case_management":
         "Apoyo familiar / Manejo de casos",
     "disaster_relief": "Ayuda por desastres",
@@ -88,6 +94,7 @@ HELP_TYPES_ES = {
     "grants_nonprofits_churches": "Subvenciones para organizaciones sin fines de lucro / Iglesias",
     "caregiver_respite": "Relevo para cuidadores",
     "expungement": "Cancelación de antecedentes / Limpieza de récord",
+    "community_service_placement": "Servicio comunitario ordenado por la corte",
     "childcare_subsidy": "Subsidio para cuidado de niños",
     "fair_chance_employment": "Empleo de oportunidad justa",
     "household_maintenance_chores": "Mantenimiento del hogar / Quehaceres",
@@ -115,6 +122,7 @@ HELP_TYPES_ES = {
     # The Dec 23, 2026 types — added here so the Spanish list
     # stays complete, same as the rest.
     "period_supplies": "Productos menstruales / Toallas y tampones",
+    "haircuts": "Cortes de pelo",
     "hearing_help": "Ayuda auditiva / Audífonos",
     "medical_equipment_loans": "Préstamo de equipo médico / Equipo en préstamo",
     "mail_voicemail_help": "Dirección postal / Ayuda con buzón de voz",
@@ -126,6 +134,7 @@ HELP_TYPES_ES = {
     # The Dec 25, 2026 types -- the add-everything audit.
     "medical_respite": "Respiro médico / Cuidado de recuperación",
     "representative_payee": "Representante de pago / Manejo del dinero",
+    "credit_counseling": "Asesoría de crédito",
     "storage_help": "Ayuda con almacenamiento / Pago de una bodega",
     "kinship_care": "Cuidado por familiares / Familiares criando niños",
     "quit_smoking_help": "Dejar de fumar / Ayuda para dejar el vapeo",

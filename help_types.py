@@ -64,6 +64,18 @@ Decisions worth knowing before changing a rule:
   food pantry" style statement.
 - ``other_help`` is used only when nothing else fits, never
   alongside a real type.
+- The Dec 30, 2026 kinds (from Melanie's what's-missing
+  audit) follow the same rule as every kind above: a phrase
+  has to say the help is offered. Two worth knowing.
+  Home-delivered meals is a split, not a move: a Meals on
+  Wheels row carries ``hot_meals`` AND
+  ``home_delivered_meals``, because the person who cannot
+  leave home and the person walking to a soup kitchen are
+  searching differently for some of the same places. And
+  credit counseling is matched on the prepared text's
+  "credit advice" / "debt advice" -- the masking above
+  rewrites the counseling words so they never tag mental
+  health, and the credit rule reads what is really there.
 
 Standard library plus config only; no new dependencies.
 """
@@ -246,6 +258,37 @@ def help_type_list(resource):
                      if c in ("kids_with_disabilities",)]
             if extra:
                 stored = _ordered(set(stored) | set(extra))
+        # The Dec 30, 2026 kinds (Melanie, from the
+        # what's-missing audit) are newer than the stored
+        # tags too. Same deal: trigger words open the door,
+        # the tight derivation rules decide -- a library
+        # whose own words offer a notary, an aging agency
+        # whose own words offer Medicare counseling, a
+        # Meals on Wheels row gaining its delivered-meals
+        # tag while keeping its meals tag.
+        if any(w in text for w in (
+                "notary", "shiip", "vicap",
+                "medicare counsel", "health insurance counsel",
+                "senior health insurance",
+                "meals on wheels", "meals-on-wheels",
+                "home-delivered", "delivered meal",
+                "meal delivery", "haircut", "barber",
+                "mediation", "mediator",
+                "credit counsel", "credit advice",
+                "debt advice", "debt management",
+                "mentor", "community service",
+                "navigator", "marketplace enroll",
+                "certified application counselor")):
+            extra = [c for c in derive_help_types(resource)
+                     if c in ("home_delivered_meals",
+                              "medicare_counseling",
+                              "health_insurance_enrollment",
+                              "credit_counseling", "mediation",
+                              "community_service_placement",
+                              "youth_mentoring", "notary_help",
+                              "haircuts")]
+            if extra:
+                stored = _ordered(set(stored) | set(extra))
         extra = set()
         if "hot_meals" not in stored and _direct_meal(resource):
             extra.add("hot_meals")
@@ -321,6 +364,13 @@ _MASKED = [
     (r"\blegal\s+(?:name|residents?|guardian)\b", " "),
     (r"\bjob\s+(?:title|description|openings?\s+at)\b", " "),
     (r"\bcrisis\s+(?:pregnancy)\b", "pregnancy"),
+    # Mentoring for grown men or women (a fathers' group, a
+    # women's shelter program) is real mentoring, but it is
+    # not youth mentoring; masking it here keeps those rows
+    # out of the youth type while leaving the words readable
+    # for every other rule.
+    (r"\b(?:men's|mens|women's|womens)\s+mentoring\b",
+     "adult guidance"),
 ]
 
 _BENIGN_RE = [(re.compile(p), r) for p, r in _BENIGN]
@@ -1363,6 +1413,100 @@ _RULES = {
         r"\bvoucher\s+(?:help|program)\b[^.;]{0,30}?"
         r"\b(?:hotel|motel|gas|bus)\b",
     ),
+    # The Dec 30, 2026 kinds (Melanie, from the
+    # what's-missing audit). Same standard as everything
+    # above: the listing's own words must offer the help,
+    # not just touch the topic.
+    "home_delivered_meals": (
+        r"\bmeals[\s-]+on[\s-]+wheels\b",
+        r"\bhome[- ]delivered\s+meals?\b|"
+        r"\bdelivered\s+meals?\b|"
+        r"\bmeals?\s+delivered\s+(?:to|for)\b",
+        r"\bmeal\s+delivery\s+(?:program|service)\b",
+    ),
+    "medicare_counseling": (
+        r"\bshiip\b|\bvicap\b|"
+        r"\bship\s+(?:counseling|counselors?|program)\b",
+        r"\bmedicare\s+counsel\w*\b|"
+        r"\bhealth\s+insurance\s+counseling\b",
+        r"\bseniors?'?\s+health\s+insurance\s+information\b|"
+        r"\bsenior\s+health\s+insurance\b|"
+        r"\bstate\s+health\s+insurance\s+assistance\b",
+    ),
+    "health_insurance_enrollment": (
+        r"\bhealth\s+insurance\s+(?:navigators?|enrollment|"
+        r"sign[- ]?up)\b|\bmarketplace\s+(?:enrollment|"
+        r"navigators?|sign[- ]?up)\b",
+        r"\bcertified\s+application\s+counselors?\b|"
+        r"\baca\s+(?:navigators?|enrollment)\b|"
+        r"\baffordable\s+care\s+act\s+(?:navigators?|"
+        r"enrollment)\b|\bhealthcare\.gov\b",
+        r"\bnavigators?\b[^.;]{0,35}\b(?:insurance|"
+        r"marketplace|enroll\w*)\b|"
+        r"\b(?:insurance|marketplace)\b[^.;]{0,35}"
+        r"\bnavigators?\b",
+        r"\benroll\w*\b[^.;]{0,35}\b(?:marketplace|"
+        r"health\s+insurance|healthcare\.gov)\b",
+    ),
+    # The text preparation above rewrites "credit
+    # counseling" to "credit advice" (and debt/financial the
+    # same way) so those phrases never tag mental health.
+    # These rules match the rewritten words on purpose --
+    # they are what the prepared text really says.
+    "credit_counseling": (
+        r"\bcredit\s+advice\b|\bdebt\s+advice\b|"
+        r"\bconsumer\s+credit\s+advice\b",
+        r"\bnfcc\b|\bnational\s+foundation\s+for\s+"
+        r"credit\s+advice\b",
+        r"\bdebt\s+management\s+(?:plan|plans|program|"
+        r"services?)\b",
+    ),
+    "mediation": (
+        r"\bmediation\s+(?:services?|center|centre|"
+        r"program|network)\b|\bcommunity\s+mediation\b|"
+        r"\bfamily\s+mediation\b|\bfree\s+mediation\b|"
+        r"\blandlord[- ]tenant\s+mediation\b|"
+        r"\bmediation\s+for\s+(?:landlords?|tenants?|"
+        r"neighbors?|families)\b",
+        r"\bmediators?\b|"
+        r"\bconflict\s+resolution\s+(?:center|centre|"
+        r"services?)\b|\bdispute\s+resolution\s+(?:center|"
+        r"centre|services?|program)\b",
+    ),
+    "community_service_placement": (
+        r"\bcourt[- ]ordered\s+(?:community\s+)?service\b",
+        r"\bcommunity\s+service\s+(?:hours|placements?|"
+        r"opportunities|sites?|program|volunteers?)\b",
+        r"\bcommunity\s+service\b[^.;]{0,30}"
+        r"\b(?:court|probation)\b|"
+        r"\b(?:court|probation)\b[^.;]{0,30}"
+        r"\bcommunity\s+service\b",
+    ),
+    "youth_mentoring": (
+        r"\bbig\s+brothers\s+big\s+sisters\b|"
+        r"\byouth\s+mentor\w*\b|\bteen\s+mentor\w*\b",
+        r"\bmentoring\s+(?:program|programs|services?)\b"
+        r"[^.;]{0,30}\b(?:youth|teens?|teenagers?|kids?|"
+        r"children|students?|young\s+people)\b|"
+        r"\bschool[- ]based\s+mentoring\b|"
+        r"\bcommunity[- ]based\s+mentoring\b",
+        r"\b(?:mentors|mentoring)\b[^.;]{0,35}"
+        r"\b(?:youth|teens?|teenagers?|kids?|children|"
+        r"students?|young\s+people)\b",
+    ),
+    "notary_help": (
+        r"\bnotary\s+(?:public|services?)\b|"
+        r"\bnotarization\s+services?\b",
+        r"\bnotary\b[^.;]{0,25}\b(?:available|free|"
+        r"by\s+appointment|on\s+staff|offered|provided)\b|"
+        r"\b(?:free|offers?|offering|provides?|providing)"
+        r"\b[^.;]{0,25}\bnotary\b",
+    ),
+    "haircuts": (
+        r"\bhaircuts?\b|\bhair\s+cuts?\b",
+        r"\bbarber\s+shop\b|\bbarbershop\b|"
+        r"\bbarber\b[^.;]{0,25}\b(?:cuts?|haircuts?|free)\b",
+    ),
 }
 
 # One combined pattern per type: the same rules, one scan of the
@@ -1840,6 +1984,15 @@ _SEARCH_RULES = {
     "incarcerated_families": r"\b(?:parent in (?:jail|prison)|incarcerated parent|prison visiting|children of (?:prisoners|incarcerated))\b",
     "service_animal_help": r"\b(?:service (?:dog|animal)|guide dog|assistance dog)\b",
     "emergency_vouchers": r"\b(?:hotel voucher|motel voucher|gas voucher|bus pass|bus voucher|voucher for (?:a )?(?:hotel|motel|room))\b",
+    "home_delivered_meals": r"\bmeals\s+on\s+wheels\b|\bhome[- ]delivered\s+meals?\b|\bdelivered\s+meals?\b|\bmeal\s+delivery\b|\bmeals\s+delivered\b",
+    "medicare_counseling": r"\bmedicare\s+(?:counseling|counselor|help|advice)\b|\bshiip\b|\bvicap\b|\bship\s+(?:counseling|program)\b",
+    "health_insurance_enrollment": r"\binsurance\s+(?:navigator|enrollment)\b|\bmarketplace\s+(?:enrollment|navigator)\b|\bnavigators?\b|\bhealthcare\.gov\b|\benroll\s+(?:in\s+)?(?:health\s+)?insurance\b|\bsign\s+up\s+for\s+(?:health\s+)?insurance\b",
+    "credit_counseling": r"\bcredit\s+counseling\b|\bdebt\s+(?:counseling|management|help)\b|\bcredit\s+card\s+debt\b|\bnfcc\b|\bcredit\s+advice\b",
+    "mediation": r"\bmediation\b|\bmediators?\b|\bconflict\s+resolution\b|\bdispute\s+resolution\b",
+    "community_service_placement": r"\bcourt[- ]ordered\s+(?:community\s+)?service\b|\bcommunity\s+service\s+(?:hours|placement)\b|\bcommunity\s+service\b",
+    "youth_mentoring": r"\bmentoring\b|\bmentors?\b|\bbig\s+brothers\b|\bbig\s+sisters\b",
+    "notary_help": r"\bnotary\b|\bnotarize\w*\b|\bnotarized\b",
+    "haircuts": r"\bhaircuts?\b|\bbarber\w*\b|\bhair\s+cut\b",
 }
 
 _SEARCH_RE = {code: re.compile(p) for code, p in _SEARCH_RULES.items()}
