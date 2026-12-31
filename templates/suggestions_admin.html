@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Suggested places — Admin — Verified Aid") }}{% endblock %}
+{% block content %}
+<h1>{{ t("Places people suggested") }}</h1>
+<p><a href="{{ url_for('admin') }}">{{ t("&larr; Back to Admin") }}</a></p>
+<p class="alert alert-info">{{ t("A suggestion is not a listing. Check each place against its published information, add it by hand if it belongs, then mark it handled here so the list stays clean.") }}</p>
+
+<h2>{{ t("Waiting for you (") }}{{ waiting|length }})</h2>
+{% for row in waiting %}
+<div class="card p-3 mb-3 border-primary">
+  <p class="mb-1"><strong>{{ row.place_name }}</strong> · {{ row.help_kind }}</p>
+  <p class="mb-1">{% if row.city %}{{ row.city }}{% endif %}{% if row.county %} · {{ row.county }} {{ t("County") }}{% endif %}{% if row.state %} · {{ row.state }}{% endif %}</p>
+  {% if row.phone %}<p class="mb-1">{{ t("Phone:") }} {{ row.phone }}</p>{% endif %}
+  {% if row.website %}<p class="mb-1">{{ t("Website:") }} {{ row.website }}</p>{% endif %}
+  {% if row.notes %}<p class="mb-1" style="white-space: pre-line;">{{ row.notes }}</p>{% endif %}
+  <p class="text-muted">{{ t("Sent") }} {{ (row.created_at or '')[:10] }} · <strong>{{ row.suggested_by_name }}</strong>{% if row.suggested_by_email %} · {{ row.suggested_by_email }}{% endif %}</p>
+  <form method="post" action="{{ url_for('admin_suggestion_handled', suggestion_id=row.id) }}">
+    <button class="btn btn-primary" type="submit">{{ t("Mark handled") }}</button>
+  </form>
+</div>
+{% else %}<p>{{ t("No suggestions waiting.") }}</p>{% endfor %}
+
+<h2 class="mt-4">{{ t("Handled (") }}{{ handled|length }})</h2>
+{% for row in handled %}
+<div class="card p-3 mb-3">
+  <p class="mb-1"><strong>{{ row.place_name }}</strong> · {{ row.help_kind }}</p>
+  <p class="mb-1">{% if row.city %}{{ row.city }}{% endif %}{% if row.county %} · {{ row.county }} {{ t("County") }}{% endif %}{% if row.state %} · {{ row.state }}{% endif %}</p>
+  {% if row.phone %}<p class="mb-1">{{ t("Phone:") }} {{ row.phone }}</p>{% endif %}
+  {% if row.website %}<p class="mb-1">{{ t("Website:") }} {{ row.website }}</p>{% endif %}
+  {% if row.notes %}<p class="mb-1" style="white-space: pre-line;">{{ row.notes }}</p>{% endif %}
+  <p class="text-muted">{{ t("Sent") }} {{ (row.created_at or '')[:10] }} · <strong>{{ row.suggested_by_name }}</strong>{% if row.suggested_by_email %} · {{ row.suggested_by_email }}{% endif %}</p>
+</div>
+{% else %}<p>{{ t("Nothing handled yet.") }}</p>{% endfor %}
+{% endblock %}

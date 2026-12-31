@@ -403,6 +403,22 @@ def init_db():
             created_at TEXT,
             reviewed INTEGER DEFAULT 0
         );
+        CREATE TABLE IF NOT EXISTS place_suggestions (
+            id INTEGER PRIMARY KEY,
+            place_name TEXT NOT NULL,
+            city TEXT,
+            county TEXT,
+            state TEXT,
+            help_kind TEXT NOT NULL,
+            phone TEXT,
+            website TEXT,
+            notes TEXT,
+            suggested_by_id INTEGER,
+            suggested_by_name TEXT,
+            suggested_by_email TEXT,
+            created_at TEXT,
+            handled INTEGER DEFAULT 0
+        );
         CREATE TABLE IF NOT EXISTS admin_actions (
             id INTEGER PRIMARY KEY,
             action TEXT NOT NULL,
@@ -4220,6 +4236,46 @@ def invite_coworker():
         signup_url=url_for("pro_signup", _external=True))
 
 
+@app.route("/suggest", methods=["GET", "POST"])
+@approved_professional_required
+def suggest_a_place():
+    """Tell us what we missed: a professional names a place
+    the directory does not have yet. The suggestion lands in
+    Melanie's admin queue and nowhere else — it is not a
+    listing, nothing shows in the directory from this form,
+    and Melanie checks every suggestion by hand before a
+    place is added, the same as always."""
+    if request.method == "POST":
+        place_name = (request.form.get("place_name") or "").strip()
+        help_kind = (request.form.get("help_kind") or "").strip()
+        if not place_name or not help_kind:
+            flash("Please name the place and the kind of help it offers.")
+            return render_template("suggest.html")
+        pro = current_professional()
+        db = get_db()
+        db.execute(
+            "INSERT INTO place_suggestions (place_name, city,"
+            " county, state, help_kind, phone, website, notes,"
+            " suggested_by_id, suggested_by_name,"
+            " suggested_by_email, created_at)"
+            " VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,"
+            " datetime('now'))",
+            (place_name[:200],
+             (request.form.get("city") or "").strip()[:80],
+             (request.form.get("county") or "").strip()[:80],
+             (request.form.get("state") or "").strip().upper()[:2],
+             help_kind[:200],
+             (request.form.get("phone") or "").strip()[:60],
+             (request.form.get("website") or "").strip()[:500],
+             (request.form.get("notes") or "").strip()[:3000],
+             pro["id"] if pro else None,
+             pro["name"] if pro else "",
+             pro["work_email"] if pro else ""))
+        db.commit()
+        return render_template("suggest_thanks.html")
+    return render_template("suggest.html")
+
+
 def _described_sections(rows, scope, when, needs):
     """Tonight sections for typed words: danger first, then a
     shelter and a meal of their own, then each other matched need,
@@ -4978,6 +5034,9 @@ def admin():
     reviews_waiting = db.execute(
         "SELECT COUNT(*) FROM reviews WHERE approved = 0"
         ).fetchone()[0]
+    suggestions_waiting = db.execute(
+        "SELECT COUNT(*) FROM place_suggestions WHERE handled = 0"
+        ).fetchone()[0]
     archived_count = db.execute(
         "SELECT COUNT(*) FROM archived_members").fetchone()[0]
     return render_template(
@@ -4988,6 +5047,7 @@ def admin():
         candidates=candidates, check_state=check_state,
         questions_waiting=questions_waiting,
         reviews_waiting=reviews_waiting,
+        suggestions_waiting=suggestions_waiting,
         archived_count=archived_count,
         pro_on_free_days=pro_on_free_days,
         using_turso=dbmod.using_turso())
@@ -5468,6 +5528,41 @@ def admin_review_delete(review_id):
     return redirect(url_for("admin_reviews"))
 
 
+@app.route("/admin/suggestions")
+@admin_required
+def admin_suggestions():
+    """Melanie's suggestion queue: places professionals told
+    us we missed, newest first. A suggestion is not a listing
+    — she checks each one by hand and adds the place herself
+    if it checks out, then marks it handled here so the list
+    stays clean."""
+    db = get_db()
+    waiting = db.execute(
+        "SELECT * FROM place_suggestions WHERE handled = 0"
+        " ORDER BY created_at DESC, id DESC").fetchall()
+    handled = db.execute(
+        "SELECT * FROM place_suggestions WHERE handled = 1"
+        " ORDER BY created_at DESC, id DESC").fetchall()
+    return render_template("suggestions_admin.html",
+                           waiting=waiting, handled=handled)
+
+
+@app.route("/admin/suggestions/<int:suggestion_id>/handled",
+           methods=["POST"])
+@admin_required
+def admin_suggestion_handled(suggestion_id):
+    """Mark a suggestion handled: she checked it (and added
+    the place by hand, if it belonged). It moves to the
+    handled list below, out of the way."""
+    db = get_db()
+    db.execute("UPDATE place_suggestions SET handled = 1"
+               " WHERE id = ?", (suggestion_id,))
+    audit(db, "suggestion handled", suggestion_id)
+    db.commit()
+    flash("Suggestion marked handled.")
+    return redirect(url_for("admin_suggestions"))
+
+
 @app.route("/admin/data-quality")
 @admin_required
 def admin_data_quality():
@@ -5689,7 +5784,8 @@ def robots_txt():
     # form, and the county proof pages. Everything else on the
     # site sits behind a log in — the directory, search, browse,
     # situations, handouts, saved lists, frontline modes, forms,
-    # reviews, the invite page, account pages, and admin — and
+    # reviews, the invite page, the suggestion page, account
+    # pages, and admin — and
     # none of it is for search engines. This list names every
     # signed-in door in the app; anything new and signed-in
     # belongs here too. Robots is not the lock, though: the
@@ -5702,7 +5798,7 @@ def robots_txt():
                "changes", "on-scene", "wellness",
                "smart", "nationwide", "safe-spaces", "packet", "claim-it",
                "funding-watch", "deadlines", "questions", "reviews",
-               "forms", "frontline", "invite",
+               "forms", "frontline", "invite", "suggest",
                "forgot-password", "reset-password", "logout",
                "language", "healthz")
     body = "User-agent: *\nAllow: /\n" + "".join(

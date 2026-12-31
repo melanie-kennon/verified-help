@@ -5,6 +5,7 @@
 <p><a class="btn btn-outline-primary" href="{{ url_for('admin_data_quality') }}">{{ t("Data quality, corrections, and action log") }}</a></p>
 <p><a class="btn btn-primary" href="{{ url_for('admin_questions') }}">{{ t("Questions others asked") }}{% if questions_waiting %} {{ t("&mdash;") }} {{ questions_waiting }} {{ t("waiting for you") }}{% endif %}</a></p>
 <p><a class="btn btn-primary" href="{{ url_for('admin_reviews') }}">{{ t("Reviews") }}{% if reviews_waiting %} {{ t("&mdash;") }} {{ reviews_waiting }} {{ t("waiting for you") }}{% endif %}</a></p>
+<p><a class="btn btn-primary" href="{{ url_for('admin_suggestions') }}">{{ t("Places people suggested") }}{% if suggestions_waiting %} {{ t("&mdash;") }} {{ suggestions_waiting }} {{ t("waiting for you") }}{% endif %}</a></p>
 <p><a class="btn btn-primary" href="{{ url_for('admin_members_csv') }}">{{ t("Members spreadsheet (CSV)") }}</a> <a class="btn btn-outline-primary" href="{{ url_for('admin_archived_members') }}">{{ t("Removed members") }}{% if archived_count %} {{ t("&mdash;") }} {{ archived_count }} {{ t("kept in the archive") }}{% endif %}</a></p>
 <p>{{ t("Database:") }} <strong>{{ t("Turso (live database)") if using_turso else t("Local SQLite file") }}</strong></p>
 <p>

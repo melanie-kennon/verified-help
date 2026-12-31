@@ -654,3 +654,80 @@ UI_ES.update({
         "solo le muestra a un compañero de trabajo dónde está "
         "la puerta.",
 })
+
+# The suggest-a-place page and Melanie's suggestion queue
+# (Dec 30, 2026): the nav link, the form, the thank-you, and
+# the admin list, so a Spanish-speaking professional can
+# suggest a place in Spanish too.
+UI_ES.update({
+    "Tell us what we missed":
+        "Díganos qué nos faltó",
+    "Tell us what we missed — Verified Aid":
+        "Díganos qué nos faltó — Verified Aid",
+    "Know a place that helps people and is not in the "
+    "directory yet? Tell us about it. Every suggestion "
+    "gets checked by hand before anything is added — a "
+    "suggestion is not a listing, and nothing shows in "
+    "the directory from this form.":
+        "¿Conoce un lugar que ayuda a las personas y "
+        "todavía no está en el directorio? Cuéntenos. Cada "
+        "sugerencia se revisa a mano antes de agregar "
+        "nada — una sugerencia no es un servicio del "
+        "directorio, y nada aparece en el directorio desde "
+        "este formulario.",
+    "Only the place's name and the kind of help are "
+    "required. If you do not know the phone or the "
+    "website, leave them blank — we will look.":
+        "Solo se requieren el nombre del lugar y el tipo "
+        "de ayuda. Si no sabe el teléfono o el sitio web, "
+        "déjelos en blanco — nosotros lo buscamos.",
+    "Place or organization name":
+        "Nombre del lugar u organización",
+    "What kind of help does it offer?":
+        "¿Qué tipo de ayuda ofrece?",
+    "For example: a food pantry, rides to appointments, "
+    "free haircuts, a warming station.":
+        "Por ejemplo: un banco de alimentos, transporte a "
+        "citas, cortes de cabello gratis, un centro para "
+        "protegerse del frío.",
+    "Town":
+        "Pueblo o ciudad",
+    "Phone, if you know it":
+        "Teléfono, si lo sabe",
+    "Website, if it has one":
+        "Sitio web, si tiene uno",
+    "Anything else we should know?":
+        "¿Algo más que debamos saber?",
+    "Send the suggestion":
+        "Enviar la sugerencia",
+    "Suggestion sent — Verified Aid":
+        "Sugerencia enviada — Verified Aid",
+    "Thanks — we will check it out. Melanie reads every "
+    "suggestion and checks the place against its "
+    "published information before anything is added to "
+    "the directory.":
+        "Gracias — lo vamos a revisar. Melanie lee cada "
+        "sugerencia y verifica el lugar con su información "
+        "publicada antes de agregar nada al directorio.",
+    "Suggest another place":
+        "Sugerir otro lugar",
+    "Suggested places — Admin — Verified Aid":
+        "Lugares sugeridos — Admin — Verified Aid",
+    "Places people suggested":
+        "Lugares que la gente sugirió",
+    "A suggestion is not a listing. Check each place "
+    "against its published information, add it by hand "
+    "if it belongs, then mark it handled here so the "
+    "list stays clean.":
+        "Una sugerencia no es un servicio del directorio. "
+        "Verifique cada lugar con su información publicada, "
+        "agréguelo a mano si pertenece, y luego márquelo "
+        "como atendido aquí para que la lista se mantenga "
+        "limpia.",
+    "Handled (":
+        "Atendidas (",
+    "No suggestions waiting.":
+        "No hay sugerencias esperando.",
+    "Nothing handled yet.":
+        "Nada atendido todavía.",
+})

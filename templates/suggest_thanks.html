@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Suggestion sent — Verified Aid") }}{% endblock %}
+{% block content %}
+<h1>{{ t("Thank you") }}</h1>
+<p>{{ t("Thanks — we will check it out. Melanie reads every suggestion and checks the place against its published information before anything is added to the directory.") }}</p>
+<p><a href="{{ url_for('suggest_a_place') }}">{{ t("Suggest another place") }}</a></p>
+{% endblock %}

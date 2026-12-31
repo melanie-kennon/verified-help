@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}{{ t("Tell us what we missed — Verified Aid") }}{% endblock %}
+{% block content %}
+<h1>{{ t("Tell us what we missed") }}</h1>
+<p class="lead">{{ t("Know a place that helps people and is not in the directory yet? Tell us about it. Every suggestion gets checked by hand before anything is added — a suggestion is not a listing, and nothing shows in the directory from this form.") }}</p>
+<p>{{ t("Only the place's name and the kind of help are required. If you do not know the phone or the website, leave them blank — we will look.") }}</p>
+<form method="post">
+  <div class="mb-3"><label class="form-label" for="place_name">{{ t("Place or organization name") }}</label><input class="form-control" id="place_name" name="place_name" required maxlength="200"></div>
+  <div class="mb-3"><label class="form-label" for="help_kind">{{ t("What kind of help does it offer?") }}</label><input class="form-control" id="help_kind" name="help_kind" required maxlength="200"><div class="form-text">{{ t("For example: a food pantry, rides to appointments, free haircuts, a warming station.") }}</div></div>
+  <div class="row">
+    <div class="col-md-5 mb-3"><label class="form-label" for="city">{{ t("Town") }}</label><input class="form-control" id="city" name="city" maxlength="80"></div>
+    <div class="col-md-4 mb-3"><label class="form-label" for="county">{{ t("County") }}</label><input class="form-control" id="county" name="county" maxlength="80"></div>
+    <div class="col-md-3 mb-3"><label class="form-label" for="state">{{ t("State") }}</label><select class="form-select" id="state" name="state"><option value="">{{ t("Choose a state…") }}</option>{% for code, name in states.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
+  </div>
+  <div class="row">
+    <div class="col-md-6 mb-3"><label class="form-label" for="phone">{{ t("Phone, if you know it") }}</label><input class="form-control" id="phone" name="phone" maxlength="60"></div>
+    <div class="col-md-6 mb-3"><label class="form-label" for="website">{{ t("Website, if it has one") }}</label><input class="form-control" id="website" name="website" maxlength="500"></div>
+  </div>
+  <div class="mb-3"><label class="form-label" for="notes">{{ t("Anything else we should know?") }}</label><textarea class="form-control" id="notes" name="notes" rows="4" maxlength="3000"></textarea></div>
+  <p>{{ t("Please do not include any client information.") }}</p>
+  <button class="btn btn-primary" type="submit">{{ t("Send the suggestion") }}</button>
+</form>
+{% endblock %}
