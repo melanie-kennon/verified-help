@@ -731,3 +731,12 @@ UI_ES.update({
     "Nothing handled yet.":
         "Nada atendido todavía.",
 })
+
+# The woman-owned line in the home page hero and the footer
+# (Dec 31, 2026): Melanie's own words about who runs this,
+# so the site says the same thing her posts and flyer say.
+UI_ES.update({
+    "Verified Aid is woman-owned and operated.":
+        "Verified Aid es propiedad de una mujer y operado "
+        "por una mujer.",
+})

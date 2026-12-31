@@ -250,6 +250,7 @@
       .va-hero .va-bar { width: 96px; height: 7px; border-radius: 999px; margin: .55rem auto .9rem; background: linear-gradient(90deg, var(--va-coral), var(--va-pink), var(--va-sun)); }
       .va-hero .lead { color: var(--va-teal); font-size: 1.45rem; font-weight: 700; margin-bottom: .5rem; }
       .va-hero .one-place { font-size: 1.12rem; font-weight: 700; color: var(--va-navy); }
+      .va-hero .woman-owned { font-size: 1.05rem; font-weight: 700; color: var(--va-coral); }
 
       /* Landing page cards: friendly rounded white cards on the cream */
       .va-card { background: #fff; border-radius: 18px; box-shadow: 0 4px 14px rgba(21,58,77,.10); padding: 1.6rem 1.7rem; margin-bottom: 1.5rem; }
@@ -328,6 +329,7 @@
 <footer class="text-center py-4">
   <p>{{ t("North Carolina and Virginia first. Websites are re-checked daily; phone-only listings show when they were last verified — call first. No paid placement. Verified Aid never stores client information.") }}</p>
   <p>{{ t("Built by Melanie Kennon ·") }} <a href="{{ url_for('provider_correction') }}">{{ t("Organizations: ask for a correction") }}</a>{% if contact_email %} · <a href="mailto:{{ contact_email }}">{{ contact_email }}</a>{% endif %}</p>
+  <p>{{ t("Verified Aid is woman-owned and operated.") }}</p>
 </footer>
 <script src="{{ url_for('static', filename='app.js') }}"></script>
 </body>
