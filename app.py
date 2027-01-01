@@ -3059,6 +3059,270 @@ def smart_search():
             sargs["location"] = location
         suggestion_url = url_for("smart_search", **sargs)
     if place_ok:
+        # Whose page is this? (Melanie, Jan 1, 2027 -- she
+        # searched ZIP 27105, Winston-Salem, and the page led
+        # with Alamance County.) The page belongs to the
+        # searched place itself. For a ZIP that is the county
+        # most of the ZIP's own listings carry: a ZIP can hold
+        # listings tagged with the counties they serve, and
+        # those counties are nearby help, not the place. For a
+        # city/county search it is the county that was searched.
+        own_places = set()
+        if zip_code:
+            zip_counties = {}
+            for r in rows:
+                if (r["zip"] or "") == zip_code and r["county"] \
+                        and not r["is_national"]:
+                    key = (r["county"], r["state"])
+                    zip_counties[key] = zip_counties.get(key, 0) + 1
+            if zip_counties:
+                own_places = {sorted(
+                    zip_counties,
+                    key=lambda p: (-zip_counties[p], p))[0]}
+        elif places:
+            own_places = set(places)
+        if own_places:
+            # Two parts (Melanie, Jan 1, 2027): the searched
+            # place itself first -- its own ZIP's listings,
+            # then the rest of its county, then nationwide --
+            # and the nearby help together at the very bottom
+            # of the page, under its own heading. Nothing is
+            # dropped and nothing shows twice; the nearby
+            # listings just wait their turn.
+            if zip_code:
+                own_county, own_state = sorted(own_places)[0]
+                own_name = county_label(own_county, own_state)
+                own_name_es = _es_county_label(own_county,
+                                               own_state)
+            else:
+                own_name = place_label
+                own_name_es = place_label
+
+            def place_rank(r):
+                """0 the ZIP itself, 1 the rest of the own
+                county, 2 nationwide, 3 nearby."""
+                if r["is_national"]:
+                    return 2
+                if zip_code:
+                    if (r["county"], r["state"]) in own_places:
+                        return 0 if scope.get(r["id"], 3) == 0 else 1
+                    if (r["zip"] or "") == zip_code:
+                        return 0
+                    return 3
+                return 1 if scope.get(r["id"], 1) == 0 else 3
+
+            own_rows = [r for r in rows if place_rank(r) < 3]
+            nearby_rows = [r for r in rows if place_rank(r) == 3]
+            # The lead groups answer from the place itself
+            # only, ZIP first. When a kind of help is only
+            # nearby, the group says so and points down the
+            # page instead of leading with another county.
+            groups = []
+            for code in parsed["needs"]:
+                matches = [r for r in own_rows
+                           if type_matches(r, [code])]
+
+                def rank(r, code=code):
+                    return (place_rank(r),
+                            -(text_score(r, parsed["tokens"],
+                                         phrase, [code])
+                              + intent_boost(r, parsed["intents"],
+                                             when)),
+                            (r["name"] or "").lower())
+                matches.sort(key=rank)
+                note = ""
+                if not matches and any(
+                        type_matches(r, [code])
+                        for r in nearby_rows):
+                    if es_active():
+                        note = ("Todavía no hay %s verificado en "
+                                "%s — los cercanos están en la "
+                                "sección Cercanos, al final de "
+                                "esta página." % (
+                                    esmod.HELP_TYPES_ES.get(
+                                        code, HELP_TYPES.get(
+                                            code, code)),
+                                    own_name_es))
+                    else:
+                        note = ("No verified %s in %s yet — the "
+                                "nearby ones are in the Nearby "
+                                "section at the bottom of this "
+                                "page." % (
+                                    HELP_TYPES.get(code, code),
+                                    own_name))
+                elif not matches and state:
+                    # The group's old last resort, unchanged:
+                    # widen to the whole state before giving up,
+                    # and say so plainly in the note.
+                    wider = db.execute(
+                        "SELECT * FROM resources WHERE "
+                        + public_where()
+                        + " AND (state = ? OR is_national = 1)"
+                        + order, [state]).fetchall()
+                    matches = [r for r in wider
+                               if type_matches(r, [code])]
+                    matches.sort(key=lambda r: (
+                        -(text_score(r, parsed["tokens"], phrase,
+                                     [code])
+                          + intent_boost(r, parsed["intents"],
+                                         when)),
+                        (r["name"] or "").lower()))
+                    if matches:
+                        if es_active():
+                            note = ("Todavía no hay %s verificado "
+                                    "en %s — se muestran listados "
+                                    "de %s." % (
+                                        esmod.HELP_TYPES_ES.get(
+                                            code, HELP_TYPES.get(
+                                                code, code)),
+                                        place_label or "ese lugar",
+                                        STATES.get(state, state)))
+                        else:
+                            note = ("No verified %s in %s yet — "
+                                    "showing %s listings." % (
+                                        HELP_TYPES.get(code, code),
+                                        place_label or "that place",
+                                        STATES.get(state, state)))
+                more_args = {"help_type": code}
+                loc_for_url = zip_code or loc_text
+                if loc_for_url:
+                    more_args["location"] = loc_for_url
+                if state and loc_text:
+                    more_args["state"] = state
+                groups.append({
+                    "code": code,
+                    "label": (esmod.HELP_TYPES_ES.get(
+                        code, HELP_TYPES.get(code, code))
+                        if es_active() else
+                        HELP_TYPES.get(code, code)),
+                    "rows": matches[:SMART_GROUP_SIZE],
+                    "total": len(matches), "note": note,
+                    "more_url": url_for("search", **more_args)})
+            shown_ids = {r["id"] for grp in groups
+                         for r in grp["rows"]}
+            tonight_rows = []
+            for r in own_rows:
+                if r["id"] in shown_ids:
+                    continue
+                if is_winter(r) or is_24_7(r) or \
+                        idmod.resource_open_status(r, when) == "open":
+                    tonight_rows.append(r)
+            tonight_rows.sort(key=lambda r: (
+                place_rank(r), 0 if is_winter(r) else 1,
+                (r["name"] or "").lower()))
+            shown_ids |= {r["id"] for r in tonight_rows}
+            # Same hurry-first order as the home page buttons.
+            cat_order = ["shelter", "food", "domestic_violence",
+                         "utility_help", "medical", "mental_health",
+                         "addiction", "financial_help", "clothing",
+                         "childcare", "transport", "jobs",
+                         "home_health", "legal_aid", "education",
+                         "other"]
+
+            def cat_sections(pool, sort_key):
+                by_cat = {}
+                for r in pool:
+                    if r["id"] not in shown_ids:
+                        by_cat.setdefault(
+                            r["category"], []).append(r)
+                out = []
+                for code in cat_order:
+                    if code not in by_cat:
+                        continue
+                    lst = sorted(by_cat[code], key=sort_key)
+                    shown_ids.update(r["id"] for r in lst)
+                    out.append({
+                        "code": code,
+                        "label": (esmod.CATEGORIES_ES.get(
+                            code, code) if es_active() else
+                            CATEGORIES.get(code, code)),
+                        "rows": lst, "total": len(lst)})
+                return out
+
+            cat_groups = cat_sections(own_rows, lambda r: (
+                place_rank(r), (r["name"] or "").lower()))
+            nearby_groups = cat_sections(nearby_rows, lambda r: (
+                (r["state"] or ""), (r["county"] or "").lower(),
+                (r["name"] or "").lower()))
+            # The headline count is the place's own. Nearby
+            # help gets its own number, named as nearby.
+            own_total = sum(1 for r in own_rows
+                            if not r["is_national"])
+            nearby_total = len(nearby_rows)
+            zip_count = sum(1 for r in own_rows if zip_code
+                            and (r["zip"] or "") == zip_code)
+            if es_active():
+                count_line = "%d %s en %s" % (
+                    own_total,
+                    "listado" if own_total == 1 else "listados",
+                    own_name_es)
+                if nearby_total:
+                    count_line += " — más %d cercanos" % (
+                        nearby_total)
+                zip_line = (
+                    "%d de ellos están justo en el ZIP %s."
+                    % (zip_count, zip_code)
+                    if zip_code and 0 < zip_count < own_total
+                    else "")
+                nearby_heading = "Cercanos — fuera de %s" % (
+                    own_name_es)
+            else:
+                count_line = "%d %s in %s" % (
+                    own_total,
+                    "listing" if own_total == 1 else "listings",
+                    own_name)
+                if nearby_total:
+                    count_line += " — plus %d nearby" % (
+                        nearby_total)
+                zip_line = (
+                    "%d of them are right in ZIP %s itself."
+                    % (zip_count, zip_code)
+                    if zip_code and 0 < zip_count < own_total
+                    else "")
+                nearby_heading = "Nearby — outside %s" % own_name
+            # Header facts, from the data only: the city the
+            # ZIP's own listings carry (when they agree on one)
+            # and the ZIP's own county. Nothing is guessed, and
+            # the widened counties are never the identity.
+            place_head = place_label
+            place_detail = ""
+            if zip_code:
+                place_head = "ZIP " + zip_code
+                cities = sorted({r["city"] for r in rows
+                                 if r["zip"] == zip_code
+                                 and r["city"]
+                                 and not r["is_national"]})
+                if len(cities) == 1:
+                    place_detail = "%s — %s" % (cities[0],
+                                                own_name)
+                else:
+                    place_detail = own_name
+            tier_labels = {}
+            if zip_code:
+                for r in rows:
+                    tier = zip_tier(r, zip_code, places, nearby)
+                    if tier:
+                        tier_labels[r["id"]] = tier[1]
+            ce_banners = coordinated_entry_banners(
+                db, own_rows, own_places)
+            ce_generic = bool(not ce_banners and any(
+                upmod.is_homeless_result(r) for r in own_rows))
+            return render_template(
+                "place_results.html", parsed=parsed, groups=groups,
+                need=need, words_note=words_note,
+                place_head=place_head, place_detail=place_detail,
+                problem=problem, origin_zip=origin_zip, when=when,
+                tonight_rows=tonight_rows, cat_groups=cat_groups,
+                nearby_groups=nearby_groups,
+                nearby_heading=nearby_heading,
+                count_line=count_line, zip_line=zip_line,
+                tier_labels=tier_labels, nearby=nearby,
+                total=own_total, ce_banners=ce_banners,
+                ce_generic=ce_generic,
+                suggestion_url=suggestion_url)
+        # No own county could be read from the data (a ZIP the
+        # directory does not carry yet): keep the page as it
+        # was, with its honest problem note.
         # The one page for a place (Melanie, Dec 31, 2026):
         # what the words matched leads (the groups above), then
         # open-now and tonight help, then every other listing
@@ -3135,6 +3399,8 @@ def smart_search():
             place_head=place_head, place_detail=place_detail,
             problem=problem, origin_zip=origin_zip, when=when,
             tonight_rows=tonight_rows, cat_groups=cat_groups,
+            nearby_groups=[], nearby_heading="",
+            count_line="", zip_line="",
             tier_labels=tier_labels, nearby=nearby,
             total=len(rows), ce_banners=ce_banners,
             ce_generic=ce_generic, suggestion_url=suggestion_url)

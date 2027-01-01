@@ -770,4 +770,8 @@ UI_ES.update({
     "Nothing is listed twice.":
         "La ayuda abierta ahora y de esta noche se muestra "
         "primero, arriba. Nada se repite.",
+    # Jan 1, 2027: the place page is two parts -- the place
+    # itself, then the nearby help at the very bottom.
+    "Nearby help is at the bottom of this page.":
+        "La ayuda cercana está al final de esta página.",
 })
