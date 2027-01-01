@@ -563,6 +563,9 @@ def init_db():
                    " professional_id INTEGER")
     # Indexes for the searches professionals actually run: ZIP,
     # county, category, and status first. Safe on SQLite and Turso.
+    # The name index is for the preview page: its sample listings
+    # are looked up by exact name, and without an index each of
+    # those lookups walked the whole directory.
     for statement in (
             "CREATE INDEX IF NOT EXISTS idx_resources_status_zip"
             " ON resources (status, zip)",
@@ -570,6 +573,8 @@ def init_db():
             " ON resources (status, state, county, city)",
             "CREATE INDEX IF NOT EXISTS idx_resources_category"
             " ON resources (status, category)",
+            "CREATE INDEX IF NOT EXISTS idx_resources_name"
+            " ON resources (name)",
             "CREATE INDEX IF NOT EXISTS idx_favorites_pro"
             " ON favorites (professional_id)",
             "CREATE INDEX IF NOT EXISTS idx_saved_searches_pro"
