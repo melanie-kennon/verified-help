@@ -331,13 +331,19 @@ body = r.get_data(as_text=True)
 check("search-first home after login",
       body.find("Real help right now") < body.find("Find help near you")
       and "What do I do right now?" in body)
-check("centerpiece has one ZIP/city/county box, situation, winter",
-      all(w in body for w in ("ZIP, city, or county", "Situation",
+check("centerpiece has one ZIP/city/county box, right-now button, winter",
+      all(w in body for w in ("ZIP, city, or county",
+                              "Show real help right now",
                               "Winter / Cold-Weather Shelter",
                               "Warming Station",
                               "hours not published — call")))
+# Dec 31: the home page no longer carries the right-now form -- one
+# button takes you to the right-now page, and the situations all
+# live on the situations page now.
+r = client.get("/situations")
+sbody = r.get_data(as_text=True)
 check("all situations prominent",
-      all(s["title"] in body for s in sitmod.SITUATIONS.values()))
+      all(s["title"] in sbody for s in sitmod.SITUATIONS.values()))
 check("full directory still accessible", "Browse by State" in body
       and "Type of help" in body)
 
