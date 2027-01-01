@@ -2894,6 +2894,15 @@ def search():
 
 SMART_GROUP_SIZE = 8
 
+# Big place pages (Melanie, Jan 1, 2027): a place with more
+# listings than this still shows its lead groups and its
+# open-now help right away, but the kind-by-kind groups wait
+# behind a Show tap, so the first download stays small on a
+# weak phone signal. Nothing is dropped -- the tap fetches
+# the very same cards from /smart/group-cards, and ?full=1
+# (or no JavaScript) shows the whole page at once.
+PLACE_DEFER_OVER = 400
+
 
 def _smart_place_vocab(db):
     """The directory's own places, for sentence parsing: every
@@ -3108,6 +3117,27 @@ def smart_search():
         if location:
             sargs["location"] = location
         suggestion_url = url_for("smart_search", **sargs)
+    # The whole page at once: the same search with full=1.
+    # The Show taps on a big place page point here when
+    # JavaScript is off, so nobody is ever locked out of a
+    # group.
+    full_args = {k: v for k, v in request.args.items()
+                 if k != "full"}
+    full_args["full"] = "1"
+    full_url = url_for("smart_search", **full_args)
+    defer_groups = (len(rows) > PLACE_DEFER_OVER
+                    and not request.args.get("full"))
+
+    def mark_deferred(group_list):
+        """Hold a kind-by-kind group's cards behind its Show
+        tap: keep the group's listing ids, in the group's own
+        order, and send no cards down with the page itself."""
+        for grp in group_list:
+            if grp["rows"]:
+                grp["ids"] = ",".join(
+                    str(r["id"]) for r in grp["rows"])
+                grp["deferred"] = True
+                grp["rows"] = []
     if place_ok:
         # Whose page is this? (Melanie, Jan 1, 2027 -- she
         # searched ZIP 27105, Winston-Salem, and the page led
@@ -3294,6 +3324,9 @@ def smart_search():
             nearby_groups = cat_sections(nearby_rows, lambda r: (
                 (r["state"] or ""), (r["county"] or "").lower(),
                 (r["name"] or "").lower()))
+            if defer_groups:
+                mark_deferred(cat_groups)
+                mark_deferred(nearby_groups)
             # The headline count is the place's own. Nearby
             # help gets its own number, named as nearby.
             own_total = sum(1 for r in own_rows
@@ -3368,7 +3401,7 @@ def smart_search():
                 count_line=count_line, zip_line=zip_line,
                 tier_labels=tier_labels, nearby=nearby,
                 total=own_total, ce_banners=ce_banners,
-                ce_generic=ce_generic,
+                ce_generic=ce_generic, full_url=full_url,
                 suggestion_url=suggestion_url)
         # No own county could be read from the data (a ZIP the
         # directory does not carry yet): keep the page as it
@@ -3414,6 +3447,8 @@ def smart_search():
                           if es_active() else
                           CATEGORIES.get(code, code)),
                 "rows": lst, "total": len(lst)})
+        if defer_groups:
+            mark_deferred(cat_groups)
         tier_labels = {}
         if zip_code:
             for r in rows:
@@ -3453,13 +3488,77 @@ def smart_search():
             count_line="", zip_line="",
             tier_labels=tier_labels, nearby=nearby,
             total=len(rows), ce_banners=ce_banners,
-            ce_generic=ce_generic, suggestion_url=suggestion_url)
+            ce_generic=ce_generic, full_url=full_url,
+            suggestion_url=suggestion_url)
     return render_template(
         "smart_results.html", parsed=parsed, groups=groups,
         need=need, place_label=place_label, problem=problem,
         origin_zip=origin_zip, when=when, ce_banners=ce_banners,
         ce_generic=ce_generic, suggestion_url=suggestion_url,
         total_shown=len(shown))
+
+
+@app.route("/smart/group-cards", methods=["POST"])
+@approved_professional_required
+def smart_group_cards():
+    """One kind-by-kind group of a big place page, fetched
+    when its Show tap is tapped (Melanie, Jan 1, 2027).
+
+    The page itself sends the group's listing ids, in the
+    group's own order -- the order the place page worked out,
+    ZIP first -- and gets back the very same cards the full
+    page would have printed, packet buttons and all. Only
+    listings the public can see are ever sent, and the ids
+    are read as plain numbers, nothing else.
+    """
+    db = get_db()
+    raw = (request.form.get("ids") or "")[:30000]
+    ids, seen = [], set()
+    for piece in raw.split(","):
+        piece = piece.strip()
+        if piece.isdigit():
+            row_id = int(piece)
+            if row_id not in seen:
+                seen.add(row_id)
+                ids.append(row_id)
+        if len(ids) >= 3000:
+            break
+    if not ids:
+        return ("", 204)
+    marks = ",".join("?" * len(ids))
+    found = db.execute(
+        "SELECT * FROM resources WHERE " + public_where()
+        + " AND id IN (" + marks + ")", ids).fetchall()
+    by_id = {r["id"]: r for r in found}
+    rows = [by_id[row_id] for row_id in ids if row_id in by_id]
+    zip_code = (request.form.get("zip") or "").strip()
+    tier_labels = {}
+    origin_zip = ""
+    if len(zip_code) == 5 and zip_code.isdigit():
+        origin_zip = zip_code
+        _clause, _params, zip_places, zip_nearby = zip_sql(
+            db, zip_code)
+        for r in rows:
+            tier = zip_tier(r, zip_code, zip_places, zip_nearby)
+            if tier:
+                tier_labels[r["id"]] = tier[1]
+    # Open-now is judged at the same moment the page itself
+    # used: now, or the time the professional picked on it.
+    when = requested_time()
+    at_raw = (request.form.get("at") or "").strip()
+    if at_raw:
+        try:
+            picked = datetime.datetime.fromisoformat(at_raw)
+        except ValueError:
+            picked = None
+        if picked is not None:
+            when = (picked.replace(tzinfo=idmod.EASTERN)
+                    if picked.tzinfo is None
+                    else picked.astimezone(idmod.EASTERN))
+    return render_template(
+        "_place_group_cards.html", rows=rows, packet_mode=True,
+        tier_labels=tier_labels, origin_zip=origin_zip,
+        when=when)
 
 
 # Situation slug -> nationwide group anchor, for the "works in

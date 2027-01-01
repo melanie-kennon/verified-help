@@ -15,7 +15,13 @@
    first -- its own ZIP's listings, then the rest of its
    county -- and the nearby help together at the very bottom,
    under its own heading, so a Winston-Salem search never
-   leads with another county again. #}
+   leads with another county again.
+   A really big place (Melanie, Jan 1, 2027): the kind-by-kind
+   groups wait behind a Show tap, so the first download stays
+   small on a weak phone signal. The tap fetches the same
+   cards from /smart/group-cards; with JavaScript off the tap
+   is a plain link to this same page with full=1, which shows
+   everything at once. #}
 <h1>{{ t("All help near") }} {{ place_head }}</h1>
 {% if place_detail %}<p class="lead">{{ place_detail }}</p>{% endif %}
 {% if count_line %}<p><strong>{{ count_line }}</strong></p>{% if zip_line %}<p class="text-muted">{{ zip_line }}</p>{% endif %}
@@ -66,7 +72,14 @@
     <h3 class="h5 mb-0">{{ grp.label }} <span class="text-muted">— {{ grp.total }} {{ 'listing' if grp.total == 1 else 'listings' }}</span></h3>
   </div>
   <div class="card-body">
+    {% if grp.deferred %}
+    <div data-place-group data-ids="{{ grp.ids }}" data-zip="{{ origin_zip }}">
+      <p class="mb-0"><a class="btn btn-outline-primary" href="{{ full_url }}" data-show-group>{{ t("Show") }}</a></p>
+      <div data-group-cards></div>
+    </div>
+    {% else %}
     {% for r in grp.rows %}{% include "_resource_card.html" %}{% endfor %}
+    {% endif %}
   </div>
 </section>
 {% endfor %}
@@ -83,7 +96,14 @@
       <h3 class="h5 mb-0">{{ grp.label }} <span class="text-muted">— {{ grp.total }} {{ 'listing' if grp.total == 1 else 'listings' }}</span></h3>
     </div>
     <div class="card-body">
+      {% if grp.deferred %}
+      <div data-place-group data-ids="{{ grp.ids }}" data-zip="{{ origin_zip }}">
+        <p class="mb-0"><a class="btn btn-outline-primary" href="{{ full_url }}" data-show-group>{{ t("Show") }}</a></p>
+        <div data-group-cards></div>
+      </div>
+      {% else %}
       {% for r in grp.rows %}{% include "_resource_card.html" %}{% endfor %}
+      {% endif %}
     </div>
   </section>
   {% endfor %}

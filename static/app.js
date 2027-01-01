@@ -25,6 +25,37 @@ document.addEventListener("click", function (event) {
   if (event.target.closest("[data-print]")) window.print();
 });
 
+// Big place pages (Melanie, Jan 1, 2027): a kind-by-kind
+// group that waited behind its Show tap fetches its own
+// cards and opens right there. The tap is a plain link to
+// the full page, so with this script off -- or if the fetch
+// fails -- the tap still shows everything, just all at once.
+document.addEventListener("click", function (event) {
+  var tap = event.target.closest("[data-show-group]");
+  if (!tap) return;
+  var wrap = tap.closest("[data-place-group]");
+  if (!wrap || !window.fetch) return;
+  event.preventDefault();
+  var box = wrap.querySelector("[data-group-cards]");
+  var body = "ids=" + encodeURIComponent(wrap.getAttribute("data-ids") || "") +
+    "&zip=" + encodeURIComponent(wrap.getAttribute("data-zip") || "");
+  var at = new URLSearchParams(window.location.search).get("at");
+  if (at) body += "&at=" + encodeURIComponent(at);
+  fetch("/smart/group-cards", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body
+  }).then(function (resp) {
+    if (!resp.ok) throw new Error("group fetch failed");
+    return resp.text();
+  }).then(function (html) {
+    box.innerHTML = html;
+    tap.parentElement.remove();
+  }).catch(function () {
+    window.location = tap.href;
+  });
+});
+
 // Situations filter: hides cards (and empty groups) in the page
 // already loaded. The typed word never leaves the browser.
 document.addEventListener("input", function (event) {

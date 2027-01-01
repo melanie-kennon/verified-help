@@ -19,8 +19,16 @@
     count.textContent = p.ids.length + " listing" + (p.ids.length === 1 ? "" : "s") +
       (p.gaps.length ? " + " + p.gaps.length + " gap" + (p.gaps.length === 1 ? "" : "s") : "") + " picked";
   }
-  document.querySelectorAll(".packet-pick, .packet-gap").forEach(function (b) {
-    b.addEventListener("change", refresh);
+  // Listening at the document, not on each box: on a big
+  // place page a group's cards can arrive after a Show tap,
+  // and their packet boxes must count the same as the ones
+  // that were here at the start.
+  document.addEventListener("change", function (event) {
+    if (event.target.classList &&
+        (event.target.classList.contains("packet-pick") ||
+         event.target.classList.contains("packet-gap"))) {
+      refresh();
+    }
   });
   document.getElementById("packetBuild").addEventListener("click", function () {
     var p = picked();
