@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% block title %}{{ t("All help near") }} {{ place_head }}{% endblock %}
+{% block content %}
+{% include "_place_datalist.html" %}
+{% set smart_need = need %}{% set smart_location = '' %}
+{% include "_smart_hero.html" %}
+{% set packet_mode = true %}
+
+{# One search, one page (Melanie, Dec 31, 2026): a search that
+   names a place lands here -- everything for that place on one
+   page. What the words matched leads, then open-now and
+   tonight help, then every other listing grouped by its plain
+   kind of help. A listing shows once, never twice. #}
+<h1>{{ t("All help near") }} {{ place_head }}</h1>
+{% if place_detail %}<p class="lead">{{ place_detail }}</p>{% endif %}
+<p><strong>{{ total }} {{ 'listing' if total == 1 else 'listings' }}</strong></p>
+{% if need %}<p>{{ t("You said: &ldquo;") }}{{ need }}{{ t("&rdquo;") }}
+  {% if parsed.urgent %}<span class="badge bg-danger">{{ t("Tonight / urgent first") }}</span> {% endif %}
+  {% for code in parsed.needs %}<span class="badge bg-primary">{{ help_types.get(code, code) }}</span> {% endfor %}</p>{% endif %}
+{% if parsed.suggestion %}<p>{{ t("Did you mean") }} <a href="{{ suggestion_url }}"><strong>{{ parsed.suggestion }}</strong></a>?</p>{% endif %}
+{% if parsed.place_correction %}<p class="text-muted">{{ t("Showing results for") }} <strong>{{ parsed.place_correction[1] }}</strong> {{ t("(you typed &ldquo;") }}{{ parsed.place_correction[0] }}{{ t("&rdquo;).") }}</p>{% endif %}
+{% if words_note %}<p class="alert alert-info">{{ t("We could not tell what you need from those words, so here is all the help for this place on one page.") }}</p>{% endif %}
+{% if problem %}<p class="alert alert-warning">{{ problem }}</p>{% endif %}
+{% if nearby %}<p class="text-muted">{{ t("Nearby counties are linked in the directory's own data by shared ZIP codes and published service areas:") }} {% for c, s in nearby %}{{ county_label(c, s) }}{% if not loop.last %}, {% endif %}{% endfor %}{{ t(". A 35-mile approximate ZIP radius may also add cross-border listings when you start with a ZIP.") }}</p>{% endif %}
+
+{% include "_ce.html" %}
+{% set gt_state = parsed.state %}{% include "_getting_there.html" %}
+
+{% for grp in groups %}
+<section class="card mb-4">
+  <div class="card-header smart-group-head">
+    <h2 class="h5 mb-0">{{ grp.label }}{% if grp.total %} <span class="text-muted">— {{ grp.total }} {{ 'listing' if grp.total == 1 else 'listings' }}</span>{% endif %}</h2>
+  </div>
+  <div class="card-body">
+    {% if grp.note %}<p class="alert alert-warning">{{ grp.note }}</p>{% endif %}
+    {% if grp.rows %}
+      {% for r in grp.rows %}{% include "_resource_card.html" %}{% endfor %}
+      {% if grp.total > grp.rows|length %}<p class="text-muted">{{ t("The rest are below, in the groups by kind of help.") }}</p>{% endif %}
+    {% else %}
+      <p><strong>{{ t("No verified") }} {{ grp.label }} {{ t("found") }} {{ t("near") }} {{ place_head }} {{ t("yet.") }}</strong> {{ t("That does not mean no help exists — it means nothing in Verified Aid is verified for it there right now.") }}</p>
+      <p><a class="btn btn-primary" href="{{ url_for('tonight', zip=origin_zip) }}">{{ t("Try tonight's plan") }}</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('right_now', zip=origin_zip) }}">{{ t("Right Now") }}</a>
+      <a class="btn btn-outline-primary" href="{{ url_for('nationwide') }}">{{ t("Nationwide help — any state") }}</a>
+      <a class="btn btn-outline-primary" href="tel:211">{{ t("Call 211") }}</a></p>
+      {% if origin_zip %}<div class="form-check no-print"><label class="form-check-label"><input class="form-check-input packet-gap" type="checkbox" data-code="{{ grp.code }}" data-zip="{{ origin_zip }}"> <strong>{{ t("Put this gap in the tonight packet") }}</strong> {{ t("— the printed handout will say there is no verified") }} {{ grp.label }} {{ t("near ZIP") }} {{ origin_zip }} {{ t("and name the nearest verified one.") }}</label></div>{% endif %}
+    {% endif %}
+  </div>
+</section>
+{% endfor %}
+
+<h2 class="mt-4">{{ t("Open now and tonight") }} ({{ tonight_rows|length }})</h2>
+<p class="text-muted">{{ t("Open now comes only from published hours, Eastern time.") }} <strong>{{ t("hours not published — call") }}</strong>{{ t(", never hidden.") }}</p>
+{% if tonight_rows %}{% for r in tonight_rows %}{% include "_resource_card.html" %}{% endfor %}
+{% else %}<p>{{ t("Nothing reads as open at this time. The call list below may still answer.") }}</p>{% endif %}
+
+{% if cat_groups %}
+<h2 class="mt-4">{{ t("All the help, kind by kind") }}</h2>
+<p class="text-muted">{{ t("Open-now and tonight help is shown first, above. Nothing is listed twice.") }}</p>
+{% for grp in cat_groups %}
+<section class="card mb-4">
+  <div class="card-header">
+    <h3 class="h5 mb-0">{{ grp.label }} <span class="text-muted">— {{ grp.total }} {{ 'listing' if grp.total == 1 else 'listings' }}</span></h3>
+  </div>
+  <div class="card-body">
+    {% for r in grp.rows %}{% include "_resource_card.html" %}{% endfor %}
+  </div>
+</section>
+{% endfor %}
+{% endif %}
+
+{% if not groups and not tonight_rows and not cat_groups %}
+<div class="card p-3"><h2 class="h5">{{ t("No listings matched.") }}</h2>
+<p>{{ t("That does not mean no help exists.") }}</p>
+<p><a class="btn btn-primary" href="{{ url_for('tonight', zip=origin_zip) }}">{{ t("Try tonight's plan") }}</a>
+<a class="btn btn-outline-primary" href="{{ url_for('right_now', zip=origin_zip) }}">{{ t("Right Now") }}</a>
+<a class="btn btn-outline-primary" href="tel:211">{{ t("Call 211") }}</a></p></div>
+{% endif %}
+
+<p><a href="{{ url_for('index') }}#search">{{ t("Back to search") }}</a> {{ t("&middot;") }} <a href="{{ url_for('tonight', zip=origin_zip) }}">{{ t("Tonight's plan") }}</a> {{ t("&middot;") }} <a href="{{ url_for('nationwide') }}">{{ t("Nationwide help — works in any state") }}</a> {{ t("&middot;") }} <a href="{{ url_for('safe_spaces') }}">{{ t("Safe spaces") }}</a></p>
+{% include "_packet_bar.html" %}
+{% endblock %}

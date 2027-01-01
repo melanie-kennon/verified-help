@@ -2934,18 +2934,38 @@ def smart_search():
         zip_code = parsed["zip"]
     elif parsed["location"]:
         loc_text = parsed["location"]["name"]
+    # One search, one page (Melanie, Dec 31, 2026): when the
+    # search names a real place -- a ZIP, or a city/county the
+    # directory knows -- the answer is the place page further
+    # down: everything for that place on one page, instead of
+    # hopping between Tonight, Right Now and separate searches.
+    # A place counts as real when there is a ZIP, or when the
+    # words resolve to a county that really has listings.
+    place_ok = bool(zip_code)
+    if not place_ok and loc_text:
+        _places_try, _label_try, _prob_try = resolve_location(
+            db, "", state, loc_text)
+        place_ok = bool(_places_try)
+    words_note = ""
     if not parsed["needs"]:
-        # Nothing we can group: hand the words to the normal
-        # keyword search, exactly as if they had typed them there.
-        args = {}
-        if need:
-            args["q"] = need
-        fb_loc = location or zip_code or loc_text
-        if fb_loc:
-            args["location"] = fb_loc
-        if state and fb_loc and not fb_loc.isdigit():
-            args["state"] = state
-        return redirect(url_for("search", **args))
+        if not place_ok:
+            # Nothing we can group and no place to show: hand
+            # the words to the normal keyword search, exactly as
+            # if they had typed them there.
+            args = {}
+            if need:
+                args["q"] = need
+            fb_loc = location or zip_code or loc_text
+            if fb_loc:
+                args["location"] = fb_loc
+            if state and fb_loc and not fb_loc.isdigit():
+                args["state"] = state
+            return redirect(url_for("search", **args))
+        # Words we could not pick a need out of, but a real
+        # place: fall through to the place page, which shows
+        # all the place's help and says plainly the words did
+        # not point at one kind of help.
+        words_note = need
     when = requested_time()
     places, scope, nearby = set(), {}, []
     origin_zip, place_label, problem = "", "", ""
@@ -3038,6 +3058,86 @@ def smart_search():
         if location:
             sargs["location"] = location
         suggestion_url = url_for("smart_search", **sargs)
+    if place_ok:
+        # The one page for a place (Melanie, Dec 31, 2026):
+        # what the words matched leads (the groups above), then
+        # open-now and tonight help, then every other listing
+        # for the place grouped by its plain kind of help. A
+        # listing shows once -- the sections below only carry
+        # what is not already shown above them.
+        shown_ids = {r["id"] for grp in groups for r in grp["rows"]}
+        tonight_rows = []
+        for r in rows:
+            if r["id"] in shown_ids:
+                continue
+            if is_winter(r) or is_24_7(r) or \
+                    idmod.resource_open_status(r, when) == "open":
+                tonight_rows.append(r)
+        tonight_rows.sort(key=lambda r: (
+            scope.get(r["id"], 0), 0 if is_winter(r) else 1,
+            (r["name"] or "").lower()))
+        shown_ids |= {r["id"] for r in tonight_rows}
+        by_cat = {}
+        for r in rows:
+            if r["id"] in shown_ids:
+                continue
+            by_cat.setdefault(r["category"], []).append(r)
+        cat_groups = []
+        # Same hurry-first order as the home page buttons.
+        cat_order = ["shelter", "food", "domestic_violence",
+                     "utility_help", "medical", "mental_health",
+                     "addiction", "financial_help", "clothing",
+                     "childcare", "transport", "jobs", "home_health",
+                     "legal_aid", "education", "other"]
+        for code in cat_order:
+            if code not in by_cat:
+                continue
+            lst = sorted(by_cat[code], key=lambda r: (
+                scope.get(r["id"], 0), (r["name"] or "").lower()))
+            cat_groups.append({
+                "code": code,
+                "label": (esmod.CATEGORIES_ES.get(code, code)
+                          if es_active() else
+                          CATEGORIES.get(code, code)),
+                "rows": lst, "total": len(lst)})
+        tier_labels = {}
+        if zip_code:
+            for r in rows:
+                tier = zip_tier(r, zip_code, places, nearby)
+                if tier:
+                    tier_labels[r["id"]] = tier[1]
+        # Header facts, from the data only: for a ZIP, the city
+        # its own listings carry (when they agree on one) and
+        # the county the ZIP reads as. Nothing is guessed.
+        place_head = place_label
+        place_detail = ""
+        if zip_code:
+            place_head = "ZIP " + zip_code
+            cities = sorted({r["city"] for r in rows
+                             if r["zip"] == zip_code and r["city"]
+                             and not r["is_national"]})
+            county_bits = ", ".join(
+                county_label(c, s) for c, s in sorted(places))
+            if len(cities) == 1 and county_bits:
+                place_detail = "%s — %s" % (cities[0], county_bits)
+            elif county_bits:
+                place_detail = county_bits
+            if not places and not problem:
+                # The ZIP itself is not in the data; say so the
+                # same honest way the county route does.
+                problem = resolve_location(db, zip_code)[2]
+        ce_banners = coordinated_entry_banners(db, rows, places)
+        ce_generic = bool(not ce_banners and any(
+            upmod.is_homeless_result(r) for r in rows))
+        return render_template(
+            "place_results.html", parsed=parsed, groups=groups,
+            need=need, words_note=words_note,
+            place_head=place_head, place_detail=place_detail,
+            problem=problem, origin_zip=origin_zip, when=when,
+            tonight_rows=tonight_rows, cat_groups=cat_groups,
+            tier_labels=tier_labels, nearby=nearby,
+            total=len(rows), ce_banners=ce_banners,
+            ce_generic=ce_generic, suggestion_url=suggestion_url)
     return render_template(
         "smart_results.html", parsed=parsed, groups=groups,
         need=need, place_label=place_label, problem=problem,

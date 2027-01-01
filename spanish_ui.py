@@ -748,3 +748,26 @@ UI_ES.update({
     "Tap one and you will see the places for it.":
         "Toque uno y verá los lugares para eso.",
 })
+
+# The one-search place page (Dec 31, 2026): everything for
+# one place on one page -- what the words matched first, then
+# open-now and tonight help, then all the help kind by kind.
+UI_ES.update({
+    "All help near":
+        "Toda la ayuda cerca de",
+    "We could not tell what you need from those words, so "
+    "here is all the help for this place on one page.":
+        "No supimos qué necesita de esas palabras, así que "
+        "aquí está toda la ayuda de este lugar en una sola "
+        "página.",
+    "The rest are below, in the groups by kind of help.":
+        "El resto está abajo, en los grupos por tipo de ayuda.",
+    "Open now and tonight":
+        "Abierto ahora y esta noche",
+    "All the help, kind by kind":
+        "Toda la ayuda, tipo por tipo",
+    "Open-now and tonight help is shown first, above. "
+    "Nothing is listed twice.":
+        "La ayuda abierta ahora y de esta noche se muestra "
+        "primero, arriba. Nada se repite.",
+})
