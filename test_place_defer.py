@@ -225,7 +225,7 @@ class WordingFixes(unittest.TestCase):
     def test_footer_says_how_checking_really_runs(self):
         r = client.get("/")
         self.assertIn(
-            b"North Carolina, Virginia and Tennessee in depth",
+            b"Full county-by-county coverage in North Carolina",
             r.data)
         self.assertIn(
             b"Websites are checked every week, and flagged "
@@ -245,8 +245,8 @@ class WordingFixes(unittest.TestCase):
         try:
             r = client.get("/")
             self.assertIn(
-                "Carolina del Norte, Virginia y Tennessee "
-                "a fondo".encode("utf-8"), r.data)
+                "Cobertura completa condado por condado en "
+                "Carolina del Norte".encode("utf-8"), r.data)
             r = client.get("/smart?location=38999")
             self.assertIn(b">Mostrar</a>", r.data)
         finally:
