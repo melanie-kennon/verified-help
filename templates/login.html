@@ -3,6 +3,7 @@
 {% block description %}{{ t("Log in to Verified Aid — for approved professionals.") }}{% endblock %}
 {% block content %}
 <h1>{{ t("Log in") }}</h1>
+<p class="lead"><strong>{{ t("Real help, right now") }}</strong> — {{ t("One site. One search. Help tonight.") }}</p>
 <p>{{ t("For approved professionals only. If you have not signed up yet,") }} <a href="{{ url_for('pro_signup') }}">{{ t("sign up first") }}</a>.</p>
 <form method="post">
   <div class="mb-3">

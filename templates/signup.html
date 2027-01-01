@@ -3,6 +3,7 @@
 {% block description %}{{ t("Sign up for Verified Aid. Accounts are for professionals who find help for other people; every account is approved by hand, and new approved accounts start with 7 days free.") }}{% endblock %}
 {% block content %}
 <h1>{{ t("Sign up") }}</h1>
+<p class="lead"><strong>{{ t("Real help, right now") }}</strong> — {{ t("One site. One search. Help tonight.") }}</p>
 <p>{{ t("Verified Aid is only for social work professionals and every other profession that helps people —") }} {{ professions }} {{ t("— professionals who find help for a person in front of them. Tell us who you are, and the owner will review your sign up by hand. No account can see the directory until it is approved. A new approved account gets its first 7 days free; after that, access is paid, so Melanie must also mark your account paid. Individual access is $15.00/month for one person; a whole company can come in on one flat package price instead.") }} <a href="{{ url_for('subscribe') }}">{{ t("See pricing") }}</a>.</p>
 <p><strong>{{ t("Are you a nonprofit that helps your community? Request a free membership.") }}</strong> {{ t("Fill in the nonprofit part of the form below, in your own words. Melanie reads every request herself when she reviews your sign up.") }}</p>
 <form method="post">
