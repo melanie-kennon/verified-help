@@ -775,3 +775,69 @@ UI_ES.update({
     "Nearby help is at the bottom of this page.":
         "La ayuda cercana está al final de esta página.",
 })
+
+UI_ES.update({
+    # Jan 1, 2027: nonprofit free membership requests -- a
+    # nonprofit signs up like anyone else, checks the box,
+    # and tells Melanie about their nonprofit in their own
+    # words. She reads it in admin and decides by hand.
+    "Are you a nonprofit that helps your community? "
+    "Request a free membership.":
+        "¿Es usted una organización sin fines de lucro que "
+        "ayuda a su comunidad? Pida una membresía gratis.",
+    "Fill in the nonprofit part of the form below, in your "
+    "own words. Melanie reads every request herself when "
+    "she reviews your sign up.":
+        "Complete la parte del formulario de abajo para "
+        "organizaciones sin fines de lucro, con sus propias "
+        "palabras. Melanie lee cada pedido ella misma cuando "
+        "revisa su registro.",
+    "Nonprofit free membership":
+        "Membresía gratis para organizaciones sin fines de lucro",
+    "We are a nonprofit — request a free membership":
+        "Somos una organización sin fines de lucro — "
+        "pedimos una membresía gratis",
+    "Nonprofit name":
+        "Nombre de la organización sin fines de lucro",
+    "Website or Facebook page (if you have one)":
+        "Sitio web o página de Facebook (si tiene uno)",
+    "Tell me about your nonprofit and what you do":
+        "Cuénteme sobre su organización sin fines de lucro "
+        "y lo que hace",
+    "Say what your nonprofit does, who it helps, and where. "
+    "Melanie reads this herself before she decides. Asking "
+    "does not turn an account on — she still approves every "
+    "sign up by hand, and a free membership is hers to give.":
+        "Diga lo que hace su organización sin fines de lucro, "
+        "a quién ayuda y dónde. Melanie lee esto ella misma "
+        "antes de decidir. Pedirla no activa una cuenta — ella "
+        "todavía aprueba cada registro a mano, y la membresía "
+        "gratis es suya para darla.",
+    "Nonprofits":
+        "Organizaciones sin fines de lucro",
+    "Nonprofits that serve their community can request a "
+    "free membership — that's our give-back.":
+        "Las organizaciones sin fines de lucro que sirven a "
+        "su comunidad pueden pedir una membresía gratis — "
+        "es nuestra forma de devolver a la comunidad.",
+    "Sign up like anyone else and fill in the nonprofit "
+    "part of the form, in your own words. Melanie reviews "
+    "every request by hand, the same as every account.":
+        "Regístrese como cualquier otra persona y complete "
+        "la parte del formulario para organizaciones sin "
+        "fines de lucro, con sus propias palabras. Melanie "
+        "revisa cada pedido a mano, igual que cada cuenta.",
+    "You also asked for a free nonprofit membership. "
+    "Melanie will read what you wrote about your nonprofit "
+    "when she reviews your sign up.":
+        "También pidió una membresía gratis para su "
+        "organización sin fines de lucro. Melanie leerá lo "
+        "que escribió sobre su organización cuando revise "
+        "su registro.",
+    "Nonprofit — free membership requested":
+        "Sin fines de lucro — membresía gratis pedida",
+    "Nonprofit name:":
+        "Nombre de la organización sin fines de lucro:",
+    "Nonprofit free":
+        "Gratis por ser sin fines de lucro",
+})

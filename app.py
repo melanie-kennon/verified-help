@@ -376,6 +376,10 @@ def init_db():
             paid INTEGER DEFAULT 0,
             paid_through TEXT,
             free_until TEXT,
+            nonprofit_requested INTEGER DEFAULT 0,
+            nonprofit_name TEXT,
+            nonprofit_link TEXT,
+            nonprofit_about TEXT,
             created_at TEXT
         );
         CREATE TABLE IF NOT EXISTS favorites (
@@ -546,6 +550,26 @@ def init_db():
     if "free_until" not in pro_columns:
         db.execute("ALTER TABLE professionals ADD COLUMN"
                    " free_until TEXT")
+    db.commit()
+    # Migration for databases created before nonprofit free
+    # membership requests existed (Jan 1, 2027): a sign up can
+    # ask for a free membership as a nonprofit, and the request
+    # rides on the account itself — the nonprofit's name, its
+    # website or Facebook link, and their own words about what
+    # they do — so Melanie reads it right on the account in
+    # admin when she reviews the sign up. Asking changes
+    # nothing by itself: the account is still approved by hand
+    # and only gets in when she marks it paid, the same as
+    # every other account. There is no separate way in.
+    for column, ddl in (
+            ("nonprofit_requested",
+             " nonprofit_requested INTEGER DEFAULT 0"),
+            ("nonprofit_name", " nonprofit_name TEXT"),
+            ("nonprofit_link", " nonprofit_link TEXT"),
+            ("nonprofit_about", " nonprofit_about TEXT")):
+        if column not in pro_columns:
+            db.execute("ALTER TABLE professionals ADD COLUMN"
+                       + ddl)
     db.commit()
     # Once-only log-in email markers. Accounts that are already
     # approved are marked existing here and are never
@@ -5299,6 +5323,31 @@ def pro_signup():
         role = ((request.form.get("role") or "").strip()
                 or (request.form.get("role_choice") or "").strip())
         password = request.form.get("password") or ""
+        # A nonprofit can ask for a free membership right on
+        # this form — Melanie's give-back to communities. The
+        # ask rides on the sign up: their name, a link to their
+        # site or Facebook page, and their own words about
+        # what they do, which she reads in admin next to the
+        # account. The words are the part she screens on, so
+        # they cannot be empty when the box is checked. Asking
+        # never turns anything on — the account still waits
+        # for her hand approval and her paid mark, like every
+        # account. If she grants it, she just marks the
+        # account paid, the same as a reviewer.
+        nonprofit = bool(request.form.get("nonprofit_request"))
+        nonprofit_name = (request.form.get("nonprofit_name")
+                          or "").strip()
+        nonprofit_link = (request.form.get("nonprofit_link")
+                          or "").strip()
+        nonprofit_about = (request.form.get("nonprofit_about")
+                           or "").strip()
+        if nonprofit and not nonprofit_about:
+            flash("Please tell us about your nonprofit and what "
+                  "you do — that box can't be empty when you ask "
+                  "for a free membership.")
+            return render_template("signup.html")
+        if nonprofit and not nonprofit_name:
+            nonprofit_name = organization
         if not name or not organization or not work_email or not role \
                 or not password:
             flash("Please fill in every field.")
@@ -5318,12 +5367,19 @@ def pro_signup():
             return render_template("signup.html")
         db.execute(
             "INSERT INTO professionals (name, organization, work_email,"
-            " role, password_hash, approved, created_at)"
-            " VALUES (?, ?, ?, ?, ?, 0, datetime('now'))",
+            " role, password_hash, approved, created_at,"
+            " nonprofit_requested, nonprofit_name, nonprofit_link,"
+            " nonprofit_about)"
+            " VALUES (?, ?, ?, ?, ?, 0, datetime('now'), ?, ?, ?, ?)",
             (name, organization, work_email, role,
-             generate_password_hash(password)))
+             generate_password_hash(password),
+             1 if nonprofit else 0,
+             nonprofit_name[:200] if nonprofit else None,
+             nonprofit_link[:500] if nonprofit else None,
+             nonprofit_about[:3000] if nonprofit else None))
         db.commit()
-        return render_template("signup_thanks.html", name=name)
+        return render_template("signup_thanks.html", name=name,
+                               nonprofit=nonprofit)
     return render_template("signup.html")
 
 

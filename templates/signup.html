@@ -4,6 +4,7 @@
 {% block content %}
 <h1>{{ t("Sign up") }}</h1>
 <p>{{ t("Verified Aid is only for social work professionals and every other profession that helps people —") }} {{ professions }} {{ t("— professionals who find help for a person in front of them. Tell us who you are, and the owner will review your sign up by hand. No account can see the directory until it is approved. A new approved account gets its first 7 days free; after that, access is paid, so Melanie must also mark your account paid. Individual access is $15.00/month for one person; a whole company can come in on one flat package price instead.") }} <a href="{{ url_for('subscribe') }}">{{ t("See pricing") }}</a>.</p>
+<p><strong>{{ t("Are you a nonprofit that helps your community? Request a free membership.") }}</strong> {{ t("Fill in the nonprofit part of the form below, in your own words. Melanie reads every request herself when she reviews your sign up.") }}</p>
 <form method="post">
   <div class="mb-3">
     <label class="form-label" for="name">{{ t("Your name") }}</label>
@@ -23,6 +24,26 @@
     <label class="form-label" for="role">{{ t("Or type your exact role") }}</label>
     <input class="form-control" type="text" id="role" name="role" placeholder="{{ t('Social worker, deputy, dispatcher, EMT, discharge planner, school counselor, pastor...') }}">
   </div>
+  <fieldset class="mb-3 border rounded p-3">
+    <legend class="h6">{{ t("Nonprofit free membership") }}</legend>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" id="nonprofit_request" name="nonprofit_request" value="1">
+      <label class="form-check-label" for="nonprofit_request">{{ t("We are a nonprofit — request a free membership") }}</label>
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="nonprofit_name">{{ t("Nonprofit name") }}</label>
+      <input class="form-control" type="text" id="nonprofit_name" name="nonprofit_name">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="nonprofit_link">{{ t("Website or Facebook page (if you have one)") }}</label>
+      <input class="form-control" type="text" id="nonprofit_link" name="nonprofit_link">
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="nonprofit_about">{{ t("Tell me about your nonprofit and what you do") }}</label>
+      <textarea class="form-control" id="nonprofit_about" name="nonprofit_about" rows="4"></textarea>
+      <div class="form-text">{{ t("Say what your nonprofit does, who it helps, and where. Melanie reads this herself before she decides. Asking does not turn an account on — she still approves every sign up by hand, and a free membership is hers to give.") }}</div>
+    </div>
+  </fieldset>
   <div class="mb-3">
     <label class="form-label" for="password">{{ t("Choose a password") }}</label>
     <input class="form-control" type="password" id="password" name="password" required>

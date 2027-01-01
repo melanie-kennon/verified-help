@@ -40,7 +40,12 @@
     {% for p in pending %}
     <tr>
       <td>{{ p.name }}</td>
-      <td>{{ p.organization }}</td>
+      <td>{{ p.organization }}{% if p.nonprofit_requested %}
+        <div class="mt-1"><span class="badge bg-success">{{ t("Nonprofit — free membership requested") }}</span></div>
+        <div><strong>{{ t("Nonprofit name:") }}</strong> {{ p.nonprofit_name or p.organization }}</div>{% if p.nonprofit_link %}
+        <div><a href="{{ p.nonprofit_link }}" target="_blank" rel="noopener">{{ p.nonprofit_link }}</a></div>{% endif %}
+        <div>{{ p.nonprofit_about }}</div>
+      {% endif %}</td>
       <td>{{ p.work_email }}</td>
       <td>{{ p.role }}</td>
       <td>{{ p.created_at }}</td>
@@ -69,10 +74,15 @@
     {% for p in approved_pros %}
     <tr>
       <td>{{ p.name }}</td>
-      <td>{{ p.organization }}</td>
+      <td>{{ p.organization }}{% if p.nonprofit_requested %}
+        <div class="mt-1"><span class="badge bg-success">{{ t("Nonprofit — free membership requested") }}</span></div>
+        <div><strong>{{ t("Nonprofit name:") }}</strong> {{ p.nonprofit_name or p.organization }}</div>{% if p.nonprofit_link %}
+        <div><a href="{{ p.nonprofit_link }}" target="_blank" rel="noopener">{{ p.nonprofit_link }}</a></div>{% endif %}
+        <div>{{ p.nonprofit_about }}</div>
+      {% endif %}</td>
       <td>{{ p.work_email }}</td>
       <td>{{ p.role }}</td>
-      <td>{% if p.paid %}<strong>{{ t("Paid") }}</strong>{% else %}{{ t("Not paid") }}{% endif %}{% if p.paid_through %}<br>{{ t("Paid through") }} {{ p.paid_through }}{% endif %}{% if p.free_until %}<br>{% if pro_on_free_days(p) %}<strong>{{ t("On free days") }}</strong> — {{ t("last free day") }} {{ p.free_until }}{% else %}{{ t("Free days ended") }} {{ p.free_until }}{% endif %}{% endif %}</td>
+      <td>{% if p.paid %}<strong>{{ t("Paid") }}</strong>{% if p.nonprofit_requested %}<br>{{ t("Nonprofit free") }}{% endif %}{% else %}{{ t("Not paid") }}{% endif %}{% if p.paid_through %}<br>{{ t("Paid through") }} {{ p.paid_through }}{% endif %}{% if p.free_until %}<br>{% if pro_on_free_days(p) %}<strong>{{ t("On free days") }}</strong> — {{ t("last free day") }} {{ p.free_until }}{% else %}{{ t("Free days ended") }} {{ p.free_until }}{% endif %}{% endif %}</td>
       <td>
         {% if p.paid %}
         <form action="{{ url_for('admin_pro_unpaid', pro_id=p.id) }}" method="post" class="d-inline">
