@@ -2531,17 +2531,24 @@ def index():
         national = db.execute(
             "SELECT * FROM resources WHERE is_national = 1 AND "
             + public_where() + " ORDER BY name").fetchall()
-        states_with = db.execute(
-            "SELECT state, COUNT(*) AS n FROM resources"
-            " WHERE is_national = 0 AND " + public_where()
-            + " AND state != '' GROUP BY state ORDER BY state").fetchall()
-        total = db.execute(
-            "SELECT COUNT(*) FROM resources WHERE " + public_where()
-            ).fetchone()[0]
-        county_options = db.execute(
-            "SELECT DISTINCT state, county FROM resources"
-            " WHERE is_national = 0 AND county != '' AND "
-            + public_where() + " ORDER BY state, county").fetchall()
+        def _home_numbers():
+            return (
+                db.execute(
+                    "SELECT state, COUNT(*) AS n FROM resources"
+                    " WHERE is_national = 0 AND " + public_where()
+                    + " AND state != '' GROUP BY state"
+                    " ORDER BY state").fetchall(),
+                db.execute(
+                    "SELECT COUNT(*) FROM resources WHERE "
+                    + public_where()).fetchone()[0],
+                db.execute(
+                    "SELECT DISTINCT state, county FROM resources"
+                    " WHERE is_national = 0 AND county != '' AND "
+                    + public_where()
+                    + " ORDER BY state, county").fetchall())
+
+        states_with, total, county_options = _public_counts(
+            "home", _home_numbers)
         return render_template(
             "index.html", national=national, states_with=states_with,
             total=total, situations=sitmod.SITUATIONS,
@@ -2602,18 +2609,12 @@ PREVIEW_SAMPLE = [
 ]
 
 
-@app.route("/preview")
-def preview():
-    """Public preview: what the directory is, in real numbers and
-    a small fixed sample of real listings — without opening the
-    directory itself. Coverage numbers are read from the database
-    at request time, never hard-coded. There is deliberately no
-    search, browse, or filtering here: query strings change
-    nothing, and the full directory stays behind the paid gate.
-    Sample listings go through can_show_address() like every
-    other page, so a domestic violence sample never shows a
-    street address."""
-    db = get_db()
+def _preview_numbers(db):
+    """The preview page's coverage counts, worked out from the
+    database. The route keeps the finished numbers for five
+    minutes through _public_counts -- they are public totals,
+    the same for every reader, and recounting them scans the
+    whole directory on every visit."""
     total = db.execute(
         "SELECT COUNT(*) FROM resources WHERE " + public_where()
         ).fetchone()[0]
@@ -2657,6 +2658,26 @@ def preview():
             for code in htmod.help_type_list(row):
                 if code in help_type_counts:
                     help_type_counts[code] += 1
+    return (total, state_rows, county_count, category_counts,
+            help_type_counts)
+
+
+@app.route("/preview")
+def preview():
+    """Public preview: what the directory is, in real numbers and
+    a small fixed sample of real listings — without opening the
+    directory itself. Coverage numbers are read from the database
+    (kept five minutes at a time — see _public_counts), never
+    hard-coded. There is deliberately no
+    search, browse, or filtering here: query strings change
+    nothing, and the full directory stays behind the paid gate.
+    Sample listings go through can_show_address() like every
+    other page, so a domestic violence sample never shows a
+    street address."""
+    db = get_db()
+    (total, state_rows, county_count, category_counts,
+     help_type_counts) = _public_counts(
+        "preview", lambda: _preview_numbers(db))
     samples = []
     for name, county in PREVIEW_SAMPLE:
         row = db.execute(
@@ -3982,6 +4003,33 @@ def place_options():
     if pro_can_use_directory(current_professional()) or session.get("is_admin"):
         return data
     return {"counties": [], "cities": []}
+
+
+# The site's own public coverage numbers -- how many listings,
+# in which states and counties, of which kinds -- change only
+# when a listing is added, edited, or taken down, and counting
+# them means scanning the whole directory. The preview page and
+# the signed-in home page were re-counting on every single
+# visit, and on the hosted database every count is a trip over
+# the network. So the finished counts are kept for five
+# minutes and shared by everyone: they are public numbers,
+# the same for every reader, never anything about a user or
+# their account. A listing change can take up to five minutes
+# to show in these totals -- the listings themselves, and
+# everything a search returns, are always read fresh.
+_counts_cache = {}
+_COUNTS_TTL_SECONDS = 300
+
+
+def _public_counts(key, build):
+    """Run build() at most once per TTL for a counts key."""
+    now = time.time()
+    hit = _counts_cache.get(key)
+    if hit is not None and now - hit[0] < _COUNTS_TTL_SECONDS:
+        return hit[1]
+    value = build()
+    _counts_cache[key] = (now, value)
+    return value
 
 
 def place_datalist_once():

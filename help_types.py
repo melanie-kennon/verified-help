@@ -171,8 +171,54 @@ def _direct_meal(resource):
     return bool(text) and _has(_prepare(text), _MEAL_DIRECT)
 
 
+# help_type_list is a pure read of eight of a listing's own
+# fields: between them, the stored-tag path, the trigger-word
+# scans, _direct_meal and derive_help_types read nothing else
+# (help_types, name, category, description, audience,
+# eligibility, intake_how, intake_process). A page that renders
+# a whole county asks for the same listing's types again and
+# again -- is it winter, what help does it offer, does it match
+# this need -- and each fresh answer used to re-run the whole
+# rule engine, which is most of why big pages were slow. So
+# answers are remembered by the exact field values they were
+# read from: same values, same answer, always. When the daily
+# checker (or any edit) changes one of those fields, the key
+# changes with it and the listing is read fresh -- a stale
+# answer can never outlive the words it came from. The cache
+# holds only the site's own public listing data, never anything
+# about a user, and it is capped so it cannot grow forever.
+_LIST_KEY_FIELDS = ("help_types", "name", "category",
+                    "description", "audience", "eligibility",
+                    "intake_how", "intake_process")
+_LIST_CACHE = {}
+_LIST_CACHE_LIMIT = 50000
+
+
 def help_type_list(resource):
     """The help types to show for a resource.
+
+    Remembered per exact listing content -- see the note above
+    _LIST_KEY_FIELDS. Callers get their own copy of the list,
+    so nobody can change the remembered answer by accident.
+    """
+    try:
+        key = tuple(_field(resource, name)
+                    for name in _LIST_KEY_FIELDS)
+        hash(key)
+    except Exception:  # noqa: BLE001 - odd input: just compute
+        return _help_type_list_fresh(resource)
+    cached = _LIST_CACHE.get(key)
+    if cached is not None:
+        return list(cached)
+    result = _help_type_list_fresh(resource)
+    if len(_LIST_CACHE) >= _LIST_CACHE_LIMIT:
+        _LIST_CACHE.clear()
+    _LIST_CACHE[key] = result
+    return list(result)
+
+
+def _help_type_list_fresh(resource):
+    """The help types to show for a resource, worked out fresh.
 
     Stored (wave-supplied or backfilled) codes win when they are
     present and valid; otherwise the tags are derived from the
