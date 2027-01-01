@@ -740,3 +740,11 @@ UI_ES.update({
         "Verified Aid es propiedad de una mujer y operado "
         "por una mujer.",
 })
+
+# The "What do they need?" button grid on the home page
+# (Dec 31, 2026): one tap on a kind of help, in plain words.
+UI_ES.update({
+    "What do they need?": "¿Qué necesitan?",
+    "Tap one and you will see the places for it.":
+        "Toque uno y verá los lugares para eso.",
+})

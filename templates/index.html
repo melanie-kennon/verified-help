@@ -45,6 +45,23 @@
   </div>
 </section>
 
+{# One tap on a kind of help (Melanie, Dec 31, 2026): folks did
+   not know what the categories were for, so now they are big
+   buttons in plain words, hurry-first. Same shared place box at
+   the top of the page -- this form only carries the hidden copy,
+   like Quick help does. The names come from the one categories
+   list, so English and Spanish always match the rest of the
+   site. #}
+<h2>{{ t("What do they need?") }}</h2>
+<form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
+  <input type="hidden" name="location" class="shared-place" value="">
+  <p class="text-muted mb-2">{{ t("Uses the place in the box at the top of this page.") }} {{ t("Tap one and you will see the places for it.") }}</p>
+  <div class="row g-2">
+    {% set cat_order = ["shelter", "food", "domestic_violence", "utility_help", "medical", "mental_health", "addiction", "financial_help", "clothing", "childcare", "transport", "jobs", "home_health", "legal_aid", "education", "other"] %}
+    {% for code in cat_order %}<div class="col-6 col-md-4"><button class="btn {% if code == 'domestic_violence' %}btn-danger{% elif code in ('shelter', 'food') %}btn-primary{% else %}btn-outline-primary{% endif %} big-choice w-100" name="category" value="{{ code }}">{{ categories[code] }}</button></div>{% endfor %}
+  </div>
+</form>
+
 <h2>{{ t("What kind of help are you finding tonight?") }}</h2>
 <form method="get" class="card p-3 mb-4">
   <input type="hidden" name="location" class="shared-place" value="">

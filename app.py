@@ -660,7 +660,7 @@ def inject_helpers():
                      else session.get("professional_name") or ""),
         "category_name": lambda code: (
             esmod.CATEGORIES_ES if es else CATEGORIES).get(
-                code, "Otro" if es else "Other"),
+                code, "Otra ayuda" if es else "Other help"),
         "state_name": lambda code: STATES.get(code, code),
         "using_turso": dbmod.using_turso(),
         "barrier_defs": _es_barrier_defs(),
@@ -1194,7 +1194,8 @@ def referral_summary(resource):
     if es_active():
         return _referral_summary_es(resource)
     lines = [resource["name"],
-             "%s — %s" % (CATEGORIES.get(resource["category"], "Other"),
+             "%s — %s" % (CATEGORIES.get(resource["category"],
+                                         "Other help"),
                           place_label(resource))]
     if resource["phone"]:
         lines.append("Phone: " + resource["phone"])
@@ -1235,8 +1236,7 @@ def _referral_summary_es(resource):
     same address rule, Spanish labels."""
     lines = [resource["name"],
              "%s — %s" % (esmod.CATEGORIES_ES.get(
-                 resource["category"],
-                 CATEGORIES.get(resource["category"], "Otro")),
+                 resource["category"], "Otra ayuda"),
                  place_label(resource))]
     if resource["phone"]:
         lines.append("Teléfono: " + resource["phone"])

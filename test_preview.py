@@ -123,8 +123,8 @@ check("preview shows the live total listing count",
 check("preview shows the live per-state count",
       ("North Carolina: %d" % expected_nc).encode() in r.data)
 check("preview shows category counts",
-      b"Domestic Violence Support:" in r.data
-      and b"Home Health:" in r.data)
+      b"Domestic violence:" in r.data
+      and b"Help at home:" in r.data)
 
 # --- the fixed sample --------------------------------------------------------
 

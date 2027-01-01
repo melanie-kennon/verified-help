@@ -261,7 +261,7 @@ check("food in NC hides DV shelter", b"Safe Haven Shelter" not in r.data)
 
 check("home_health is a real category", "home_health" in appmod.CATEGORIES)
 check("home health category has a display name",
-      appmod.CATEGORIES["home_health"] == "Home Health")
+      appmod.CATEGORIES["home_health"] == "Help at home")
 check("home_health_patients is a real audience",
       "home_health_patients" in appmod.AUDIENCES)
 

@@ -1220,15 +1220,16 @@ ES_TEXT.update({
 
 CATEGORIES_ES = {
     "food": "Comida", "clothing": "Ropa",
-    "shelter": "Refugio / Vivienda",
-    "domestic_violence": "Apoyo por violencia doméstica",
+    "shelter": "Refugio y vivienda",
+    "domestic_violence": "Violencia doméstica",
     "mental_health": "Salud mental",
-    "addiction": "Servicios de adicciones",
-    "medical": "Atención médica", "utility_help": "Ayuda con servicios públicos",
-    "childcare": "Cuidado de niños", "education": "Educación",
-    "legal_aid": "Ayuda legal", "transport": "Transporte",
-    "jobs": "Empleo / Trabajos", "financial_help": "Ayuda financiera",
-    "home_health": "Salud en el hogar", "other": "Otro",
+    "addiction": "Ayuda con adicciones",
+    "medical": "Doctores y clínicas",
+    "utility_help": "Recibos de luz, agua y teléfono",
+    "childcare": "Cuidado de niños", "education": "Escuela y estudios",
+    "legal_aid": "Ayuda legal", "transport": "Viajes y transporte",
+    "jobs": "Trabajos y empleo", "financial_help": "Ayuda con dinero",
+    "home_health": "Ayuda en casa", "other": "Otra ayuda",
 }
 
 AUDIENCES_ES = {
