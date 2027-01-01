@@ -48,48 +48,41 @@
 {# One tap on a kind of help (Melanie, Dec 31, 2026): folks did
    not know what the categories were for, so now they are big
    buttons in plain words, hurry-first. Same shared place box at
-   the top of the page -- this form only carries the hidden copy,
-   like Quick help does. The names come from the one categories
-   list, so English and Spanish always match the rest of the
-   site. #}
+   the top of the page -- this form only carries the hidden copy.
+   The names come from the one categories list, so English and
+   Spanish always match the rest of the site.
+   The tonight shortcuts ride at the top of this same card --
+   they used to be their own Quick help card, but the page was
+   asking "what do you need" over and over, and domestic
+   violence and the power bill showed up in both places. Now it
+   is one card, one asking. #}
 <h2>{{ t("What do they need?") }}</h2>
 <form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
   <input type="hidden" name="location" class="shared-place" value="">
   <p class="text-muted mb-2">{{ t("Uses the place in the box at the top of this page.") }} {{ t("Tap one and you will see the places for it.") }}</p>
   <div class="row g-2">
+    <div class="col-6 col-md-4"><button class="btn btn-primary big-choice w-100" name="help_type" value="winter_shelter">{{ t("Shelter Tonight") }}</button></div>
+    <div class="col-6 col-md-4"><button class="btn btn-primary big-choice w-100" name="help_type" value="hot_meals">{{ t("Meals / Bag Lunches") }}</button></div>
+    <div class="col-6 col-md-4"><button class="btn btn-outline-primary big-choice w-100" name="help_type" value="crisis_suicide_help">{{ t("Crisis Help") }}</button></div>
+    <div class="col-6 col-md-4"><button class="btn btn-outline-primary big-choice w-100" name="help_type" value="food_pantry_groceries">{{ t("Food Pantry") }}</button></div>
     {% set cat_order = ["shelter", "food", "domestic_violence", "utility_help", "medical", "mental_health", "addiction", "financial_help", "clothing", "childcare", "transport", "jobs", "home_health", "legal_aid", "education", "other"] %}
     {% for code in cat_order %}<div class="col-6 col-md-4"><button class="btn {% if code == 'domestic_violence' %}btn-danger{% elif code in ('shelter', 'food') %}btn-primary{% else %}btn-outline-primary{% endif %} big-choice w-100" name="category" value="{{ code }}">{{ categories[code] }}</button></div>{% endfor %}
   </div>
 </form>
 
-<h2>{{ t("What kind of help are you finding tonight?") }}</h2>
-<form method="get" class="card p-3 mb-4">
-  <input type="hidden" name="location" class="shared-place" value="">
-  <p class="text-muted mb-2">{{ t("Pick your job. You get the same listings, sorted for tonight first — open now, check-in times and 24/7 help at the top.") }} {{ t("Uses the place in the box at the top of this page.") }}</p>
-  <div class="row g-2">
-    {% for m in frontline_modes %}<div class="col-6 col-md-4"><button class="btn btn-primary big-choice w-100" type="submit" formaction="{{ url_for('frontline_mode', slug=m.slug) }}">{{ m.name }}</button></div>{% endfor %}
-  </div>
-</form>
-
-<h2>{{ t("Quick help — one tap") }}</h2>
-<form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
-  <input type="hidden" name="location" class="shared-place" value="">
-  <p class="text-muted mb-2">{{ t("Uses the place in the box at the top of this page.") }} {{ t("Add a place for local first, or just tap what you need.") }}</p>
-  <div class="row g-2">
-    <div class="col-6 col-md-4"><button class="btn btn-danger big-choice w-100" name="help_type" value="domestic_violence">{{ t("Domestic Violence") }}</button></div>
-    <div class="col-6 col-md-4"><button class="btn btn-primary big-choice w-100" name="help_type" value="hot_meals">{{ t("Meals / Bag Lunches") }}</button></div>
-    <div class="col-6 col-md-4"><button class="btn btn-primary big-choice w-100" name="help_type" value="winter_shelter">{{ t("Shelter Tonight") }}</button></div>
-    <div class="col-6 col-md-4"><button class="btn btn-outline-primary big-choice w-100" name="help_type" value="crisis_suicide_help">{{ t("Crisis Help") }}</button></div>
-    <div class="col-6 col-md-4"><button class="btn btn-outline-primary big-choice w-100" name="help_type" value="food_pantry_groceries">{{ t("Food Pantry") }}</button></div>
-    <div class="col-6 col-md-4"><button class="btn btn-outline-primary big-choice w-100" name="help_type" value="power_bill_help">{{ t("Power Bill Help") }}</button></div>
-  </div>
-</form>
 <div class="row g-2 mb-4">
   <div class="col-md-3"><a class="btn btn-outline-primary big-choice" href="{{ url_for('tonight') }}">{{ t("Tonight's Plan") }}</a></div>
   <div class="col-md-3"><a class="btn btn-outline-primary big-choice" href="{{ url_for('situations_index') }}">{{ t("Situations") }}</a></div>
   <div class="col-md-3"><a class="btn btn-outline-primary big-choice" href="{{ url_for('nationwide') }}">{{ t("Nationwide Help") }}</a></div>
   <div class="col-md-3"><a class="btn btn-outline-primary big-choice" href="{{ url_for('more') }}">{{ t("More") }}</a></div>
 </div>
+
+{# The job picker used to sit here too (Melanie, Dec 31, 2026):
+   folks said the job heading confused them, so it came off the
+   home page. The home page is just the search, the buttons and
+   all the help now. The job pages themselves are still live at
+   /frontline/<job> for anyone who has the link or used them
+   before -- they just are not asked about here anymore. #}
 
 <h2>{{ t("What do I do right now?") }}</h2>
 <div class="card p-3 mb-4">

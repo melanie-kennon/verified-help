@@ -5,7 +5,7 @@ Uses a throwaway database seeded the same way test_app.py
 seeds.  Never touches the live site.
 
 The frontline modes are a shortcut layer inside the signed-in
-professional account: six job buttons on the home page, each
+professional account: one page per job, each
 landing on the same listings cut to that job's kinds of help,
 tonight first, with every situation that job runs into under
 it.  These tests pin: the gate (nobody signed out sees any of
@@ -99,15 +99,21 @@ class FrontlineGate(unittest.TestCase):
         anon = appmod.app.test_client()
         r = anon.get("/")
         self.assertNotIn(
-            b"What kind of help are you finding tonight?", r.data)
+            b"Pick your job", r.data)
 
 
 class FrontlinePages(unittest.TestCase):
-    def test_home_picker_shows_all_six_jobs(self):
+    def test_home_has_no_picker_but_job_pages_show_all_six(self):
+        # Dec 31, 2026: Melanie took the job picker off the home
+        # page -- it confused folks. The home page just asks what
+        # the person needs now. The job pages themselves are
+        # unchanged, and each one still links all six jobs.
         r = client.get("/")
         self.assertEqual(r.status_code, 200)
-        self.assertIn(
-            b"What kind of help are you finding tonight?", r.data)
+        self.assertNotIn(b"Pick your job", r.data)
+        self.assertNotIn(b"/frontline/", r.data)
+        r = client.get("/frontline/patrol")
+        self.assertEqual(r.status_code, 200)
         for mode in flmod.MODES.values():
             self.assertIn(mode["button"].encode(), r.data)
             self.assertIn(("/frontline/" + mode["slug"]).encode(),
@@ -178,12 +184,16 @@ class FrontlineSpanish(unittest.TestCase):
     def test_spanish_names_and_heading(self):
         client.get("/language/es")
         try:
+            # Dec 31, 2026: the job picker came off the home page,
+            # in Spanish too -- no job heading and no job names
+            # there anymore. The job pages themselves keep their
+            # Spanish names and headings.
             r = client.get("/")
-            self.assertIn("¿Qué tipo de ayuda está buscando "
-                          "esta noche?".encode(), r.data)
-            self.assertIn("Patrulla".encode(), r.data)
-            self.assertIn("Salida de la cárcel".encode(), r.data)
+            self.assertNotIn("¿Qué tipo de ayuda está buscando "
+                             "esta noche?".encode(), r.data)
+            self.assertNotIn("Patrulla".encode(), r.data)
             r = client.get("/frontline/patrol?zip=" + ZIP)
+            self.assertIn("Patrulla".encode(), r.data)
             self.assertIn("Todas las situaciones que este "
                           "trabajo encuentra".encode(), r.data)
         finally:
