@@ -3,25 +3,47 @@
 <h1>{{ t("Real help right now") }}</h1>
 <p class="lead">{{ t("Search by ZIP or county, or tap the help you need.") }}</p>
 
-{% include "_smart_hero.html" %}
-
 {% include "_place_datalist.html" %}
 <datalist id="help-list">{% for name in help_types.values() %}<option value="{{ name }}"></option>{% endfor %}{% for name in categories.values() %}<option value="{{ name }}"></option>{% endfor %}</datalist>
 <h2 id="search">{{ t("Find help near you") }}</h2>
-<form action="{{ url_for('search') }}" method="get" class="card p-3 mb-4">
-  <div class="row g-2 align-items-end">
-    <div class="col-md-5"><label class="form-label" for="q">{{ t("What do you need?") }}</label><input class="form-control" id="q" name="q" list="help-list" autocomplete="off" maxlength="300" placeholder="{{ t('Shelter tonight, food stamps, lights cut off') }}"></div>
-    <div class="col-md-7"><input type="hidden" name="location" class="shared-place" value=""><p class="form-text mb-0 pt-md-4">{{ t("Uses the place in the box at the top of this page.") }}</p></div>
-    <div class="col-12"><button class="btn btn-primary w-100" type="submit">{{ t("Search") }}</button></div>
+{# One search box (Melanie, Dec 31, 2026): the sentence box and the
+   plain search form used to sit one under the other and folks did
+   not know which one to use. Now it is one card -- type what you
+   need, add a place, tap Find help. The narrow-it-down picks ride
+   along in the same form; the search itself hands them to the
+   plain search page, which is the one that knows those picks. #}
+<section class="smart-hero card border-0 shadow mb-4" id="smart" aria-label="{{ t('Tell us what you need') }}">
+  <div class="card-body">
+    <h2 class="smart-hero-title">{{ t("Tell us what you need") }}</h2>
+    <p class="smart-hero-sub">{{ t("Type it like you'd say it — a place, what you need, even a few needs at once. We'll find the real, verified help.") }}</p>
+    <form action="{{ url_for('smart_search') }}" method="get">
+      <div class="row g-2">
+        <div class="col-12"><label class="visually-hidden" for="smart-need">{{ t("What do you need?") }}</label>
+          <input class="form-control form-control-lg" id="smart-need" name="need" list="help-list" autocomplete="off" maxlength="300"
+                 value="{{ smart_need or '' }}" placeholder="{{ t('Try: a family in Eden needs food and help with the power bill') }}"></div>
+        <div class="col-md-7"><label class="visually-hidden" for="smart-location">{{ t("ZIP, city, or county (optional)") }}</label>
+          <input class="form-control smart-place shared-place" id="smart-location" name="location" list="place-list" autocomplete="off"
+                 value="{{ smart_location or '' }}" placeholder="{{ t('ZIP, city, or county — if it\'s not in your sentence') }}"></div>
+        <div class="col-md-5"><button class="btn smart-go w-100" type="submit">{{ t("Find help") }}</button></div>
+      </div>
+      <details class="mt-2"><summary>{{ t("Narrow it down — state, kind of help, and more") }}</summary>
+      <div class="row g-2 mt-1">
+        <div class="col-md-3"><label class="form-label" for="state">{{ t("State") }}</label><select class="form-select" id="state" name="state"><option value="">{{ t("Any state") }}</option>{% for code, name in states.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
+        <div class="col-md-3"><label class="form-label" for="category">{{ t("Kind of help") }}</label><select class="form-select" id="category" name="category"><option value="">{{ t("All kinds") }}</option>{% for code, name in categories.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
+        <div class="col-md-6"><label class="form-label" for="help-type">{{ t("Type of help") }}</label><select class="form-select" id="help-type" name="help_type"><option value="">{{ t("All types of help") }}</option>{% for code, name in help_types.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
+        <div class="col-md-6"><label class="form-label" for="audience">{{ t("Who it is for") }}</label><select class="form-select" id="audience" name="audience"><option value="">{{ t("Anyone") }}</option>{% for code, name in audiences.items() %}{% if code != 'everyone' %}<option value="{{ code }}">{{ name }}</option>{% endif %}{% endfor %}</select></div>
+      </div>{% include "_filters.html" %}</details>
+    </form>
+    <div class="smart-chips" aria-label="{{ t('Examples') }}">
+      <a class="smart-chip" href="{{ url_for('smart_search', need=t('Food tonight in Greensboro')) }}">{{ t("Food tonight in Greensboro") }}</a>
+      <a class="smart-chip" href="{{ url_for('smart_search', need=t('Shelter for a family in Rockingham County')) }}">{{ t("Shelter for a family in Rockingham County") }}</a>
+      <a class="smart-chip" href="{{ url_for('smart_search', need=t('Help paying a power bill in Eden')) }}">{{ t("Help paying a power bill in Eden") }}</a>
+      <a class="smart-chip" href="{{ url_for('smart_search', need=t('Diapers and baby food near Reidsville')) }}">{{ t("Diapers and baby food near Reidsville") }}</a>
+      <a class="smart-chip" href="{{ url_for('smart_search', need=t('A ride to a doctor appointment in Danville')) }}">{{ t("A ride to a doctor appointment in Danville") }}</a>
+    </div>
+    <p class="smart-hero-note">{{ t("Real help, right now — built for the person who needs help tonight. Only verified listings, and nothing you type here is stored.") }}</p>
   </div>
-  <details class="mt-2"><summary>{{ t("Narrow it down — state, kind of help, and more") }}</summary>
-  <div class="row g-2 mt-1">
-    <div class="col-md-3"><label class="form-label" for="state">{{ t("State") }}</label><select class="form-select" id="state" name="state"><option value="">{{ t("Any state") }}</option>{% for code, name in states.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
-    <div class="col-md-3"><label class="form-label" for="category">{{ t("Kind of help") }}</label><select class="form-select" id="category" name="category"><option value="">{{ t("All kinds") }}</option>{% for code, name in categories.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
-    <div class="col-md-6"><label class="form-label" for="help-type">{{ t("Type of help") }}</label><select class="form-select" id="help-type" name="help_type"><option value="">{{ t("All types of help") }}</option>{% for code, name in help_types.items() %}<option value="{{ code }}">{{ name }}</option>{% endfor %}</select></div>
-    <div class="col-md-6"><label class="form-label" for="audience">{{ t("Who it is for") }}</label><select class="form-select" id="audience" name="audience"><option value="">{{ t("Anyone") }}</option>{% for code, name in audiences.items() %}{% if code != 'everyone' %}<option value="{{ code }}">{{ name }}</option>{% endif %}{% endfor %}</select></div>
-  </div>{% include "_filters.html" %}</details>
-</form>
+</section>
 
 <h2>{{ t("What kind of help are you finding tonight?") }}</h2>
 <form method="get" class="card p-3 mb-4">

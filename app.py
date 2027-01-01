@@ -2893,6 +2893,28 @@ def smart_search():
     need = (request.args.get("need") or "").strip()[:300]
     location = ((request.args.get("location_choice") or "").strip()
                 or (request.args.get("location") or "").strip())
+    # One search box on the home page now (Melanie, Dec 31, 2026):
+    # the sentence box and the narrow-it-down picks ride in the
+    # same form. The picks are the plain search page's job, so when
+    # somebody made any, hand the whole search -- words, place and
+    # picks -- over to it, just like they had typed them there.
+    narrow_keys = ("state", "category", "help_type", "audience",
+                   "open_now", "answers_24_7", "same_day", "drop_off",
+                   "free", "at", "referral", "language", "sort")
+    picked = {k: request.args.get(k) for k in narrow_keys
+              if (request.args.get(k) or "").strip()}
+    barriers = [b for b in request.args.getlist("barrier")
+                if (b or "").strip()]
+    if picked or barriers:
+        args = {}
+        if need:
+            args["q"] = need
+        if location:
+            args["location"] = location
+        args.update(picked)
+        if barriers:
+            args["barrier"] = barriers
+        return redirect(url_for("search", **args))
     if not need and not location:
         return redirect(url_for("index") + "#smart")
     parsed = ssmod.parse_need(need, _smart_place_vocab(db)) if need else {

@@ -103,7 +103,11 @@ check("home: ONE place ask -- the hero box, with the full "
       and 'name="location_choice"' not in home
       and 'name="county"' not in home and 'name="city"' not in home)
 check("home: every other tool shares the one place",
-      home.count("shared-place") >= 4
+      # Dec 31, 2026: the sentence box and the plain search form
+      # merged into one card, so the count is 3 now -- the visible
+      # box itself plus the hidden fields in the frontline and
+      # quick help forms. It was 4 when search had its own form.
+      home.count("shared-place") >= 3
       and "Uses the place in the box at the top of this page."
       in home)
 check("home: typing lists for need and place",
