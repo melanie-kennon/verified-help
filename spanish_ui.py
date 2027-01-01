@@ -841,3 +841,22 @@ UI_ES.update({
     "Nonprofit free":
         "Gratis por ser sin fines de lucro",
 })
+
+# The four QA fixes (Melanie, Jan 1, 2027): the footer says how
+# the checking really runs now and names Tennessee too, and
+# the big place pages get a plain Show button.
+UI_ES.update({
+    "North Carolina, Virginia and Tennessee in depth — and "
+    "the whole East Coast. Websites are checked every week, "
+    "and flagged ones every day; phone-only listings show "
+    "when they were last verified — call first. No paid "
+    "placement. Verified Aid never stores client information.":
+        "Carolina del Norte, Virginia y Tennessee a fondo — y "
+        "toda la Costa Este. Los sitios web se revisan cada "
+        "semana, y los marcados todos los días; los servicios "
+        "solo por teléfono muestran cuándo se verificaron por "
+        "última vez — llame primero. Sin colocación pagada. "
+        "Verified Aid nunca guarda información de clientes.",
+    "Show":
+        "Mostrar",
+})
