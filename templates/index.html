@@ -98,5 +98,5 @@
 <details><summary><strong>{{ t("Browse by State") }}</strong></summary>
 {% if states_with %}<ul>{% for s in states_with %}<li><a href="{{ url_for('browse_state', state=s.state) }}">{{ state_name(s.state) }}</a> ({{ s.n }} {{ t("listings)") }}</li>{% endfor %}</ul>
 {% else %}<p>{{ t("No local listings yet.") }}</p>{% endif %}
-<p class="text-muted">{{ total }} {{ t("verified listings in total. North Carolina and Virginia first.") }}</p></details>
+<p class="text-muted">{{ total }} {{ t("verified listings in total. North Carolina, Virginia and Tennessee in depth — and the whole East Coast.") }}</p></details>
 {% endblock %}

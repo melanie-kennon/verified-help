@@ -8,7 +8,7 @@
 <p>{{ t("This page shows what is inside the directory: the real coverage, counted from the live database, and a small sample of real listings shown exactly as a paid account sees them. The full directory — searching and browsing every listing — is for approved professionals only: new approved accounts start with 7 days free, then access is paid.") }}</p>
 
 <h2>{{ t("Coverage") }}</h2>
-<p>{{ t("The directory currently holds") }} <strong>{{ total }} {{ t("verified listings") }}</strong> {{ t("covering") }} <strong>{{ county_count }} {{ t("counties") }}</strong> {{ t("in") }} <strong>{{ state_rows | length }} {{ t("states") }}</strong>{{ t(", plus nationwide help lines. Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.") }}</p>
+<p>{{ t("The directory currently holds") }} <strong>{{ total }} {{ t("verified listings") }}</strong> {{ t("covering") }} <strong>{{ county_count }} {{ t("counties") }}</strong> {{ t("in") }} <strong>{{ state_rows | length }} {{ t("states") }}</strong>{{ t(", plus nationwide help lines. Websites are checked every week, and flagged ones every day; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.") }}</p>
 <div class="row">
   <div class="col-md-6">
     <h3>{{ t("Listings by state") }}</h3>
@@ -48,7 +48,7 @@
   <li><strong>{{ t("Search the full directory") }}</strong> {{ t("— all") }} {{ total }} {{ t("listings — by ZIP code (results ranked: places that serve the ZIP first, then the ZIP's county, then nationwide), by county and city, by every type of help — veterans services, rental assistance, power bill help, food, shelter, and more — and by who the help is for: children, seniors, families, veterans, women and children, and more.") }}</li>
   <li><strong>{{ t("Intake details where published") }}</strong>{{ t(", with call to ask where they are not, plus source and check date.") }}</li>
   <li><strong>{{ t("Real help right now.") }}</strong> {{ t("A Right Now screen by ZIP or county: winter shelters and warming stations first, who answers 24/7, open now from published hours, hours not published shown as \"call\", last intake and after-hours numbers, barrier filters, situation pages, printable handouts and county cheat sheets, and honest county gaps, approximate ZIP-center distance across the NC/VA line, and a one-tap Tonight plan.") }}</li>
-  <li><strong>{{ t("Checked honestly.") }}</strong> {{ t("Websites are re-checked daily; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.") }}</li>
+  <li><strong>{{ t("Checked honestly.") }}</strong> {{ t("Websites are checked every week, and flagged ones every day; a site that fails two days running comes off. Phone-only listings show when they were last verified and say call first.") }}</li>
   <li><strong>{{ t("Safety built in.") }}</strong> {{ t("Domestic violence listings never show a street address — only the organization, the general area, and a real way to reach intake.") }}</li>
 </ul>
 <p><a class="btn btn-outline-primary" href="{{ url_for('proof_index') }}">{{ t("Check your county — counts only") }}</a></p><p>{{ no_paid_placement }}</p>
